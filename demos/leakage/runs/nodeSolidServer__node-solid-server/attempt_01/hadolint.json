@@ -1,0 +1,18 @@
+{
+  "returncode": 1,
+  "total": 1,
+  "by_severity": {
+    "info": 1
+  },
+  "issues": [
+    {
+      "code": "DL3066",
+      "column": 1,
+      "file": "demos/leakage/runs/nodeSolidServer__node-solid-server/attempt_01/Dockerfile",
+      "level": "info",
+      "line": 17,
+      "message": "Non-numeric user-id may not be resolvable by host system"
+    }
+  ],
+  "stderr": ""
+}

@@ -1,0 +1,153 @@
+
+#0 building with "dp-leakage-nodeSolidServer-node-solid-server" instance using docker-container driver
+
+#1 [internal] booting buildkit
+#1 pulling image moby/buildkit:buildx-stable-1
+#1 pulling image moby/buildkit:buildx-stable-1 1.8s done
+#1 creating container buildx_buildkit_dp-leakage-nodesolidserver-node-solid-server0
+#1 creating container buildx_buildkit_dp-leakage-nodesolidserver-node-solid-server0 0.4s done
+#1 DONE 2.2s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 434B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:22.14-alpine
+#3 DONE 2.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/node:22.14-alpine@sha256:9bef0ef1e268f60627da9ba7d7605e8831d5b56ad07487d24d1aa386336d1944
+#5 resolve docker.io/library/node:22.14-alpine@sha256:9bef0ef1e268f60627da9ba7d7605e8831d5b56ad07487d24d1aa386336d1944 done
+#5 ...
+
+#6 [internal] load build context
+#6 transferring context: 3.70MB 0.1s done
+#6 DONE 0.1s
+
+#5 [1/6] FROM docker.io/library/node:22.14-alpine@sha256:9bef0ef1e268f60627da9ba7d7605e8831d5b56ad07487d24d1aa386336d1944
+#5 sha256:6f063dbd7a5db7835273c913fc420b1082dcda3b5972d75d7478b619da284053 446B / 446B 0.3s done
+#5 sha256:9d0e0719fbe047cc0770ba9ed1cb150a4ee9bc8a55480eeb8a84a736c8037dbc 0B / 1.26MB 0.2s
+#5 sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870 0B / 3.64MB 0.2s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 0B / 50.34MB 0.2s
+#5 sha256:9d0e0719fbe047cc0770ba9ed1cb150a4ee9bc8a55480eeb8a84a736c8037dbc 1.26MB / 1.26MB 0.5s done
+#5 sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870 3.64MB / 3.64MB 0.7s done
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 11.53MB / 50.34MB 0.9s
+#5 extracting sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870 0.1s done
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 14.68MB / 50.34MB 1.1s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 18.87MB / 50.34MB 1.4s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 22.02MB / 50.34MB 1.7s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 25.17MB / 50.34MB 2.0s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 28.31MB / 50.34MB 2.3s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 31.46MB / 50.34MB 2.6s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 34.60MB / 50.34MB 2.7s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 37.75MB / 50.34MB 3.0s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 41.94MB / 50.34MB 3.3s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 45.09MB / 50.34MB 3.6s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 49.28MB / 50.34MB 3.9s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 50.34MB / 50.34MB 4.0s done
+#5 extracting sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369
+#5 extracting sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 0.9s done
+#5 DONE 5.0s
+
+#5 [1/6] FROM docker.io/library/node:22.14-alpine@sha256:9bef0ef1e268f60627da9ba7d7605e8831d5b56ad07487d24d1aa386336d1944
+#5 extracting sha256:9d0e0719fbe047cc0770ba9ed1cb150a4ee9bc8a55480eeb8a84a736c8037dbc 0.0s done
+#5 extracting sha256:6f063dbd7a5db7835273c913fc420b1082dcda3b5972d75d7478b619da284053 done
+#5 DONE 5.0s
+
+#7 [2/6] WORKDIR /app
+#7 DONE 0.1s
+
+#8 [3/6] COPY package*.json ./
+#8 DONE 0.0s
+
+#9 [4/6] RUN npm ci --omit=dev && npm cache clean --force
+#9 1.131 npm warn EBADENGINE Unsupported engine {
+#9 1.131 npm warn EBADENGINE   package: 'kvplus-files@0.0.4',
+#9 1.131 npm warn EBADENGINE   required: { node: '^6.0' },
+#9 1.131 npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+#9 1.131 npm warn EBADENGINE }
+#9 3.039 npm warn deprecated sliced@1.0.1: Unsupported
+#9 3.128 npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+#9 3.408 npm warn deprecated package.json@2.0.1: Use pkg.json instead.
+#9 3.859 npm warn deprecated node-mailer@0.1.1: node-mailer is not maintained
+#9 4.143 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+#9 4.990 npm warn deprecated gar@1.0.4: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+#9 5.463 npm warn deprecated expo-random@14.0.1: This package is now deprecated in favor of expo-crypto, which provides the same functionality. To migrate, replace all imports from expo-random with imports from expo-crypto.
+#9 6.749 npm warn deprecated bootstrap@3.4.1: This version of Bootstrap is no longer supported. Please upgrade to the latest version.
+#9 7.086 npm warn deprecated @unimodules/react-native-adapter@6.5.0: replaced by the 'expo' package, learn more: https://blog.expo.dev/whats-new-in-expo-modules-infrastructure-7a7cdda81ebc
+#9 7.132 npm warn deprecated @unimodules/core@7.2.0: replaced by the 'expo' package, learn more: https://blog.expo.dev/whats-new-in-expo-modules-infrastructure-7a7cdda81ebc
+#9 9.836 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+#9 9.988 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+#9 10.04 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+#9 10.41 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+#9 10.66 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+#9 35.60 
+#9 35.60 added 1179 packages, and audited 1180 packages in 35s
+#9 35.60 
+#9 35.60 152 packages are looking for funding
+#9 35.60   run `npm fund` for details
+#9 35.75 
+#9 35.75 74 vulnerabilities (6 low, 24 moderate, 34 high, 10 critical)
+#9 35.75 
+#9 35.75 To address issues that do not require attention, run:
+#9 35.75   npm audit fix
+#9 35.75 
+#9 35.75 To address all issues (including breaking changes), run:
+#9 35.75   npm audit fix --force
+#9 35.75 
+#9 35.75 Run `npm audit` for details.
+#9 35.75 npm notice
+#9 35.75 npm notice New major version of npm available! 10.9.2 -> 12.2.3
+#9 35.75 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#9 35.75 npm notice To update run: npm install -g npm@12.2.3
+#9 35.75 npm notice
+#9 35.90 npm warn using --force Recommended protections disabled.
+#9 DONE 36.9s
+
+#10 [5/6] COPY . .
+#10 DONE 0.3s
+
+#11 [6/6] RUN addgroup -S app && adduser -S app -G app     && mkdir -p /app/data /app/config /app/.db     && chown -R app:app /app
+#11 DONE 62.9s
+
+#12 exporting to docker image format
+#12 exporting layers
+#12 exporting layers 16.6s done
+#12 exporting manifest sha256:14e3d8a3a212c3e2b3fd17f0d10287d186bde5fe04b57af687377d78f574b205 done
+#12 exporting config sha256:d9b0aa7edf23cfd5c9845327a90cf9c6d5c65af52f7f3835e1ac115ff145e691 done
+#12 sending tarball
+#12 ...
+
+#13 importing to docker
+#13 loading layer 5b1aa58ce982 524.29kB / 50.34MB
+#13 loading layer d5fa9fb24593 32.77kB / 1.26MB
+#13 loading layer 224bd9b34beb 446B / 446B
+#13 loading layer fff8cb882b64 93B / 93B
+#13 loading layer 00c1bcc92e51 32.77kB / 151.29kB
+#13 loading layer 2dd669c1bb45 557.06kB / 117.74MB
+#13 loading layer 2dd669c1bb45 23.40MB / 117.74MB 2.0s
+#13 loading layer 2dd669c1bb45 61.83MB / 117.74MB 4.1s
+#13 loading layer 2dd669c1bb45 95.81MB / 117.74MB 6.1s
+#13 loading layer 2dd669c1bb45 105.28MB / 117.74MB 8.2s
+#13 loading layer 1908f50f63b7 32.77kB / 1.54MB
+#13 loading layer 9ffac46bd76c 557.06kB / 118.75MB
+#13 loading layer 9ffac46bd76c 24.51MB / 118.75MB 2.1s
+#13 loading layer 9ffac46bd76c 62.95MB / 118.75MB 4.2s
+#13 loading layer 9ffac46bd76c 97.48MB / 118.75MB 6.3s
+#13 loading layer 9ffac46bd76c 115.31MB / 118.75MB 8.4s
+#13 loading layer 224bd9b34beb 446B / 446B 19.0s done
+#13 loading layer 5b1aa58ce982 50.34MB / 50.34MB 20.2s done
+#13 loading layer d5fa9fb24593 1.26MB / 1.26MB 19.1s done
+#13 loading layer fff8cb882b64 93B / 93B 19.0s done
+#13 loading layer 00c1bcc92e51 151.29kB / 151.29kB 19.0s done
+#13 loading layer 2dd669c1bb45 117.74MB / 117.74MB 18.9s done
+#13 loading layer 1908f50f63b7 1.54MB / 1.54MB 9.5s done
+#13 loading layer 9ffac46bd76c 118.75MB / 118.75MB 9.3s done
+#13 DONE 20.2s
+
+#12 exporting to docker image format
+#12 sending tarball 21.6s done
+#12 DONE 38.2s

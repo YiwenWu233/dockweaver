@@ -1,0 +1,1 @@
+dweaver generate https://github.com/busgo/pink --commit 60c0c32b61b2641c2a2cff25d424c28085d2d548 --out demos/repair --kg data/kg/docs_kg.json --max-rounds 5 --no-repair-on-validation

@@ -1,0 +1,342 @@
+{
+  "repo_id": "nodeSolidServer__node-solid-server",
+  "repo_url": "https://github.com/nodeSolidServer/node-solid-server",
+  "language": "Node.js",
+  "method": "dpath",
+  "model": "deepseek-flash",
+  "run_id": "leakage",
+  "commit": "e023755cf8793ced757d1693bf871639aacc06d7",
+  "status": "verified",
+  "attempts": [
+    {
+      "round": 1,
+      "dockerfile": "FROM node:22.14-alpine\n\nENV NODE_ENV=production \\\n    PORT=8443\n\nWORKDIR /app\n\nCOPY package*.json ./\nRUN npm ci --omit=dev && npm cache clean --force\n\nCOPY . .\n\nRUN addgroup -S app && adduser -S app -G app \\\n    && mkdir -p /app/data /app/config /app/.db \\\n    && chown -R app:app /app\n\nUSER app\n\nEXPOSE 8443\n\nVOLUME [\"/app/data\", \"/app/config\", \"/app/.db\"]\n\nCMD [\"node\", \"./bin/solid\", \"start\"]",
+      "dockerfile_sha256": "cb838b159204f0597a56f6f006c5635be7bfe91a32d0eb356b95bfe0ff46f6d5",
+      "build": {
+        "success": true,
+        "image_tag": "dp-leakage-nodesolidserver-node-solid-server-r1",
+        "duration_s": 148.1465392112732,
+        "exit_code": 0,
+        "command": [
+          "docker",
+          "buildx",
+          "build",
+          "--builder",
+          "dp-leakage-nodeSolidServer-node-solid-server",
+          "--no-cache",
+          "--pull",
+          "--load",
+          "--progress=plain",
+          "-t",
+          "dp-leakage-nodesolidserver-node-solid-server-r1",
+          "-f",
+          "demos/leakage/runs/nodeSolidServer__node-solid-server/attempt_01/Dockerfile",
+          "demos/leakage/work/repos/nodeSolidServer__node-solid-server"
+        ],
+        "error": "",
+        "log_tail": "r supported. Contact Support at https://www.npmjs.com/support for more info.\n#9 5.463 npm warn deprecated expo-random@14.0.1: This package is now deprecated in favor of expo-crypto, which provides the same functionality. To migrate, replace all imports from expo-random with imports from expo-crypto.\n#9 6.749 npm warn deprecated bootstrap@3.4.1: This version of Bootstrap is no longer supported. Please upgrade to the latest version.\n#9 7.086 npm warn deprecated @unimodules/react-native-adapter@6.5.0: replaced by the 'expo' package, learn more: https://blog.expo.dev/whats-new-in-expo-modules-infrastructure-7a7cdda81ebc\n#9 7.132 npm warn deprecated @unimodules/core@7.2.0: replaced by the 'expo' package, learn more: https://blog.expo.dev/whats-new-in-expo-modules-infrastructure-7a7cdda81ebc\n#9 9.836 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported\n#9 9.988 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported\n#9 10.04 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported\n#9 10.41 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported\n#9 10.66 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported\n#9 35.60 \n#9 35.60 added 1179 packages, and audited 1180 packages in 35s\n#9 35.60 \n#9 35.60 152 packages are looking for funding\n#9 35.60   run `npm fund` for details\n#9 35.75 \n#9 35.75 74 vulnerabilities (6 low, 24 moderate, 34 high, 10 critical)\n#9 35.75 \n#9 35.75 To address issues that do not require attention, run:\n#9 35.75   npm audit fix\n#9 35.75 \n#9 35.75 To address all issues (including breaking changes), run:\n#9 35.75   npm audit fix --force\n#9 35.75 \n#9 35.75 Run `npm audit` for details.\n#9 35.75 npm notice\n#9 35.75 npm notice New major version of npm available! 10.9.2 -> 12.2.3\n#9 35.75 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\n#9 35.75 npm notice To update run: npm install -g npm@12.2.3\n#9 35.75 npm notice\n#9 35.90 npm warn using --force Recommended protections disabled.\n#9 DONE 36.9s\n\n#10 [5/6] COPY . .\n#10 DONE 0.3s\n\n#11 [6/6] RUN addgroup -S app && adduser -S app -G app     && mkdir -p /app/data /app/config /app/.db     && chown -R app:app /app\n#11 DONE 62.9s\n\n#12 exporting to docker image format\n#12 exporting layers\n#12 exporting layers 16.6s done\n#12 exporting manifest sha256:14e3d8a3a212c3e2b3fd17f0d10287d186bde5fe04b57af687377d78f574b205 done\n#12 exporting config sha256:d9b0aa7edf23cfd5c9845327a90cf9c6d5c65af52f7f3835e1ac115ff145e691 done\n#12 sending tarball\n#12 ...\n\n#13 importing to docker\n#13 loading layer 5b1aa58ce982 524.29kB / 50.34MB\n#13 loading layer d5fa9fb24593 32.77kB / 1.26MB\n#13 loading layer 224bd9b34beb 446B / 446B\n#13 loading layer fff8cb882b64 93B / 93B\n#13 loading layer 00c1bcc92e51 32.77kB / 151.29kB\n#13 loading layer 2dd669c1bb45 557.06kB / 117.74MB\n#13 loading layer 2dd669c1bb45 23.40MB / 117.74MB 2.0s\n#13 loading layer 2dd669c1bb45 61.83MB / 117.74MB 4.1s\n#13 loading layer 2dd669c1bb45 95.81MB / 117.74MB 6.1s\n#13 loading layer 2dd669c1bb45 105.28MB / 117.74MB 8.2s\n#13 loading layer 1908f50f63b7 32.77kB / 1.54MB\n#13 loading layer 9ffac46bd76c 557.06kB / 118.75MB\n#13 loading layer 9ffac46bd76c 24.51MB / 118.75MB 2.1s\n#13 loading layer 9ffac46bd76c 62.95MB / 118.75MB 4.2s\n#13 loading layer 9ffac46bd76c 97.48MB / 118.75MB 6.3s\n#13 loading layer 9ffac46bd76c 115.31MB / 118.75MB 8.4s\n#13 loading layer 224bd9b34beb 446B / 446B 19.0s done\n#13 loading layer 5b1aa58ce982 50.34MB / 50.34MB 20.2s done\n#13 loading layer d5fa9fb24593 1.26MB / 1.26MB 19.1s done\n#13 loading layer fff8cb882b64 93B / 93B 19.0s done\n#13 loading layer 00c1bcc92e51 151.29kB / 151.29kB 19.0s done\n#13 loading layer 2dd669c1bb45 117.74MB / 117.74MB 18.9s done\n#13 loading layer 1908f50f63b7 1.54MB / 1.54MB 9.5s done\n#13 loading layer 9ffac46bd76c 118.75MB / 118.75MB 9.3s done\n#13 DONE 20.2s\n\n#12 exporting to docker image format\n#12 sending tarball 21.6s done\n#12 DONE 38.2s\n"
+      },
+      "image": {
+        "image_id": "sha256:d9b0aa7edf23cfd5c9845327a90cf9c6d5c65af52f7f3835e1ac115ff145e691",
+        "size_mb": 1009.06,
+        "layers": 9,
+        "entrypoint": [
+          "docker-entrypoint.sh"
+        ],
+        "cmd": [
+          "node",
+          "./bin/solid",
+          "start"
+        ],
+        "working_dir": "/app",
+        "exposed_ports": [
+          "8443/tcp"
+        ],
+        "env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "NODE_VERSION=22.14.0",
+          "YARN_VERSION=1.22.22",
+          "NODE_ENV=production",
+          "PORT=8443"
+        ]
+      },
+      "hadolint": {
+        "returncode": 1,
+        "total": 1,
+        "by_severity": {
+          "info": 1
+        },
+        "stderr": ""
+      },
+      "validation": {
+        "smoke": {
+          "passed": true,
+          "duration_s": 10.029876232147217,
+          "still_running": true,
+          "exit_code": 0,
+          "mode": "either",
+          "logs_tail": "TIP create a config.json: `$ solid init`\nESM Solid server\nSolid server (6.0.0) running on \u001b[4mhttps://localhost:3456/\u001b[0m\nPress <ctrl>+c to stop\n2026-12-22T02:14:27.694Z solid:settings Server URI: https://localhost:8443\n2026-12-22T02:14:27.694Z solid:settings Auth method: oidc\n2026-12-22T02:14:27.694Z solid:settings Strict origins: true\n2026-12-22T02:14:27.694Z solid:settings Allowed origins: \n2026-12-22T02:14:27.694Z solid:settings Db path: ./.db\n2026-12-22T02:14:27.694Z solid:settings Config path: ./config\n2026-12-22T02:14:27.694Z solid:settings Suffix Acl: undefined\n2026-12-22T02:14:27.694Z solid:settings Suffix Meta: undefined\n2026-12-22T02:14:27.694Z solid:settings Allow WebID authentication: true\n2026-12-22T02:14:27.694Z solid:settings Live-updates: true\n2026-12-22T02:14:27.694Z solid:settings Multi-user: false\n2026-12-22T02:14:27.694Z solid:settings Suppress default data browser app: undefined\n2026-12-22T02:14:27.694Z solid:settings Default data browser app file path: default\nWarning: connect.session() MemoryStore is not\ndesigned for a production environment, as it will leak\nmemory, and will not scale past a single process.\n2026-12-22T02:14:27.707Z solid:settings Base URL (--mount): /\n2026-12-22T02:14:27.709Z solid:authentication No provider keys found, generating fresh ones\n2026-12-22T02:14:29.186Z solid:authentication Provider keychain initialized\n2026-12-22T02:14:29.187Z solid:authentication Not sleeping before client registration...\n2026-12-22T02:14:29.188Z solid:authentication Client not present for issuer https://localhost:8443, initializing new client\n2026-12-22T02:14:29.188Z solid:authentication Registering new client for issuer  https://localhost:8443\n2026-12-22T02:14:29.240Z solid:authentication Error registering a new client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: \n    at ClientRequest.<anonymous> (/app/node_modules/node-fetch/lib/index.js:1501:11)\n    at ClientRequest.emit (node:events:518:28)\n    at emitErrorEvent (node:_http_client:104:11)\n    at TLSSocket.socketErrorListener (node:_http_client:518:5)\n    at TLSSocket.emit (node:events:518:28)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  type: 'system',\n  errno: 'ECONNREFUSED',\n  code: 'ECONNREFUSED'\n}\n2026-12-22T02:14:29.240Z solid:authentication Error initializing local RP client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: \n    at ClientRequest.<anonymous> (/app/node_modules/node-fetch/lib/index.js:1501:11)\n    at ClientRequest.emit (node:events:518:28)\n    at emitErrorEvent (node:_http_client:104:11)\n    at TLSSocket.socketErrorListener (node:_http_client:518:5)\n    at TLSSocket.emit (node:events:518:28)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  type: 'system',\n  errno: 'ECONNREFUSED',\n  code: 'ECONNREFUSED'\n}\n",
+          "error": ""
+        },
+        "runtime_success": true,
+        "static": {
+          "match": false,
+          "checks": {
+            "entrypoint": true,
+            "cmd": false,
+            "working_dir": false,
+            "exposed_ports": true,
+            "env": false
+          },
+          "env_diff": {
+            "NODE_ENV": {
+              "original": null,
+              "generated": "production"
+            },
+            "PORT": {
+              "original": null,
+              "generated": "8443"
+            }
+          },
+          "original": {
+            "entrypoint": null,
+            "cmd": [
+              "/bin/sh",
+              "-c",
+              "npm run solid start"
+            ],
+            "working_dir": "/usr/src/app",
+            "exposed_ports": [
+              "8443"
+            ],
+            "env": {}
+          },
+          "generated": {
+            "entrypoint": null,
+            "cmd": [
+              "node",
+              "./bin/solid",
+              "start"
+            ],
+            "working_dir": "/app",
+            "exposed_ports": [
+              "8443"
+            ],
+            "env": {
+              "NODE_ENV": "production",
+              "PORT": "8443"
+            }
+          }
+        },
+        "static_match": false,
+        "functional": null,
+        "validated": false,
+        "verification_passed": true
+      }
+    }
+  ],
+  "generation": {
+    "profile": {
+      "language": "nodejs",
+      "package_manager": "npm",
+      "is_monorepo": false,
+      "build_tool": null,
+      "entrypoint": "node ./bin/solid start",
+      "exposed_port": "8443",
+      "build_artifact_path": null,
+      "system_packages": [],
+      "runtime_version": ">=22.14.0",
+      "env_vars": [
+        "NODE_TLS_REJECT_UNAUTHORIZED",
+        "DEBUG"
+      ],
+      "test_command": "npm test",
+      "functional_probe": "node ./bin/solid --help",
+      "notes": "No compilation/build step is required; package.json defines build as 'echo nothing to build'. Default server port is 8443 from config.json-default and docker-compose.yml. Production startup generally requires a config.json and valid SSL key/certificate; the CLI supports 'solid init' and 'solid start'. Tests use NODE_TLS_REJECT_UNAUTHORIZED=0. package.json engines requires Node >=22.14.0, while .nvmrc still lists v18.19.0, so use Node 22.14+ for this version."
+    },
+    "selected_files": [
+      "package.json",
+      "package-lock.json",
+      ".nvmrc",
+      "index.mjs",
+      "README.md",
+      "config.json-default",
+      "defaults.mjs",
+      "docker-compose.yml",
+      "docker-image/entrypoint.sh",
+      "bin/solid"
+    ],
+    "knowledge": {
+      "language": "nodejs",
+      "base_image": {
+        "display_name": "node:20-alpine",
+        "known_users": [],
+        "os": "alpine",
+        "os_version": "3.20",
+        "package_managers": [
+          "apk",
+          "npm"
+        ],
+        "name": "node:20-alpine",
+        "provenance": "https://hub.docker.com/_/node"
+      },
+      "exemplar": {
+        "name": "Node.js-Express-Best-Practice",
+        "content": "FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev && npm cache clean --force\nCOPY . .\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\nUSER app\nEXPOSE 3000\nCMD [\"node\", \"src/index.js\"]\n",
+        "provenance": "https://docs.docker.com/build/building/best-practices/"
+      },
+      "good_instructions": [
+        {
+          "id": "instr:I_NODE_01",
+          "code": "FROM node:20-alpine",
+          "keyword": "FROM",
+          "category": "base-image",
+          "provenance": "https://docs.docker.com/build/building/best-practices/",
+          "rule_id": "rule:DL3006",
+          "rule_desc": "Always tag the version of an image explicitly"
+        },
+        {
+          "id": "instr:I_NODE_02",
+          "code": "COPY package*.json ./",
+          "keyword": "COPY",
+          "category": "copy",
+          "provenance": "https://docs.docker.com/build/building/best-practices/",
+          "rule_id": "rule:DL3020",
+          "rule_desc": "Use COPY instead of ADD for files and folders"
+        },
+        {
+          "id": "instr:I_NODE_03",
+          "code": "RUN npm ci --omit=dev",
+          "keyword": "RUN",
+          "category": "package-management",
+          "provenance": "https://docs.docker.com/build/building/best-practices/"
+        }
+      ],
+      "bad_instructions": [
+        {
+          "id": "instr:I_BAD_04",
+          "code": "ADD . /app",
+          "keyword": "ADD",
+          "category": "copy",
+          "provenance": "https://docs.docker.com/reference/dockerfile/",
+          "rule_id": "rule:DL3020",
+          "rule_desc": "Use COPY instead of ADD for files and folders"
+        },
+        {
+          "id": "instr:I_BAD_05",
+          "code": "CMD npm start",
+          "keyword": "CMD",
+          "category": "entrypoint",
+          "provenance": "https://docs.docker.com/reference/dockerfile/",
+          "rule_id": "rule:DL3025",
+          "rule_desc": "Use arguments JSON notation for CMD and ENTRYPOINT arguments"
+        }
+      ]
+    }
+  },
+  "validation": {
+    "smoke": {
+      "passed": true,
+      "duration_s": 10.029876232147217,
+      "still_running": true,
+      "exit_code": 0,
+      "mode": "either",
+      "logs_tail": "TIP create a config.json: `$ solid init`\nESM Solid server\nSolid server (6.0.0) running on \u001b[4mhttps://localhost:3456/\u001b[0m\nPress <ctrl>+c to stop\n2026-12-22T02:14:27.694Z solid:settings Server URI: https://localhost:8443\n2026-12-22T02:14:27.694Z solid:settings Auth method: oidc\n2026-12-22T02:14:27.694Z solid:settings Strict origins: true\n2026-12-22T02:14:27.694Z solid:settings Allowed origins: \n2026-12-22T02:14:27.694Z solid:settings Db path: ./.db\n2026-12-22T02:14:27.694Z solid:settings Config path: ./config\n2026-12-22T02:14:27.694Z solid:settings Suffix Acl: undefined\n2026-12-22T02:14:27.694Z solid:settings Suffix Meta: undefined\n2026-12-22T02:14:27.694Z solid:settings Allow WebID authentication: true\n2026-12-22T02:14:27.694Z solid:settings Live-updates: true\n2026-12-22T02:14:27.694Z solid:settings Multi-user: false\n2026-12-22T02:14:27.694Z solid:settings Suppress default data browser app: undefined\n2026-12-22T02:14:27.694Z solid:settings Default data browser app file path: default\nWarning: connect.session() MemoryStore is not\ndesigned for a production environment, as it will leak\nmemory, and will not scale past a single process.\n2026-12-22T02:14:27.707Z solid:settings Base URL (--mount): /\n2026-12-22T02:14:27.709Z solid:authentication No provider keys found, generating fresh ones\n2026-12-22T02:14:29.186Z solid:authentication Provider keychain initialized\n2026-12-22T02:14:29.187Z solid:authentication Not sleeping before client registration...\n2026-12-22T02:14:29.188Z solid:authentication Client not present for issuer https://localhost:8443, initializing new client\n2026-12-22T02:14:29.188Z solid:authentication Registering new client for issuer  https://localhost:8443\n2026-12-22T02:14:29.240Z solid:authentication Error registering a new client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: \n    at ClientRequest.<anonymous> (/app/node_modules/node-fetch/lib/index.js:1501:11)\n    at ClientRequest.emit (node:events:518:28)\n    at emitErrorEvent (node:_http_client:104:11)\n    at TLSSocket.socketErrorListener (node:_http_client:518:5)\n    at TLSSocket.emit (node:events:518:28)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  type: 'system',\n  errno: 'ECONNREFUSED',\n  code: 'ECONNREFUSED'\n}\n2026-12-22T02:14:29.240Z solid:authentication Error initializing local RP client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: \n    at ClientRequest.<anonymous> (/app/node_modules/node-fetch/lib/index.js:1501:11)\n    at ClientRequest.emit (node:events:518:28)\n    at emitErrorEvent (node:_http_client:104:11)\n    at TLSSocket.socketErrorListener (node:_http_client:518:5)\n    at TLSSocket.emit (node:events:518:28)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  type: 'system',\n  errno: 'ECONNREFUSED',\n  code: 'ECONNREFUSED'\n}\n",
+      "error": ""
+    },
+    "runtime_success": true,
+    "static": {
+      "match": false,
+      "checks": {
+        "entrypoint": true,
+        "cmd": false,
+        "working_dir": false,
+        "exposed_ports": true,
+        "env": false
+      },
+      "env_diff": {
+        "NODE_ENV": {
+          "original": null,
+          "generated": "production"
+        },
+        "PORT": {
+          "original": null,
+          "generated": "8443"
+        }
+      },
+      "original": {
+        "entrypoint": null,
+        "cmd": [
+          "/bin/sh",
+          "-c",
+          "npm run solid start"
+        ],
+        "working_dir": "/usr/src/app",
+        "exposed_ports": [
+          "8443"
+        ],
+        "env": {}
+      },
+      "generated": {
+        "entrypoint": null,
+        "cmd": [
+          "node",
+          "./bin/solid",
+          "start"
+        ],
+        "working_dir": "/app",
+        "exposed_ports": [
+          "8443"
+        ],
+        "env": {
+          "NODE_ENV": "production",
+          "PORT": "8443"
+        }
+      }
+    },
+    "static_match": false,
+    "functional": null,
+    "validated": false,
+    "verification_passed": true
+  },
+  "image": {
+    "image_id": "sha256:d9b0aa7edf23cfd5c9845327a90cf9c6d5c65af52f7f3835e1ac115ff145e691",
+    "size_mb": 1009.06,
+    "layers": 9,
+    "entrypoint": [
+      "docker-entrypoint.sh"
+    ],
+    "cmd": [
+      "node",
+      "./bin/solid",
+      "start"
+    ],
+    "working_dir": "/app",
+    "exposed_ports": [
+      "8443/tcp"
+    ],
+    "env": [
+      "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "NODE_VERSION=22.14.0",
+      "YARN_VERSION=1.22.22",
+      "NODE_ENV=production",
+      "PORT=8443"
+    ]
+  },
+  "llm": {
+    "model": "deepseek-flash",
+    "calls": 3,
+    "prompt_tokens": 17801,
+    "completion_tokens": 4411
+  },
+  "errors": [],
+  "original_dockerfile_present": true,
+  "build_success": true,
+  "runtime_success": true,
+  "static_match": false,
+  "validated": false,
+  "functional_success": null,
+  "verification_success": true,
+  "debug_rounds": 1,
+  "elapsed_s": 185.9
+}

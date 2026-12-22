@@ -1,0 +1,30 @@
+{
+  "combined_sha256": "94c00b124eba4df2ca81bfe0e2a92874df8f667facf5ac877cf45e5b3815ee02",
+  "files": [
+    {
+      "rel_path": "Dockerfile",
+      "sha256": "41905c8801f36660311396050777105eb1b9074a327c58f77989d448340eac1e",
+      "size": 316
+    },
+    {
+      "rel_path": "example/pink-trade/Dockerfile",
+      "sha256": "a528782c3d4f0d1205a3031e3f3211bfb22a7df3c7f6cf2066999e877378fdaa",
+      "size": 292
+    },
+    {
+      "rel_path": "example/pink-user/Dockerfile",
+      "sha256": "0e8c0b2406ca36bb6372b00fef434106ac571c7ba33cc1b7ef73577b4330e160",
+      "size": 289
+    },
+    {
+      "rel_path": "static/Dockerfile",
+      "sha256": "0270cee3eb8444205f3937f8ae6528ead2efee6744402441cd03b9a1ac798133",
+      "size": 210
+    },
+    {
+      "rel_path": "static/build/Dockerfile",
+      "sha256": "5b365dee785c1fa153b6cabb1e5b18d8ac63d2438def7ab345a766aeaf39f747",
+      "size": 98
+    }
+  ]
+}

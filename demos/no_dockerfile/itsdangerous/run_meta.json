@@ -1,0 +1,145 @@
+{
+  "created_at": "2026-12-22T04:40:38.387584+00:00",
+  "dweaver_version": "0.1.0",
+  "command": "dweaver generate https://github.com/pallets/itsdangerous --commit 672971d66a2ef9f85151e53283113f33d642dabd --out demos/no_dockerfile/itsdangerous --kg data/kg/docs_kg.json --functional-probe 'python -m pytest -q' --max-rounds 3",
+  "source": "https://github.com/pallets/itsdangerous",
+  "source_kind": "url",
+  "repo_id": "pallets__itsdangerous",
+  "repo_url": "https://github.com/pallets/itsdangerous",
+  "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "requested_commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "language": "Python",
+  "language_detection": {
+    "counts": {
+      "Python": 15
+    },
+    "manifests": {
+      "Python": 1000
+    }
+  },
+  "probe": {
+    "functional_probe": "python -m pytest -q",
+    "runtime_mode": "either"
+  },
+  "runner_config": {
+    "run_id": "itsdangerous",
+    "method": "dweaver",
+    "max_rounds": 3,
+    "build_timeout": 1200,
+    "smoke_duration": 10.0,
+    "llm_perception": true,
+    "use_kg_generation": true,
+    "use_kg_repair": true,
+    "repair_on_validation": true,
+    "runtime_mode": "either",
+    "trivy": false,
+    "hadolint": true,
+    "keep_images": false
+  },
+  "llm": {
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "temperature": 0.2,
+    "max_tokens": 16384,
+    "reasoning_effort": "low",
+    "seed": null
+  },
+  "environment": {
+    "timestamp": "2026-12-22T04:40:38.387623+00:00",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-71-generic-x86_64-with-glibc2.39",
+    "docker": "Docker version 28.2.2, build 28.2.2-0ubuntu1~24.04.1",
+    "docker_server": "28.2.2",
+    "buildx": "github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+    "trivy": "Version: 0.77.0",
+    "hadolint": "Haskell Dockerfile Linter 2.17.0",
+    "git": "git version 2.43.0"
+  },
+  "kg": {
+    "path": "data/kg/docs_kg.json",
+    "sha256": "30448dd71d8a6c8630943d7e59df3f6c265a480f36821f6d1661e788542ac46a",
+    "valid": true,
+    "errors": [],
+    "nodes": 58,
+    "edges": 63,
+    "stats": {
+      "nodes": 58,
+      "edges": 63,
+      "node:BaseImage": 5,
+      "node:Error": 5,
+      "node:Exemplar": 4,
+      "node:Instruction": 22,
+      "node:Language": 4,
+      "node:Rule": 12,
+      "node:Solution": 6,
+      "rel:CONTAINS": 22,
+      "rel:FIXES": 6,
+      "rel:GOVERNED_BY": 9,
+      "rel:HAS_TROUBLE_WITH": 5,
+      "rel:RECOMMENDS": 4,
+      "rel:USES_IMAGE": 4,
+      "rel:VIOLATES": 13
+    },
+    "node_types": {
+      "BaseImage": 5,
+      "Error": 5,
+      "Exemplar": 4,
+      "Instruction": 22,
+      "Language": 4,
+      "Rule": 12,
+      "Solution": 6
+    },
+    "source_type_counts": {
+      "official_docs": 58
+    },
+    "retrieved_at_counts": {
+      "2026-12-22": 58
+    },
+    "overlap_with_repo": {
+      "overlapping_repos": [],
+      "hits": []
+    },
+    "manifest_overlap": {
+      "data/manifests/pilot_24_checkedout.jsonl": {
+        "repos_checked": 24,
+        "overlapping_repos": [],
+        "hits": []
+      },
+      "data/manifests/pilot_24.jsonl": {
+        "repos_checked": 24,
+        "overlapping_repos": [],
+        "hits": []
+      },
+      "data/manifests/demo_repos.jsonl": {
+        "repos_checked": 5,
+        "overlapping_repos": [],
+        "hits": []
+      }
+    }
+  },
+  "leakage": {
+    "archived_count": 0,
+    "archived_files": [],
+    "combined_sha256": null,
+    "worktree_dockerfiles_before": 0,
+    "worktree_dockerfiles_after": 0,
+    "verified_clean": true,
+    "archive_dir": "work/reference/pallets__itsdangerous",
+    "repo_worktree": "work/repos/pallets__itsdangerous"
+  },
+  "elapsed_s": 227.6,
+  "status": "functional_verified",
+  "result": {
+    "build_success": true,
+    "runtime_success": true,
+    "functional_success": true,
+    "verification_success": true,
+    "debug_rounds": 3,
+    "llm": {
+      "model": "deepseek-flash",
+      "calls": 5,
+      "prompt_tokens": 18424,
+      "completion_tokens": 20119
+    }
+  }
+}

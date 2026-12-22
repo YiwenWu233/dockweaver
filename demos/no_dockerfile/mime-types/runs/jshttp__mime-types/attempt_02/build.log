@@ -1,0 +1,99 @@
+
+#0 building with "dp-mime-types-jshttp-mime-types" instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 883B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:20-alpine
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#4 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 done
+#4 DONE 0.0s
+
+#5 [2/8] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 10.04kB done
+#6 DONE 0.0s
+
+#7 [3/8] COPY package*.json ./
+#7 DONE 0.0s
+
+#8 [4/8] RUN (npm ci --include=dev --no-audit --no-fund     || npm install --include=dev --no-audit --no-fund)     && npm cache clean --force
+#8 0.489 npm error code EUSAGE
+#8 0.489 npm error
+#8 0.489 npm error The `npm ci` command can only install with an existing package-lock.json or
+#8 0.489 npm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or
+#8 0.489 npm error later to generate a package-lock.json file, then try again.
+#8 0.489 npm error
+#8 0.489 npm error Clean install a project
+#8 0.489 npm error
+#8 0.489 npm error Usage:
+#8 0.489 npm error npm ci
+#8 0.489 npm error
+#8 0.489 npm error Options:
+#8 0.489 npm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]
+#8 0.489 npm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]
+#8 0.489 npm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]
+#8 0.489 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]
+#8 0.489 npm error [--no-bin-links] [--no-fund] [--dry-run]
+#8 0.489 npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]
+#8 0.489 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]
+#8 0.489 npm error
+#8 0.489 npm error aliases: clean-install, ic, install-clean, isntall-clean
+#8 0.489 npm error
+#8 0.489 npm error Run "npm help ci" for more info
+#8 0.490 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-22T04_45_10_562Z-debug-0.log
+#8 6.457 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+#8 6.550 npm warn deprecated glob@8.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#8 6.578 npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+#8 6.962 npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead
+#8 6.988 npm warn deprecated @humanwhocodes/config-array@0.11.14: Use @eslint/config-array instead
+#8 6.989 npm warn deprecated eslint-plugin-markdown@3.0.1: Please use @eslint/markdown instead
+#8 7.001 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#8 7.020 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#8 7.022 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#8 7.120 npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+#8 7.459 npm warn deprecated eslint@8.33.0: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#8 7.820 
+#8 7.820 added 404 packages in 7s
+#8 7.950 npm warn using --force Recommended protections disabled.
+#8 DONE 8.5s
+
+#9 [5/8] COPY index.js mimeScore.js ./
+#9 DONE 0.1s
+
+#10 [6/8] COPY test ./test
+#10 DONE 0.0s
+
+#11 [7/8] RUN addgroup -S app && adduser -S app -G app && chown -R app:app /app
+#11 DONE 14.1s
+
+#12 [8/8] RUN node -e "const m = require('./'); if (m.lookup('file.json') !== 'application/json') process.exit(1)"
+#12 DONE 0.2s
+
+#13 exporting to docker image format
+#13 exporting layers
+#13 exporting layers 1.8s done
+#13 exporting manifest sha256:326ea3034a8ae89f62b14e4a682ecfc4c93bfcd9d25abc13d16cbb02c0153f9c done
+#13 exporting config sha256:cddb0b2c285bc1fd29c2d1c90426309834aa8b7d0d1be5e129efeb2a6fb9285b done
+#13 sending tarball
+#13 sending tarball 4.2s done
+#13 DONE 6.0s
+
+#14 importing to docker
+#14 loading layer 6486155f4bb3 93B / 93B 3.9s done
+#14 loading layer e79cff7ea9d6 723B / 723B 3.8s done
+#14 loading layer 68cd1d8e10ba 8.89MB / 8.89MB 3.8s done
+#14 loading layer 01761f309430 2.32kB / 2.32kB 2.0s done
+#14 loading layer c2ab3fc050d2 1.46kB / 1.46kB 2.0s done
+#14 loading layer adfda71e7db2 8.85MB / 8.85MB 1.9s done
+#14 loading layer 5f70bf18a086 32B / 32B 0.0s done
+#14 DONE 3.9s

@@ -1,0 +1,477 @@
+{
+  "sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "url": "https://api.github.com/repos/pallets/itsdangerous/git/trees/672971d66a2ef9f85151e53283113f33d642dabd",
+  "tree": [
+    {
+      "path": ".devcontainer",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0240123c75e8208dafb74d784e4fa25667d9304d",
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/trees/0240123c75e8208dafb74d784e4fa25667d9304d"
+    },
+    {
+      "path": ".devcontainer/devcontainer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58b406f1a55fda61b2be6cc9693a4ed32c5f93f7",
+      "size": 441,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/58b406f1a55fda61b2be6cc9693a4ed32c5f93f7"
+    },
+    {
+      "path": ".devcontainer/on-create-command.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "758aa2374264a23e80d7ac5a6212e035b433d16b",
+      "size": 445,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/758aa2374264a23e80d7ac5a6212e035b433d16b"
+    },
+    {
+      "path": ".editorconfig",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ff985a67af35fdfd1076354b771c425867cdab4",
+      "size": 233,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/2ff985a67af35fdfd1076354b771c425867cdab4"
+    },
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a5b34b4b15f62225517e83c062c4b1a819097288",
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/trees/a5b34b4b15f62225517e83c062c4b1a819097288"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a3f2b2ae1058a4613583e9d4e27c8477e8ca8fc5",
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/trees/a3f2b2ae1058a4613583e9d4e27c8477e8ca8fc5"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug-report.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8518155f12db67c1c59e07f4463430583b806ec",
+      "size": 643,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/f8518155f12db67c1c59e07f4463430583b806ec"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "548aa86d812639230eaf25425a638595495e142a",
+      "size": 339,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/548aa86d812639230eaf25425a638595495e142a"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature-request.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9cb728d99dae2f9eac7cdd48d2622d1e4463bc9",
+      "size": 430,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/c9cb728d99dae2f9eac7cdd48d2622d1e4463bc9"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb124d251a733352fc4e867844072e876d1a8508",
+      "size": 822,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/eb124d251a733352fc4e867844072e876d1a8508"
+    },
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f4a2e3e82ba5038e1b81a7df236541c10699169f",
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/trees/f4a2e3e82ba5038e1b81a7df236541c10699169f"
+    },
+    {
+      "path": ".github/workflows/lock.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3055c545954920906d6e5e3d3db1cec7048bc73",
+      "size": 682,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/f3055c545954920906d6e5e3d3db1cec7048bc73"
+    },
+    {
+      "path": ".github/workflows/pre-commit.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eda8c518a76e6d8e02e166c2cf2eaec3a8a1bb09",
+      "size": 983,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/eda8c518a76e6d8e02e166c2cf2eaec3a8a1bb09"
+    },
+    {
+      "path": ".github/workflows/publish.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9ef8d853c76d5c7baabdb3a93d2b9e0784ccc8b",
+      "size": 1568,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/a9ef8d853c76d5c7baabdb3a93d2b9e0784ccc8b"
+    },
+    {
+      "path": ".github/workflows/tests.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e55d4a1493dd8259915a69a170b9aecbb166a17",
+      "size": 1794,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/1e55d4a1493dd8259915a69a170b9aecbb166a17"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8441e5a64f3bdd680c9d67e8b44c9f176d2a351b",
+      "size": 74,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/8441e5a64f3bdd680c9d67e8b44c9f176d2a351b"
+    },
+    {
+      "path": ".pre-commit-config.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e372429c2465e45dcb1c31a898d4f76731f3e17",
+      "size": 629,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/6e372429c2465e45dcb1c31a898d4f76731f3e17"
+    },
+    {
+      "path": ".readthedocs.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acbd83f90b38e208b211fc7e62366556e9565dd8",
+      "size": 242,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/acbd83f90b38e208b211fc7e62366556e9565dd8"
+    },
+    {
+      "path": "CHANGES.rst",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17c1a19645f96b9257a0dba6c205f388d74dfeb3",
+      "size": 8069,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/17c1a19645f96b9257a0dba6c205f388d74dfeb3"
+    },
+    {
+      "path": "LICENSE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b190ca6712aa09eede3e6de79f68d7fa29072da",
+      "size": 1475,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/7b190ca6712aa09eede3e6de79f68d7fa29072da"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "528236d7c0bd0c703943965eec5a46fa17d88595",
+      "size": 1529,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/528236d7c0bd0c703943965eec5a46fa17d88595"
+    },
+    {
+      "path": "docs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2c9624c5aee45e97840710b46f920c943e7c7bad",
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/trees/2c9624c5aee45e97840710b46f920c943e7c7bad"
+    },
+    {
+      "path": "docs/Makefile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51285967a7d9722c5bdee4f6a81c154a56aa0846",
+      "size": 581,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/51285967a7d9722c5bdee4f6a81c154a56aa0846"
+    },
+    {
+      "path": "docs/_static",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "89e0f781f5a110736c684d8e3e27f77f6112d38c",
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/trees/89e0f781f5a110736c684d8e3e27f77f6112d38c"
+    },
+    {
+      "path": "docs/_static/itsdangerous-icon.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef40887a44b1c6b60bf8ee5fc1ad83e4fa2aad4b",
+      "size": 3468,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/ef40887a44b1c6b60bf8ee5fc1ad83e4fa2aad4b"
+    },
+    {
+      "path": "docs/_static/itsdangerous-logo.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "311df7c863d9d0a94afdb8c077f62e6067aa363b",
+      "size": 6435,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/311df7c863d9d0a94afdb8c077f62e6067aa363b"
+    },
+    {
+      "path": "docs/_static/itsdangerous-name.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29b917decf52bb25673606b64eade4667dd57c2c",
+      "size": 11106,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/29b917decf52bb25673606b64eade4667dd57c2c"
+    },
+    {
+      "path": "docs/changes.rst",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "955deaf27bc821a6367e818f36c016892fed3d33",
+      "size": 45,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/955deaf27bc821a6367e818f36c016892fed3d33"
+    },
+    {
+      "path": "docs/concepts.rst",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01a880d31b7361ebe33afe0d66bc33e0ed6701ba",
+      "size": 5230,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/01a880d31b7361ebe33afe0d66bc33e0ed6701ba"
+    },
+    {
+      "path": "docs/conf.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be25499bca858062911b09aadf91b41c706ab4a0",
+      "size": 1960,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/be25499bca858062911b09aadf91b41c706ab4a0"
+    },
+    {
+      "path": "docs/encoding.rst",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c5a0e3e77d3ed70eb5f02f1f19f3d3cd09e6389",
+      "size": 139,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/0c5a0e3e77d3ed70eb5f02f1f19f3d3cd09e6389"
+    },
+    {
+      "path": "docs/exceptions.rst",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d75655f42e3118ddc6fe8dedc3c5f84a28a0c86",
+      "size": 332,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/0d75655f42e3118ddc6fe8dedc3c5f84a28a0c86"
+    },
+    {
+      "path": "docs/index.rst",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95b14d4b3c6a9d76475d9804ed295dab8572a032",
+      "size": 1616,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/95b14d4b3c6a9d76475d9804ed295dab8572a032"
+    },
+    {
+      "path": "docs/license.rst",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a445f9c62843f5205e3e4a920fd49c1808a399e",
+      "size": 98,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/2a445f9c62843f5205e3e4a920fd49c1808a399e"
+    },
+    {
+      "path": "docs/make.bat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7893348a1b7dbb588983a48e6991282eae7e1b55",
+      "size": 752,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/7893348a1b7dbb588983a48e6991282eae7e1b55"
+    },
+    {
+      "path": "docs/serializer.rst",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af5e6f12848c054dc1b2384d5d8253771a791c93",
+      "size": 3485,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/af5e6f12848c054dc1b2384d5d8253771a791c93"
+    },
+    {
+      "path": "docs/signer.rst",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c64ea73b53a2045ea53d76ff60ec502ea166eae",
+      "size": 1263,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/1c64ea73b53a2045ea53d76ff60ec502ea166eae"
+    },
+    {
+      "path": "docs/timed.rst",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9890f6be11eb6ab941c42ee60cbc3e2b7a207277",
+      "size": 689,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/9890f6be11eb6ab941c42ee60cbc3e2b7a207277"
+    },
+    {
+      "path": "docs/url_safe.rst",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd5e2dc56aabbdfbbc52ad33658c6aaa95c67dd5",
+      "size": 615,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/bd5e2dc56aabbdfbbc52ad33658c6aaa95c67dd5"
+    },
+    {
+      "path": "pyproject.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6cbccb05dff9abef060f563174e15b14db25a1d0",
+      "size": 4444,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/6cbccb05dff9abef060f563174e15b14db25a1d0"
+    },
+    {
+      "path": "src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "496b2837ef59ba69de2ad9fb26292bf6af109b57",
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/trees/496b2837ef59ba69de2ad9fb26292bf6af109b57"
+    },
+    {
+      "path": "src/itsdangerous",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "25b361279d9b5445dd63d31dc5bdb4ec468ffbc9",
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/trees/25b361279d9b5445dd63d31dc5bdb4ec468ffbc9"
+    },
+    {
+      "path": "src/itsdangerous/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ce2ef8a4ed2d4bbde4539d92b0777324286b12e",
+      "size": 853,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/2ce2ef8a4ed2d4bbde4539d92b0777324286b12e"
+    },
+    {
+      "path": "src/itsdangerous/_json.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc23feaaff690c477901dc50cc52dd18086051c5",
+      "size": 473,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/fc23feaaff690c477901dc50cc52dd18086051c5"
+    },
+    {
+      "path": "src/itsdangerous/encoding.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5ca80f905c9bb29b993c437a89174e668704658",
+      "size": 1409,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/f5ca80f905c9bb29b993c437a89174e668704658"
+    },
+    {
+      "path": "src/itsdangerous/exc.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a75adcd52762458db556111d8b90415e75df7277",
+      "size": 3201,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/a75adcd52762458db556111d8b90415e75df7277"
+    },
+    {
+      "path": "src/itsdangerous/py.typed",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "src/itsdangerous/serializer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ed949cabed57d878d13917ab1e0ae7d05ae15fc",
+      "size": 15563,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/5ed949cabed57d878d13917ab1e0ae7d05ae15fc"
+    },
+    {
+      "path": "src/itsdangerous/signer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e324dc03da90d9002200b68088f501df62777cd6",
+      "size": 9647,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/e324dc03da90d9002200b68088f501df62777cd6"
+    },
+    {
+      "path": "src/itsdangerous/timed.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52deeeab44f09c1c7f54438c9f48f54d61366085",
+      "size": 8087,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/52deeeab44f09c1c7f54438c9f48f54d61366085"
+    },
+    {
+      "path": "src/itsdangerous/url_safe.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56a0793315a19f24c8385c017a26ec8a9d4c23c3",
+      "size": 2505,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/56a0793315a19f24c8385c017a26ec8a9d4c23c3"
+    },
+    {
+      "path": "tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "38e17920302ee86f54812e7128da6c0d38f0eff2",
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/trees/38e17920302ee86f54812e7128da6c0d38f0eff2"
+    },
+    {
+      "path": "tests/test_itsdangerous",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "44a5cff304e4753efa18665177a2b6bcc723a8f5",
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/trees/44a5cff304e4753efa18665177a2b6bcc723a8f5"
+    },
+    {
+      "path": "tests/test_itsdangerous/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "tests/test_itsdangerous/test_encoding.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "268367e6b10b33c846beb6c60eeae64ce1c3072d",
+      "size": 1004,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/268367e6b10b33c846beb6c60eeae64ce1c3072d"
+    },
+    {
+      "path": "tests/test_itsdangerous/test_serializer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "737b5046449c8bfc2c2906c51824e65d9fb4aab4",
+      "size": 6826,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/737b5046449c8bfc2c2906c51824e65d9fb4aab4"
+    },
+    {
+      "path": "tests/test_itsdangerous/test_signer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e053883aad5b517cb3acf3f7c46d2561bb33b96",
+      "size": 3435,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/1e053883aad5b517cb3acf3f7c46d2561bb33b96"
+    },
+    {
+      "path": "tests/test_itsdangerous/test_timed.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4c1741f96536d6d6e0aa9b6670e8b61a98190b3",
+      "size": 3807,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/a4c1741f96536d6d6e0aa9b6670e8b61a98190b3"
+    },
+    {
+      "path": "tests/test_itsdangerous/test_url_safe.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37e48123937a1d3e9e7f0258fc6f67a2cca1e166",
+      "size": 793,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/37e48123937a1d3e9e7f0258fc6f67a2cca1e166"
+    },
+    {
+      "path": "uv.lock",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "794ebb8480d5331f58ca3496469855d8ef2745f1",
+      "size": 162288,
+      "url": "https://api.github.com/repos/pallets/itsdangerous/git/blobs/794ebb8480d5331f58ca3496469855d8ef2745f1"
+    }
+  ],
+  "truncated": false
+}

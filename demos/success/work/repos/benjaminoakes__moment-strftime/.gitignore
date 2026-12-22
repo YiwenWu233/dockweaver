@@ -1,0 +1,3 @@
+/node_modules
+.roboconf.sh
+bower_components/

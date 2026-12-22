@@ -1,0 +1,75 @@
+{
+  "smoke": {
+    "passed": false,
+    "duration_s": 5.150951623916626,
+    "still_running": false,
+    "exit_code": 2,
+    "mode": "either",
+    "logs_tail": "{\"level\":\"error\",\"timestamp\":\"2026-12-22 02:11:26\",\"message\":\"can not connect the etcd endpoints [etcd:2379].......context deadline exceeded\",\"service_name\":\"pink\"}\n{\"level\":\"error\",\"timestamp\":\"2026-12-22 02:11:26\",\"message\":\"the pink service start fail could not build arguments for function \\\"main\\\".main.func1\\n\\t./main.go:58:\\nfailed to build *http.Service:\\ncould not build arguments for function \\\"github.com/busgo/pink/http\\\".NewHttpService\\n\\tgithub.com/busgo/pink/http/http.go:49:\\nfailed to build *etcd.Cli:\\nreceived non-nil error from function \\\"main\\\".BuildApp.func2\\n\\t./main.go:31:\\ncontext deadline exceeded\",\"service_name\":\"pink\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-22T02:11:26.511Z\",\"logger\":\"etcd-client\",\"caller\":\"v3@v3.5.0/retry_interceptor.go:62\",\"msg\":\"retrying of unary invoker failed\",\"target\":\"etcd-endpoints://0xc000231340/#initially=[etcd:2379]\",\"attempt\":0,\"error\":\"rpc error: code = DeadlineExceeded desc = latest balancer error: last connection error: connection error: desc = \\\"transport: Error while dialing dial tcp: lookup etcd on 183.60.83.19:53: no such host\\\"\"}\npanic: could not build arguments for function \"main\".main.func1 (./main.go:58): failed to build *http.Service: could not build arguments for function \"github.com/busgo/pink/http\".NewHttpService (github.com/busgo/pink/http/http.go:49): failed to build *etcd.Cli: received non-nil error from function \"main\".BuildApp.func2 (./main.go:31): context deadline exceeded\n\ngoroutine 1 [running]:\nmain.main()\n\t./main.go:64 +0xfd\n",
+    "error": ""
+  },
+  "runtime_success": false,
+  "static": {
+    "match": false,
+    "checks": {
+      "entrypoint": false,
+      "cmd": true,
+      "working_dir": false,
+      "exposed_ports": false,
+      "env": false
+    },
+    "env_diff": {
+      "APP_NAME": {
+        "original": "pink",
+        "generated": null
+      },
+      "CONF_FILLE": {
+        "original": "app-docker.yaml",
+        "generated": null
+      },
+      "GOPROXY": {
+        "original": "https://goproxy.cn",
+        "generated": null
+      },
+      "HTTP_PORT": {
+        "original": "8001",
+        "generated": null
+      }
+    },
+    "original": {
+      "entrypoint": [
+        "/bin/sh",
+        "-c",
+        "./$APP_NAME -conf=$CONF_FILLE"
+      ],
+      "cmd": null,
+      "working_dir": "/build",
+      "exposed_ports": [
+        "${HTTP_PORT}"
+      ],
+      "env": {
+        "GOPROXY": "https://goproxy.cn",
+        "HTTP_PORT": "8001",
+        "APP_NAME": "pink",
+        "CONF_FILLE": "app-docker.yaml"
+      }
+    },
+    "generated": {
+      "entrypoint": [
+        "/app/pink",
+        "-conf",
+        "/app/app-docker.yaml"
+      ],
+      "cmd": null,
+      "working_dir": "/work",
+      "exposed_ports": [
+        "8001"
+      ],
+      "env": {}
+    }
+  },
+  "static_match": false,
+  "functional": null,
+  "validated": false,
+  "verification_passed": false
+}

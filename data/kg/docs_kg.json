@@ -1,0 +1,2055 @@
+{
+  "edges": [
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Before (DOI): A sample Dockerfile using Docker Official Images",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Python migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/python/"
+      },
+      "source": "lang:python",
+      "target": "img:python-slim",
+      "type": "RECOMMENDS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Before (DOI): A sample Dockerfile using Docker Official Images",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Node.js migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/node/"
+      },
+      "source": "lang:nodejs",
+      "target": "img:node-alpine",
+      "type": "RECOMMENDS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Before (DOI): A sample Dockerfile using Docker Official Images",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Go migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/go/"
+      },
+      "source": "lang:go",
+      "target": "img:golang-alpine",
+      "type": "RECOMMENDS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Before (DOI): A sample Dockerfile using Docker Official Images",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Java migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/java/"
+      },
+      "source": "lang:java",
+      "target": "img:temurin-jre",
+      "type": "RECOMMENDS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Python application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Python migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/python/"
+      },
+      "source": "lang:python",
+      "target": "instr:I_PY_01",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Always tag the version of an image explicitly.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3006",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3006"
+      },
+      "source": "instr:I_PY_01",
+      "target": "rule:DL3006",
+      "type": "GOVERNED_BY"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Python application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Python migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/python/"
+      },
+      "source": "lang:python",
+      "target": "instr:I_PY_02",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Use COPY instead of ADD for files and folders",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3020",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3020"
+      },
+      "source": "instr:I_PY_02",
+      "target": "rule:DL3020",
+      "type": "GOVERNED_BY"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Python application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Python migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/python/"
+      },
+      "source": "lang:python",
+      "target": "instr:I_PY_03",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Avoid cache directory with pip install --no-cache-dir <package>",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3042",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3042"
+      },
+      "source": "instr:I_PY_03",
+      "target": "rule:DL3042",
+      "type": "GOVERNED_BY"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Node.js application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Node.js migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/node/"
+      },
+      "source": "lang:nodejs",
+      "target": "instr:I_NODE_01",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Always tag the version of an image explicitly.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3006",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3006"
+      },
+      "source": "instr:I_NODE_01",
+      "target": "rule:DL3006",
+      "type": "GOVERNED_BY"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Node.js application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Node.js migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/node/"
+      },
+      "source": "lang:nodejs",
+      "target": "instr:I_NODE_02",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Use COPY instead of ADD for files and folders",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3020",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3020"
+      },
+      "source": "instr:I_NODE_02",
+      "target": "rule:DL3020",
+      "type": "GOVERNED_BY"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Node.js application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Node.js migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/node/"
+      },
+      "source": "lang:nodejs",
+      "target": "instr:I_NODE_03",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Go application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Go migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/go/"
+      },
+      "source": "lang:go",
+      "target": "instr:I_GO_01",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Use COPY instead of ADD for files and folders",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3020",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3020"
+      },
+      "source": "instr:I_GO_01",
+      "target": "rule:DL3020",
+      "type": "GOVERNED_BY"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Go application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Go migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/go/"
+      },
+      "source": "lang:go",
+      "target": "instr:I_GO_02",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Go application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Go migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/go/"
+      },
+      "source": "lang:go",
+      "target": "instr:I_GO_03",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Java application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Java migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/java/"
+      },
+      "source": "lang:java",
+      "target": "instr:I_JAVA_01",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Always tag the version of an image explicitly.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3006",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3006"
+      },
+      "source": "instr:I_JAVA_01",
+      "target": "rule:DL3006",
+      "type": "GOVERNED_BY"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Java application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Java migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/java/"
+      },
+      "source": "lang:java",
+      "target": "instr:I_JAVA_02",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Java application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Java migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/java/"
+      },
+      "source": "lang:java",
+      "target": "instr:I_JAVA_03",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Use COPY instead of ADD for files and folders",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3020",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3020"
+      },
+      "source": "instr:I_JAVA_03",
+      "target": "rule:DL3020",
+      "type": "GOVERNED_BY"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Python application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Python migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/python/"
+      },
+      "source": "lang:python",
+      "target": "instr:I_SEC_01",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Last user should not be root.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3002",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3002"
+      },
+      "source": "instr:I_SEC_01",
+      "target": "rule:DL3002",
+      "type": "GOVERNED_BY"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Python application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Python migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/python/"
+      },
+      "source": "lang:python",
+      "target": "instr:I_BAD_01",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Always tag the version of an image explicitly.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3006",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3006"
+      },
+      "source": "instr:I_BAD_01",
+      "target": "rule:DL3006",
+      "type": "VIOLATES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3007",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3007"
+      },
+      "source": "instr:I_BAD_01",
+      "target": "rule:DL3007",
+      "type": "VIOLATES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Python application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Python migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/python/"
+      },
+      "source": "lang:python",
+      "target": "instr:I_BAD_02",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Pin versions in apt-get install.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3008",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3008"
+      },
+      "source": "instr:I_BAD_02",
+      "target": "rule:DL3008",
+      "type": "VIOLATES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Avoid additional packages by specifying --no-install-recommends.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3015",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3015"
+      },
+      "source": "instr:I_BAD_02",
+      "target": "rule:DL3015",
+      "type": "VIOLATES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Delete the apt-get lists after installing something.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3009",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3009"
+      },
+      "source": "instr:I_BAD_02",
+      "target": "rule:DL3009",
+      "type": "VIOLATES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Python application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Python migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/python/"
+      },
+      "source": "lang:python",
+      "target": "instr:I_BAD_03",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Pin versions in pip.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3013",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3013"
+      },
+      "source": "instr:I_BAD_03",
+      "target": "rule:DL3013",
+      "type": "VIOLATES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Avoid cache directory with pip install --no-cache-dir <package>",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3042",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3042"
+      },
+      "source": "instr:I_BAD_03",
+      "target": "rule:DL3042",
+      "type": "VIOLATES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Node.js application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Node.js migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/node/"
+      },
+      "source": "lang:nodejs",
+      "target": "instr:I_BAD_04",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Use COPY instead of ADD for files and folders",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3020",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3020"
+      },
+      "source": "instr:I_BAD_04",
+      "target": "rule:DL3020",
+      "type": "VIOLATES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Node.js application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Node.js migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/node/"
+      },
+      "source": "lang:nodejs",
+      "target": "instr:I_BAD_05",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Use arguments JSON notation for CMD and ENTRYPOINT arguments",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3025",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3025"
+      },
+      "source": "instr:I_BAD_05",
+      "target": "rule:DL3025",
+      "type": "VIOLATES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Java application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Java migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/java/"
+      },
+      "source": "lang:java",
+      "target": "instr:I_BAD_06",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Always tag the version of an image explicitly.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3006",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3006"
+      },
+      "source": "instr:I_BAD_06",
+      "target": "rule:DL3006",
+      "type": "VIOLATES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Go application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Go migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/go/"
+      },
+      "source": "lang:go",
+      "target": "instr:I_BAD_07",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Always tag the version of an image explicitly.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3006",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3006"
+      },
+      "source": "instr:I_BAD_07",
+      "target": "rule:DL3006",
+      "type": "VIOLATES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Go application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Go migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/go/"
+      },
+      "source": "lang:go",
+      "target": "instr:I_BAD_08",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Use COPY instead of ADD for files and folders",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3020",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3020"
+      },
+      "source": "instr:I_BAD_08",
+      "target": "rule:DL3020",
+      "type": "VIOLATES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Java application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Java migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/java/"
+      },
+      "source": "lang:java",
+      "target": "instr:I_BAD_09",
+      "type": "CONTAINS"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "Use arguments JSON notation for CMD and ENTRYPOINT arguments",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3025",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3025"
+      },
+      "source": "instr:I_BAD_09",
+      "target": "rule:DL3025",
+      "type": "VIOLATES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "The first step towards achieving a secure image is to choose the right base image.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Building best practices",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      "source": "ex:python",
+      "target": "img:python-slim",
+      "type": "USES_IMAGE"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "The first step towards achieving a secure image is to choose the right base image.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Building best practices",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      "source": "ex:nodejs",
+      "target": "img:node-alpine",
+      "type": "USES_IMAGE"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "The first step towards achieving a secure image is to choose the right base image.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Building best practices",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      "source": "ex:go",
+      "target": "img:golang-alpine",
+      "type": "USES_IMAGE"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "The first step towards achieving a secure image is to choose the right base image.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Building best practices",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      "source": "ex:java",
+      "target": "img:temurin-jre",
+      "type": "USES_IMAGE"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Go application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Go migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/go/"
+      },
+      "source": "lang:go",
+      "target": "err:go-sum",
+      "type": "HAS_TROUBLE_WITH"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Node.js application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Node.js migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/node/"
+      },
+      "source": "lang:nodejs",
+      "target": "err:uid-conflict",
+      "type": "HAS_TROUBLE_WITH"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Python application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Python migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/python/"
+      },
+      "source": "lang:python",
+      "target": "err:apt-release",
+      "type": "HAS_TROUBLE_WITH"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Node.js application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Node.js migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/node/"
+      },
+      "source": "lang:nodejs",
+      "target": "err:npm-module",
+      "type": "HAS_TROUBLE_WITH"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This example shows how to migrate a Python application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Python migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/python/"
+      },
+      "source": "lang:python",
+      "target": "err:python-module",
+      "type": "HAS_TROUBLE_WITH"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "go mod tidy ensures that the go.mod file matches the source code in the module.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Go Modules Reference",
+        "source_type": "official_docs",
+        "source_url": "https://go.dev/ref/mod#go-mod-tidy"
+      },
+      "source": "err:go-sum",
+      "target": "sol:go-mod-tidy",
+      "type": "FIXES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "The go mod download command downloads the named modules into the module cache.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Go Modules Reference",
+        "source_type": "official_docs",
+        "source_url": "https://go.dev/ref/mod#go-mod-download"
+      },
+      "source": "err:go-sum",
+      "target": "sol:go-mod-download",
+      "type": "FIXES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "If a service can run without privileges, use USER to change to a non-root user.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Building best practices",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/build/building/best-practices/#user"
+      },
+      "source": "err:uid-conflict",
+      "target": "sol:uid-existing-user",
+      "type": "FIXES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "The FROM instruction specifies the base image from which you are building.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Dockerfile reference",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/reference/dockerfile/#from"
+      },
+      "source": "err:apt-release",
+      "target": "sol:apt-supported-base",
+      "type": "FIXES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "This command is similar to npm install, except it's meant to be used in automated environments such as test platforms, continuous integration, and deployment",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "npm Docs - npm ci",
+        "source_type": "official_docs",
+        "source_url": "https://docs.npmjs.com/cli/v10/commands/npm-ci/"
+      },
+      "source": "err:npm-module",
+      "target": "sol:npm-ci",
+      "type": "FIXES"
+    },
+    {
+      "properties": {},
+      "provenance": {
+        "evidence": "\"Requirements files\" are files containing a list of items to be installed using pip install like so",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "pip documentation - User guide",
+        "source_type": "official_docs",
+        "source_url": "https://pip.pypa.io/en/stable/user_guide/"
+      },
+      "source": "err:python-module",
+      "target": "sol:pip-requirements",
+      "type": "FIXES"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "lang:python",
+      "properties": {
+        "default_package_manager": "pip",
+        "name": "Python",
+        "typical_frameworks": [
+          "Flask",
+          "Django",
+          "FastAPI"
+        ]
+      },
+      "provenance": {
+        "evidence": "This example shows how to migrate a Python application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Python migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/python/"
+      },
+      "type": "Language"
+    },
+    {
+      "id": "lang:nodejs",
+      "properties": {
+        "default_package_manager": "npm",
+        "name": "Node.js",
+        "typical_frameworks": [
+          "Express",
+          "NestJS",
+          "Next.js"
+        ]
+      },
+      "provenance": {
+        "evidence": "This example shows how to migrate a Node.js application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Node.js migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/node/"
+      },
+      "type": "Language"
+    },
+    {
+      "id": "lang:go",
+      "properties": {
+        "default_package_manager": "go modules",
+        "name": "Go",
+        "typical_frameworks": [
+          "Gin",
+          "Echo",
+          "net/http"
+        ]
+      },
+      "provenance": {
+        "evidence": "This example shows how to migrate a Go application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Go migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/go/"
+      },
+      "type": "Language"
+    },
+    {
+      "id": "lang:java",
+      "properties": {
+        "default_package_manager": "maven",
+        "name": "Java",
+        "typical_frameworks": [
+          "Spring Boot",
+          "Quarkus",
+          "Micronaut"
+        ]
+      },
+      "provenance": {
+        "evidence": "This example shows how to migrate a Java application to Docker Hardened Images.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Java migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/java/"
+      },
+      "type": "Language"
+    },
+    {
+      "id": "img:python-slim",
+      "properties": {
+        "display_name": "python:3.12-slim",
+        "known_users": [],
+        "os": "debian",
+        "os_version": "bookworm",
+        "package_managers": [
+          "apt",
+          "pip"
+        ]
+      },
+      "provenance": {
+        "evidence": "Python is an interpreted, interactive, object-oriented, open-source programming language.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Hub - python",
+        "source_type": "official_docs",
+        "source_url": "https://hub.docker.com/_/python"
+      },
+      "type": "BaseImage"
+    },
+    {
+      "id": "img:node-alpine",
+      "properties": {
+        "display_name": "node:20-alpine",
+        "known_users": [],
+        "os": "alpine",
+        "os_version": "3.20",
+        "package_managers": [
+          "apk",
+          "npm"
+        ]
+      },
+      "provenance": {
+        "evidence": "Node.js is a JavaScript-based platform for server-side and networking applications.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Hub - node",
+        "source_type": "official_docs",
+        "source_url": "https://hub.docker.com/_/node"
+      },
+      "type": "BaseImage"
+    },
+    {
+      "id": "img:golang-alpine",
+      "properties": {
+        "display_name": "golang:1.23-alpine",
+        "known_users": [],
+        "os": "alpine",
+        "os_version": "3.20",
+        "package_managers": [
+          "apk",
+          "go"
+        ]
+      },
+      "provenance": {
+        "evidence": "Go (golang) is a general purpose, higher-level, imperative programming language.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Hub - golang",
+        "source_type": "official_docs",
+        "source_url": "https://hub.docker.com/_/golang"
+      },
+      "type": "BaseImage"
+    },
+    {
+      "id": "img:temurin-jre",
+      "properties": {
+        "display_name": "eclipse-temurin:21-jre",
+        "known_users": [],
+        "os": "ubuntu",
+        "os_version": "jammy",
+        "package_managers": [
+          "apt"
+        ]
+      },
+      "provenance": {
+        "evidence": "Official Images for OpenJDK binaries built by Eclipse Temurin.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Hub - eclipse-temurin",
+        "source_type": "official_docs",
+        "source_url": "https://hub.docker.com/_/eclipse-temurin"
+      },
+      "type": "BaseImage"
+    },
+    {
+      "id": "img:temurin-jdk",
+      "properties": {
+        "display_name": "maven:3.9-eclipse-temurin-21",
+        "known_users": [],
+        "os": "ubuntu",
+        "os_version": "jammy",
+        "package_managers": [
+          "apt",
+          "maven"
+        ]
+      },
+      "provenance": {
+        "evidence": "Apache Maven is a software project management and comprehension tool.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Hub - maven",
+        "source_type": "official_docs",
+        "source_url": "https://hub.docker.com/_/maven"
+      },
+      "type": "BaseImage"
+    },
+    {
+      "id": "rule:DL3006",
+      "properties": {
+        "category": "base-image",
+        "description": "Always tag the version of an image explicitly",
+        "id": "DL3006",
+        "severity": "warning",
+        "source": "Hadolint"
+      },
+      "provenance": {
+        "evidence": "Always tag the version of an image explicitly.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3006",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3006"
+      },
+      "type": "Rule"
+    },
+    {
+      "id": "rule:DL3007",
+      "properties": {
+        "category": "base-image",
+        "description": "Using latest is prone to errors if the image will ever update",
+        "id": "DL3007",
+        "severity": "warning",
+        "source": "Hadolint"
+      },
+      "provenance": {
+        "evidence": "Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3007",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3007"
+      },
+      "type": "Rule"
+    },
+    {
+      "id": "rule:DL3008",
+      "properties": {
+        "category": "package-management",
+        "description": "Pin versions in apt-get install",
+        "id": "DL3008",
+        "severity": "warning",
+        "source": "Hadolint"
+      },
+      "provenance": {
+        "evidence": "Pin versions in apt-get install.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3008",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3008"
+      },
+      "type": "Rule"
+    },
+    {
+      "id": "rule:DL3009",
+      "properties": {
+        "category": "package-management",
+        "description": "Delete the apt-get lists after installing something",
+        "id": "DL3009",
+        "severity": "info",
+        "source": "Hadolint"
+      },
+      "provenance": {
+        "evidence": "Delete the apt-get lists after installing something.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3009",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3009"
+      },
+      "type": "Rule"
+    },
+    {
+      "id": "rule:DL3013",
+      "properties": {
+        "category": "package-management",
+        "description": "Pin versions in pip",
+        "id": "DL3013",
+        "severity": "warning",
+        "source": "Hadolint"
+      },
+      "provenance": {
+        "evidence": "Pin versions in pip.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3013",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3013"
+      },
+      "type": "Rule"
+    },
+    {
+      "id": "rule:DL3015",
+      "properties": {
+        "category": "package-management",
+        "description": "Avoid additional packages by specifying --no-install-recommends",
+        "id": "DL3015",
+        "severity": "info",
+        "source": "Hadolint"
+      },
+      "provenance": {
+        "evidence": "Avoid additional packages by specifying --no-install-recommends.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3015",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3015"
+      },
+      "type": "Rule"
+    },
+    {
+      "id": "rule:DL3018",
+      "properties": {
+        "category": "package-management",
+        "description": "Pin versions in apk add",
+        "id": "DL3018",
+        "severity": "warning",
+        "source": "Hadolint"
+      },
+      "provenance": {
+        "evidence": "Pin versions in apk add",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3018",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3018"
+      },
+      "type": "Rule"
+    },
+    {
+      "id": "rule:DL3020",
+      "properties": {
+        "category": "dockerfile-best-practice",
+        "description": "Use COPY instead of ADD for files and folders",
+        "id": "DL3020",
+        "severity": "error",
+        "source": "Hadolint"
+      },
+      "provenance": {
+        "evidence": "Use COPY instead of ADD for files and folders",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3020",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3020"
+      },
+      "type": "Rule"
+    },
+    {
+      "id": "rule:DL3025",
+      "properties": {
+        "category": "dockerfile-best-practice",
+        "description": "Use arguments JSON notation for CMD and ENTRYPOINT arguments",
+        "id": "DL3025",
+        "severity": "warning",
+        "source": "Hadolint"
+      },
+      "provenance": {
+        "evidence": "Use arguments JSON notation for CMD and ENTRYPOINT arguments",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3025",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3025"
+      },
+      "type": "Rule"
+    },
+    {
+      "id": "rule:DL3042",
+      "properties": {
+        "category": "package-management",
+        "description": "Avoid use of cache directory with pip; use --no-cache-dir",
+        "id": "DL3042",
+        "severity": "warning",
+        "source": "Hadolint"
+      },
+      "provenance": {
+        "evidence": "Avoid cache directory with pip install --no-cache-dir <package>",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3042",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3042"
+      },
+      "type": "Rule"
+    },
+    {
+      "id": "rule:DL4006",
+      "properties": {
+        "category": "shell",
+        "description": "Set the SHELL option -o pipefail before RUN with a pipe",
+        "id": "DL4006",
+        "severity": "warning",
+        "source": "Hadolint"
+      },
+      "provenance": {
+        "evidence": "Set the SHELL option -o pipefail before RUN with a pipe in",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL4006",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL4006"
+      },
+      "type": "Rule"
+    },
+    {
+      "id": "rule:DL3002",
+      "properties": {
+        "category": "security",
+        "description": "Last USER should not be root",
+        "id": "DL3002",
+        "severity": "warning",
+        "source": "Hadolint"
+      },
+      "provenance": {
+        "evidence": "Last user should not be root.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Hadolint wiki - DL3002",
+        "source_type": "official_docs",
+        "source_url": "https://github.com/hadolint/hadolint/wiki/DL3002"
+      },
+      "type": "Rule"
+    },
+    {
+      "id": "instr:I_PY_01",
+      "properties": {
+        "category": "base-image",
+        "id": "I_PY_01",
+        "is_good": true,
+        "keyword": "FROM",
+        "text": "FROM python:3.12-slim"
+      },
+      "provenance": {
+        "evidence": "The first step towards achieving a secure image is to choose the right base image.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Building best practices",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_PY_02",
+      "properties": {
+        "category": "copy",
+        "id": "I_PY_02",
+        "is_good": true,
+        "keyword": "COPY",
+        "text": "COPY requirements.txt ./"
+      },
+      "provenance": {
+        "evidence": "COPY supports basic copying of files into the container, from the build context or from a stage in a multi-stage build.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Building best practices",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_PY_03",
+      "properties": {
+        "category": "package-management",
+        "id": "I_PY_03",
+        "is_good": true,
+        "keyword": "RUN",
+        "text": "RUN pip install --no-cache-dir -r requirements.txt"
+      },
+      "provenance": {
+        "evidence": "\"Requirements files\" are files containing a list of items to be installed using pip install like so",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "pip documentation - User guide",
+        "source_type": "official_docs",
+        "source_url": "https://pip.pypa.io/en/stable/user_guide/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_NODE_01",
+      "properties": {
+        "category": "base-image",
+        "id": "I_NODE_01",
+        "is_good": true,
+        "keyword": "FROM",
+        "text": "FROM node:20-alpine"
+      },
+      "provenance": {
+        "evidence": "The first step towards achieving a secure image is to choose the right base image.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Building best practices",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_NODE_02",
+      "properties": {
+        "category": "copy",
+        "id": "I_NODE_02",
+        "is_good": true,
+        "keyword": "COPY",
+        "text": "COPY package*.json ./"
+      },
+      "provenance": {
+        "evidence": "COPY supports basic copying of files into the container, from the build context or from a stage in a multi-stage build.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Building best practices",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_NODE_03",
+      "properties": {
+        "category": "package-management",
+        "id": "I_NODE_03",
+        "is_good": true,
+        "keyword": "RUN",
+        "text": "RUN npm ci --omit=dev"
+      },
+      "provenance": {
+        "evidence": "This command is similar to npm install, except it's meant to be used in automated environments such as test platforms, continuous integration, and deployment",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "npm Docs - npm ci",
+        "source_type": "official_docs",
+        "source_url": "https://docs.npmjs.com/cli/v10/commands/npm-ci/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_GO_01",
+      "properties": {
+        "category": "copy",
+        "id": "I_GO_01",
+        "is_good": true,
+        "keyword": "COPY",
+        "text": "COPY go.mod go.sum ./"
+      },
+      "provenance": {
+        "evidence": "COPY supports basic copying of files into the container, from the build context or from a stage in a multi-stage build.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Building best practices",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_GO_02",
+      "properties": {
+        "category": "package-management",
+        "id": "I_GO_02",
+        "is_good": true,
+        "keyword": "RUN",
+        "text": "RUN go mod download"
+      },
+      "provenance": {
+        "evidence": "The go mod download command downloads the named modules into the module cache.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Go Modules Reference",
+        "source_type": "official_docs",
+        "source_url": "https://go.dev/ref/mod#go-mod-download"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_GO_03",
+      "properties": {
+        "category": "build",
+        "id": "I_GO_03",
+        "is_good": true,
+        "keyword": "RUN",
+        "text": "RUN CGO_ENABLED=0 go build -trimpath -ldflags=\"-s -w\" -o /out/app ."
+      },
+      "provenance": {
+        "evidence": "RUN CGO_ENABLED = 0 GOOS = linux go build -a -ldflags = \"-s -w\" --installsuffix cgo -o main .",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Go migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/go/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_JAVA_01",
+      "properties": {
+        "category": "base-image",
+        "id": "I_JAVA_01",
+        "is_good": true,
+        "keyword": "FROM",
+        "text": "FROM maven:3.9-eclipse-temurin-21 AS builder"
+      },
+      "provenance": {
+        "evidence": "Multi-stage builds let you reduce the size of your final image, by creating a cleaner separation between the building of your image and the final output.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Building best practices",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_JAVA_02",
+      "properties": {
+        "category": "build",
+        "id": "I_JAVA_02",
+        "is_good": true,
+        "keyword": "RUN",
+        "text": "RUN mvn -B -q -DskipTests package"
+      },
+      "provenance": {
+        "evidence": "RUN mvn -B package -DskipTests",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Java migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/java/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_JAVA_03",
+      "properties": {
+        "category": "copy",
+        "id": "I_JAVA_03",
+        "is_good": true,
+        "keyword": "COPY",
+        "text": "COPY --from=builder /src/target/*.jar /app/app.jar"
+      },
+      "provenance": {
+        "evidence": "COPY --from = builder /app/target/app.jar /app/app.jar",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Java migration example",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/dhi/migration/examples/java/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_SEC_01",
+      "properties": {
+        "category": "security",
+        "id": "I_SEC_01",
+        "is_good": true,
+        "keyword": "USER",
+        "text": "USER app"
+      },
+      "provenance": {
+        "evidence": "If a service can run without privileges, use USER to change to a non-root user.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Building best practices",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_BAD_01",
+      "properties": {
+        "category": "base-image",
+        "id": "I_BAD_01",
+        "is_good": false,
+        "keyword": "FROM",
+        "text": "FROM ubuntu:latest"
+      },
+      "provenance": {
+        "evidence": "The FROM instruction specifies the base image from which you are building.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Dockerfile reference",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/reference/dockerfile/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_BAD_02",
+      "properties": {
+        "category": "package-management",
+        "id": "I_BAD_02",
+        "is_good": false,
+        "keyword": "RUN",
+        "text": "RUN apt-get install -y curl"
+      },
+      "provenance": {
+        "evidence": "The RUN instruction will execute any commands to create a new layer on top of the current image.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Dockerfile reference",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/reference/dockerfile/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_BAD_03",
+      "properties": {
+        "category": "package-management",
+        "id": "I_BAD_03",
+        "is_good": false,
+        "keyword": "RUN",
+        "text": "RUN pip install flask"
+      },
+      "provenance": {
+        "evidence": "The RUN instruction will execute any commands to create a new layer on top of the current image.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Dockerfile reference",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/reference/dockerfile/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_BAD_04",
+      "properties": {
+        "category": "copy",
+        "id": "I_BAD_04",
+        "is_good": false,
+        "keyword": "ADD",
+        "text": "ADD . /app"
+      },
+      "provenance": {
+        "evidence": "The ADD instruction copies new files or directories from <src> and adds them to the filesystem of the image at the path <dest>.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Dockerfile reference",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/reference/dockerfile/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_BAD_05",
+      "properties": {
+        "category": "entrypoint",
+        "id": "I_BAD_05",
+        "is_good": false,
+        "keyword": "CMD",
+        "text": "CMD npm start"
+      },
+      "provenance": {
+        "evidence": "The CMD instruction sets the command to be executed when running a container from an image.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Dockerfile reference",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/reference/dockerfile/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_BAD_06",
+      "properties": {
+        "category": "base-image",
+        "id": "I_BAD_06",
+        "is_good": false,
+        "keyword": "FROM",
+        "text": "FROM openjdk"
+      },
+      "provenance": {
+        "evidence": "The FROM instruction specifies the base image from which you are building.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Dockerfile reference",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/reference/dockerfile/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_BAD_07",
+      "properties": {
+        "category": "base-image",
+        "id": "I_BAD_07",
+        "is_good": false,
+        "keyword": "FROM",
+        "text": "FROM golang"
+      },
+      "provenance": {
+        "evidence": "The FROM instruction specifies the base image from which you are building.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Dockerfile reference",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/reference/dockerfile/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_BAD_08",
+      "properties": {
+        "category": "copy",
+        "id": "I_BAD_08",
+        "is_good": false,
+        "keyword": "ADD",
+        "text": "ADD . ."
+      },
+      "provenance": {
+        "evidence": "The ADD instruction copies new files or directories from <src> and adds them to the filesystem of the image at the path <dest>.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Dockerfile reference",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/reference/dockerfile/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "instr:I_BAD_09",
+      "properties": {
+        "category": "entrypoint",
+        "id": "I_BAD_09",
+        "is_good": false,
+        "keyword": "CMD",
+        "text": "CMD java -jar app.jar"
+      },
+      "provenance": {
+        "evidence": "The CMD instruction sets the command to be executed when running a container from an image.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Dockerfile reference",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/reference/dockerfile/"
+      },
+      "type": "Instruction"
+    },
+    {
+      "id": "ex:python",
+      "properties": {
+        "content": "FROM python:3.12-slim\nENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1\nWORKDIR /app\nCOPY requirements.txt ./\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nRUN useradd --create-home --uid 10001 app && chown -R app:app /app\nUSER app\nEXPOSE 8000\nCMD [\"gunicorn\", \"--bind\", \"0.0.0.0:8000\", \"app:app\"]\n",
+        "language": "python",
+        "name": "Python-Flask-Best-Practice",
+        "source": "curated_from_docs",
+        "structure": "single-stage + non-root + gunicorn"
+      },
+      "provenance": {
+        "evidence": "If a service can run without privileges, use USER to change to a non-root user.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Building best practices",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      "type": "Exemplar"
+    },
+    {
+      "id": "ex:nodejs",
+      "properties": {
+        "content": "FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev && npm cache clean --force\nCOPY . .\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\nUSER app\nEXPOSE 3000\nCMD [\"node\", \"src/index.js\"]\n",
+        "language": "nodejs",
+        "name": "Node.js-Express-Best-Practice",
+        "source": "curated_from_docs",
+        "structure": "single-stage + non-root + npm ci"
+      },
+      "provenance": {
+        "evidence": "The first step towards achieving a secure image is to choose the right base image.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Building best practices",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      "type": "Exemplar"
+    },
+    {
+      "id": "ex:go",
+      "properties": {
+        "content": "FROM golang:1.23-alpine AS builder\nWORKDIR /src\nCOPY go.mod go.sum ./\nRUN go mod download\nCOPY . .\nRUN CGO_ENABLED=0 go build -trimpath -ldflags=\"-s -w\" -o /out/app .\nFROM gcr.io/distroless/static-debian12:nonroot\nCOPY --from=builder /out/app /app\nUSER nonroot:nonroot\nEXPOSE 8080\nENTRYPOINT [\"/app\"]\n",
+        "language": "go",
+        "name": "Go-Distroless-Multi-Stage",
+        "source": "curated_from_docs",
+        "structure": "multi-stage + static binary + non-root"
+      },
+      "provenance": {
+        "evidence": "Multi-stage builds let you reduce the size of your final image, by creating a cleaner separation between the building of your image and the final output.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Building best practices",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      "type": "Exemplar"
+    },
+    {
+      "id": "ex:java",
+      "properties": {
+        "content": "FROM maven:3.9-eclipse-temurin-21 AS builder\nWORKDIR /src\nCOPY pom.xml ./\nRUN mvn -B -q dependency:go-offline\nCOPY src ./src\nRUN mvn -B -q package -DskipTests\nFROM eclipse-temurin:21-jre\nWORKDIR /app\nCOPY --from=builder /src/target/*.jar app.jar\nRUN useradd --system --uid 10001 app && chown -R app:app /app\nUSER app\nEXPOSE 8080\nENTRYPOINT [\"java\", \"-jar\", \"/app/app.jar\"]\n",
+        "language": "java",
+        "name": "Java-Spring-Boot-Multi-Stage",
+        "source": "curated_from_docs",
+        "structure": "multi-stage + jre runtime + non-root"
+      },
+      "provenance": {
+        "evidence": "Multi-stage builds let you reduce the size of your final image, by creating a cleaner separation between the building of your image and the final output.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Building best practices",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      "type": "Exemplar"
+    },
+    {
+      "id": "err:go-sum",
+      "properties": {
+        "category": "build-dependency",
+        "id": "err:go-sum",
+        "log_signature": [
+          "missing go.sum entry",
+          "updates to go.mod needed",
+          "go mod download",
+          "\"/go.sum\": not found"
+        ],
+        "root_cause": "The repository has no go.sum, or go.sum/go.mod entries are stale or incomplete because modules were not tidied or downloaded before the build.",
+        "source": "curated_from_docs",
+        "stage": "build",
+        "symptom": "go: missing go.sum entry, go.mod needs updates, or go.sum not found"
+      },
+      "provenance": {
+        "evidence": "It also adds any missing entries to go.sum and removes unnecessary entries.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Go Modules Reference",
+        "source_type": "official_docs",
+        "source_url": "https://go.dev/ref/mod#go-mod-tidy"
+      },
+      "type": "Error"
+    },
+    {
+      "id": "err:uid-conflict",
+      "properties": {
+        "category": "environment-conflict",
+        "id": "err:uid-conflict",
+        "log_signature": [
+          "UID 1000 is not unique",
+          "UID '1000' already exists",
+          "useradd: UID"
+        ],
+        "root_cause": "The base image already contains a user with UID 1000; creating another user with the same UID fails.",
+        "source": "curated_from_docs",
+        "stage": "build",
+        "symptom": "useradd: UID 1000 is not unique"
+      },
+      "provenance": {
+        "evidence": "The USER instruction sets the user name (or UID) and optionally the user group (or GID) to use as the default user and group for the remainder of the current stage.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Dockerfile reference",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/reference/dockerfile/"
+      },
+      "type": "Error"
+    },
+    {
+      "id": "err:apt-release",
+      "properties": {
+        "category": "base-image",
+        "id": "err:apt-release",
+        "log_signature": [
+          "does not have a Release file",
+          "404  Not Found",
+          "The repository"
+        ],
+        "root_cause": "The base image's OS release is unsupported or the apt sources do not match the image version.",
+        "source": "curated_from_docs",
+        "stage": "build",
+        "symptom": "apt-get update fails: repository does not have a Release file"
+      },
+      "provenance": {
+        "evidence": "The FROM instruction specifies the base image from which you are building.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Dockerfile reference",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/reference/dockerfile/"
+      },
+      "type": "Error"
+    },
+    {
+      "id": "err:npm-module",
+      "properties": {
+        "category": "runtime-dependency",
+        "id": "err:npm-module",
+        "log_signature": [
+          "Cannot find module",
+          "npm ERR! code EUSAGE",
+          "Missing script"
+        ],
+        "root_cause": "Dependencies were not installed, or package.json-only copying omitted the lockfile and npm ci.",
+        "source": "curated_from_docs",
+        "stage": "runtime",
+        "symptom": "Cannot find module or npm dependency missing at runtime"
+      },
+      "provenance": {
+        "evidence": "The COPY instruction copies new files or directories from <src> and adds them to the filesystem of the image at the path <dest>.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Dockerfile reference",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/reference/dockerfile/"
+      },
+      "type": "Error"
+    },
+    {
+      "id": "err:python-module",
+      "properties": {
+        "category": "runtime-dependency",
+        "id": "err:python-module",
+        "log_signature": [
+          "ModuleNotFoundError",
+          "No module named",
+          "ImportError"
+        ],
+        "root_cause": "Python requirements were not installed into the runtime stage, or the wrong interpreter/stage is used.",
+        "source": "curated_from_docs",
+        "stage": "build",
+        "symptom": "ModuleNotFoundError: No module named ..."
+      },
+      "provenance": {
+        "evidence": "The RUN instruction will execute any commands to create a new layer on top of the current image.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Dockerfile reference",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/reference/dockerfile/"
+      },
+      "type": "Error"
+    },
+    {
+      "id": "sol:go-mod-tidy",
+      "properties": {
+        "code": "COPY go.mod ./\nCOPY . .\nRUN go mod tidy\nRUN CGO_ENABLED=0 go build -o /out/app .",
+        "fix_pattern": "add_instruction",
+        "id": "sol:go-mod-tidy",
+        "priority": 1,
+        "source": "curated_from_docs",
+        "strategy": "add_instruction",
+        "text": "When the repository has no go.sum or go.sum is missing/uncommitted entries, copy go.mod and the sources, run go mod tidy to generate go.sum and download modules, then build; adapt the build layout to the project."
+      },
+      "provenance": {
+        "evidence": "go mod tidy ensures that the go.mod file matches the source code in the module.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Go Modules Reference",
+        "source_type": "official_docs",
+        "source_url": "https://go.dev/ref/mod#go-mod-tidy"
+      },
+      "type": "Solution"
+    },
+    {
+      "id": "sol:go-mod-download",
+      "properties": {
+        "code": "COPY go.mod go.sum ./\nRUN go mod download",
+        "fix_pattern": "add_instruction",
+        "id": "sol:go-mod-download",
+        "priority": 2,
+        "source": "curated_from_docs",
+        "strategy": "add_instruction",
+        "text": "When go.sum exists and is up to date, copy go.mod and go.sum, then download modules before copying the rest of the source."
+      },
+      "provenance": {
+        "evidence": "The go mod download command downloads the named modules into the module cache.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Go Modules Reference",
+        "source_type": "official_docs",
+        "source_url": "https://go.dev/ref/mod#go-mod-download"
+      },
+      "type": "Solution"
+    },
+    {
+      "id": "sol:uid-existing-user",
+      "properties": {
+        "code": "USER app",
+        "fix_pattern": "replace_instruction",
+        "id": "sol:uid-existing-user",
+        "priority": 1,
+        "source": "curated_from_docs",
+        "strategy": "replace_instruction",
+        "text": "Reuse the base image's existing user, or create a user with an unused UID such as 10001."
+      },
+      "provenance": {
+        "evidence": "If a service can run without privileges, use USER to change to a non-root user.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Building best practices",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/build/building/best-practices/#user"
+      },
+      "type": "Solution"
+    },
+    {
+      "id": "sol:apt-supported-base",
+      "properties": {
+        "code": "FROM python:3.12-slim",
+        "fix_pattern": "replace_instruction",
+        "id": "sol:apt-supported-base",
+        "priority": 1,
+        "source": "curated_from_docs",
+        "strategy": "replace_instruction",
+        "text": "Use a supported base image tag and run apt-get update before installing package lists."
+      },
+      "provenance": {
+        "evidence": "The FROM instruction specifies the base image from which you are building.",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "Docker Docs - Dockerfile reference",
+        "source_type": "official_docs",
+        "source_url": "https://docs.docker.com/reference/dockerfile/#from"
+      },
+      "type": "Solution"
+    },
+    {
+      "id": "sol:npm-ci",
+      "properties": {
+        "code": "COPY package*.json ./\nRUN npm ci --omit=dev",
+        "fix_pattern": "add_instruction",
+        "id": "sol:npm-ci",
+        "priority": 1,
+        "source": "curated_from_docs",
+        "strategy": "add_instruction",
+        "text": "Copy package.json and the lockfile, then run npm ci before copying the source."
+      },
+      "provenance": {
+        "evidence": "This command is similar to npm install, except it's meant to be used in automated environments such as test platforms, continuous integration, and deployment",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "npm Docs - npm ci",
+        "source_type": "official_docs",
+        "source_url": "https://docs.npmjs.com/cli/v10/commands/npm-ci/"
+      },
+      "type": "Solution"
+    },
+    {
+      "id": "sol:pip-requirements",
+      "properties": {
+        "code": "COPY requirements.txt ./\nRUN pip install --no-cache-dir -r requirements.txt",
+        "fix_pattern": "add_instruction",
+        "id": "sol:pip-requirements",
+        "priority": 1,
+        "source": "curated_from_docs",
+        "strategy": "add_instruction",
+        "text": "Copy requirements.txt and install it with --no-cache-dir in the same stage that runs the app."
+      },
+      "provenance": {
+        "evidence": "\"Requirements files\" are files containing a list of items to be installed using pip install like so",
+        "extractor": "manual",
+        "retrieved_at": "2026-12-22",
+        "source_title": "pip documentation - User guide",
+        "source_type": "official_docs",
+        "source_url": "https://pip.pypa.io/en/stable/user_guide/"
+      },
+      "type": "Solution"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+DockWeaver KG provenance & overlap audit
+======================================
+KG file: data/kg/docs_kg.json
+sha256:  30448dd71d8a6c8630943d7e59df3f6c265a480f36821f6d1661e788542ac46a
+Schema validation: PASS (58 nodes, 63 edges)
+
+Node types:     BaseImage=5, Error=5, Exemplar=4, Instruction=22, Language=4, Rule=12, Solution=6
+Relation types: CONTAINS=22, FIXES=6, GOVERNED_BY=9, HAS_TROUBLE_WITH=5, RECOMMENDS=4, USES_IMAGE=4, VIOLATES=13
+
+Provenance:
+  nodes with source_type+retrieved_at: 58/58
+  nodes with source_url: 58/58 (29 unique URLs)
+  node source_type: official_docs=58
+  node extracted_by: manual=58
+  node retrieved_at: 2026-12-22=58
+  edges with source_type+retrieved_at: 63/63
+  edge source_type: official_docs=63
+  nodes with evidence: 58/58 (length 20-164 chars, <= 200: 58/58)
+  edges with evidence: 63/63 (length 20-157 chars, <= 200: 63/63)
+
+Overlap audit (KG provenance vs evaluation repositories):
+  data/manifests/pilot_24_checkedout.jsonl: 24 repos checked, 0 overlapping — CLEAN
+  data/manifests/pilot_24.jsonl: 24 repos checked, 0 overlapping — CLEAN
+  data/manifests/demo_repos.jsonl: 5 repos checked, 0 overlapping — CLEAN
+
+Result: CLEAN

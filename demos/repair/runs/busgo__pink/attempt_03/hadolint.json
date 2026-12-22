@@ -1,0 +1,18 @@
+{
+  "returncode": 1,
+  "total": 1,
+  "by_severity": {
+    "info": 1
+  },
+  "issues": [
+    {
+      "code": "DL3066",
+      "column": 1,
+      "file": "demos/repair/runs/busgo__pink/attempt_03/Dockerfile",
+      "level": "info",
+      "line": 22,
+      "message": "Non-numeric user-id may not be resolvable by host system"
+    }
+  ],
+  "stderr": ""
+}

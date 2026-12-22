@@ -1,0 +1,40 @@
+{
+  "combined_sha256": "293e22e37ecb722127dce72414bdda0cf0680a1e46d64d916566568c37f7d908",
+  "files": [
+    {
+      "rel_path": "Dockerfile",
+      "sha256": "2f181468864297995ca408016617b7d5dce78880b41c0aa8760b0edddd960623",
+      "size": 468
+    },
+    {
+      "rel_path": "docker-image/src/Dockerfile",
+      "sha256": "77d75729bdd1a5d8ecc359c3bf9f7de2f7f3edc2beda46c65d4f6d6ddffb825d",
+      "size": 823
+    },
+    {
+      "rel_path": "test/surface/docker/cookie/Dockerfile",
+      "sha256": "99bc316cea0eb6096fcd3e88d1b6c1e76dc65e0fcf92e56975d20657f0949cf8",
+      "size": 105
+    },
+    {
+      "rel_path": "test/surface/docker/server/Dockerfile",
+      "sha256": "1f5d5e5967fdb88391d118c8aaad0b0c518b179dd98d54749d1edc4b2726fe2a",
+      "size": 506
+    },
+    {
+      "rel_path": "test/surface/docker/solid-crud/Dockerfile",
+      "sha256": "08e2b6a9e9ba786e0d486177c8088426cee24446206d0e934abebb736378cb66",
+      "size": 98
+    },
+    {
+      "rel_path": "test/surface/docker/web-access-control/Dockerfile",
+      "sha256": "536848ff0a49470239f713b70472853a7b6d8502c636da63bb10ad58b2969d6f",
+      "size": 45
+    },
+    {
+      "rel_path": "test/surface/docker/webid-provider/Dockerfile",
+      "sha256": "2cb39ae03f63a736b4ccb0b56c7fd693952589037230d7a10bc5ee203bbfac60",
+      "size": 41
+    }
+  ]
+}

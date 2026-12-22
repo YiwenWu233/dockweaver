@@ -1,0 +1,1 @@
+dweaver generate https://github.com/jshttp/mime-types --commit 3a1187ee21388efe46b916d4991589d595bcb26c --out demos/no_dockerfile/mime-types --kg data/kg/docs_kg.json --functional-probe 'npm test' --max-rounds 3

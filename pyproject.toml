@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dockweaver"
+version = "0.1.0"
+description = "DockWeaver: provenance-grounded Dockerfile generation with leakage control and tiered validation"
+requires-python = ">=3.11"
+dependencies = [
+  "openai>=1.0",
+  "requests",
+  "pyyaml",
+  "jsonschema",
+  "pydantic>=2",
+  "pandas",
+  "numpy",
+  "rank-bm25",
+  "tqdm",
+]
+
+[project.scripts]
+dweaver = "dockweaver.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

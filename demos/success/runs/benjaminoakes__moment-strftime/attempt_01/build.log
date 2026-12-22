@@ -1,0 +1,111 @@
+
+#0 building with "dp-success-benjaminoakes-moment-strftime" instance using docker-container driver
+
+#1 [internal] booting buildkit
+#1 pulling image moby/buildkit:buildx-stable-1
+#1 pulling image moby/buildkit:buildx-stable-1 1.8s done
+#1 creating container buildx_buildkit_dp-success-benjaminoakes-moment-strftime0
+#1 creating container buildx_buildkit_dp-success-benjaminoakes-moment-strftime0 0.4s done
+#1 DONE 2.2s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 295B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:20-alpine
+#3 DONE 2.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 63.13kB done
+#5 DONE 0.0s
+
+#6 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#6 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 done
+#6 sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 0B / 445B 0.2s
+#6 sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 445B / 445B 0.3s done
+#6 sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 0B / 1.26MB 0.2s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 0B / 43.23MB 0.2s
+#6 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 0B / 3.86MB 0.2s
+#6 sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 1.26MB / 1.26MB 0.5s done
+#6 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 3.86MB / 3.86MB 0.7s done
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 8.39MB / 43.23MB 0.9s
+#6 extracting sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 0.1s done
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 13.63MB / 43.23MB 1.4s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 16.78MB / 43.23MB 1.5s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 20.97MB / 43.23MB 1.8s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 24.12MB / 43.23MB 2.1s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 27.26MB / 43.23MB 2.4s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 30.41MB / 43.23MB 2.7s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 33.55MB / 43.23MB 2.9s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 36.70MB / 43.23MB 3.2s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 39.85MB / 43.23MB 3.5s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 43.23MB / 43.23MB 3.7s done
+#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287
+#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 0.7s done
+#6 DONE 4.5s
+
+#6 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#6 extracting sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 0.0s done
+#6 extracting sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 done
+#6 DONE 4.6s
+
+#7 [2/6] WORKDIR /app
+#7 DONE 0.1s
+
+#8 [3/6] COPY package*.json ./
+#8 DONE 0.0s
+
+#9 [4/6] RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi && npm cache clean --force
+#9 1.413 npm warn deprecated minimatch@0.2.14: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue
+#9 1.418 npm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue
+#9 1.427 npm warn deprecated mkdirp@0.3.5: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)
+#9 1.443 npm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#9 1.461 npm warn deprecated coffee-script@1.12.7: CoffeeScript on NPM has moved to "coffeescript" (no hyphen)
+#9 1.471 npm warn deprecated jasmine-node@1.14.5: jasmine-node 1.x & 2.x are deprecated, with known vulnerability in jasmine-growl-reporter pre-2.0.0
+#9 1.941 
+#9 1.941 added 18 packages, and audited 19 packages in 2s
+#9 1.948 
+#9 1.948 7 vulnerabilities (4 high, 3 critical)
+#9 1.948 
+#9 1.948 To address all issues, run:
+#9 1.948   npm audit fix --force
+#9 1.948 
+#9 1.948 Run `npm audit` for details.
+#9 1.949 npm notice
+#9 1.949 npm notice New major version of npm available! 10.8.2 -> 12.2.3
+#9 1.949 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#9 1.949 npm notice To update run: npm install -g npm@12.2.3
+#9 1.949 npm notice
+#9 2.065 npm warn using --force Recommended protections disabled.
+#9 DONE 2.3s
+
+#10 [5/6] COPY . .
+#10 DONE 0.0s
+
+#11 [6/6] RUN addgroup -S app && adduser -S app -G app && chown -R app:app /app
+#11 DONE 2.1s
+
+#12 exporting to docker image format
+#12 exporting layers
+#12 exporting layers 0.4s done
+#12 exporting manifest sha256:9cd22e56959f972cf477d9a5b1a3e53c525f5a4e4163720d042743234b659e59 done
+#12 exporting config sha256:94d71ad0360a78f2540ed827751707873f40638da732ef9441b8a98bfa80c042 done
+#12 sending tarball
+#12 sending tarball 2.0s done
+#12 DONE 2.5s
+
+#13 importing to docker
+#13 loading layer 29df493baa13 3.86MB / 3.86MB 1.8s done
+#13 loading layer 4983b93ee796 43.23MB / 43.23MB 1.7s done
+#13 loading layer e10358715ead 1.26MB / 1.26MB 0.7s done
+#13 loading layer afa543f85b46 445B / 445B 0.7s done
+#13 loading layer c3da92888aa8 93B / 93B 0.6s done
+#13 loading layer edd262b957f7 484B / 484B 0.6s done
+#13 loading layer ef7070bb4437 2.70MB / 2.70MB 0.6s done
+#13 loading layer 618ab8d73f01 28.68kB / 28.68kB 0.3s done
+#13 loading layer 506840603205 2.72MB / 2.72MB 0.3s done
+#13 DONE 1.8s

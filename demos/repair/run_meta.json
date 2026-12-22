@@ -1,0 +1,167 @@
+{
+  "created_at": "2026-12-22T02:09:27.049742+00:00",
+  "command": "dweaver generate https://github.com/busgo/pink --commit 60c0c32b61b2641c2a2cff25d424c28085d2d548 --out demos/repair --kg data/kg/docs_kg.json --max-rounds 5 --no-repair-on-validation",
+  "source": "https://github.com/busgo/pink",
+  "source_kind": "url",
+  "repo_id": "busgo__pink",
+  "repo_url": "https://github.com/busgo/pink",
+  "commit": "60c0c32b61b2641c2a2cff25d424c28085d2d548",
+  "requested_commit": "60c0c32b61b2641c2a2cff25d424c28085d2d548",
+  "language": "Go",
+  "language_detection": {
+    "counts": {
+      "Go": 40,
+      "Node.js": 43
+    },
+    "manifests": {
+      "Go": 1000
+    }
+  },
+  "probe": {
+    "functional_probe": null,
+    "runtime_mode": "either"
+  },
+  "runner_config": {
+    "run_id": "repair",
+    "method": "dweaver",
+    "max_rounds": 5,
+    "build_timeout": 1200,
+    "smoke_duration": 10.0,
+    "llm_perception": true,
+    "use_kg_generation": true,
+    "use_kg_repair": true,
+    "repair_on_validation": false,
+    "runtime_mode": "either",
+    "trivy": false,
+    "hadolint": true,
+    "keep_images": false
+  },
+  "llm": {
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "temperature": 0.2,
+    "max_tokens": 16384,
+    "reasoning_effort": "low",
+    "seed": null
+  },
+  "environment": {
+    "timestamp": "2026-12-22T02:09:27.049777+00:00",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-71-generic-x86_64-with-glibc2.39",
+    "docker": "Docker version 28.2.2, build 28.2.2-0ubuntu1~24.04.1",
+    "docker_server": "28.2.2",
+    "buildx": "github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+    "trivy": "Version: 0.77.0",
+    "hadolint": "Haskell Dockerfile Linter 2.17.0",
+    "git": "git version 2.43.0"
+  },
+  "kg": {
+    "path": "data/kg/docs_kg.json",
+    "sha256": "5ba854861fcf7fa4c7e37ce514076311775f3b405d2dd301d8272f44da70235b",
+    "valid": true,
+    "errors": [],
+    "nodes": 57,
+    "edges": 62,
+    "stats": {
+      "nodes": 57,
+      "edges": 62,
+      "node:BaseImage": 5,
+      "node:Error": 5,
+      "node:Exemplar": 4,
+      "node:Instruction": 22,
+      "node:Language": 4,
+      "node:Rule": 12,
+      "node:Solution": 5,
+      "rel:CONTAINS": 22,
+      "rel:FIXES": 5,
+      "rel:GOVERNED_BY": 9,
+      "rel:HAS_TROUBLE_WITH": 5,
+      "rel:RECOMMENDS": 4,
+      "rel:USES_IMAGE": 4,
+      "rel:VIOLATES": 13
+    },
+    "node_types": {
+      "BaseImage": 5,
+      "Error": 5,
+      "Exemplar": 4,
+      "Instruction": 22,
+      "Language": 4,
+      "Rule": 12,
+      "Solution": 5
+    },
+    "source_type_counts": {
+      "official_docs": 57
+    },
+    "retrieved_at_counts": {
+      "2026-12-21": 57
+    },
+    "overlap_with_repo": {
+      "overlapping_repos": [],
+      "hits": []
+    },
+    "manifest_overlap": {
+      "data/manifests/pilot_24_checkedout.jsonl": {
+        "repos_checked": 24,
+        "overlapping_repos": [],
+        "hits": []
+      },
+      "data/manifests/pilot_24.jsonl": {
+        "repos_checked": 24,
+        "overlapping_repos": [],
+        "hits": []
+      }
+    }
+  },
+  "leakage": {
+    "archived_count": 5,
+    "archived_files": [
+      {
+        "rel_path": "Dockerfile",
+        "sha256": "41905c8801f36660311396050777105eb1b9074a327c58f77989d448340eac1e",
+        "size": 316
+      },
+      {
+        "rel_path": "example/pink-trade/Dockerfile",
+        "sha256": "a528782c3d4f0d1205a3031e3f3211bfb22a7df3c7f6cf2066999e877378fdaa",
+        "size": 292
+      },
+      {
+        "rel_path": "example/pink-user/Dockerfile",
+        "sha256": "0e8c0b2406ca36bb6372b00fef434106ac571c7ba33cc1b7ef73577b4330e160",
+        "size": 289
+      },
+      {
+        "rel_path": "static/Dockerfile",
+        "sha256": "0270cee3eb8444205f3937f8ae6528ead2efee6744402441cd03b9a1ac798133",
+        "size": 210
+      },
+      {
+        "rel_path": "static/build/Dockerfile",
+        "sha256": "5b365dee785c1fa153b6cabb1e5b18d8ac63d2438def7ab345a766aeaf39f747",
+        "size": 98
+      }
+    ],
+    "combined_sha256": "94c00b124eba4df2ca81bfe0e2a92874df8f667facf5ac877cf45e5b3815ee02",
+    "worktree_dockerfiles_before": 5,
+    "worktree_dockerfiles_after": 0,
+    "verified_clean": true,
+    "archive_dir": "work/reference/busgo__pink",
+    "repo_worktree": "work/repos/busgo__pink"
+  },
+  "elapsed_s": 122.9,
+  "status": "build_only",
+  "result": {
+    "build_success": true,
+    "runtime_success": false,
+    "functional_success": null,
+    "verification_success": false,
+    "debug_rounds": 3,
+    "llm": {
+      "model": "deepseek-flash",
+      "calls": 5,
+      "prompt_tokens": 11313,
+      "completion_tokens": 13016
+    }
+  },
+  "dweaver_version": "0.1.0"
+}

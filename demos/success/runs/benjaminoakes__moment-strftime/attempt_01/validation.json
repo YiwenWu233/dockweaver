@@ -1,0 +1,67 @@
+{
+  "smoke": {
+    "passed": true,
+    "duration_s": 1.0436618328094482,
+    "still_running": false,
+    "exit_code": 0,
+    "mode": "either",
+    "logs_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n..........................................\n\nFinished in 0.025 seconds\n42 tests, 54 assertions, 0 failures, 0 skipped\n\n\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+    "error": ""
+  },
+  "runtime_success": true,
+  "static": {
+    "match": false,
+    "checks": {
+      "entrypoint": true,
+      "cmd": false,
+      "working_dir": false,
+      "exposed_ports": true,
+      "env": false
+    },
+    "env_diff": {
+      "NODE_PATH": {
+        "original": "/usr/local/npm/node_modules",
+        "generated": null
+      },
+      "PATH": {
+        "original": "\"$PATH:/usr/local/npm/node_modules/.bin\"",
+        "generated": null
+      }
+    },
+    "original": {
+      "entrypoint": null,
+      "cmd": [
+        "/bin/sh",
+        "-c",
+        "false"
+      ],
+      "working_dir": "/usr/local/npm",
+      "exposed_ports": [],
+      "env": {
+        "NODE_PATH": "/usr/local/npm/node_modules",
+        "PATH": "\"$PATH:/usr/local/npm/node_modules/.bin\""
+      }
+    },
+    "generated": {
+      "entrypoint": null,
+      "cmd": [
+        "npm",
+        "test"
+      ],
+      "working_dir": "/app",
+      "exposed_ports": [],
+      "env": {}
+    }
+  },
+  "static_match": false,
+  "functional": {
+    "passed": true,
+    "exit_code": 0,
+    "duration_s": 0.7226276397705078,
+    "timed_out": false,
+    "log_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n..........................................\n\nFinished in 0.025 seconds\n42 tests, 54 assertions, 0 failures, 0 skipped\n\n\n\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n"
+  },
+  "validated": false,
+  "functional_passed": true,
+  "verification_passed": true
+}

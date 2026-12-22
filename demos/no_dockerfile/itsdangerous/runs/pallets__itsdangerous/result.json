@@ -1,0 +1,545 @@
+{
+  "repo_id": "pallets__itsdangerous",
+  "repo_url": "https://github.com/pallets/itsdangerous",
+  "language": "Python",
+  "method": "dweaver",
+  "model": "deepseek-flash",
+  "run_id": "itsdangerous",
+  "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "status": "functional_verified",
+  "attempts": [
+    {
+      "round": 1,
+      "dockerfile": "FROM python:3.12-slim\n\nENV PYTHONDONTWRITEBYTECODE=1 \\\n    PYTHONUNBUFFERED=1 \\\n    UV_LINK_MODE=copy \\\n    UV_PYTHON_PREFERENCE=only-system\n\nWORKDIR /app\n\n# Install uv (pinned) for reproducible, lockfile-based installs.\nRUN pip install --no-cache-dir \"uv==0.7.0\"\n\n# Copy dependency manifests first to maximize layer caching.\nCOPY pyproject.toml uv.lock ./\n\n# Pre-install locked dependency groups without the project itself.\nRUN uv sync --locked --group tests --no-install-project\n\n# Copy source, tests, and metadata required to build the distribution.\nCOPY src ./src\nCOPY tests ./tests\nCOPY README.md ./\nCOPY LICENSE.txt ./\n\n# Install the project into the locked environment and build the wheel.\nRUN uv sync --locked --group tests \\\n && uv build --out-dir /app/dist\n\n# Run as an unprivileged user.\nRUN useradd --create-home --uid 10001 app && chown -R app:app /app\n\nUSER app\n\n# ItsDangerous is a library (no service/port); default to the test suite.\nCMD [\"uv\", \"run\", \"--locked\", \"pytest\", \"-v\", \"--tb=short\"]",
+      "dockerfile_sha256": "e22884fb76d3522780c782c31fb712befebfe0c4c42f4666520362b166061393",
+      "build": {
+        "success": true,
+        "image_tag": "dw-itsdangerous-pallets-itsdangerous-r1",
+        "duration_s": 54.086870193481445,
+        "exit_code": 0,
+        "command": [
+          "docker",
+          "buildx",
+          "build",
+          "--builder",
+          "dp-itsdangerous-pallets-itsdangerous",
+          "--no-cache",
+          "--pull",
+          "--load",
+          "--progress=plain",
+          "-t",
+          "dw-itsdangerous-pallets-itsdangerous-r1",
+          "-f",
+          "demos/no_dockerfile/itsdangerous/runs/pallets__itsdangerous/attempt_01/Dockerfile",
+          "demos/no_dockerfile/itsdangerous/work/repos/pallets__itsdangerous"
+        ],
+        "error": "",
+        "log_tail": ".4MiB)\n#10 0.278 Downloading virtualenv (5.8MiB)\n#10 0.278 Downloading mypy (11.8MiB)\n#10 0.278 Downloading uv (16.6MiB)\n#10 0.278 Downloading ruff (11.0MiB)\n#10 2.082  Downloading pyright\n#10 2.342  Downloading virtualenv\n#10 3.548  Downloading ruff\n#10 3.682  Downloading mypy\n#10 4.109  Downloading uv\n#10 4.109 Prepared 29 packages in 3.85s\n#10 4.340 Installed 29 packages in 230ms\n#10 4.340  + cachetools==6.0.0\n#10 4.340  + cfgv==3.4.0\n#10 4.340  + chardet==5.2.0\n#10 4.340  + colorama==0.4.6\n#10 4.340  + distlib==0.3.9\n#10 4.340  + filelock==3.18.0\n#10 4.340  + freezegun==1.5.2\n#10 4.340  + identify==2.6.12\n#10 4.340  + iniconfig==2.1.0\n#10 4.340  + mypy==1.15.0\n#10 4.340  + mypy-extensions==1.1.0\n#10 4.340  + nodeenv==1.9.1\n#10 4.340  + packaging==25.0\n#10 4.340  + platformdirs==4.3.8\n#10 4.340  + pluggy==1.6.0\n#10 4.340  + pre-commit==4.2.0\n#10 4.340  + pre-commit-uv==4.1.4\n#10 4.340  + pyproject-api==1.9.1\n#10 4.340  + pyright==1.1.401\n#10 4.340  + pytest==8.3.5\n#10 4.340  + python-dateutil==2.9.0.post0\n#10 4.341  + pyyaml==6.0.2\n#10 4.341  + ruff==0.11.11\n#10 4.341  + six==1.17.0\n#10 4.341  + tox==4.26.0\n#10 4.341  + tox-uv==1.26.0\n#10 4.341  + typing-extensions==4.13.2\n#10 4.341  + uv==0.7.8\n#10 4.341  + virtualenv==20.31.2\n#10 DONE 4.7s\n\n#11 [ 6/11] COPY src ./src\n#11 DONE 0.1s\n\n#12 [ 7/11] COPY tests ./tests\n#12 DONE 0.0s\n\n#13 [ 8/11] COPY README.md ./\n#13 DONE 0.0s\n\n#14 [ 9/11] COPY LICENSE.txt ./\n#14 DONE 0.0s\n\n#15 [10/11] RUN uv sync --locked --group tests  && uv build --out-dir /app/dist\n#15 0.262 Resolved 69 packages in 0.88ms\n#15 0.264    Building itsdangerous @ file:///app\n#15 1.036       Built itsdangerous @ file:///app\n#15 1.038 Prepared 1 package in 774ms\n#15 1.043 Installed 1 package in 4ms\n#15 1.043  + itsdangerous==2.3.0.dev0 (from file:///app)\n#15 1.051 Building source distribution...\n#15 1.416 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)\n#15 1.781 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)\n#15 1.811 Building wheel from source distribution...\n#15 2.179 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)\n#15 2.545 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)\n#15 2.560 Successfully built dist/itsdangerous-2.3.0.dev0.tar.gz\n#15 2.560 Successfully built dist/itsdangerous-2.3.0.dev0-py3-none-any.whl\n#15 DONE 2.6s\n\n#16 [11/11] RUN useradd --create-home --uid 10001 app && chown -R app:app /app\n#16 DONE 10.2s\n\n#17 exporting to docker image format\n#17 exporting layers\n#17 exporting layers 11.7s done\n#17 exporting manifest sha256:a23030ec22ea146431ef2b40dd42e35184379132ecea30ce4c7bc079cee5c3c4 done\n#17 exporting config sha256:f9d54075b0d78f7a918fcaa4dd8fc36fc5a6397d344ae5c8fb408c12fe531fe4 done\n#17 sending tarball\n#17 ...\n\n#18 importing to docker\n#18 loading layer dfbd1b2a1676 93B / 93B\n#18 loading layer 73df14cd0538 196.61kB / 17.85MB\n#18 loading layer 82ffbcec0752 32.77kB / 47.54kB\n#18 loading layer ec786a314b6b 557.06kB / 108.84MB\n#18 loading layer ec786a314b6b 77.43MB / 108.84MB 2.0s\n#18 loading layer 8b5db7c0d2d1 9.79kB / 9.79kB\n#18 loading layer 41aa20eab6ed 3.54kB / 3.54kB\n#18 loading layer bc308d1a03fd 1.01kB / 1.01kB\n#18 loading layer 2907e9235335 927B / 927B\n#18 loading layer a61c20a67f3f 32.77kB / 141.32kB\n#18 loading layer fc2a7a939878 557.06kB / 54.58MB\n#18 loading layer 41aa20eab6ed 3.54kB / 3.54kB 2.0s done\n#18 loading layer dfbd1b2a1676 93B / 93B 5.9s done\n#18 loading layer 73df14cd0538 17.85MB / 17.85MB 5.9s done\n#18 loading layer 82ffbcec0752 47.54kB / 47.54kB 5.7s done\n#18 loading layer ec786a314b6b 108.84MB / 108.84MB 5.7s done\n#18 loading layer 8b5db7c0d2d1 9.79kB / 9.79kB 2.0s done\n#18 loading layer bc308d1a03fd 1.01kB / 1.01kB 2.0s done\n#18 loading layer 2907e9235335 927B / 927B 2.0s done\n#18 loading layer a61c20a67f3f 141.32kB / 141.32kB 2.0s done\n#18 loading layer fc2a7a939878 54.58MB / 54.58MB 1.9s done\n#18 DONE 5.9s\n\n#17 exporting to docker image format\n#17 sending tarball 6.9s done\n#17 DONE 18.6s\n"
+      },
+      "image": {
+        "image_id": "sha256:f9d54075b0d78f7a918fcaa4dd8fc36fc5a6397d344ae5c8fb408c12fe531fe4",
+        "size_mb": 581.25,
+        "layers": 14,
+        "entrypoint": null,
+        "cmd": [
+          "uv",
+          "run",
+          "--locked",
+          "pytest",
+          "-v",
+          "--tb=short"
+        ],
+        "working_dir": "/app",
+        "exposed_ports": [],
+        "env": [
+          "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "LANG=C.UTF-8",
+          "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+          "PYTHON_VERSION=3.12.16",
+          "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+          "PYTHONDONTWRITEBYTECODE=1",
+          "PYTHONUNBUFFERED=1",
+          "UV_LINK_MODE=copy",
+          "UV_PYTHON_PREFERENCE=only-system"
+        ]
+      },
+      "hadolint": {
+        "returncode": 1,
+        "total": 1,
+        "by_severity": {
+          "info": 1
+        },
+        "stderr": ""
+      },
+      "validation": {
+        "smoke": {
+          "passed": true,
+          "duration_s": 3.074101209640503,
+          "still_running": false,
+          "exit_code": 0,
+          "mode": "either",
+          "logs_tail": "sdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[str] PASSED [ 88%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[text] PASSED [ 89%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[value4] PASSED [ 89%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[value5] PASSED [ 89%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>0] PASSED [ 90%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>1] PASSED [ 90%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>2] PASSED [ 90%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>3] PASSED [ 91%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>0] PASSED [ 91%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>1] PASSED [ 91%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>2] PASSED [ 92%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>3] PASSED [ 92%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_signature_exception[value0] PASSED [ 92%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_signature_exception[zlib] PASSED [ 93%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_payload_exception[value0] PASSED [ 93%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_payload_exception[zlib] PASSED [ 93%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_loads_unsafe[value0] PASSED [ 94%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_loads_unsafe[zlib] PASSED [ 94%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_file[value0] PASSED [ 94%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_file[zlib] PASSED [ 95%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_alt_salt[value0] PASSED [ 95%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_alt_salt[zlib] PASSED [ 95%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_cls[value0] PASSED [ 96%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_cls[zlib] PASSED [ 96%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_kwargs[value0] PASSED [ 96%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_kwargs[zlib] PASSED [ 97%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer_kwargs PASSED [ 97%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_fallback_signers[value0] PASSED [ 97%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_fallback_signers[zlib] PASSED [ 98%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_iter_unsigners PASSED [ 98%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_max_age[value0] PASSED [ 98%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_max_age[zlib] PASSED [ 99%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_return_payload[value0] PASSED [ 99%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_return_payload[zlib] PASSED [100%]\n\n============================= 297 passed in 0.86s ==============================\n   Building itsdangerous @ file:///app\n      Built itsdangerous @ file:///app\nUninstalled 1 package in 6ms\nInstalled 1 package in 0.80ms\n",
+          "error": ""
+        },
+        "runtime_success": true,
+        "static": {
+          "available": false,
+          "reason": "no original Dockerfile/Containerfile in repository",
+          "match": null,
+          "checks": {},
+          "env_diff": {},
+          "original": null,
+          "generated": null
+        },
+        "static_match": null,
+        "functional": {
+          "passed": false,
+          "exit_code": 1,
+          "duration_s": 0.307706356048584,
+          "timed_out": false,
+          "log_tail": "\n/usr/local/bin/python: No module named pytest\n"
+        },
+        "validated": false,
+        "functional_passed": false,
+        "verification_passed": false
+      },
+      "repair_knowledge": {
+        "matched": true,
+        "score": 1,
+        "error": {
+          "id": "err:python-module",
+          "symptom": "ModuleNotFoundError: No module named ...",
+          "root_cause": "Python requirements were not installed into the runtime stage, or the wrong interpreter/stage is used.",
+          "category": "runtime-dependency",
+          "provenance": "https://docs.docker.com/reference/dockerfile/",
+          "evidence": "The RUN instruction will execute any commands to create a new layer on top of the current image."
+        },
+        "solutions": [
+          {
+            "id": "sol:pip-requirements",
+            "text": "Copy requirements.txt and install it with --no-cache-dir in the same stage that runs the app.",
+            "code": "COPY requirements.txt ./\nRUN pip install --no-cache-dir -r requirements.txt",
+            "strategy": "add_instruction",
+            "provenance": "https://pip.pypa.io/en/stable/user_guide/",
+            "evidence": "\"Requirements files\" are files containing a list of items to be installed using pip install like so"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "dockerfile": "FROM python:3.12-slim\n\nENV PYTHONDONTWRITEBYTECODE=1 \\\n    PYTHONUNBUFFERED=1 \\\n    UV_LINK_MODE=copy \\\n    UV_PYTHON_PREFERENCE=only-system\n\nWORKDIR /app\n\n# Install uv (pinned) for reproducible, lockfile-based installs.\nRUN pip install --no-cache-dir \"uv==0.7.0\"\n\n# Copy dependency manifests first to maximize layer caching.\nCOPY pyproject.toml uv.lock ./\n\n# Pre-install locked dependency groups without the project itself.\nRUN uv sync --locked --group tests --no-install-project\n\n# Copy source, tests, and metadata required to build the distribution.\nCOPY src ./src\nCOPY tests ./tests\nCOPY README.md ./\nCOPY LICENSE.txt ./\n\n# Install the project into the locked environment and build the wheel.\nRUN uv sync --locked --group tests \\\n && uv build --out-dir /app/dist\n\n# Run as an unprivileged user.\nRUN useradd --create-home --uid 10001 app && chown -R app:app /app\n\nUSER app\n\n# ItsDangerous is a library (no service/port); default to the test suite.\nCMD [\"uv\", \"run\", \"--locked\", \"--group\", \"tests\", \"pytest\", \"-v\", \"--tb=short\"]",
+      "dockerfile_sha256": "e57f2d1a3acdce17f57646e9d991b398a0a1020d6078e601bc35148dd4814d56",
+      "build": {
+        "success": true,
+        "image_tag": "dw-itsdangerous-pallets-itsdangerous-r2",
+        "duration_s": 39.58990216255188,
+        "exit_code": 0,
+        "command": [
+          "docker",
+          "buildx",
+          "build",
+          "--builder",
+          "dp-itsdangerous-pallets-itsdangerous",
+          "--no-cache",
+          "--pull",
+          "--load",
+          "--progress=plain",
+          "-t",
+          "dw-itsdangerous-pallets-itsdangerous-r2",
+          "-f",
+          "demos/no_dockerfile/itsdangerous/runs/pallets__itsdangerous/attempt_02/Dockerfile",
+          "demos/no_dockerfile/itsdangerous/work/repos/pallets__itsdangerous"
+        ],
+        "error": "",
+        "log_tail": "in 0.87ms\n#9 0.299 Downloading virtualenv (5.8MiB)\n#9 0.303 Downloading mypy (11.8MiB)\n#9 0.304 Downloading uv (16.6MiB)\n#9 0.304 Downloading ruff (11.0MiB)\n#9 0.319 Downloading pyright (5.4MiB)\n#9 2.283  Downloading pyright\n#9 2.308  Downloading virtualenv\n#9 3.517  Downloading ruff\n#9 3.828  Downloading mypy\n#9 4.006  Downloading uv\n#9 4.006 Prepared 29 packages in 3.72s\n#9 4.233 Installed 29 packages in 226ms\n#9 4.233  + cachetools==6.0.0\n#9 4.233  + cfgv==3.4.0\n#9 4.233  + chardet==5.2.0\n#9 4.233  + colorama==0.4.6\n#9 4.233  + distlib==0.3.9\n#9 4.233  + filelock==3.18.0\n#9 4.233  + freezegun==1.5.2\n#9 4.233  + identify==2.6.12\n#9 4.233  + iniconfig==2.1.0\n#9 4.233  + mypy==1.15.0\n#9 4.233  + mypy-extensions==1.1.0\n#9 4.233  + nodeenv==1.9.1\n#9 4.233  + packaging==25.0\n#9 4.233  + platformdirs==4.3.8\n#9 4.233  + pluggy==1.6.0\n#9 4.233  + pre-commit==4.2.0\n#9 4.233  + pre-commit-uv==4.1.4\n#9 4.233  + pyproject-api==1.9.1\n#9 4.233  + pyright==1.1.401\n#9 4.233  + pytest==8.3.5\n#9 4.234  + python-dateutil==2.9.0.post0\n#9 4.234  + pyyaml==6.0.2\n#9 4.234  + ruff==0.11.11\n#9 4.234  + six==1.17.0\n#9 4.234  + tox==4.26.0\n#9 4.234  + tox-uv==1.26.0\n#9 4.234  + typing-extensions==4.13.2\n#9 4.234  + uv==0.7.8\n#9 4.234  + virtualenv==20.31.2\n#9 DONE 4.5s\n\n#10 [ 6/11] COPY src ./src\n#10 DONE 0.1s\n\n#11 [ 7/11] COPY tests ./tests\n#11 DONE 0.0s\n\n#12 [ 8/11] COPY README.md ./\n#12 DONE 0.0s\n\n#13 [ 9/11] COPY LICENSE.txt ./\n#13 DONE 0.0s\n\n#14 [10/11] RUN uv sync --locked --group tests  && uv build --out-dir /app/dist\n#14 0.266 Resolved 69 packages in 0.92ms\n#14 0.268    Building itsdangerous @ file:///app\n#14 1.049       Built itsdangerous @ file:///app\n#14 1.050 Prepared 1 package in 782ms\n#14 1.056 Installed 1 package in 5ms\n#14 1.056  + itsdangerous==2.3.0.dev0 (from file:///app)\n#14 1.065 Building source distribution...\n#14 1.433 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)\n#14 1.799 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)\n#14 1.829 Building wheel from source distribution...\n#14 2.206 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)\n#14 2.572 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)\n#14 2.588 Successfully built dist/itsdangerous-2.3.0.dev0.tar.gz\n#14 2.588 Successfully built dist/itsdangerous-2.3.0.dev0-py3-none-any.whl\n#14 DONE 2.6s\n\n#15 [11/11] RUN useradd --create-home --uid 10001 app && chown -R app:app /app\n#15 DONE 10.3s\n\n#16 exporting to docker image format\n#16 exporting layers\n#16 exporting layers 11.7s done\n#16 exporting manifest sha256:cbf3944d04b8dbb9c174985d47086600ccda987899ec2ad17c9a8127e8f50cb8 done\n#16 exporting config sha256:33c03ff7c79ffd15d216660b6036108df9cab377658f9ce612bb4b46e2c8e67e done\n#16 sending tarball\n#16 ...\n\n#17 importing to docker\n#17 loading layer dfbd1b2a1676 93B / 93B\n#17 loading layer 4d514cea2d15 196.61kB / 17.85MB\n#17 loading layer f6cf3914c7ab 32.77kB / 47.54kB\n#17 loading layer 03c887d3d18d 557.06kB / 108.84MB\n#17 loading layer 03c887d3d18d 74.65MB / 108.84MB 2.2s\n#17 loading layer 16d29a7d84be 9.79kB / 9.79kB\n#17 loading layer 118694503bae 3.54kB / 3.54kB\n#17 loading layer 80a8e627baff 1.01kB / 1.01kB\n#17 loading layer ec85b68d17a6 929B / 929B\n#17 loading layer 910dff8e0dfb 32.77kB / 141.32kB\n#17 loading layer 17b37842bd35 557.06kB / 54.58MB\n#17 loading layer 16d29a7d84be 9.79kB / 9.79kB 1.9s done\n#17 loading layer dfbd1b2a1676 93B / 93B 6.0s done\n#17 loading layer 4d514cea2d15 17.85MB / 17.85MB 5.9s done\n#17 loading layer f6cf3914c7ab 47.54kB / 47.54kB 5.7s done\n#17 loading layer 03c887d3d18d 108.84MB / 108.84MB 5.7s done\n#17 loading layer 118694503bae 3.54kB / 3.54kB 1.9s done\n#17 loading layer 80a8e627baff 1.01kB / 1.01kB 1.9s done\n#17 loading layer ec85b68d17a6 929B / 929B 1.9s done\n#17 loading layer 910dff8e0dfb 141.32kB / 141.32kB 1.9s done\n#17 loading layer 17b37842bd35 54.58MB / 54.58MB 1.9s done\n#17 DONE 6.0s\n\n#16 exporting to docker image format\n#16 sending tarball 7.0s done\n#16 DONE 18.8s\n"
+      },
+      "image": {
+        "image_id": "sha256:33c03ff7c79ffd15d216660b6036108df9cab377658f9ce612bb4b46e2c8e67e",
+        "size_mb": 581.25,
+        "layers": 14,
+        "entrypoint": null,
+        "cmd": [
+          "uv",
+          "run",
+          "--locked",
+          "--group",
+          "tests",
+          "pytest",
+          "-v",
+          "--tb=short"
+        ],
+        "working_dir": "/app",
+        "exposed_ports": [],
+        "env": [
+          "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "LANG=C.UTF-8",
+          "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+          "PYTHON_VERSION=3.12.16",
+          "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+          "PYTHONDONTWRITEBYTECODE=1",
+          "PYTHONUNBUFFERED=1",
+          "UV_LINK_MODE=copy",
+          "UV_PYTHON_PREFERENCE=only-system"
+        ]
+      },
+      "hadolint": {
+        "returncode": 1,
+        "total": 1,
+        "by_severity": {
+          "info": 1
+        },
+        "stderr": ""
+      },
+      "validation": {
+        "smoke": {
+          "passed": true,
+          "duration_s": 3.073754072189331,
+          "still_running": false,
+          "exit_code": 0,
+          "mode": "either",
+          "logs_tail": "sdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[str] PASSED [ 88%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[text] PASSED [ 89%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[value4] PASSED [ 89%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[value5] PASSED [ 89%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>0] PASSED [ 90%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>1] PASSED [ 90%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>2] PASSED [ 90%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>3] PASSED [ 91%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>0] PASSED [ 91%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>1] PASSED [ 91%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>2] PASSED [ 92%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>3] PASSED [ 92%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_signature_exception[value0] PASSED [ 92%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_signature_exception[zlib] PASSED [ 93%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_payload_exception[value0] PASSED [ 93%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_payload_exception[zlib] PASSED [ 93%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_loads_unsafe[value0] PASSED [ 94%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_loads_unsafe[zlib] PASSED [ 94%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_file[value0] PASSED [ 94%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_file[zlib] PASSED [ 95%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_alt_salt[value0] PASSED [ 95%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_alt_salt[zlib] PASSED [ 95%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_cls[value0] PASSED [ 96%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_cls[zlib] PASSED [ 96%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_kwargs[value0] PASSED [ 96%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_kwargs[zlib] PASSED [ 97%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer_kwargs PASSED [ 97%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_fallback_signers[value0] PASSED [ 97%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_fallback_signers[zlib] PASSED [ 98%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_iter_unsigners PASSED [ 98%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_max_age[value0] PASSED [ 98%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_max_age[zlib] PASSED [ 99%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_return_payload[value0] PASSED [ 99%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_return_payload[zlib] PASSED [100%]\n\n============================= 297 passed in 0.88s ==============================\n   Building itsdangerous @ file:///app\n      Built itsdangerous @ file:///app\nUninstalled 1 package in 6ms\nInstalled 1 package in 0.83ms\n",
+          "error": ""
+        },
+        "runtime_success": true,
+        "static": {
+          "available": false,
+          "reason": "no original Dockerfile/Containerfile in repository",
+          "match": null,
+          "checks": {},
+          "env_diff": {},
+          "original": null,
+          "generated": null
+        },
+        "static_match": null,
+        "functional": {
+          "passed": false,
+          "exit_code": 1,
+          "duration_s": 0.2854163646697998,
+          "timed_out": false,
+          "log_tail": "\n/usr/local/bin/python: No module named pytest\n"
+        },
+        "validated": false,
+        "functional_passed": false,
+        "verification_passed": false
+      },
+      "repair_knowledge": {
+        "matched": true,
+        "score": 1,
+        "error": {
+          "id": "err:python-module",
+          "symptom": "ModuleNotFoundError: No module named ...",
+          "root_cause": "Python requirements were not installed into the runtime stage, or the wrong interpreter/stage is used.",
+          "category": "runtime-dependency",
+          "provenance": "https://docs.docker.com/reference/dockerfile/",
+          "evidence": "The RUN instruction will execute any commands to create a new layer on top of the current image."
+        },
+        "solutions": [
+          {
+            "id": "sol:pip-requirements",
+            "text": "Copy requirements.txt and install it with --no-cache-dir in the same stage that runs the app.",
+            "code": "COPY requirements.txt ./\nRUN pip install --no-cache-dir -r requirements.txt",
+            "strategy": "add_instruction",
+            "provenance": "https://pip.pypa.io/en/stable/user_guide/",
+            "evidence": "\"Requirements files\" are files containing a list of items to be installed using pip install like so"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "dockerfile": "FROM python:3.12-slim\n\nENV PYTHONDONTWRITEBYTECODE=1 \\\n    PYTHONUNBUFFERED=1 \\\n    UV_LINK_MODE=copy \\\n    UV_PYTHON_PREFERENCE=only-system\n\nENV VIRTUAL_ENV=/app/.venv \\\n    PATH=\"/app/.venv/bin:$PATH\"\n\nWORKDIR /app\n\n# Install uv (pinned) for reproducible, lockfile-based installs.\nRUN pip install --no-cache-dir \"uv==0.7.0\"\n\n# Copy dependency manifests first to maximize layer caching.\nCOPY pyproject.toml uv.lock ./\n\n# Pre-install locked dependency groups without the project itself.\nRUN uv sync --locked --group tests --no-install-project\n\n# Copy source, tests, and metadata required to build the distribution.\nCOPY src ./src\nCOPY tests ./tests\nCOPY README.md ./\nCOPY LICENSE.txt ./\n\n# Install the project into the locked environment and build the wheel.\nRUN uv sync --locked --group tests \\\n && uv build --out-dir /app/dist\n\n# Run as an unprivileged user.\nRUN useradd --create-home --uid 10001 app && chown -R app:app /app\n\nUSER app\n\n# ItsDangerous is a library (no service/port); default to the test suite.\nCMD [\"python\", \"-m\", \"pytest\", \"-v\", \"--tb=short\"]",
+      "dockerfile_sha256": "0a1da3f1481e0c10a0871ba8bcf8f9f8080f247d6fff31b94231125698deca67",
+      "build": {
+        "success": true,
+        "image_tag": "dw-itsdangerous-pallets-itsdangerous-r3",
+        "duration_s": 41.131476163864136,
+        "exit_code": 0,
+        "command": [
+          "docker",
+          "buildx",
+          "build",
+          "--builder",
+          "dp-itsdangerous-pallets-itsdangerous",
+          "--no-cache",
+          "--pull",
+          "--load",
+          "--progress=plain",
+          "-t",
+          "dw-itsdangerous-pallets-itsdangerous-r3",
+          "-f",
+          "demos/no_dockerfile/itsdangerous/runs/pallets__itsdangerous/attempt_03/Dockerfile",
+          "demos/no_dockerfile/itsdangerous/work/repos/pallets__itsdangerous"
+        ],
+        "error": "",
+        "log_tail": "es in 0.91ms\n#9 0.265 Downloading virtualenv (5.8MiB)\n#9 0.685 Downloading uv (16.6MiB)\n#9 0.685 Downloading mypy (11.8MiB)\n#9 0.686 Downloading pyright (5.4MiB)\n#9 0.686 Downloading ruff (11.0MiB)\n#9 3.312  Downloading pyright\n#9 3.333  Downloading virtualenv\n#9 4.837  Downloading ruff\n#9 4.949  Downloading mypy\n#9 5.385  Downloading uv\n#9 5.386 Prepared 29 packages in 5.14s\n#9 5.605 Installed 29 packages in 218ms\n#9 5.605  + cachetools==6.0.0\n#9 5.605  + cfgv==3.4.0\n#9 5.605  + chardet==5.2.0\n#9 5.605  + colorama==0.4.6\n#9 5.605  + distlib==0.3.9\n#9 5.605  + filelock==3.18.0\n#9 5.605  + freezegun==1.5.2\n#9 5.605  + identify==2.6.12\n#9 5.605  + iniconfig==2.1.0\n#9 5.605  + mypy==1.15.0\n#9 5.605  + mypy-extensions==1.1.0\n#9 5.605  + nodeenv==1.9.1\n#9 5.605  + packaging==25.0\n#9 5.605  + platformdirs==4.3.8\n#9 5.605  + pluggy==1.6.0\n#9 5.605  + pre-commit==4.2.0\n#9 5.605  + pre-commit-uv==4.1.4\n#9 5.605  + pyproject-api==1.9.1\n#9 5.605  + pyright==1.1.401\n#9 5.605  + pytest==8.3.5\n#9 5.605  + python-dateutil==2.9.0.post0\n#9 5.605  + pyyaml==6.0.2\n#9 5.605  + ruff==0.11.11\n#9 5.605  + six==1.17.0\n#9 5.605  + tox==4.26.0\n#9 5.605  + tox-uv==1.26.0\n#9 5.605  + typing-extensions==4.13.2\n#9 5.605  + uv==0.7.8\n#9 5.605  + virtualenv==20.31.2\n#9 DONE 5.8s\n\n#10 [ 6/11] COPY src ./src\n#10 DONE 0.1s\n\n#11 [ 7/11] COPY tests ./tests\n#11 DONE 0.0s\n\n#12 [ 8/11] COPY README.md ./\n#12 DONE 0.0s\n\n#13 [ 9/11] COPY LICENSE.txt ./\n#13 DONE 0.0s\n\n#14 [10/11] RUN uv sync --locked --group tests  && uv build --out-dir /app/dist\n#14 0.253 Resolved 69 packages in 1ms\n#14 0.254    Building itsdangerous @ file:///app\n#14 1.041       Built itsdangerous @ file:///app\n#14 1.042 Prepared 1 package in 788ms\n#14 1.048 Installed 1 package in 6ms\n#14 1.048  + itsdangerous==2.3.0.dev0 (from file:///app)\n#14 1.057 Building source distribution...\n#14 1.424 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)\n#14 1.790 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)\n#14 1.821 Building wheel from source distribution...\n#14 2.187 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)\n#14 2.553 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)\n#14 2.569 Successfully built dist/itsdangerous-2.3.0.dev0.tar.gz\n#14 2.569 Successfully built dist/itsdangerous-2.3.0.dev0-py3-none-any.whl\n#14 DONE 2.6s\n\n#15 [11/11] RUN useradd --create-home --uid 10001 app && chown -R app:app /app\n#15 DONE 10.0s\n\n#16 exporting to docker image format\n#16 exporting layers\n#16 exporting layers 11.7s done\n#16 exporting manifest sha256:e66c587ebf42bd792129935e355a4285012203584c556f87f5225ed9668816a7 done\n#16 exporting config sha256:3a4c1e82e006e00472ad39a2df582013cb251422f489c3f78a1382c4c8852be0 done\n#16 sending tarball\n#16 ...\n\n#17 importing to docker\n#17 loading layer dfbd1b2a1676 93B / 93B\n#17 loading layer 64e3f9c81d8a 196.61kB / 17.85MB\n#17 loading layer a46216f1627d 32.77kB / 47.54kB\n#17 loading layer 976b09a98351 557.06kB / 108.84MB\n#17 loading layer 976b09a98351 56.82MB / 108.84MB 2.1s\n#17 loading layer 0087ee3eb647 9.79kB / 9.79kB\n#17 loading layer f26a9d2a5c47 3.54kB / 3.54kB\n#17 loading layer f7586d769c93 1.01kB / 1.01kB\n#17 loading layer 2ad95f8e53cb 928B / 928B\n#17 loading layer 05402f5d9c86 32.77kB / 141.33kB\n#17 loading layer d3031a6c8fc3 557.06kB / 54.57MB\n#17 loading layer f7586d769c93 1.01kB / 1.01kB 2.0s done\n#17 loading layer dfbd1b2a1676 93B / 93B 6.1s done\n#17 loading layer 64e3f9c81d8a 17.85MB / 17.85MB 6.1s done\n#17 loading layer a46216f1627d 47.54kB / 47.54kB 5.9s done\n#17 loading layer 976b09a98351 108.84MB / 108.84MB 5.8s done\n#17 loading layer 0087ee3eb647 9.79kB / 9.79kB 2.0s done\n#17 loading layer f26a9d2a5c47 3.54kB / 3.54kB 2.0s done\n#17 loading layer 2ad95f8e53cb 928B / 928B 2.0s done\n#17 loading layer 05402f5d9c86 141.33kB / 141.33kB 2.0s done\n#17 loading layer d3031a6c8fc3 54.57MB / 54.57MB 1.9s done\n#17 DONE 6.1s\n\n#16 exporting to docker image format\n#16 sending tarball 7.1s done\n#16 DONE 18.8s\n"
+      },
+      "image": {
+        "image_id": "sha256:3a4c1e82e006e00472ad39a2df582013cb251422f489c3f78a1382c4c8852be0",
+        "size_mb": 581.25,
+        "layers": 14,
+        "entrypoint": null,
+        "cmd": [
+          "python",
+          "-m",
+          "pytest",
+          "-v",
+          "--tb=short"
+        ],
+        "working_dir": "/app",
+        "exposed_ports": [],
+        "env": [
+          "PATH=/app/.venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "LANG=C.UTF-8",
+          "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+          "PYTHON_VERSION=3.12.16",
+          "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+          "PYTHONDONTWRITEBYTECODE=1",
+          "PYTHONUNBUFFERED=1",
+          "UV_LINK_MODE=copy",
+          "UV_PYTHON_PREFERENCE=only-system",
+          "VIRTUAL_ENV=/app/.venv"
+        ]
+      },
+      "hadolint": {
+        "returncode": 1,
+        "total": 1,
+        "by_severity": {
+          "info": 1
+        },
+        "stderr": ""
+      },
+      "validation": {
+        "smoke": {
+          "passed": true,
+          "duration_s": 2.059629440307617,
+          "still_running": false,
+          "exit_code": 0,
+          "mode": "either",
+          "logs_tail": "ne] PASSED [ 88%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[True] PASSED [ 88%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[str] PASSED [ 88%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[text] PASSED [ 89%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[value4] PASSED [ 89%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[value5] PASSED [ 89%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>0] PASSED [ 90%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>1] PASSED [ 90%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>2] PASSED [ 90%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>3] PASSED [ 91%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>0] PASSED [ 91%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>1] PASSED [ 91%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>2] PASSED [ 92%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>3] PASSED [ 92%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_signature_exception[value0] PASSED [ 92%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_signature_exception[zlib] PASSED [ 93%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_payload_exception[value0] PASSED [ 93%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_payload_exception[zlib] PASSED [ 93%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_loads_unsafe[value0] PASSED [ 94%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_loads_unsafe[zlib] PASSED [ 94%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_file[value0] PASSED [ 94%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_file[zlib] PASSED [ 95%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_alt_salt[value0] PASSED [ 95%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_alt_salt[zlib] PASSED [ 95%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_cls[value0] PASSED [ 96%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_cls[zlib] PASSED [ 96%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_kwargs[value0] PASSED [ 96%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_kwargs[zlib] PASSED [ 97%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer_kwargs PASSED [ 97%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_fallback_signers[value0] PASSED [ 97%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_fallback_signers[zlib] PASSED [ 98%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_iter_unsigners PASSED [ 98%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_max_age[value0] PASSED [ 98%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_max_age[zlib] PASSED [ 99%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_return_payload[value0] PASSED [ 99%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_return_payload[zlib] PASSED [100%]\n\n============================= 297 passed in 0.87s ==============================\n",
+          "error": ""
+        },
+        "runtime_success": true,
+        "static": {
+          "available": false,
+          "reason": "no original Dockerfile/Containerfile in repository",
+          "match": null,
+          "checks": {},
+          "env_diff": {},
+          "original": null,
+          "generated": null
+        },
+        "static_match": null,
+        "functional": {
+          "passed": true,
+          "exit_code": 0,
+          "duration_s": 1.8459630012512207,
+          "timed_out": false,
+          "log_tail": "........................................................................ [ 24%]\n........................................................................ [ 48%]\n........................................................................ [ 72%]\n........................................................................ [ 96%]\n.........                                                                [100%]\n297 passed in 0.85s\n\n"
+        },
+        "validated": false,
+        "functional_passed": true,
+        "verification_passed": true
+      }
+    }
+  ],
+  "generation": {
+    "profile": {
+      "language": "python",
+      "package_manager": "other",
+      "is_monorepo": false,
+      "build_tool": "flit_core",
+      "entrypoint": null,
+      "exposed_port": null,
+      "build_artifact_path": "dist/",
+      "system_packages": [],
+      "runtime_version": ">=3.10",
+      "env_vars": [],
+      "test_command": "uv run --locked pytest",
+      "functional_probe": "uv run --locked python -c \"from itsdangerous import URLSafeSerializer; s=URLSafeSerializer('secret'); t=s.dumps({'id': 1}); assert s.loads(t) == {'id': 1}\"",
+      "notes": "ItsDangerous is a Python library, not a standalone service. Dependencies are locked with uv (uv.lock), and the project uses flit_core as its build backend. CI tests Python 3.10-3.13 plus PyPy and runs type checks with mypy/pyright. Docs and tox environments are configured but not required for a basic build/test."
+    },
+    "selected_files": [
+      "pyproject.toml",
+      "uv.lock",
+      "README.md",
+      "src/itsdangerous/__init__.py",
+      ".github/workflows/tests.yaml",
+      ".devcontainer/devcontainer.json",
+      ".devcontainer/on-create-command.sh",
+      "docs/conf.py",
+      ".readthedocs.yaml"
+    ],
+    "knowledge": {
+      "language": "python",
+      "base_image": {
+        "display_name": "python:3.12-slim",
+        "known_users": [],
+        "os": "debian",
+        "os_version": "bookworm",
+        "package_managers": [
+          "apt",
+          "pip"
+        ],
+        "name": "python:3.12-slim",
+        "provenance": "https://hub.docker.com/_/python",
+        "evidence": "Python is an interpreted, interactive, object-oriented, open-source programming language."
+      },
+      "exemplar": {
+        "name": "Python-Flask-Best-Practice",
+        "content": "FROM python:3.12-slim\nENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1\nWORKDIR /app\nCOPY requirements.txt ./\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nRUN useradd --create-home --uid 10001 app && chown -R app:app /app\nUSER app\nEXPOSE 8000\nCMD [\"gunicorn\", \"--bind\", \"0.0.0.0:8000\", \"app:app\"]\n",
+        "provenance": "https://docs.docker.com/build/building/best-practices/",
+        "evidence": "If a service can run without privileges, use USER to change to a non-root user."
+      },
+      "good_instructions": [
+        {
+          "id": "instr:I_PY_01",
+          "code": "FROM python:3.12-slim",
+          "keyword": "FROM",
+          "category": "base-image",
+          "provenance": "https://docs.docker.com/build/building/best-practices/",
+          "evidence": "The first step towards achieving a secure image is to choose the right base image.",
+          "rule_id": "rule:DL3006",
+          "rule_desc": "Always tag the version of an image explicitly"
+        },
+        {
+          "id": "instr:I_PY_02",
+          "code": "COPY requirements.txt ./",
+          "keyword": "COPY",
+          "category": "copy",
+          "provenance": "https://docs.docker.com/build/building/best-practices/",
+          "evidence": "COPY supports basic copying of files into the container, from the build context or from a stage in a multi-stage build.",
+          "rule_id": "rule:DL3020",
+          "rule_desc": "Use COPY instead of ADD for files and folders"
+        },
+        {
+          "id": "instr:I_PY_03",
+          "code": "RUN pip install --no-cache-dir -r requirements.txt",
+          "keyword": "RUN",
+          "category": "package-management",
+          "provenance": "https://pip.pypa.io/en/stable/user_guide/",
+          "evidence": "\"Requirements files\" are files containing a list of items to be installed using pip install like so",
+          "rule_id": "rule:DL3042",
+          "rule_desc": "Avoid use of cache directory with pip; use --no-cache-dir"
+        },
+        {
+          "id": "instr:I_SEC_01",
+          "code": "USER app",
+          "keyword": "USER",
+          "category": "security",
+          "provenance": "https://docs.docker.com/build/building/best-practices/",
+          "evidence": "If a service can run without privileges, use USER to change to a non-root user.",
+          "rule_id": "rule:DL3002",
+          "rule_desc": "Last USER should not be root"
+        }
+      ],
+      "bad_instructions": [
+        {
+          "id": "instr:I_BAD_01",
+          "code": "FROM ubuntu:latest",
+          "keyword": "FROM",
+          "category": "base-image",
+          "provenance": "https://docs.docker.com/reference/dockerfile/",
+          "evidence": "The FROM instruction specifies the base image from which you are building.",
+          "rule_id": "rule:DL3006",
+          "rule_desc": "Always tag the version of an image explicitly"
+        },
+        {
+          "id": "instr:I_BAD_02",
+          "code": "RUN apt-get install -y curl",
+          "keyword": "RUN",
+          "category": "package-management",
+          "provenance": "https://docs.docker.com/reference/dockerfile/",
+          "evidence": "The RUN instruction will execute any commands to create a new layer on top of the current image.",
+          "rule_id": "rule:DL3008",
+          "rule_desc": "Pin versions in apt-get install"
+        },
+        {
+          "id": "instr:I_BAD_03",
+          "code": "RUN pip install flask",
+          "keyword": "RUN",
+          "category": "package-management",
+          "provenance": "https://docs.docker.com/reference/dockerfile/",
+          "evidence": "The RUN instruction will execute any commands to create a new layer on top of the current image.",
+          "rule_id": "rule:DL3013",
+          "rule_desc": "Pin versions in pip"
+        }
+      ]
+    }
+  },
+  "validation": {
+    "smoke": {
+      "passed": true,
+      "duration_s": 2.059629440307617,
+      "still_running": false,
+      "exit_code": 0,
+      "mode": "either",
+      "logs_tail": "ne] PASSED [ 88%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[True] PASSED [ 88%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[str] PASSED [ 88%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[text] PASSED [ 89%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[value4] PASSED [ 89%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[value5] PASSED [ 89%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>0] PASSED [ 90%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>1] PASSED [ 90%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>2] PASSED [ 90%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>3] PASSED [ 91%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>0] PASSED [ 91%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>1] PASSED [ 91%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>2] PASSED [ 92%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>3] PASSED [ 92%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_signature_exception[value0] PASSED [ 92%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_signature_exception[zlib] PASSED [ 93%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_payload_exception[value0] PASSED [ 93%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_payload_exception[zlib] PASSED [ 93%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_loads_unsafe[value0] PASSED [ 94%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_loads_unsafe[zlib] PASSED [ 94%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_file[value0] PASSED [ 94%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_file[zlib] PASSED [ 95%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_alt_salt[value0] PASSED [ 95%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_alt_salt[zlib] PASSED [ 95%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_cls[value0] PASSED [ 96%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_cls[zlib] PASSED [ 96%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_kwargs[value0] PASSED [ 96%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_kwargs[zlib] PASSED [ 97%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer_kwargs PASSED [ 97%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_fallback_signers[value0] PASSED [ 97%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_fallback_signers[zlib] PASSED [ 98%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_iter_unsigners PASSED [ 98%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_max_age[value0] PASSED [ 98%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_max_age[zlib] PASSED [ 99%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_return_payload[value0] PASSED [ 99%]\ntests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_return_payload[zlib] PASSED [100%]\n\n============================= 297 passed in 0.87s ==============================\n",
+      "error": ""
+    },
+    "runtime_success": true,
+    "static": {
+      "available": false,
+      "reason": "no original Dockerfile/Containerfile in repository",
+      "match": null,
+      "checks": {},
+      "env_diff": {},
+      "original": null,
+      "generated": null
+    },
+    "static_match": null,
+    "functional": {
+      "passed": true,
+      "exit_code": 0,
+      "duration_s": 1.8459630012512207,
+      "timed_out": false,
+      "log_tail": "........................................................................ [ 24%]\n........................................................................ [ 48%]\n........................................................................ [ 72%]\n........................................................................ [ 96%]\n.........                                                                [100%]\n297 passed in 0.85s\n\n"
+    },
+    "validated": false,
+    "functional_passed": true,
+    "verification_passed": true
+  },
+  "image": {
+    "image_id": "sha256:3a4c1e82e006e00472ad39a2df582013cb251422f489c3f78a1382c4c8852be0",
+    "size_mb": 581.25,
+    "layers": 14,
+    "entrypoint": null,
+    "cmd": [
+      "python",
+      "-m",
+      "pytest",
+      "-v",
+      "--tb=short"
+    ],
+    "working_dir": "/app",
+    "exposed_ports": [],
+    "env": [
+      "PATH=/app/.venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "LANG=C.UTF-8",
+      "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+      "PYTHON_VERSION=3.12.16",
+      "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "PYTHONUNBUFFERED=1",
+      "UV_LINK_MODE=copy",
+      "UV_PYTHON_PREFERENCE=only-system",
+      "VIRTUAL_ENV=/app/.venv"
+    ]
+  },
+  "llm": {
+    "model": "deepseek-flash",
+    "calls": 5,
+    "prompt_tokens": 18424,
+    "completion_tokens": 20119
+  },
+  "errors": [],
+  "original_dockerfile_present": false,
+  "build_success": true,
+  "runtime_success": true,
+  "static_match": false,
+  "validated": false,
+  "functional_success": true,
+  "verification_success": true,
+  "debug_rounds": 3,
+  "elapsed_s": 226.6
+}

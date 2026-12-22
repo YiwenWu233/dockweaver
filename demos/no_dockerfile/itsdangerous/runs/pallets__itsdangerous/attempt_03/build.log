@@ -1,0 +1,155 @@
+
+#0 building with "dp-itsdangerous-pallets-itsdangerous" instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.10kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [ 1/11] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#4 resolve docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 done
+#4 DONE 0.0s
+
+#5 [ 2/11] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 1.01kB done
+#6 DONE 0.0s
+
+#7 [ 3/11] RUN pip install --no-cache-dir "uv==0.7.0"
+#7 1.639 Collecting uv==0.7.0
+#7 1.658   Downloading uv-0.7.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+#7 1.666 Downloading uv-0.7.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.4 MB)
+#7 2.264    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.4/17.4 MB 29.2 MB/s eta 0:00:00
+#7 2.285 Installing collected packages: uv
+#7 2.504 Successfully installed uv-0.7.0
+#7 2.504 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#7 2.570 
+#7 2.570 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#7 2.570 [notice] To update, run: pip install --upgrade pip
+#7 DONE 2.7s
+
+#8 [ 4/11] COPY pyproject.toml uv.lock ./
+#8 DONE 0.0s
+
+#9 [ 5/11] RUN uv sync --locked --group tests --no-install-project
+#9 0.236 Using CPython 3.12.16 interpreter at: /usr/local/bin/python3
+#9 0.236 Creating virtual environment at: .venv
+#9 0.243 Resolved 69 packages in 0.91ms
+#9 0.265 Downloading virtualenv (5.8MiB)
+#9 0.685 Downloading uv (16.6MiB)
+#9 0.685 Downloading mypy (11.8MiB)
+#9 0.686 Downloading pyright (5.4MiB)
+#9 0.686 Downloading ruff (11.0MiB)
+#9 3.312  Downloading pyright
+#9 3.333  Downloading virtualenv
+#9 4.837  Downloading ruff
+#9 4.949  Downloading mypy
+#9 5.385  Downloading uv
+#9 5.386 Prepared 29 packages in 5.14s
+#9 5.605 Installed 29 packages in 218ms
+#9 5.605  + cachetools==6.0.0
+#9 5.605  + cfgv==3.4.0
+#9 5.605  + chardet==5.2.0
+#9 5.605  + colorama==0.4.6
+#9 5.605  + distlib==0.3.9
+#9 5.605  + filelock==3.18.0
+#9 5.605  + freezegun==1.5.2
+#9 5.605  + identify==2.6.12
+#9 5.605  + iniconfig==2.1.0
+#9 5.605  + mypy==1.15.0
+#9 5.605  + mypy-extensions==1.1.0
+#9 5.605  + nodeenv==1.9.1
+#9 5.605  + packaging==25.0
+#9 5.605  + platformdirs==4.3.8
+#9 5.605  + pluggy==1.6.0
+#9 5.605  + pre-commit==4.2.0
+#9 5.605  + pre-commit-uv==4.1.4
+#9 5.605  + pyproject-api==1.9.1
+#9 5.605  + pyright==1.1.401
+#9 5.605  + pytest==8.3.5
+#9 5.605  + python-dateutil==2.9.0.post0
+#9 5.605  + pyyaml==6.0.2
+#9 5.605  + ruff==0.11.11
+#9 5.605  + six==1.17.0
+#9 5.605  + tox==4.26.0
+#9 5.605  + tox-uv==1.26.0
+#9 5.605  + typing-extensions==4.13.2
+#9 5.605  + uv==0.7.8
+#9 5.605  + virtualenv==20.31.2
+#9 DONE 5.8s
+
+#10 [ 6/11] COPY src ./src
+#10 DONE 0.1s
+
+#11 [ 7/11] COPY tests ./tests
+#11 DONE 0.0s
+
+#12 [ 8/11] COPY README.md ./
+#12 DONE 0.0s
+
+#13 [ 9/11] COPY LICENSE.txt ./
+#13 DONE 0.0s
+
+#14 [10/11] RUN uv sync --locked --group tests  && uv build --out-dir /app/dist
+#14 0.253 Resolved 69 packages in 1ms
+#14 0.254    Building itsdangerous @ file:///app
+#14 1.041       Built itsdangerous @ file:///app
+#14 1.042 Prepared 1 package in 788ms
+#14 1.048 Installed 1 package in 6ms
+#14 1.048  + itsdangerous==2.3.0.dev0 (from file:///app)
+#14 1.057 Building source distribution...
+#14 1.424 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)
+#14 1.790 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)
+#14 1.821 Building wheel from source distribution...
+#14 2.187 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)
+#14 2.553 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)
+#14 2.569 Successfully built dist/itsdangerous-2.3.0.dev0.tar.gz
+#14 2.569 Successfully built dist/itsdangerous-2.3.0.dev0-py3-none-any.whl
+#14 DONE 2.6s
+
+#15 [11/11] RUN useradd --create-home --uid 10001 app && chown -R app:app /app
+#15 DONE 10.0s
+
+#16 exporting to docker image format
+#16 exporting layers
+#16 exporting layers 11.7s done
+#16 exporting manifest sha256:e66c587ebf42bd792129935e355a4285012203584c556f87f5225ed9668816a7 done
+#16 exporting config sha256:3a4c1e82e006e00472ad39a2df582013cb251422f489c3f78a1382c4c8852be0 done
+#16 sending tarball
+#16 ...
+
+#17 importing to docker
+#17 loading layer dfbd1b2a1676 93B / 93B
+#17 loading layer 64e3f9c81d8a 196.61kB / 17.85MB
+#17 loading layer a46216f1627d 32.77kB / 47.54kB
+#17 loading layer 976b09a98351 557.06kB / 108.84MB
+#17 loading layer 976b09a98351 56.82MB / 108.84MB 2.1s
+#17 loading layer 0087ee3eb647 9.79kB / 9.79kB
+#17 loading layer f26a9d2a5c47 3.54kB / 3.54kB
+#17 loading layer f7586d769c93 1.01kB / 1.01kB
+#17 loading layer 2ad95f8e53cb 928B / 928B
+#17 loading layer 05402f5d9c86 32.77kB / 141.33kB
+#17 loading layer d3031a6c8fc3 557.06kB / 54.57MB
+#17 loading layer f7586d769c93 1.01kB / 1.01kB 2.0s done
+#17 loading layer dfbd1b2a1676 93B / 93B 6.1s done
+#17 loading layer 64e3f9c81d8a 17.85MB / 17.85MB 6.1s done
+#17 loading layer a46216f1627d 47.54kB / 47.54kB 5.9s done
+#17 loading layer 976b09a98351 108.84MB / 108.84MB 5.8s done
+#17 loading layer 0087ee3eb647 9.79kB / 9.79kB 2.0s done
+#17 loading layer f26a9d2a5c47 3.54kB / 3.54kB 2.0s done
+#17 loading layer 2ad95f8e53cb 928B / 928B 2.0s done
+#17 loading layer 05402f5d9c86 141.33kB / 141.33kB 2.0s done
+#17 loading layer d3031a6c8fc3 54.57MB / 54.57MB 1.9s done
+#17 DONE 6.1s
+
+#16 exporting to docker image format
+#16 sending tarball 7.1s done
+#16 DONE 18.8s

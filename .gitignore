@@ -1,0 +1,30 @@
+# Local environments and secrets
+.venv/
+.secrets/
+.env
+.env.*
+*.key
+*.pem
+
+# Workspace-level run artifacts (root-anchored so the saved demo evidence under
+# demos/*/runs, demos/*/work and demos/*/work/reference stays trackable)
+/work/
+/runs/
+/reference/
+/audit.json
+/audit_out/
+
+# Optional locally downloaded tool binaries
+/bin/
+
+# Python and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.trivy-cache/
+
+# Local checksums / temporary files
+data/manifests/*.sha256
+*.tmp
+*.swp

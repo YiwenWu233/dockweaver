@@ -1,0 +1,146 @@
+{
+  "created_at": "2026-12-22T02:08:47.103268+00:00",
+  "command": "dweaver generate https://github.com/benjaminoakes/moment-strftime --commit 9b94680e252158709687c93abfdcfc81d1ebc1a9 --out demos/success --kg data/kg/docs_kg.json --functional-probe 'npm test' --max-rounds 5",
+  "source": "https://github.com/benjaminoakes/moment-strftime",
+  "source_kind": "url",
+  "repo_id": "benjaminoakes__moment-strftime",
+  "repo_url": "https://github.com/benjaminoakes/moment-strftime",
+  "commit": "9b94680e252158709687c93abfdcfc81d1ebc1a9",
+  "requested_commit": "9b94680e252158709687c93abfdcfc81d1ebc1a9",
+  "language": "Node.js",
+  "language_detection": {
+    "counts": {
+      "Node.js": 2
+    },
+    "manifests": {
+      "Node.js": 1000
+    }
+  },
+  "probe": {
+    "functional_probe": "npm test",
+    "runtime_mode": "either"
+  },
+  "runner_config": {
+    "run_id": "success",
+    "method": "dweaver",
+    "max_rounds": 5,
+    "build_timeout": 1200,
+    "smoke_duration": 10.0,
+    "llm_perception": true,
+    "use_kg_generation": true,
+    "use_kg_repair": true,
+    "repair_on_validation": true,
+    "runtime_mode": "either",
+    "trivy": false,
+    "hadolint": true,
+    "keep_images": false
+  },
+  "llm": {
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "temperature": 0.2,
+    "max_tokens": 16384,
+    "reasoning_effort": "low",
+    "seed": null
+  },
+  "environment": {
+    "timestamp": "2026-12-22T02:08:47.103305+00:00",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-71-generic-x86_64-with-glibc2.39",
+    "docker": "Docker version 28.2.2, build 28.2.2-0ubuntu1~24.04.1",
+    "docker_server": "28.2.2",
+    "buildx": "github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+    "trivy": "Version: 0.77.0",
+    "hadolint": "Haskell Dockerfile Linter 2.17.0",
+    "git": "git version 2.43.0"
+  },
+  "kg": {
+    "path": "data/kg/docs_kg.json",
+    "sha256": "5ba854861fcf7fa4c7e37ce514076311775f3b405d2dd301d8272f44da70235b",
+    "valid": true,
+    "errors": [],
+    "nodes": 57,
+    "edges": 62,
+    "stats": {
+      "nodes": 57,
+      "edges": 62,
+      "node:BaseImage": 5,
+      "node:Error": 5,
+      "node:Exemplar": 4,
+      "node:Instruction": 22,
+      "node:Language": 4,
+      "node:Rule": 12,
+      "node:Solution": 5,
+      "rel:CONTAINS": 22,
+      "rel:FIXES": 5,
+      "rel:GOVERNED_BY": 9,
+      "rel:HAS_TROUBLE_WITH": 5,
+      "rel:RECOMMENDS": 4,
+      "rel:USES_IMAGE": 4,
+      "rel:VIOLATES": 13
+    },
+    "node_types": {
+      "BaseImage": 5,
+      "Error": 5,
+      "Exemplar": 4,
+      "Instruction": 22,
+      "Language": 4,
+      "Rule": 12,
+      "Solution": 5
+    },
+    "source_type_counts": {
+      "official_docs": 57
+    },
+    "retrieved_at_counts": {
+      "2026-12-21": 57
+    },
+    "overlap_with_repo": {
+      "overlapping_repos": [],
+      "hits": []
+    },
+    "manifest_overlap": {
+      "data/manifests/pilot_24_checkedout.jsonl": {
+        "repos_checked": 24,
+        "overlapping_repos": [],
+        "hits": []
+      },
+      "data/manifests/pilot_24.jsonl": {
+        "repos_checked": 24,
+        "overlapping_repos": [],
+        "hits": []
+      }
+    }
+  },
+  "leakage": {
+    "archived_count": 1,
+    "archived_files": [
+      {
+        "rel_path": "Dockerfile",
+        "sha256": "24f5ff281f6a0efa70e45ca21384353fd28a12af4804a1b5a826a2a6b6fb6726",
+        "size": 358
+      }
+    ],
+    "combined_sha256": "0270523b755e06e9752885aead821a49042b7e33aaccf1ac019d2f471e136f2a",
+    "worktree_dockerfiles_before": 1,
+    "worktree_dockerfiles_after": 0,
+    "verified_clean": true,
+    "archive_dir": "work/reference/benjaminoakes__moment-strftime",
+    "repo_worktree": "work/repos/benjaminoakes__moment-strftime"
+  },
+  "elapsed_s": 30.4,
+  "status": "functional_verified",
+  "result": {
+    "build_success": true,
+    "runtime_success": true,
+    "functional_success": true,
+    "verification_success": true,
+    "debug_rounds": 1,
+    "llm": {
+      "model": "deepseek-flash",
+      "calls": 3,
+      "prompt_tokens": 7697,
+      "completion_tokens": 2339
+    }
+  },
+  "dweaver_version": "0.1.0"
+}

@@ -1,0 +1,17 @@
+# http
+port: 8001
+
+# etcd
+etcd:
+  endpoints:
+    - "etcd:2379"
+  userName:
+  password:
+  dialTimeout: 5
+mysql:
+  dsn: root:123456@tcp(mysql:3306)/pink
+
+log:
+  fileName: pink.log
+  level: -1
+  serviceName: pink

@@ -1,0 +1,10 @@
+{
+  "combined_sha256": "0270523b755e06e9752885aead821a49042b7e33aaccf1ac019d2f471e136f2a",
+  "files": [
+    {
+      "rel_path": "Dockerfile",
+      "sha256": "24f5ff281f6a0efa70e45ca21384353fd28a12af4804a1b5a826a2a6b6fb6726",
+      "size": 358
+    }
+  ]
+}
