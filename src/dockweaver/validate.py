@@ -3,7 +3,8 @@
 L0 build success is handled by build.py.  This module implements:
   * L1 runtime smoke test (container stays alive / exits cleanly)
   * L2 functional probes (an explicit command executed in the container)
-  * L3 static equivalence with the archived original Dockerfile
+  * L3 static equivalence with the selected original/existing Dockerfile
+    (diagnostic only; unavailable when the repository had no Dockerfile)
 """
 from __future__ import annotations
 

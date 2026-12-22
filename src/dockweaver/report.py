@@ -352,6 +352,165 @@ def _repair_knowledge_box(previous_attempt: dict[str, Any] | None) -> str:
     )
 
 
+
+def _quality_value(metrics: dict[str, Any] | None, key: str, *, missing: str = "n/a") -> str:
+    if not isinstance(metrics, dict):
+        return missing
+    value = metrics.get(key)
+    if value is None or value == "":
+        return missing
+    if isinstance(value, bool):
+        return "yes" if value else "no"
+    if isinstance(value, list):
+        return ", ".join(str(v) for v in value) if value else "none"
+    return str(value)
+
+
+def _optimization_section(optimization: dict[str, Any]) -> str:
+    """Compact original-vs-improved comparison for ``--optimize`` runs."""
+    original = optimization.get("original_metrics") if isinstance(optimization.get("original_metrics"), dict) else {}
+    candidate = optimization.get("candidate_metrics") if isinstance(optimization.get("candidate_metrics"), dict) else None
+    decision = optimization.get("decision") if isinstance(optimization.get("decision"), dict) else {}
+    original_status = optimization.get("original_status") or "n/a"
+    candidate_status = optimization.get("candidate_status") or "n/a"
+    orig_user = original.get("final_user")
+    cand_user = candidate.get("final_user") if isinstance(candidate, dict) else None
+
+    rows: list[tuple[str, str, str]] = [
+        (
+            "Validation tier",
+            str(original_status),
+            str(candidate_status),
+        ),
+        (
+            "Hadolint issues",
+            _quality_value(original, "hadolint_issues"),
+            _quality_value(candidate, "hadolint_issues"),
+        ),
+        (
+            "Image size (MB)",
+            _quality_value(original, "image_size_mb"),
+            _quality_value(candidate, "image_size_mb"),
+        ),
+        (
+            "Base image pinned",
+            _quality_value(original, "base_image_pinned"),
+            _quality_value(candidate, "base_image_pinned"),
+        ),
+        (
+            "Uses latest / unpinned base",
+            _quality_value(original, "uses_latest_base"),
+            _quality_value(candidate, "uses_latest_base"),
+        ),
+        (
+            "Base images",
+            _quality_value(original, "base_images"),
+            _quality_value(candidate, "base_images"),
+        ),
+        (
+            "Non-root final USER",
+            f"{_quality_value(original, 'non_root_user')} ({orig_user or 'no USER'})",
+            f"{_quality_value(candidate, 'non_root_user')} ({cand_user or 'no USER'})",
+        ),
+        (
+            "Stages (multi-stage)",
+            f"{_quality_value(original, 'stages')} ({_quality_value(original, 'multi_stage')})",
+            f"{_quality_value(candidate, 'stages')} ({_quality_value(candidate, 'multi_stage')})",
+        ),
+        (
+            "Layers",
+            _quality_value(original, "layers"),
+            _quality_value(candidate, "layers"),
+        ),
+    ]
+    table_rows = "".join(
+        f"<tr><th>{h(label)}</th><td>{h(orig)}</td><td>{h(cand)}</td></tr>"
+        for label, orig, cand in rows
+    )
+
+    parts: list[str] = []
+    if optimization.get("skipped"):
+        reason = optimization.get("skip_reason") or "; ".join(
+            str(r) for r in (decision.get("reasons") or [])
+        )
+        parts.append(
+            '<div class="callout warn"><strong>Optimization skipped:</strong> '
+            + h(reason or "not applicable")
+            + "</div>"
+        )
+    else:
+        recommended = bool(decision.get("recommended"))
+        if recommended:
+            parts.append(
+                '<div class="callout ok"><strong>Recommended: improved candidate</strong> '
+                f"(attempt {h(optimization.get('candidate_attempt'))}) over original "
+                f"(attempt {h(optimization.get('original_attempt'))}). "
+                "Validation is at least as strong and quality metrics improved without regression.</div>"
+            )
+        else:
+            parts.append(
+                '<div class="callout neutral"><strong>Recommendation: keep the original Dockerfile</strong> '
+                f"(attempt {h(optimization.get('original_attempt'))}); improved candidate "
+                f"(attempt {h(optimization.get('candidate_attempt'))}) was not selected.</div>"
+            )
+        if optimization.get("candidate_failed"):
+            parts.append(
+                '<div class="callout bad"><strong>Optimization candidate failed validation.</strong> '
+                "The original Dockerfile remains selected and the run status does not regress.</div>"
+            )
+        if optimization.get("error"):
+            parts.append(
+                '<div class="callout bad"><strong>Optimization error:</strong> '
+                + h(optimization.get("error"))
+                + "</div>"
+            )
+        reasons = decision.get("reasons") or []
+        if reasons:
+            parts.append(
+                "<p><strong>Decision reasons</strong></p><ul>"
+                + "".join(f"<li>{h(reason)}</li>" for reason in reasons)
+                + "</ul>"
+            )
+        improvements = decision.get("improvements") or []
+        regressions = decision.get("regressions") or []
+        if improvements:
+            parts.append(
+                "<p><strong>Improved metrics:</strong> " + h(", ".join(str(x) for x in improvements)) + "</p>"
+            )
+        if regressions:
+            parts.append(
+                "<p><strong>Regressed metrics:</strong> " + h(", ".join(str(x) for x in regressions)) + "</p>"
+            )
+        parts.append(
+            f'<p class="muted small">Selected candidate: <strong>{h(optimization.get("selected", "original"))}</strong>'
+            + (
+                f" (attempt {h(optimization.get('selected_attempt'))})"
+                if optimization.get("selected_attempt") is not None
+                else ""
+            )
+            + "</p>"
+        )
+
+    parts.append(
+        '<table class="compact"><thead><tr><th>Metric</th><th>Original</th>'
+        f"<th>Improved candidate</th></tr></thead><tbody>{table_rows}</tbody></table>"
+    )
+    method = optimization.get("quality_metrics_method") or (
+        original.get("method") if isinstance(original, dict) else None
+    )
+    if method or decision:
+        parts.append(
+            "<details><summary>Optimization JSON (metrics, decision rule, method)</summary>"
+            + _json_block({"optimization": optimization, "quality_metrics_method": method})
+            + "</details>"
+        )
+    return (
+        '<section id="optimization"><h2>Optimization comparison</h2>'
+        + "".join(parts)
+        + "</section>"
+    )
+
+
 # ---------------------------------------------------------------------------
 # Main report renderer
 # ---------------------------------------------------------------------------
@@ -400,11 +559,56 @@ def generate_report(
     if leakage is None:
         leakage = _find_archive(resolved_run, resolved_root, result)
 
+    mode = str(result.get("mode") or meta.get("mode") or "")
+    if not mode:
+        mode = "legacy"
+    existing_info = result.get("existing_dockerfile")
+    if not isinstance(existing_info, dict) or not existing_info:
+        existing_info = meta.get("existing_dockerfile")
+    if not isinstance(existing_info, dict):
+        existing_info = {}
+
     probe = (meta.get("probe") if isinstance(meta.get("probe"), dict) else {}) or {}
-    probe_cmd = probe.get("functional_probe")
-    if not probe_cmd:
-        profile = ((result.get("generation") or {}).get("profile") or {})
-        probe_cmd = profile.get("functional_probe")
+    optimization = result.get("optimization") if isinstance(result.get("optimization"), dict) else None
+    if optimization is None and isinstance(meta.get("optimization"), dict):
+        optimization = meta.get("optimization")
+    check_meta = meta.get("check") if isinstance(meta.get("check"), dict) else None
+
+    def _first_value(*values: Any) -> Any:
+        for value in values:
+            if value is not None and value != "":
+                return value
+        return None
+
+    profile = ((result.get("generation") or {}).get("profile") or {})
+    probe_cmd = _first_value(
+        result.get("functional_probe"),
+        meta.get("functional_probe"),
+        probe.get("functional_probe"),
+        profile.get("functional_probe"),
+    )
+    probe_source = _first_value(
+        result.get("functional_probe_source"),
+        meta.get("functional_probe_source"),
+        probe.get("functional_probe_source"),
+    )
+    probe_rule = _first_value(
+        result.get("functional_probe_rule"),
+        meta.get("functional_probe_rule"),
+        probe.get("functional_probe_rule"),
+    )
+    probe_evidence = _first_value(
+        result.get("functional_probe_evidence"),
+        meta.get("functional_probe_evidence"),
+        probe.get("functional_probe_evidence"),
+    )
+    probe_reason = _first_value(
+        result.get("functional_probe_reason"),
+        meta.get("functional_probe_reason"),
+        probe.get("functional_probe_reason"),
+    )
+    if probe_reason is None and probe_source == "auto" and probe_cmd:
+        probe_reason = f"auto-detected from {probe_evidence}" if probe_evidence else "auto-detected"
 
     # Always derive the display status from validation evidence so legacy saved
     # results with status "verified" are not presented as bluntly verified.
@@ -489,11 +693,20 @@ def generate_report(
     )
 
     # Navigation
+    if mode == "use_existing":
+        guard_link = '<a href="#existing">Existing Dockerfile</a>'
+    elif mode == "ignore_existing":
+        guard_link = '<a href="#leakage">Leakage guard (evaluation)</a>'
+    elif mode == "from_scratch":
+        guard_link = '<a href="#leakage">Leakage guard (no-op)</a>'
+    else:
+        guard_link = '<a href="#leakage">Leakage guard</a>'
     body.append(
         '<nav class="toc">'
         '<a href="#overview">Overview</a>'
-        '<a href="#leakage">Leakage guard</a>'
-        '<a href="#kg">KG provenance</a>'
+        + guard_link
+        + ('<a href="#optimization">Optimization comparison</a>' if optimization is not None else "")
+        + '<a href="#kg">KG provenance</a>'
         '<a href="#timeline">Attempt timeline</a>'
         '<a href="#cost">Tokens &amp; time</a>'
         '<a href="#config">Configuration</a>'
@@ -501,13 +714,35 @@ def generate_report(
     )
 
     # Overview
+    mode_labels = {
+        "use_existing": "use_existing (validate/repair existing Dockerfile)",
+        "from_scratch": "from_scratch (no existing Dockerfile)",
+        "ignore_existing": "ignore_existing (from scratch, evaluation/leakage-guarded)",
+        "legacy": "from_scratch (legacy evaluation run)",
+    }
+    first_source = attempts[0].get("source") if attempts else None
     overview_rows: list[tuple[str, Any]] = [
         ("Repository", result.get("repo_id")),
         ("Repository URL", result.get("repo_url")),
         ("Commit", result.get("commit")),
+        ("Mode", mode_labels.get(mode, mode) if mode != "legacy" else None),
         ("Original Dockerfile present", result.get("original_dockerfile_present")),
+    ]
+    if existing_info:
+        overview_rows.append(
+            ("Existing Dockerfile used as starting point", existing_info.get("used"))
+        )
+        if existing_info.get("path"):
+            overview_rows.append(("Existing Dockerfile path", existing_info.get("path")))
+    overview_rows += [
+        ("Initial attempt source", first_source if first_source else None),
         ("Language", result.get("language")),
-        ("Model", result.get("model")),
+        ("Functional probe", probe_cmd),
+        ("Functional probe source", probe_source),
+        ("Functional probe rule", probe_rule),
+        ("Functional probe evidence", probe_evidence),
+        ("Functional probe reason", probe_reason),
+        ("Model", result.get("model") or ((meta.get("llm") or {}).get("model"))),
         ("Run ID", result.get("run_id")),
         ("Method", _display_method(result.get("method"))),
         ("Status", status),
@@ -515,17 +750,92 @@ def generate_report(
         ("Repair rounds", result.get("debug_rounds", len(attempts))),
         ("Verification success (L0+L1[+L2])", result.get("verification_success")),
         ("Legacy static-gated validated", result.get("validated")),
+        ("LLM required", result.get("llm_required")),
+        (
+            "LLM skipped",
+            "; ".join(str(x) for x in (result.get("llm_skipped") or []))
+            if result.get("llm_skipped")
+            else None,
+        ),
+        (
+            "Optimization requested",
+            optimization.get("requested") if isinstance(optimization, dict) else None,
+        ),
         ("Exact command", command),
     ]
+    if check_meta:
+        overview_rows += [
+            ("Check mode (CI gate)", "dweaver check"),
+            ("Require functional verification", check_meta.get("require_functional")),
+            ("Check exit code", check_meta.get("exit_code")),
+        ]
     body.append(
         '<section id="overview"><h2>Overview</h2>'
         + _kv_rows(overview_rows)
         + "</section>"
     )
 
+    # Existing Dockerfile section in default user mode; leakage guard section
+    # for from-scratch / ignore-existing (evaluation) and legacy saved runs.
+    if mode == "use_existing":
+        existing_parts: list[str] = []
+        existing_parts.append(
+            '<div class="callout ok"><strong>Existing Dockerfile used as starting point.</strong> '
+            "The repository's existing Dockerfile was kept in place (not archived, not hidden), "
+            "used as attempt 1, and built/validated as-is. The LLM was called only if "
+            "repair/improvement was needed, and generated candidates live outside the "
+            "repository context.</div>"
+        )
+        info_rows: list[tuple[str, Any]] = [
+            ("Selected existing Dockerfile", existing_info.get("path")),
+            ("Starting attempt source", first_source or "existing"),
+            ("Existing Dockerfile sha256", existing_info.get("sha256")),
+            ("File mode", existing_info.get("mode")),
+            (
+                "All original Dockerfile paths",
+                ", ".join(str(p) for p in (existing_info.get("paths") or []))
+                or existing_info.get("path"),
+            ),
+            ("Originals left in place", existing_info.get("left_in_place", True)),
+            ("Originals archived", 0),
+        ]
+        existing_parts.append(_kv_rows(info_rows))
+        files = existing_info.get("files") or []
+        if files:
+            rows = []
+            for entry in files:
+                if not isinstance(entry, dict):
+                    continue
+                rows.append(
+                    "<tr>"
+                    f"<td><code>{h(entry.get('rel_path'))}</code></td>"
+                    f"<td>{h(entry.get('size'))}</td>"
+                    f"<td>{h(entry.get('mode'))}</td>"
+                    f"<td class=\"hash\">{h(entry.get('sha256'))}</td>"
+                    "</tr>"
+                )
+            existing_parts.append(
+                "<h3>Original Dockerfiles recorded before any LLM call</h3>"
+                '<table class="compact"><thead><tr><th>path</th><th>bytes</th><th>mode</th>'
+                "<th>sha256</th></tr></thead>"
+                f"<tbody>{''.join(rows)}</tbody></table>"
+            )
+        selected_content = existing_info.get("content")
+        if selected_content:
+            existing_parts.append(
+                '<details open><summary>Existing Dockerfile content (attempt 1 input)</summary>'
+                + _pre(selected_content)
+                + "</details>"
+            )
+        body.append(
+            '<section id="existing"><h2>Existing Dockerfile (default user mode)</h2>'
+            + "".join(existing_parts)
+            + "</section>"
+        )
+
     # Leakage guard
     leak_parts: list[str] = []
-    if isinstance(leakage, dict):
+    if mode != "use_existing" and isinstance(leakage, dict):
         verified = leakage.get("verified_clean")
         archived_files = leakage.get("archived_files") or []
         archived_count = int(leakage.get("archived_count") or len(archived_files))
@@ -583,12 +893,26 @@ def generate_report(
                 '<table class="compact"><thead><tr><th>path</th><th>bytes</th><th>sha256</th></tr></thead>'
                 f"<tbody>{''.join(rows)}</tbody></table>"
             )
-    else:
+    elif mode != "use_existing":
         leak_parts.append(
             '<p class="muted">No leakage-guard metadata was recorded for this run '
             "(older runs did not store archive metadata alongside result.json).</p>"
         )
-    body.append('<section id="leakage"><h2>Leakage guard</h2>' + "".join(leak_parts) + "</section>")
+    if mode != "use_existing":
+        if mode == "ignore_existing":
+            leak_title = "Leakage guard (from-scratch evaluation mode)"
+        elif mode == "from_scratch":
+            leak_title = "Leakage guard (from-scratch mode)"
+        else:
+            leak_title = "Leakage guard"
+        body.append(
+            f'<section id="leakage"><h2>{h(leak_title)}</h2>'
+            + "".join(leak_parts)
+            + "</section>"
+        )
+
+    if optimization is not None:
+        body.append(_optimization_section(optimization))
 
     # KG provenance
     kg_meta = meta.get("kg") if isinstance(meta.get("kg"), dict) else None
@@ -683,6 +1007,14 @@ def generate_report(
             badges.append(_badge("Functional L2: n/a", "neutral"))
         else:
             badges.append(_bool_badge("Functional L2", fn.get("passed")))
+        attempt_source = attempt.get("source")
+        if attempt_source:
+            badges.append(
+                _badge(
+                    f"source: {attempt_source}",
+                    "info" if attempt_source in {"existing", "optimize"} else "neutral",
+                )
+            )
         static_attempt = validation_attempt.get("static") or {}
         static_available_attempt = bool(
             static_attempt.get("available", static_attempt.get("match") is not None)
@@ -707,22 +1039,43 @@ def generate_report(
         )
 
         repair_html = ""
+        attempt_source = attempt.get("source")
         if idx > 0:
             previous = attempts[idx - 1]
-            repair_html = (
-                '<div class="repair-block"><h4>Repair step: attempt '
-                + h(previous.get("round", idx))
-                + " → "
-                + h(round_no)
-                + "</h4>"
-                + _repair_knowledge_box(previous)
-                + "<h4>Dockerfile diff</h4>"
-                + _diff_block(str(previous.get("dockerfile") or ""), str(attempt.get("dockerfile") or ""))
-                + "</div>"
+            if attempt_source == "optimize":
+                repair_html = (
+                    '<div class="repair-block"><h4>Optimization candidate: attempt '
+                    + h(previous.get("round", idx))
+                    + " → "
+                    + h(round_no)
+                    + "</h4>"
+                    + '<p class="muted small">LLM-proposed improved Dockerfile, validated with the same L0/L1/L2 probe and mode as the original.</p>'
+                    + "<h4>Dockerfile diff</h4>"
+                    + _diff_block(str(previous.get("dockerfile") or ""), str(attempt.get("dockerfile") or ""))
+                    + "</div>"
+                )
+            else:
+                repair_html = (
+                    '<div class="repair-block"><h4>Repair step: attempt '
+                    + h(previous.get("round", idx))
+                    + " → "
+                    + h(round_no)
+                    + "</h4>"
+                    + _repair_knowledge_box(previous)
+                    + "<h4>Dockerfile diff</h4>"
+                    + _diff_block(str(previous.get("dockerfile") or ""), str(attempt.get("dockerfile") or ""))
+                    + "</div>"
+                )
+        if attempt_source == "existing":
+            df_label = f"Existing Dockerfile (attempt {h(round_no)}, source: existing)"
+        elif attempt_source:
+            df_label = (
+                f"Generated Dockerfile (attempt {h(round_no)}, source: {h(attempt_source)})"
             )
-
+        else:
+            df_label = f"Generated Dockerfile (attempt {h(round_no)})"
         dockerfile_block = (
-            f'<details open><summary>Generated Dockerfile (attempt {h(round_no)})</summary>'
+            f"<details open><summary>{df_label}</summary>"
             + _pre(attempt.get("dockerfile") or "")
             + "</details>"
         )
@@ -863,6 +1216,10 @@ def generate_report(
         ("LLM max tokens", (meta.get("llm") or {}).get("max_tokens")),
         ("LLM reasoning effort", (meta.get("llm") or {}).get("reasoning_effort")),
         ("Functional probe", probe_cmd),
+        ("Functional probe source", probe_source),
+        ("Functional probe rule", probe_rule),
+        ("Functional probe evidence", probe_evidence),
+        ("Functional probe reason", probe_reason),
         ("Runtime mode", probe.get("runtime_mode")),
     ]
     env = meta.get("environment") if isinstance(meta.get("environment"), dict) else {}
@@ -880,8 +1237,12 @@ def generate_report(
     if meta:
         config_details += _json_block(
             {
+                "mode": meta.get("mode"),
+                "ignore_existing": meta.get("ignore_existing"),
                 "runner_config": meta.get("runner_config"),
                 "llm": meta.get("llm"),
+                "optimization": meta.get("optimization"),
+                "check": meta.get("check"),
                 "language_detection": meta.get("language_detection"),
             }
         )

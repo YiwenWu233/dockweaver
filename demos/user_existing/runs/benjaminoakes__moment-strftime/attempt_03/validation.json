@@ -1,0 +1,62 @@
+{
+  "smoke": {
+    "passed": true,
+    "duration_s": 1.0445680618286133,
+    "still_running": false,
+    "exit_code": 0,
+    "mode": "either",
+    "logs_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n..........................................\n\nFinished in 0.016 seconds\n42 tests, 54 assertions, 0 failures, 0 skipped\n\n\n",
+    "error": ""
+  },
+  "runtime_success": true,
+  "static": {
+    "match": false,
+    "checks": {
+      "entrypoint": true,
+      "cmd": false,
+      "working_dir": true,
+      "exposed_ports": true,
+      "env": true
+    },
+    "env_diff": {},
+    "original": {
+      "entrypoint": null,
+      "cmd": [
+        "/bin/sh",
+        "-c",
+        "false"
+      ],
+      "working_dir": "/usr/local/npm",
+      "exposed_ports": [],
+      "env": {
+        "NODE_PATH": "/usr/local/npm/node_modules",
+        "PATH": "\"$PATH:/usr/local/npm/node_modules/.bin\""
+      }
+    },
+    "generated": {
+      "entrypoint": null,
+      "cmd": [
+        "npm",
+        "test"
+      ],
+      "working_dir": "/usr/local/npm",
+      "exposed_ports": [],
+      "env": {
+        "NODE_PATH": "/usr/local/npm/node_modules",
+        "PATH": "\"$PATH:/usr/local/npm/node_modules/.bin\""
+      }
+    },
+    "available": true
+  },
+  "static_match": false,
+  "functional": {
+    "passed": true,
+    "exit_code": 0,
+    "duration_s": 0.43492960929870605,
+    "timed_out": false,
+    "log_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n..........................................\n\nFinished in 0.017 seconds\n42 tests, 54 assertions, 0 failures, 0 skipped\n\n\n\n"
+  },
+  "validated": false,
+  "functional_passed": true,
+  "verification_passed": true
+}

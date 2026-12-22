@@ -111,7 +111,7 @@
         "hits": []
       },
       "data/manifests/demo_repos.jsonl": {
-        "repos_checked": 5,
+        "repos_checked": 3,
         "overlapping_repos": [],
         "hits": []
       }
@@ -141,5 +141,7 @@
       "prompt_tokens": 13163,
       "completion_tokens": 4727
     }
-  }
+  },
+  "mode": "from_scratch",
+  "ignore_existing": false
 }

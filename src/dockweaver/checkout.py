@@ -1,8 +1,10 @@
-"""Checkout and leakage-control helpers.
+"""Checkout, existing-Dockerfile inspection, and leakage-control helpers.
 
-The key invariant: after ``archive_dockerfiles`` runs, no original Dockerfile
-or Containerfile remains inside the repository working tree.  The LLM only
-ever sees the working tree.  Restoring is only allowed during evaluation.
+Default user mode treats an existing Dockerfile as the starting candidate and
+leaves it in place.  The leakage-control invariant only applies to from-scratch
+(evaluation) runs: after ``archive_dockerfiles`` runs, no original Dockerfile or
+Containerfile remains inside the repository working tree, and restoring is only
+allowed during evaluation.
 """
 from __future__ import annotations
 
@@ -10,6 +12,7 @@ import hashlib
 import json
 import os
 import shutil
+import stat
 import subprocess
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -151,3 +154,67 @@ def combined_sha256(entries: Iterable[dict]) -> str:
 
 def frozen_commit_of(repo_dir: str | Path) -> str:
     return git(["rev-parse", "HEAD"], cwd=repo_dir)
+
+
+def dockerfile_snapshot(repo_dir: str | Path) -> list[dict]:
+    """Describe Dockerfile-like files currently in ``repo_dir`` without moving them.
+
+    Each entry records path, sha256, size, file mode, and decoded content so the
+    originals can be audited before any LLM call.  The list is sorted by
+    repository-relative path, matching ``find_dockerfiles``.
+    """
+    repo_dir = Path(repo_dir)
+    entries: list[dict] = []
+    for path in find_dockerfiles(repo_dir):
+        data = path.read_bytes()
+        try:
+            mode = stat.S_IMODE(path.stat().st_mode)
+        except OSError:
+            mode = 0
+        entries.append(
+            {
+                "rel_path": path.relative_to(repo_dir).as_posix(),
+                "sha256": hashlib.sha256(data).hexdigest(),
+                "size": len(data),
+                "mode": f"{mode:04o}",
+                "content": data.decode("utf-8", "replace"),
+            }
+        )
+    return entries
+
+
+def select_existing_entry(entries: list[dict]) -> dict | None:
+    """Prefer a root ``Dockerfile``; otherwise the first sorted match."""
+    if not entries:
+        return None
+    for entry in entries:
+        if entry.get("rel_path") == "Dockerfile":
+            return entry
+    return entries[0]
+
+
+def inspect_existing_dockerfile(
+    repo_dir: str | Path, *, used: bool = True
+) -> dict:
+    """Return a JSON-serializable snapshot of existing Dockerfiles in ``repo_dir``.
+
+    ``path``/``sha256``/``content``/``mode`` describe the selected candidate
+    (root ``Dockerfile`` preferred, else first sorted match); ``paths``/``files``
+    retain every original that was present.
+    """
+    entries = dockerfile_snapshot(repo_dir)
+    selected = select_existing_entry(entries)
+    return {
+        "present": bool(entries),
+        "used": bool(used and selected is not None),
+        "path": selected["rel_path"] if selected else None,
+        "paths": [entry["rel_path"] for entry in entries],
+        "sha256": selected["sha256"] if selected else None,
+        "combined_sha256": combined_sha256(entries) if entries else None,
+        "size": selected["size"] if selected else None,
+        "mode": selected["mode"] if selected else None,
+        "content": selected["content"] if selected else None,
+        "files": entries,
+        "archived": False,
+        "left_in_place": False,
+    }

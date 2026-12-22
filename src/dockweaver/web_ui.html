@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DockWeaver · 本地 Web 控制台</title>
+<style>
+:root{
+  --bg:#f4f6f9; --panel:#ffffff; --ink:#1f2328; --muted:#5b6776; --line:#d8dee7;
+  --accent:#2563eb; --accent-dark:#1d4ed8; --accent-soft:#eff6ff;
+  --ok:#1a7f37; --ok-bg:#dafbe1; --bad:#cf222e; --bad-bg:#ffebe9;
+  --warn:#9a6700; --warn-bg:#fff8c5; --info:#0969da; --info-bg:#ddf4ff;
+  --code-bg:#f6f8fa; --dark:#0d1117; --radius:12px;
+  --shadow:0 1px 2px rgba(15,23,42,.05), 0 8px 24px rgba(15,23,42,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif;font-size:14px;line-height:1.55}
+body.modal-open{overflow:hidden}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#eef2f7;padding:1px 5px;border-radius:5px}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+.hidden{display:none !important}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+
+/* top bar */
+.topbar{background:linear-gradient(120deg,#0d1117 0%,#111c2e 55%,#172554 100%);color:#fff;padding:18px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.logo{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#3b82f6,#22d3ee);display:grid;place-items:center;font-weight:800;letter-spacing:.02em;color:#04121f;font-size:15px;flex:none}
+.brand h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.01em}
+.brand p{margin:2px 0 0;color:#aebdd2;font-size:12.5px}
+.health{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.health-chip{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:#e6edf3;border:1px solid rgba(255,255,255,.16);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.health-chip.ok{color:#86efac;border-color:rgba(134,239,172,.35)}
+.health-chip.warn{color:#fde68a;border-color:rgba(253,230,138,.35)}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 64px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin:18px 0}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.panel-head h2{margin:0;font-size:18px;display:flex;align-items:center;gap:8px}
+.panel-head h2 code{font-size:12px;color:var(--muted);background:#eef2f7}
+.hint{color:var(--muted);font-size:12.5px}
+.head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.count{font-size:12px;color:var(--muted);font-weight:400}
+
+/* form */
+form{display:flex;flex-direction:column;gap:14px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid-3{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:14px}
+.simple-run{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.auto-note{margin:0;background:var(--accent-soft);border:1px solid #bfdbfe;color:#1e40af;border-radius:9px;padding:10px 12px;font-size:13px;line-height:1.55}
+details.advanced{border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fbfcfe}
+details.advanced>summary{cursor:pointer;padding:10px 2px;font-size:13px;font-weight:600;color:#344054}
+.advanced-body{display:flex;flex-direction:column;gap:12px;padding:4px 0 12px}
+.check-field{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;cursor:pointer}
+.check-field input{margin-top:3px;accent-color:var(--accent)}
+.check-field strong{display:block;font-size:13px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field>span{font-size:12.5px;font-weight:600;color:#344054}
+.field b{color:var(--bad)}
+input[type=text],input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff;color:var(--ink);transition:border-color .15s, box-shadow .15s}
+input[type=text]:focus,input[type=number]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+fieldset.modes{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+fieldset.modes legend{font-size:12.5px;font-weight:600;color:#344054;margin-bottom:6px;padding:0}
+.mode-card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.mode-card:hover{border-color:#9db8ec}
+.mode-card.selected{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent) inset}
+.mode-card input{margin-top:4px;accent-color:var(--accent)}
+.mode-card strong{font-size:13.5px}
+.mode-card p{margin:3px 0 0;color:var(--muted);font-size:12.5px}
+.tag{display:inline-block;margin-left:8px;font-size:11px;font-weight:600;color:var(--info);background:var(--info-bg);border-radius:999px;padding:1px 8px;vertical-align:1px}
+.submit-wrap{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.primary{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:11px 22px;font-weight:650;font-size:14px;box-shadow:0 1px 2px rgba(37,99,235,.35);transition:background .15s,transform .05s}
+.primary:hover{background:var(--accent-dark)}
+.primary:active{transform:translateY(1px)}
+.primary.small{padding:7px 14px;font-size:13px}
+.ghost{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;color:var(--ink);text-decoration:none;font-size:13px;transition:background .15s,border-color .15s}
+.ghost:hover{background:#f3f6fb;border-color:#b7c4d6}
+.ghost.small{padding:4px 9px;font-size:12px}
+.form-error{margin-top:2px;background:var(--bad-bg);color:#8a1c24;border:1px solid #f3b8bc;border-radius:9px;padding:10px 12px;font-size:13px}
+
+/* active job */
+.meta-line{color:var(--muted);font-size:12.5px;margin-bottom:10px;overflow-wrap:anywhere}
+.progress{display:flex;align-items:center;gap:10px;background:var(--accent-soft);border:1px solid #bfdbfe;color:#1e40af;border-radius:9px;padding:9px 12px;font-size:13px;margin-bottom:10px}
+.spinner{width:15px;height:15px;border:2px solid #93c5fd;border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error-box{background:var(--bad-bg);border:1px solid #f3b8bc;color:#8a1c24;border-radius:9px;padding:11px 13px;font-size:13px;margin:10px 0;overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.card{background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.card-label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.card-value{font-size:15px;font-weight:650;overflow-wrap:anywhere}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 14px}
+h3{font-size:15px;margin:16px 0 8px}
+.command-box{margin:6px 0 10px;font-size:12.5px}
+.command-box summary{cursor:pointer;color:var(--muted)}
+.command-box pre{white-space:pre-wrap;word-break:break-all;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:650;line-height:1.65;white-space:nowrap;border:1px solid transparent}
+.st-functional_verified{background:var(--ok-bg);color:var(--ok);border-color:#a7e3b8}
+.st-runtime_verified{background:var(--info-bg);color:var(--info);border-color:#a8d5ff}
+.st-build_only{background:var(--warn-bg);color:var(--warn);border-color:#f0dc8a}
+.st-failed,.st-error{background:var(--bad-bg);color:var(--bad);border-color:#f3b8bc}
+.st-running{background:var(--info-bg);color:var(--info);border-color:#a8d5ff}
+.st-unknown{background:#eaeef2;color:#57606a;border-color:#d8dee7}
+.state-running{background:var(--info-bg);color:var(--info);border-color:#a8d5ff}
+.state-done{background:var(--ok-bg);color:var(--ok);border-color:#a7e3b8}
+.state-failed{background:var(--bad-bg);color:var(--bad);border-color:#f3b8bc}
+.stage-ok{background:var(--ok-bg);color:var(--ok)}
+.stage-bad{background:var(--bad-bg);color:var(--bad)}
+.stage-na{background:#eaeef2;color:#57606a}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.attempt{border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:10px 0;background:#fff}
+.attempt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.attempt-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-block;font-size:11.5px;color:#344054;background:#eef2f7;border-radius:999px;padding:1px 8px}
+.df-details,.build-log{margin:7px 0 0}
+.df-details summary,.build-log summary{cursor:pointer;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+.df-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+pre.code{margin:6px 0 0;padding:11px 12px;border-radius:8px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;background:var(--code-bg);border:1px solid var(--line);white-space:pre;color:#0a3069}
+pre.log{margin:6px 0 0;padding:11px 12px;border-radius:8px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;background:var(--dark);color:#e6edf3;border:1px solid #30363d;white-space:pre-wrap;word-break:break-word;max-height:300px}
+pre.log.small{max-height:220px}
+.log-box{margin-top:12px}
+.log-box summary{cursor:pointer;font-size:13px;font-weight:600;color:#344054;margin-bottom:6px}
+.log-box #log-tail{max-height:360px}
+.link{color:var(--accent);text-decoration:none}
+.link:hover{text-decoration:underline}
+
+/* demos */
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:13px}
+.demo-card{border:1px solid var(--line);border-radius:11px;padding:14px 15px;display:flex;flex-direction:column;gap:8px;background:#fbfcfe;border-left:4px solid #cbd5e1;min-width:0}
+.demo-card.st-border-functional_verified{border-left-color:var(--ok)}
+.demo-card.st-border-runtime_verified{border-left-color:var(--info)}
+.demo-card.st-border-build_only{border-left-color:#d4a72c}
+.demo-card.st-border-failed,.demo-card.st-border-error{border-left-color:var(--bad)}
+.demo-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.demo-name{font-weight:700;font-size:15px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.demo-repo{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.demo-blurb{margin:0;font-size:12.5px;color:#344054;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.demo-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+.loading,.empty{padding:14px;color:var(--muted);font-size:13px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+.error-text{color:var(--bad)}
+
+/* runs list */
+.runs-list{display:flex;flex-direction:column;gap:8px}
+.run-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;background:#fbfcfe;border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:var(--ink);transition:border-color .15s,background .15s}
+.run-row:hover{border-color:#9db8ec;background:#fff}
+.run-row.selected{border-color:var(--accent);background:var(--accent-soft)}
+.run-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.run-id{background:#eef2f7;color:#0f172a;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.run-source{color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.run-badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.run-meta{grid-column:1 / -1;color:var(--muted);font-size:12px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(13,17,23,.62);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal-card{background:#fff;border-radius:12px;width:min(1180px,100%);height:min(88vh,900px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.35)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fbfcfe;flex-wrap:wrap}
+.modal-actions{display:flex;gap:8px;flex-wrap:wrap}
+#modal-frame{flex:1;width:100%;border:0;background:#fff}
+
+footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px 0}
+@media (max-width:720px){
+  .grid-2,.grid-3,.simple-run{grid-template-columns:1fr}
+  .panel{padding:15px 14px}
+  .topbar{padding:14px 16px}
+  .run-row{grid-template-columns:1fr}
+  .run-badges{justify-content:flex-start}
+  .modal{padding:0}
+  .modal-card{height:100%;border-radius:0}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">DW</div>
+    <div>
+      <h1>DockWeaver</h1>
+      <p>Dockerfile 验证 · 修复 · 从零生成 — 本地 Web 控制台</p>
+    </div>
+  </div>
+  <div class="health" id="health"><span class="health-chip neutral">正在读取服务状态…</span></div>
+</header>
+
+<main>
+  <section class="panel" id="run-panel">
+    <div class="panel-head">
+      <h2>运行新仓库</h2>
+      <span class="hint">只需填写仓库地址即可运行（需要 Docker + 网络）。验证已有 Dockerfile 无需 LLM API Key；生成/修复/优化需要 Key（先 <code>source scripts/env.sh</code>）。只想看效果？直接浏览下方「离线演示」，无需任何配置。</span>
+    </div>
+    <form id="run-form" novalidate>
+      <div class="simple-run">
+        <label class="field">
+          <span>仓库 URL 或本地目录 <b>*</b></span>
+          <input id="source" name="source" type="text" autocomplete="off" spellcheck="false" placeholder="https://github.com/owner/repo 或 /path/to/local/repo" required>
+          <span class="hint small">支持 GitHub 仓库地址（默认自动使用最新 commit）或本机已有仓库目录。</span>
+        </label>
+        <button type="submit" class="primary" id="run-submit">开始运行</button>
+      </div>
+      <p class="hint auto-note" id="auto-behavior-note">DockWeaver 会自动读取最新 commit、检测仓库是否已有 Dockerfile（有则验证/修复，无则从零生成）、自动识别功能测试命令（如发现）、验证 L0/L1/L2 并生成报告。验证已有 Dockerfile 无需 LLM Key（修复/从零生成/优化需要 Key）。</p>
+      <details class="advanced" id="advanced-options">
+        <summary>高级选项（一般不用填）</summary>
+        <div class="advanced-body">
+          <div class="grid-2">
+            <label class="field">
+              <span>提交（可选：commit SHA / 分支 / 标签）</span>
+              <input id="commit" name="commit" type="text" autocomplete="off" spellcheck="false" placeholder="留空自动使用仓库最新 commit">
+            </label>
+            <label class="field">
+              <span>功能测试命令覆盖（可选，L2 探针）</span>
+              <input id="functional_probe" name="functional_probe" type="text" autocomplete="off" spellcheck="false" placeholder="留空 = 自动识别（例如 npm test · python -m pytest -q · go test ./...）">
+            </label>
+          </div>
+          <div class="grid-2">
+            <label class="field">
+              <span>最大轮数覆盖</span>
+              <input id="max_rounds" name="max_rounds" type="number" min="1" max="20" placeholder="5">
+            </label>
+            <label class="field">
+              <span>模型覆盖（可选）</span>
+              <input id="model" name="model" type="text" autocomplete="off" spellcheck="false" placeholder="留空使用默认模型">
+            </label>
+          </div>
+          <label class="check-field">
+            <input id="ignore_existing" name="ignore_existing" type="checkbox">
+            <span>
+              <strong>强制从零生成（--ignore-existing）</strong>
+              <span class="hint small">会隐藏/归档仓库原有 Dockerfile 后从零生成并验证（评测/复现用）；一般不用勾选。</span>
+            </span>
+          </label>
+          <label class="check-field">
+            <input id="optimize" name="optimize" type="checkbox">
+            <span>
+              <strong>生成优化版本并与原 Dockerfile 对比（--optimize）</strong>
+              <span class="hint small">先验证原 Dockerfile；通过后由 LLM 生成改进候选并重新验证，仅在功能验证不降级且质量指标改善时推荐改进版；需要 LLM API Key（缺少 Key 时记录为跳过）。</span>
+            </span>
+          </label>
+        </div>
+      </details>
+      <div class="form-error hidden" id="form-error" role="alert"></div>
+    </form>
+  </section>
+
+  <section class="panel hidden" id="active-panel">
+    <div class="panel-head">
+      <h2>当前任务 <code id="active-id"></code></h2>
+      <div class="head-actions">
+        <span id="active-state"></span>
+        <span id="active-status"></span>
+      </div>
+    </div>
+    <div class="meta-line" id="active-meta"></div>
+    <div class="progress" id="progress-bar"><div class="spinner" id="progress-spinner" aria-hidden="true"></div><span id="progress-text">启动中…</span></div>
+    <div class="error-box hidden" id="active-error" role="alert"></div>
+    <details class="command-box hidden" id="active-command-wrap">
+      <summary>等效 CLI 命令</summary>
+      <pre id="active-command"></pre>
+    </details>
+    <div id="result-area" class="hidden">
+      <div class="cards" id="summary-cards"></div>
+      <div class="actions" id="result-actions"></div>
+      <h3>尝试时间线</h3>
+      <div id="attempts"></div>
+    </div>
+    <details class="log-box" id="log-details" open>
+      <summary>实时日志 <span class="muted" id="log-meta"></span></summary>
+      <pre id="log-tail" class="log">尚未开始…</pre>
+    </details>
+  </section>
+
+  <section class="panel" id="demos-panel">
+    <div class="panel-head">
+      <h2>离线演示 <span class="count" id="demos-count"></span></h2>
+      <span class="hint">已保存的 6 个演示场景，点击即可查看完整报告 — 不需要 Docker、网络或 API Key。</span>
+    </div>
+    <div class="demo-grid" id="demo-grid"><div class="loading">加载演示记录…</div></div>
+  </section>
+
+  <section class="panel" id="runs-panel">
+    <div class="panel-head">
+      <h2>运行记录</h2>
+      <button type="button" class="ghost" id="runs-refresh">刷新</button>
+    </div>
+    <div id="runs-list" class="runs-list"><div class="loading">加载中…</div></div>
+  </section>
+
+  <footer class="foot">DockWeaver 本地 Web UI · 默认只监听 127.0.0.1，任务输出写入 <code>web_runs/&lt;job_id&gt;/</code></footer>
+</main>
+
+<div class="modal hidden" id="report-modal" role="dialog" aria-modal="true" aria-label="报告预览">
+  <div class="modal-card">
+    <div class="modal-head">
+      <strong id="modal-title">报告预览</strong>
+      <div class="modal-actions">
+        <a id="modal-newtab" class="ghost small" target="_blank" rel="noopener" href="#">新标签页打开 ↗</a>
+        <button type="button" class="ghost small" id="modal-close">关闭 ✕</button>
+      </div>
+    </div>
+    <iframe id="modal-frame" title="DockWeaver 报告预览" src="about:blank"></iframe>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var MODE_LABELS = {
+    use_existing: "使用已有 Dockerfile",
+    from_scratch: "从零生成（忽略原 Dockerfile）",
+    ignore_existing: "从零生成（评估模式，归档原 Dockerfile）",
+    legacy: "旧版记录（从零生成）"
+  };
+  var STATUS_ZH = {
+    functional_verified: "功能已验证",
+    runtime_verified: "运行已验证",
+    build_only: "仅构建通过",
+    failed: "构建失败",
+    error: "运行出错",
+    running: "运行中",
+    unknown: "未知"
+  };
+  var STATE_LABELS = { running: "运行中", done: "已完成", failed: "失败" };
+  var SOURCE_LABELS = {
+    existing: "已有 Dockerfile",
+    repair: "LLM 修复",
+    generate: "LLM 生成",
+    initial: "初始尝试"
+  };
+  var PROBE_SOURCE_LABELS = {
+    auto: "自动识别",
+    user: "手动指定",
+    disabled: "已禁用"
+  };
+
+  var currentJobId = null;
+  var pollTimer = null;
+  var reportModal = document.getElementById("report-modal");
+  var modalFrame = document.getElementById("modal-frame");
+  var modalTitle = document.getElementById("modal-title");
+  var modalNewtab = document.getElementById("modal-newtab");
+
+  function $(id) { return document.getElementById(id); }
+
+  function el(tag, attrs) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (key) {
+        var value = attrs[key];
+        if (value === null || value === undefined || value === false) { return; }
+        if (key === "class") { node.className = value; }
+        else if (key === "text") { node.textContent = value; }
+        else if (key.indexOf("on") === 0 && typeof value === "function") {
+          node.addEventListener(key.slice(2), value);
+        } else if (value === true) { node.setAttribute(key, ""); }
+        else { node.setAttribute(key, String(value)); }
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      append(node, arguments[i]);
+    }
+    return node;
+  }
+
+  function append(parent, child) {
+    if (child === null || child === undefined || child === false) { return; }
+    if (Array.isArray(child)) {
+      child.forEach(function (item) { append(parent, item); });
+      return;
+    }
+    if (child instanceof Node) { parent.appendChild(child); }
+    else { parent.appendChild(document.createTextNode(String(child))); }
+  }
+
+  async function api(url, options) {
+    var opts = options || {};
+    var fetchOpts = Object.assign({}, opts);
+    fetchOpts.headers = Object.assign({ "Accept": "application/json" }, opts.headers || {});
+    var res;
+    try {
+      res = await fetch(url, fetchOpts);
+    } catch (err) {
+      var netErr = new Error("无法连接本地 Web 服务（请确认 dweaver web 仍在运行）。");
+      netErr.network = true;
+      throw netErr;
+    }
+    var contentType = res.headers.get("content-type") || "";
+    var data;
+    if (contentType.indexOf("application/json") >= 0) { data = await res.json(); }
+    else { data = await res.text(); }
+    if (!res.ok) {
+      var msg = "HTTP " + res.status;
+      if (data && typeof data === "object") { msg = data.error || data.message || msg; }
+      else if (typeof data === "string" && data.trim()) { msg = data.trim(); }
+      var httpErr = new Error(msg);
+      httpErr.status = res.status;
+      httpErr.data = data;
+      throw httpErr;
+    }
+    return data;
+  }
+
+  function fmtNum(n) {
+    if (n === null || n === undefined || n === "") { return "—"; }
+    var v = Number(n);
+    return isFinite(v) ? v.toLocaleString("zh-CN") : String(n);
+  }
+
+  function fmtElapsed(seconds) {
+    if (seconds === null || seconds === undefined || seconds === "") { return "—"; }
+    var v = Number(seconds);
+    if (!isFinite(v)) { return "—"; }
+    if (v < 60) { return v.toFixed(1) + " s"; }
+    var m = Math.floor(v / 60);
+    var s = Math.round(v - m * 60);
+    return m + " 分 " + s + " 秒";
+  }
+
+  function fmtTime(iso) {
+    if (!iso) { return "—"; }
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) { return String(iso); }
+    return d.toLocaleString("zh-CN", { hour12: false });
+  }
+
+  function shortCommit(value) {
+    return value ? String(value).slice(0, 12) : "—";
+  }
+
+  function modeLabel(mode) {
+    return MODE_LABELS[mode] || mode || "—";
+  }
+
+  function sourceLabel(source) {
+    return SOURCE_LABELS[source] || source || "—";
+  }
+
+  function probeSourceLabel(source) {
+    return PROBE_SOURCE_LABELS[source] || source || "—";
+  }
+
+  function probeInfo(s) {
+    var probe = (s && s.probe) || {};
+    var cmd = (s && s.functional_probe) || probe.command || null;
+    var source = (s && s.functional_probe_source) || probe.source || null;
+    var evidence = (s && s.functional_probe_evidence) || probe.evidence || null;
+    var reason = (s && s.functional_probe_reason) || probe.reason || null;
+    var rule = (s && s.functional_probe_rule) || probe.rule || null;
+    return { command: cmd, source: source, evidence: evidence, reason: reason, rule: rule };
+  }
+
+  function probeSummaryText(s) {
+    var p = probeInfo(s);
+    if (p.command) {
+      return p.command + (p.source ? "（" + probeSourceLabel(p.source) + "）" : "");
+    }
+    if (p.source) {
+      return "未识别/未启用（" + probeSourceLabel(p.source) + "）";
+    }
+    return "—";
+  }
+
+  function probeEvidenceText(s) {
+    var p = probeInfo(s);
+    return p.evidence || p.reason || p.rule || "—";
+  }
+
+  function statusBadge(status) {
+    var code = status || "unknown";
+    return el("span", { class: "badge st-" + code, title: code },
+      (STATUS_ZH[code] || code) + " · " + code);
+  }
+
+  function stateBadge(state) {
+    var code = state || "unknown";
+    return el("span", { class: "badge state-" + code }, STATE_LABELS[code] || code);
+  }
+
+  function stageBadge(label, value) {
+    if (value === true) { return el("span", { class: "badge stage-ok" }, label + " 通过"); }
+    if (value === false) { return el("span", { class: "badge stage-bad" }, label + " 失败"); }
+    return el("span", { class: "badge stage-na" }, label + " 未运行");
+  }
+
+  function card(label, value) {
+    return el("div", { class: "card" },
+      el("div", { class: "card-label" }, label),
+      el("div", { class: "card-value" }, value));
+  }
+
+  function showFormError(message) {
+    var box = $("form-error");
+    if (!message) {
+      box.classList.add("hidden");
+      box.textContent = "";
+      return;
+    }
+    box.textContent = message;
+    box.classList.remove("hidden");
+  }
+
+  function setSubmitBusy(busy, label) {
+    var btn = $("run-submit");
+    btn.disabled = busy;
+    btn.textContent = label || (busy ? "提交中…" : "开始运行");
+  }
+
+  // ---- health ---------------------------------------------------------
+  async function loadHealth() {
+    var box = $("health");
+    try {
+      var d = await api("/api/health");
+      box.replaceChildren(
+        el("span", {
+          class: "health-chip " + (d.docker_binary ? "ok" : "warn"),
+          title: "提交真实任务时会检查 Docker 守护进程是否可用"
+        }, "Docker: " + (d.docker_binary ? "已安装" : "未找到")),
+        el("span", {
+          class: "health-chip " + (d.llm_key_configured ? "ok" : "warn"),
+          title: "未配置时仍可浏览离线演示，或用默认模式验证已通过的已有 Dockerfile"
+        }, "LLM Key: " + (d.llm_key_configured ? "已配置" : "未配置")),
+        el("span", { class: "health-chip neutral", title: d.out_root }, "输出: " + d.out_root)
+      );
+    } catch (err) {
+      box.replaceChildren(el("span", { class: "health-chip warn" }, "服务状态读取失败"));
+    }
+  }
+
+  // ---- offline demos --------------------------------------------------
+  async function loadDemos() {
+    var grid = $("demo-grid");
+    try {
+      var data = await api("/api/demos");
+      var demos = data.demos || [];
+      $("demos-count").textContent = "(" + (data.count !== undefined ? data.count : demos.length) + " 个场景)";
+      if (!demos.length) {
+        grid.replaceChildren(el("div", { class: "empty" },
+          "没有找到已保存的演示记录（demos/）。"));
+        return;
+      }
+      grid.replaceChildren.apply(grid, demos.map(demoCard));
+    } catch (err) {
+      grid.replaceChildren(el("div", { class: "empty error-text" },
+        "加载演示记录失败：" + err.message));
+    }
+  }
+
+  function demoCard(d) {
+    var reportBtn = el("button", {
+      type: "button",
+      class: "primary small",
+      disabled: !d.report_url,
+      onclick: function () {
+        if (d.report_url) { openReportModal(d.report_url, "演示报告 · " + d.id); }
+      }
+    }, "查看报告");
+    var openLink = d.report_url
+      ? el("a", { class: "ghost small", href: d.report_url, target: "_blank", rel: "noopener" }, "新标签页 ↗")
+      : null;
+    return el("article", { class: "demo-card st-border-" + (d.status || "unknown") },
+      el("div", { class: "demo-top" },
+        el("div", { class: "demo-name" }, d.id),
+        statusBadge(d.status)),
+      el("div", { class: "demo-repo", title: d.repo_url || d.repo || "" }, d.repo || d.repo_id || "—"),
+      el("p", { class: "demo-blurb" }, d.blurb || "已保存的 DockWeaver 演示运行。"),
+      el("div", { class: "chips" },
+        el("span", { class: "chip" }, d.language || "未知语言"),
+        el("span", { class: "chip" }, modeLabel(d.mode)),
+        el("span", { class: "chip" }, (d.attempts || 0) + " 次尝试"),
+        el("span", { class: "chip" }, fmtNum(d.tokens) + " tokens")),
+      el("div", { class: "demo-foot" }, reportBtn, openLink));
+  }
+
+  // ---- runs history ---------------------------------------------------
+  async function loadRuns() {
+    var box = $("runs-list");
+    try {
+      var data = await api("/api/runs");
+      var runs = data.runs || [];
+      if (!runs.length) {
+        box.replaceChildren(el("div", { class: "empty" },
+          "还没有通过 Web UI 提交的任务。任务输出保存在 web_runs/<job_id>/。"));
+        return;
+      }
+      box.replaceChildren.apply(box, runs.map(runRow));
+    } catch (err) {
+      box.replaceChildren(el("div", { class: "empty error-text" },
+        "加载运行记录失败：" + err.message));
+    }
+  }
+
+  function runRow(r) {
+    var status = r.status
+      ? statusBadge(r.status)
+      : el("span", { class: "badge st-unknown" }, "等待结果");
+    return el("button", {
+      type: "button",
+      class: "run-row" + (r.id === currentJobId ? " selected" : ""),
+      onclick: function () { openJob(r.id); }
+    },
+      el("span", { class: "run-main" },
+        el("code", { class: "run-id" }, r.id),
+        el("span", { class: "run-source", title: r.source }, r.source || "—")),
+      el("span", { class: "run-badges" }, stateBadge(r.state), status),
+      el("span", { class: "run-meta" },
+        modeLabel(r.mode) + " · " + fmtTime(r.created_at) +
+        (r.elapsed_s !== null && r.elapsed_s !== undefined ? " · " + fmtElapsed(r.elapsed_s) : "")));
+  }
+
+  // ---- active job -----------------------------------------------------
+  function openJob(jobId) {
+    currentJobId = jobId;
+    if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+    var panel = $("active-panel");
+    panel.classList.remove("hidden");
+    $("active-id").textContent = jobId;
+    $("active-state").replaceChildren(stateBadge("running"));
+    $("active-status").replaceChildren(el("span", { class: "badge st-unknown" }, "加载中…"));
+    $("active-meta").textContent = "";
+    $("active-error").classList.add("hidden");
+    $("result-area").classList.add("hidden");
+    $("active-command-wrap").classList.add("hidden");
+    $("log-tail").textContent = "正在加载任务…";
+    $("log-meta").textContent = "";
+    $("progress-bar").classList.remove("hidden");
+    pollJob();
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  async function pollJob() {
+    if (!currentJobId) { return; }
+    var jobId = currentJobId;
+    try {
+      var detail = await api("/api/runs/" + encodeURIComponent(jobId));
+      if (currentJobId !== jobId) { return; }
+      renderJob(detail);
+      if (detail.state === "running") {
+        pollTimer = setTimeout(pollJob, 1000);
+      } else {
+        pollTimer = null;
+        loadRuns();
+      }
+    } catch (err) {
+      if (currentJobId !== jobId) { return; }
+      $("progress-bar").classList.add("hidden");
+      var box = $("active-error");
+      box.textContent = "加载任务失败：" + err.message;
+      box.classList.remove("hidden");
+      pollTimer = null;
+    }
+  }
+
+  function progressText(detail) {
+    var log = detail.log_tail || "";
+    var elapsed = detail.elapsed_s !== null && detail.elapsed_s !== undefined
+      ? "（已用时 " + fmtElapsed(detail.elapsed_s) + "）" : "";
+    if (log.indexOf("status=") >= 0) { return "运行完成，正在整理报告…"; }
+    if (log.indexOf("mode=") >= 0 || log.indexOf("repo=") >= 0) {
+      return "正在构建与验证（L0 构建 / L1 运行 / L2 功能测试）…" + elapsed;
+    }
+    if (log.indexOf("loaded KG") >= 0 || log.indexOf("KG disabled") >= 0) {
+      return "已加载知识图谱，准备运行…" + elapsed;
+    }
+    if (log.length > 0) { return "正在准备仓库与知识图谱…" + elapsed; }
+    return "启动中…" + elapsed;
+  }
+
+  function renderJob(detail) {
+    $("active-panel").classList.remove("hidden");
+    $("active-id").textContent = detail.id;
+    $("active-state").replaceChildren(stateBadge(detail.state));
+
+    var summary = detail.summary || null;
+    var status = summary && summary.status ? summary.status : null;
+    $("active-status").replaceChildren(
+      status ? statusBadge(status) : el("span", { class: "badge st-unknown" }, "等待结果"));
+
+    var metaParts = [
+      "自动检测模式: " + modeLabel(summary && summary.mode ? summary.mode : detail.mode),
+      "功能探针: " + probeSummaryText(summary || {}),
+      "仓库: " + ((summary && (summary.repo_id || summary.repo_url)) || detail.source || "—")
+    ];
+    if (summary && (probeInfo(summary).evidence || probeInfo(summary).reason)) {
+      metaParts.push("探针依据: " + probeEvidenceText(summary));
+    }
+    if (summary && summary.commit) { metaParts.push("提交: " + shortCommit(summary.commit)); }
+    if (summary && summary.model) { metaParts.push("模型: " + summary.model); }
+    if (detail.elapsed_s !== null && detail.elapsed_s !== undefined) {
+      metaParts.push("用时: " + fmtElapsed(detail.elapsed_s));
+    }
+    $("active-meta").textContent = metaParts.join(" · ");
+
+    var progress = $("progress-bar");
+    if (detail.state === "running") {
+      progress.classList.remove("hidden");
+      $("progress-text").textContent = progressText(detail);
+    } else {
+      progress.classList.add("hidden");
+    }
+
+    var errorBox = $("active-error");
+    var errorText = detail.error || "";
+    if (!errorText && detail.state === "done" && summary &&
+        (summary.status === "error" || summary.status === "failed") &&
+        detail.errors && detail.errors.length) {
+      errorText = detail.errors.join("；");
+    }
+    if (errorText) {
+      errorBox.replaceChildren(el("strong", {}, "运行失败："), document.createTextNode(errorText));
+      errorBox.classList.remove("hidden");
+    } else {
+      errorBox.classList.add("hidden");
+      errorBox.replaceChildren();
+    }
+
+    var area = $("result-area");
+    if (summary && summary.status) {
+      area.classList.remove("hidden");
+      renderSummary(detail, summary);
+      renderAttempts(detail);
+    } else {
+      area.classList.add("hidden");
+    }
+
+    if (detail.command_display) {
+      $("active-command").textContent = detail.command_display;
+      $("active-command-wrap").classList.remove("hidden");
+    } else {
+      $("active-command-wrap").classList.add("hidden");
+    }
+
+    var logPre = $("log-tail");
+    var wasEmpty = !logPre.textContent || logPre.textContent === "正在加载任务…" || logPre.textContent === "尚未开始…";
+    var nearBottom = logPre.scrollHeight - logPre.scrollTop - logPre.clientHeight < 80;
+    logPre.textContent = detail.log_tail || "(暂无日志)";
+    if (wasEmpty || nearBottom) { logPre.scrollTop = logPre.scrollHeight; }
+
+    var logMeta = $("log-meta");
+    var metaNodes = [];
+    if (detail.log_bytes !== null && detail.log_bytes !== undefined) {
+      metaNodes.push(document.createTextNode(
+        " · " + fmtNum(detail.log_bytes) + " 字节" + (detail.log_truncated ? "（仅显示末尾）" : "")));
+    }
+    if (detail.log_url) {
+      metaNodes.push(document.createTextNode(" · "));
+      metaNodes.push(el("a", {
+        class: "link", href: detail.log_url, target: "_blank", rel: "noopener"
+      }, "完整日志 ↗"));
+    }
+    logMeta.replaceChildren.apply(logMeta, metaNodes);
+  }
+
+  function renderSummary(detail, s) {
+    $("summary-cards").replaceChildren(
+      card("状态", statusBadge(s.status)),
+      card("自动检测模式", modeLabel(s.mode) + " · " + (s.mode || "—")),
+      card("L2 功能探针", probeSummaryText(s)),
+      card("探针依据（source / evidence）", probeEvidenceText(s)),
+      card("仓库", s.repo_id || s.repo_url || "—"),
+      card("尝试次数", s.attempts !== null && s.attempts !== undefined ? String(s.attempts) : "—"),
+      card("LLM 调用 / Tokens", (s.llm_calls || 0) + " 次 / " + fmtNum(s.tokens)),
+      card("用时", fmtElapsed(s.elapsed_s))
+    );
+    var items = [];
+    if (detail.report_url) {
+      items.push(el("button", {
+        type: "button",
+        class: "primary",
+        onclick: function () { openReportModal(detail.report_url, "运行报告 · " + detail.id); }
+      }, "查看报告"));
+      items.push(el("a", {
+        class: "ghost", href: detail.report_url, target: "_blank", rel: "noopener"
+      }, "新标签页打开报告 ↗"));
+    }
+    if (detail.log_url) {
+      items.push(el("a", {
+        class: "ghost", href: detail.log_url, target: "_blank", rel: "noopener"
+      }, "完整日志 ↗"));
+    }
+    $("result-actions").replaceChildren.apply($("result-actions"), items);
+  }
+
+  function renderAttempts(detail) {
+    var box = $("attempts");
+    var attempts = detail.attempts || [];
+    if (!attempts.length) {
+      box.replaceChildren(el("div", { class: "empty" }, "暂无尝试记录。"));
+      return;
+    }
+    var lastIndex = attempts.length - 1;
+    var nodes = attempts.map(function (a, index) {
+      var badges = el("div", { class: "badges" },
+        stageBadge("L0 构建", a.l0),
+        stageBadge("L1 运行", a.l1),
+        stageBadge("L2 功能", a.l2),
+        statusBadge(a.stage_status));
+      var head = el("div", { class: "attempt-head" },
+        el("div", { class: "attempt-title" },
+          el("strong", {}, "第 " + a.round + " 次尝试"),
+          el("span", { class: "chip" }, sourceLabel(a.source))),
+        badges);
+
+      var dfBox = el("div", { class: "df-box" });
+      if (a.dockerfile) {
+        var copyBtn = el("button", {
+          type: "button", class: "ghost small",
+          onclick: function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            copyText(a.dockerfile, copyBtn);
+          }
+        }, "复制 Dockerfile");
+        var downloadLink = a.dockerfile_url
+          ? el("a", { class: "ghost small", href: a.dockerfile_url }, "下载 Dockerfile")
+          : null;
+        dfBox.appendChild(el("details", { class: "df-details", open: index === lastIndex },
+          el("summary", {}, "Dockerfile（attempt " + a.round + "）"),
+          el("div", { class: "df-tools" }, copyBtn, downloadLink),
+          el("pre", { class: "code" }, a.dockerfile)));
+      } else {
+        dfBox.appendChild(el("div", { class: "muted small" }, "该次尝试没有记录 Dockerfile。"));
+      }
+
+      var buildLog = a.build_log_tail
+        ? el("details", { class: "build-log" },
+            el("summary", {}, "构建日志（末尾）" + (a.build_error ? " · " + a.build_error : "")),
+            el("pre", { class: "log small" }, a.build_log_tail))
+        : null;
+      var funcLog = a.functional_log_tail
+        ? el("details", { class: "build-log" },
+            el("summary", {}, "L2 功能测试日志（末尾）"),
+            el("pre", { class: "log small" }, a.functional_log_tail))
+        : null;
+
+      return el("div", { class: "attempt" }, head, dfBox, buildLog, funcLog);
+    });
+    box.replaceChildren.apply(box, nodes);
+  }
+
+  async function copyText(text, button) {
+    var ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (err) { ok = false; }
+    if (!ok) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        ta.remove();
+      } catch (err) { ok = false; }
+    }
+    var old = button.textContent;
+    button.textContent = ok ? "已复制 ✓" : "复制失败";
+    setTimeout(function () { button.textContent = old; }, 1500);
+  }
+
+  // ---- report modal ---------------------------------------------------
+  function openReportModal(url, title) {
+    modalTitle.textContent = title || "报告预览";
+    modalNewtab.setAttribute("href", url);
+    modalFrame.setAttribute("src", url);
+    reportModal.classList.remove("hidden");
+    document.body.classList.add("modal-open");
+  }
+
+  function closeReportModal() {
+    reportModal.classList.add("hidden");
+    modalFrame.setAttribute("src", "about:blank");
+    document.body.classList.remove("modal-open");
+  }
+
+  $("modal-close").addEventListener("click", closeReportModal);
+  reportModal.addEventListener("click", function (ev) {
+    if (ev.target === reportModal) { closeReportModal(); }
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !reportModal.classList.contains("hidden")) {
+      closeReportModal();
+    }
+  });
+
+  // ---- form -----------------------------------------------------------
+  var form = $("run-form");
+
+  form.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    showFormError("");
+    var source = $("source").value.trim();
+    // Zero-config simple path: only send {source}. Advanced overrides are
+    // only included when the user explicitly filled them in.
+    var payload = { source: source };
+    var commit = $("commit").value.trim();
+    var probe = $("functional_probe").value.trim();
+    var model = $("model").value.trim();
+    var maxRoundsRaw = $("max_rounds").value.trim();
+    if (commit) { payload.commit = commit; }
+    if ($("ignore_existing").checked) { payload.ignore_existing = true; }
+    if ($("optimize").checked) { payload.optimize = true; }
+    if (probe) { payload.functional_probe = probe; }
+    if (model) { payload.model = model; }
+
+    if (!source) {
+      showFormError("请填写仓库 URL 或本地目录。");
+      $("source").focus();
+      return;
+    }
+    if (maxRoundsRaw) {
+      var maxRounds = Number(maxRoundsRaw);
+      if (!Number.isInteger(maxRounds) || maxRounds < 1 || maxRounds > 20) {
+        showFormError("最大轮数必须是 1–20 的整数。");
+        $("max_rounds").focus();
+        return;
+      }
+      payload.max_rounds = maxRounds;
+    }
+
+    setSubmitBusy(true, "提交中…");
+    try {
+      var job = await api("/api/runs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      setSubmitBusy(false, "开始运行");
+      openJob(job.id);
+      loadRuns();
+    } catch (err) {
+      setSubmitBusy(false, "开始运行");
+      var msg = err && err.message ? err.message : "提交失败";
+      if (err && err.data && err.data.hint) { msg += " " + err.data.hint; }
+      showFormError(msg);
+    }
+  });
+
+  $("runs-refresh").addEventListener("click", loadRuns);
+
+  // ---- boot -----------------------------------------------------------
+  loadHealth();
+  loadDemos();
+  loadRuns();
+  setInterval(function () {
+    if (!document.hidden) { loadRuns(); }
+  }, 5000);
+
+  var hashParams = new URLSearchParams(location.hash.replace(/^#/, ""));
+  if (hashParams.get("run")) {
+    openJob(hashParams.get("run"));
+  }
+})();
+</script>
+</body>
+</html>

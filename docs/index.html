@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DockWeaver — Provenance-Grounded Dockerfile Generation</title>
-<meta name="description" content="DockWeaver: provenance-grounded Dockerfile generation with leakage control and tiered validation.">
+<title>DockWeaver — Knowledge-Grounded Dockerfile Generation, Validation, and Repair</title>
+<meta name="description" content="DockWeaver: a validation-driven Dockerfile workbench for knowledge-grounded generation, validation, repair, and CI gating, with an interactive pre-recorded demo browser.">
+<link rel="icon" href="data:,">
 <style>
 :root{
   --bg:#f4f6f9;
@@ -20,6 +21,8 @@
   --okbg:#e8f5ee;
   --warn:#8a5a00;
   --warnbg:#fff4d6;
+  --bad:#b42318;
+  --badbg:#fde8e6;
   --info:#0b5cad;
   --infobg:#e7f2ff;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
@@ -31,12 +34,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 code,pre{font-family:var(--mono)}
+code{overflow-wrap:anywhere}
+p,li,dd,.df-note,.demo-meta{overflow-wrap:anywhere}
 header.hero{background:linear-gradient(135deg,#0d1117 0%,#152033 55%,#1b2a44 100%);color:#f0f6fc;padding:56px 24px 48px}
 .wrap{max-width:1120px;margin:0 auto}
 .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8fb4e8;font-weight:700;margin-bottom:10px}
-header.hero h1{margin:0 0 10px;font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.1;letter-spacing:-.02em}
-.tagline{font-size:clamp(1.05rem,2.2vw,1.35rem);color:#d7e2f1;max-width:850px;margin:0 0 18px}
-.hero p.lead{color:#aebdce;max-width:820px;margin:0 0 24px}
+header.hero h1{margin:0 0 10px;font-size:clamp(2rem,4.6vw,3rem);line-height:1.12;letter-spacing:-.02em;max-width:980px}
+.tagline{font-size:clamp(1.05rem,2.2vw,1.35rem);color:#d7e2f1;max-width:850px;margin:0 0 18px;font-weight:600}
+.hero p.lead{color:#aebdce;max-width:880px;margin:0 0 24px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn{display:inline-block;border-radius:8px;padding:9px 16px;font-weight:650;font-size:14px;border:1px solid transparent}
 .btn.primary{background:#2f81f7;color:#fff}
@@ -44,14 +49,18 @@ header.hero h1{margin:0 0 10px;font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.
 .btn.ghost{border-color:#3b4a5e;color:#d7e2f1;background:rgba(255,255,255,.03)}
 .btn.ghost:hover{background:rgba(255,255,255,.08);text-decoration:none}
 .pill{display:inline-block;border:1px solid #3b4a5e;border-radius:999px;padding:5px 12px;font-size:13px;color:#c7d4e5}
+.pill.dark{border-color:#cbd5e1;color:#334155;background:#f8fafc}
 main{max-width:1120px;margin:0 auto;padding:30px 24px 56px}
 section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin:22px 0;box-shadow:0 1px 2px rgba(16,24,40,.03)}
 h2{margin:0 0 16px;font-size:1.45rem;line-height:1.25;letter-spacing:-.01em}
 h3{margin:0 0 8px;font-size:1.05rem}
+h4{margin:14px 0 8px;font-size:15px}
 p{margin:0 0 12px}
 p:last-child{margin-bottom:0}
 .muted{color:var(--muted)}
 .small{font-size:14px}
+.section-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.section-head h2{margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px;margin-top:8px}
 .feature{border:1px solid var(--line);border-radius:11px;padding:16px 17px;background:#fbfcfe}
 .feature .icon{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
@@ -65,6 +74,7 @@ td code{font-size:12.5px;background:#eef1f5;border-radius:4px;padding:1px 5px;wo
 .badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}
 .badge.ok{background:var(--okbg);color:var(--ok)}
 .badge.warn{background:var(--warnbg);color:var(--warn)}
+.badge.bad{background:var(--badbg);color:var(--bad)}
 .badge.info{background:var(--infobg);color:var(--info)}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
 figure{margin:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff}
@@ -78,16 +88,60 @@ ul.clean{margin:8px 0 0;padding-left:22px}
 ul.clean li{margin:7px 0}
 .callout{border-radius:10px;padding:13px 16px;margin:12px 0;border:1px solid var(--line);background:#f7f9fc;font-size:14.5px}
 .callout.note{background:var(--infobg);border-color:#b6d4f7}
+.callout.warn{background:var(--warnbg);border-color:#f0d58c}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 dl.kv{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px}
 dl.kv dt{color:var(--muted)}
 dl.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
 footer.site{max-width:1120px;margin:0 auto;padding:8px 24px 40px;color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between}
 footer.site a{color:#334155}
+
+/* interactive pre-recorded demo browser */
+.demo-browser{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
+.scenario-list{display:flex;flex-direction:column;gap:10px}
+.scenario-card{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 13px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s,background .15s}
+.scenario-card:hover{border-color:#9db8ec;background:#fbfdff}
+.scenario-card.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(37,99,235,.16);background:#f5f9ff}
+.scenario-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.scenario-id{font-family:var(--mono);font-size:13px;font-weight:700;color:#1f2937}
+.scenario-repo{font-size:13.5px;font-weight:600;color:#334155;overflow-wrap:anywhere}
+.scenario-meta{font-size:12.5px;color:var(--muted);margin-top:3px}
+.demo-detail{border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;background:#fbfcfe;min-width:0}
+.demo-detail h3{margin:0 0 4px;font-size:1.15rem;line-height:1.3}
+.demo-title-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.demo-meta{font-size:13px;color:var(--muted);margin-bottom:10px;overflow-wrap:anywhere}
+.demo-summary{font-size:14.5px;color:#2b3644;margin:0 0 12px}
+.demo-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 14px;margin:10px 0 12px;font-size:13px}
+.demo-fact{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.demo-fact .k{display:block;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.demo-fact .v{display:block;margin-top:2px;overflow-wrap:anywhere}
+.valid-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px}
+.valid-cell{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
+.valid-cell strong{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}
+.demo-command{margin:8px 0 10px;font-size:12.5px;padding:10px 12px;max-height:120px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.df-box{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:10px 0 12px}
+.df-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.df-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.df-tab{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;color:#334155}
+.df-tab.active{border-color:var(--accent);background:var(--infobg);color:var(--info);font-weight:700}
+.copy-btn{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 9px;cursor:pointer;color:#334155}
+.copy-btn:hover{background:#f1f5f9}
+.df-note{font-size:12.5px;color:var(--muted);margin:0 0 6px}
+.demo-detail pre.df-code{margin:0;max-height:300px;overflow:auto;font-size:12.5px;white-space:pre}
+.report-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:14px 0 6px}
+.report-head h4{margin:0}
+.report-frame{width:100%;height:600px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.loading{padding:16px;color:var(--muted);font-size:14px}
+
+@media (max-width:900px){
+  .demo-browser{grid-template-columns:1fr}
+  .valid-grid{grid-template-columns:1fr}
+}
 @media (max-width:820px){
   .gallery,.two-col{grid-template-columns:1fr}
   section{padding:22px 18px}
   header.hero{padding:42px 20px 36px}
+  .report-frame{height:460px}
 }
 </style>
 </head>
@@ -95,14 +149,13 @@ footer.site a{color:#334155}
 
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">Research prototype · v0.1.0</div>
-    <h1>DockWeaver</h1>
-    <p class="tagline">Provenance-grounded Dockerfile generation with leakage control and tiered validation</p>
-    <p class="lead">DockWeaver generates, validates, and repairs Dockerfiles for existing software repositories from a pinned snapshot, with an auditable knowledge graph and a self-contained HTML report for every run.</p>
+    <div class="eyebrow">Research prototype · v0.1.0 · MIT</div>
+    <h1>DockWeaver — Knowledge-Grounded Dockerfile Generation, Validation, and Repair</h1>
+    <p class="tagline">A validation-driven Dockerfile workbench</p>
+    <p class="lead">DockWeaver reads a real repository: if it already has a Dockerfile, DockWeaver validates it, repairs it only when needed, and optionally compares an optimized candidate; if there is no Dockerfile, it generates one from a provenance-carrying documentation knowledge graph. Acceptance is gated by build, runtime, and functional validation — never by build success alone.</p>
     <div class="hero-actions">
-      <a class="btn primary" href="https://github.com/YiwenWu233/dockweaver">View source on GitHub</a>
-      <a class="btn ghost" href="#quickstart">Quickstart</a>
-      <a class="btn ghost" href="#demo-evidence">Demo evidence</a>
+      <a class="btn primary" href="#demo-browser">Try the pre-recorded demo</a>
+      <a class="btn ghost" href="https://github.com/YiwenWu233/dockweaver">GitHub repo</a>
       <span class="pill">Screencast: coming soon</span>
     </div>
   </div>
@@ -110,187 +163,224 @@ footer.site a{color:#334155}
 
 <main>
 
-<section id="overview">
-  <h2>Overview</h2>
-  <p>DockWeaver targets a practical problem in repository reproducibility: generated Dockerfiles can build while silently reusing the repository's own Dockerfile or retrieving knowledge from the evaluated repository. The tool archives original Dockerfiles before any model call, constructs generation and repair prompts from a provenance-carrying documentation knowledge graph, and accepts a generated Dockerfile only through tiered validation.</p>
-  <p>The artifact is a research-prototype CLI (<code>dweaver</code>, Python package <code>dockweaver</code>), a docs-seeded knowledge graph (<strong>58 nodes / 63 edges</strong> with grounded evidence quotes), a 47-test suite, and five pre-recorded demo scenarios spanning three languages (Node.js, Go, Python), including two repositories with <strong>no original Dockerfile</strong> at all.</p>
+<section id="demo-browser">
+  <div class="section-head">
+    <h2>Try the pre-recorded demo</h2>
+    <span class="pill dark">Pre-recorded demo — real runs via local <code>dweaver web</code></span>
+  </div>
+  <p class="muted small">Select a scenario card below to inspect its summary, validation evidence, attempt Dockerfiles, and the full self-contained HTML report (embedded below and available as a direct link). These are the six saved runs captured on 2026-12-22 with model <code>deepseek-flash</code>. The browser is completely static and needs no backend, Docker, network, or API key.</p>
+  <div class="demo-browser">
+    <div class="scenario-list" id="demo-cards" aria-label="Pre-recorded demo scenarios">
+      <div class="loading">Loading pre-recorded demos…</div>
+    </div>
+    <div class="demo-detail" id="demo-detail" aria-live="polite">
+      <div class="loading">Select a scenario to view its pre-recorded run.</div>
+    </div>
+  </div>
+  <noscript><div class="callout warn">JavaScript is disabled. The pre-recorded reports are still directly accessible: <a href="demos/user_existing/report.html">user_existing</a>, <a href="demos/success/report.html">success</a>, <a href="demos/repair/report.html">repair</a>, <a href="demos/leakage/report.html">leakage</a>, <a href="demos/itsdangerous/report.html">itsdangerous</a>, <a href="demos/mime-types/report.html">mime-types</a>.</div></noscript>
 </section>
 
 <section id="features">
-  <h2>Key features</h2>
+  <h2>Why DockWeaver</h2>
+  <p>A Dockerfile that builds is not necessarily a working environment, and a generated Dockerfile can silently copy or retrieve the repository's own Dockerfile. DockWeaver is built around those two failure modes: <strong>build success is not functional behavior</strong>, and acceptance is based on validation evidence rather than generation confidence.</p>
   <div class="grid">
-    <div class="feature">
-      <div class="icon">Leakage guard</div>
-      <h3>Archive originals before any call</h3>
-      <p>Every original <code>Dockerfile*</code> and <code>Containerfile*</code> is moved out of the working tree before the LLM sees the repository, with per-file and combined SHA-256 recorded. When a repository has no original Dockerfile, the guard records a verified zero-archive no-op and generation proceeds.</p>
-    </div>
-    <div class="feature">
-      <div class="icon">Knowledge graph</div>
-      <h3>Provenance-carrying docs KG</h3>
-      <p><code>data/kg/docs_kg.json</code> carries 58 nodes and 63 edges with source type, retrieval date, and grounded evidence quotes. <code>dweaver audit</code> validates the schema and provenance and checks zero overlap against the 24 + 24 pilot repositories and the 5 demo repositories (result: CLEAN).</p>
-    </div>
     <div class="feature">
       <div class="icon">Validation</div>
       <h3>L0 / L1 / L2 tiers, diagnostic L3</h3>
-      <p>Acceptance uses L0 Docker build, L1 runtime smoke, and L2 functional probe. L3 static comparison is reported as diagnostic only, never gates a status, and is marked unavailable when there is no original Dockerfile to compare against.</p>
+      <p>L0 Docker build, L1 runtime smoke, and L2 functional probe (for example <code>npm test</code> or <code>python -m pytest -q</code>) gate the status. L3 static equivalence is reported as <strong>diagnostic only</strong> and never gates a status. A run with build+runtime pass but no functional probe is honestly labelled <code>runtime_verified</code>, not <code>functional_verified</code>.</p>
     </div>
     <div class="feature">
-      <div class="icon">Repair</div>
-      <h3>Knowledge-guided repair</h3>
-      <p>Failed builds and validations can trigger retrieval from the KG (matched error signature, root cause, and provenance-carrying solution code) plus an attempt-to-attempt diff, up to a bounded number of rounds.</p>
+      <div class="icon">Existing Dockerfile first</div>
+      <h3>Default user mode starts from what you have</h3>
+      <p>If the repository already contains a Dockerfile, it is recorded before any model call, kept in place, and used as attempt 1. If it already passes validation, the run finishes with <strong>0 LLM calls and 0 tokens</strong>. Generation and repair are lazy: an LLM is invoked only when needed.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">Probe detection</div>
+      <h3>Automatic L2 functional-probe detection</h3>
+      <p>When no probe is supplied, DockWeaver deterministically inspects the checked-out tree for clear test evidence (Node <code>scripts.test</code>, pytest configuration + tests, Go tests, Maven/Gradle + <code>src/test</code>, Makefile <code>test</code>) and records the detected command, rule, and evidence. No recognized tests means no L2 probe and a conservative status.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">Generation when absent</div>
+      <h3>No-Dockerfile repositories handled explicitly</h3>
+      <p>Repositories with zero Dockerfile-like paths are generated from scratch. The leakage guard records a verified zero-archive no-op, <code>original_dockerfile_present</code> is false, and L3 is marked unavailable instead of reporting a spurious mismatch.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">Knowledge graph</div>
+      <h3>Repair with provenance and evidence</h3>
+      <p>Build or validation failures trigger retrieval from a docs-seeded knowledge graph (58 nodes / 63 edges). Every node and edge carries source type, retrieval date, and a grounded evidence quote; repair steps record the matched error signature, selected solution, and provenance URL.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">Optimize (optional)</div>
+      <h3>Transparent quality comparison</h3>
+      <p>With <code>--optimize</code>, when an existing Dockerfile validates, the LLM can propose one improved candidate. The candidate is validated with the same L0/L1/L2 probe/mode and compared on pinned base image, non-root user, Hadolint count, image size, and stages. The original is kept unless validation tier is at least as strong and at least one metric improves with no regression.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">CI gate</div>
+      <h3>Key-free <code>dweaver check</code></h3>
+      <p><code>dweaver check &lt;repo&gt;</code> validates an existing Dockerfile with no LLM and no repair, writes the same report layout, and returns CI-friendly exit codes (0 pass, 1 validation failed, 2 usage/no Dockerfile/missing prerequisite). Use <code>dweaver check &lt;repo&gt; || exit 1</code> as a pre-commit or CI gate.</p>
     </div>
     <div class="feature">
       <div class="icon">Reporting</div>
-      <h3>Self-contained HTML report</h3>
-      <p>Each run writes a single <code>report.html</code> with inline CSS/JS and no external CDN. It records the leakage archive and hashes, KG provenance and overlap audit, attempt timeline, Dockerfile diffs, validation matrices and logs, token usage, and environment configuration.</p>
+      <h3>Reproducible self-contained HTML report</h3>
+      <p>Each run writes a single <code>report.html</code> with inline CSS/JS and no external CDN, recording the command, mode, attempt timeline, Dockerfile diffs, validation matrices and logs, archived originals with hashes, KG provenance and overlap audit, token usage, and timing.</p>
     </div>
     <div class="feature">
-      <div class="icon">Dockerfile-free</div>
-      <h3>No-original-Dockerfile support</h3>
-      <p>Repositories with zero Dockerfile-like paths are handled explicitly: the guard is a verified no-op, <code>original_dockerfile_present=false</code>, L3 is unavailable rather than a spurious mismatch, and L0/L1/L2 still determine the tiered status.</p>
+      <div class="icon">Evaluation protocol</div>
+      <h3>Leakage guard + overlap audit</h3>
+      <p><code>--ignore-existing</code> archives every original <code>Dockerfile*</code>/<code>Containerfile*</code> out of the working tree before any LLM call, verifies the worktree is clean, and keeps the archive hashes in the report. <code>dweaver audit</code> checks KG provenance overlap against all manifests: 0 overlap over 24 + 24 pilot and 5 demo repositories (CLEAN).</p>
     </div>
+    <div class="feature">
+      <div class="icon">Interfaces</div>
+      <h3>Zero-config local Web UI + offline demo browser</h3>
+      <p><code>dweaver web</code> serves a zero-config run form (repository URL + Run; advanced options collapsed) and an offline demo browser for all six saved scenarios. This website mirrors the offline browser with pre-recorded reports and Dockerfiles — no backend required.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:22px">Verification statuses</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Status</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td><code>functional_verified</code></td><td>L0 build + L1 runtime smoke + L2 functional probe all pass.</td></tr>
+        <tr><td><code>runtime_verified</code></td><td>L0 build + L1 runtime pass; <strong>no L2 probe was supplied</strong>.</td></tr>
+        <tr><td><code>build_only</code></td><td>L0 build passes, but L1 runtime or L2 functional verification fails.</td></tr>
+        <tr><td><code>failed</code></td><td>L0 build fails; <code>error</code> means the run aborted with an unexpected exception.</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
+<section id="how-to-use">
+  <h2>How to use</h2>
+  <div class="callout note">
+    <strong>Requirements at a glance.</strong> Python 3.11+. Live runs need a Docker daemon with the <code>buildx</code> plugin and network access to clone/pull images. An <strong>LLM API key is needed only for generation, repair, and optimization</strong>; validating an existing Dockerfile and all of <code>dweaver check</code> work <strong>keylessly</strong>. The offline demo browser (this page and the local Web UI's saved runs) needs no Docker, network, or API key.
+  </div>
+
+  <h3>1. Offline demo browser right on this page</h3>
+  <p>The <a href="#demo-browser">interactive pre-recorded demo</a> above loads the six saved reports, summaries, and attempt Dockerfiles directly — no install, no backend, no network calls. The same six scenarios are also browsable offline in the local Web UI via <code>dweaver web</code> → <strong>离线演示</strong>.</p>
+
+  <h3>2. Local Web UI (zero-config)</h3>
+  <p>Install the package (from this repository or from the <code>v0.1.0</code> GitHub release wheel) and start the local server:</p>
+<pre><code>python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .                      # or: pip install dockweaver-0.1.0-py3-none-any.whl
+dweaver web                           # open http://127.0.0.1:8000</code></pre>
+  <p>The main form asks only for a <strong>repository URL</strong> (or local path) and a <strong>Run</strong> button. DockWeaver automatically uses the latest commit, inspects the checked-out tree to decide the mode (validate/repair an existing Dockerfile as <code>use_existing</code>, or generate from scratch as <code>from_scratch</code>), and auto-detects the L2 functional probe when there is clear evidence. The collapsed <strong>高级选项（一般不用填）</strong> panel holds optional overrides: commit/branch/tag, <code>--ignore-existing</code> (archives originals for evaluation), <code>--optimize</code>, functional probe override, max rounds, and model. Progress is shown live (log tail), followed by a status badge, attempt timeline, Dockerfile text, and the embedded report.</p>
+  <p>From a remote server, keep the default localhost bind and forward the port over SSH; the Web UI has no authentication and should not be exposed on untrusted networks:</p>
+<pre><code>ssh -L 8000:127.0.0.1:8000 &lt;user&gt;@&lt;host&gt;
+# then open http://127.0.0.1:8000 in your local browser</code></pre>
+  <p>When no LLM key is configured, a default source-only run still works if the repository's existing Dockerfile passes validation; if repair/generation/optimization is needed the UI reports that an LLM key is required, and <code>--optimize</code> without a key records optimization as skipped after validating the original.</p>
+
+  <h3>3. CLI quickstart</h3>
+<pre><code># Default user mode: existing Dockerfile is attempt 1, validated and repaired only if needed.
+dweaver generate https://github.com/benjaminoakes/moment-strftime --out /tmp/dockweaver_run
+
+# CI/pre-commit gate: keyless validation of an existing Dockerfile, no repair.
+dweaver check path/to/repo || exit 1
+dweaver check path/to/repo --require-functional --json
+
+# Optional: propose/validate an improved candidate and compare quality metrics (needs an LLM key).
+dweaver generate path/to/repo --optimize --out /tmp/dockweaver_opt
+
+# Audit the knowledge graph provenance and overlap, and re-render a saved report.
+dweaver audit --kg data/kg/docs_kg.json
+dweaver report demos/user_existing --out /tmp/user_existing_report.html</code></pre>
+  <p><code>dweaver check</code> exit codes: <code>0</code> validation passed (<code>functional_verified</code>, or <code>runtime_verified</code> without <code>--require-functional</code>), <code>1</code> validation failed (<code>build_only</code> or <code>failed</code>), <code>2</code> usage/invalid repo/no Dockerfile/missing prerequisite. <code>dweaver generate</code> exits 0 for a completed run even if validation fails; use <code>dweaver check</code> when you need pass/fail CI behavior.</p>
+</section>
+
 <section id="demo-evidence">
-  <h2>Demo evidence: five pinned scenarios</h2>
-  <p class="muted small">Saved runs use model <code>deepseek-flash</code> (<code>https://api.deepseek.com</code>), one saved run per scenario on one machine. The current audited KG is 58 nodes / 63 edges; the three original-Dockerfile reports retain their earlier capture-time KG snapshot (57 / 62) as raw evidence.</p>
+  <h2>Demo evidence: six pre-recorded scenarios</h2>
+  <p class="muted small">Five pinned repositories across three languages (Node.js, Go, Python), captured on 2026-12-22 with model <code>deepseek-flash</code> on one machine. The <code>success</code>, <code>repair</code>, and <code>leakage</code> saved runs retain the earlier KG snapshot (57 nodes / 62 edges) in their raw evidence; <code>user_existing</code> and the two no-Dockerfile runs used the current 58 / 63 KG, and every report derives the honest tiered status from validation evidence. Every report below is linked and embedded in the demo browser.</p>
   <div class="table-wrap">
     <table>
-      <thead>
-        <tr>
-          <th>Scenario repository</th>
-          <th>Original Dockerfile</th>
-          <th>Language</th>
-          <th>Status</th>
-          <th>Key result</th>
-        </tr>
-      </thead>
+      <thead><tr><th>Scene</th><th>Repository (language)</th><th>Commit</th><th>Mode</th><th>Status</th><th>L0 / L1 / L2</th><th>Attempts / LLM calls</th><th>Tokens</th><th>Wall time</th><th>Report</th></tr></thead>
       <tbody>
         <tr>
-          <td><code>benjaminoakes/moment-strftime</code><br><span class="muted small">Scene <code>success</code></span></td>
-          <td>Yes — 1 archived</td>
-          <td>Node.js</td>
-          <td><span class="badge ok">functional_verified</span></td>
-          <td>L0+L1+L2 pass; <code>npm test</code>: 42 tests, 54 assertions, 0 failures; 1 round / 3 LLM calls; 10,036 tokens; 30.4 s.</td>
+          <td><code>user_existing</code></td><td><code>benjaminoakes/moment-strftime</code> (Node.js)</td><td><code>9b94680e2521</code></td><td>default <code>use_existing</code></td><td><span class="badge ok">functional_verified</span></td><td>pass / pass (attempt 3) / pass — <code>npm test</code>: 42 tests, 54 assertions, 0 failures</td><td>3 / 2</td><td>2,681 (633 + 2,048)</td><td>123.4 s</td><td><a href="demos/user_existing/report.html">report</a></td>
         </tr>
         <tr>
-          <td><code>busgo/pink</code><br><span class="muted small">Scene <code>repair</code></span></td>
-          <td>Yes — 5 archived</td>
-          <td>Go</td>
-          <td><span class="badge warn">build_only</span></td>
-          <td>KG-guided repair reaches L0 build pass on attempt 3; L1 runtime fails honestly because external etcd/MySQL services are absent; no L2 probe; 3 rounds / 5 LLM calls; 24,329 tokens; 122.9 s.</td>
+          <td><code>success</code></td><td><code>benjaminoakes/moment-strftime</code> (Node.js)</td><td><code>9b94680e2521</code></td><td><code>--ignore-existing</code></td><td><span class="badge ok">functional_verified</span></td><td>pass / pass / pass — <code>npm test</code>: 42 tests, 54 assertions, 0 failures</td><td>1 / 3</td><td>10,036 (7,697 + 2,339)</td><td>30.4 s</td><td><a href="demos/success/report.html">report</a></td>
         </tr>
         <tr>
-          <td><code>nodeSolidServer/node-solid-server</code><br><span class="muted small">Scene <code>leakage</code></span></td>
-          <td>Yes — 7 archived</td>
-          <td>Node.js</td>
-          <td><span class="badge info">runtime_verified</span></td>
-          <td>7 original Dockerfiles archived before generation; L0+L1 pass (container stays alive 10 s); no L2 probe; KG/provenance overlap audit 0; 1 round / 3 LLM calls; 22,212 tokens; 187.1 s.</td>
+          <td><code>repair</code></td><td><code>busgo/pink</code> (Go)</td><td><code>60c0c32b61b2</code></td><td><code>--ignore-existing</code></td><td><span class="badge warn">build_only</span></td><td>pass (attempt 3) / fail (external etcd/MySQL absent) / no probe</td><td>3 / 5</td><td>24,329 (11,313 + 13,016)</td><td>122.9 s</td><td><a href="demos/repair/report.html">report</a></td>
         </tr>
         <tr>
-          <td><code>pallets/itsdangerous</code><br><span class="muted small">No-Dockerfile run</span></td>
-          <td>No — 0 present</td>
-          <td>Python</td>
-          <td><span class="badge ok">functional_verified</span></td>
-          <td>Verified no-op guard; L3 unavailable; L2 <code>python -m pytest -q</code>: 297 passed on attempt 3 after validation repair; 3 rounds / 5 LLM calls; 38,543 tokens; 227.6 s.</td>
+          <td><code>leakage</code></td><td><code>nodeSolidServer/node-solid-server</code> (Node.js)</td><td><code>e023755cf879</code></td><td><code>--ignore-existing</code></td><td><span class="badge info">runtime_verified</span></td><td>pass / pass (alive 10 s) / no probe</td><td>1 / 3</td><td>22,212 (17,801 + 4,411)</td><td>187.1 s</td><td><a href="demos/leakage/report.html">report</a></td>
         </tr>
         <tr>
-          <td><code>jshttp/mime-types</code><br><span class="muted small">No-Dockerfile run</span></td>
-          <td>No — 0 present</td>
-          <td>Node.js</td>
-          <td><span class="badge ok">functional_verified</span></td>
-          <td>Verified no-op guard; L3 unavailable; L2 <code>npm test</code>: 47 passing on attempt 2 after validation repair; 2 rounds / 4 LLM calls; 17,890 tokens; 68.1 s.</td>
+          <td><code>itsdangerous</code></td><td><code>pallets/itsdangerous</code> (Python)</td><td><code>672971d66a2e</code></td><td>no Dockerfile (<code>from_scratch</code>)</td><td><span class="badge ok">functional_verified</span></td><td>pass (attempt 3) / pass / pass — <code>python -m pytest -q</code>: 297 passed</td><td>3 / 5</td><td>38,543 (18,424 + 20,119)</td><td>227.6 s</td><td><a href="demos/itsdangerous/report.html">report</a></td>
+        </tr>
+        <tr>
+          <td><code>mime-types</code></td><td><code>jshttp/mime-types</code> (Node.js)</td><td><code>3a1187ee2138</code></td><td>no Dockerfile (<code>from_scratch</code>)</td><td><span class="badge ok">functional_verified</span></td><td>pass (attempt 2) / pass / pass — <code>npm test</code>: 47 passing</td><td>2 / 4</td><td>17,890 (13,163 + 4,727)</td><td>68.1 s</td><td><a href="demos/mime-types/report.html">report</a></td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p class="muted small">Status definitions: <code>functional_verified</code> = L0+L1+L2 all pass; <code>runtime_verified</code> = L0+L1 pass with no L2 probe supplied; <code>build_only</code> = L0 passes but L1 or L2 fails; <code>failed</code> = L0 build fails. Pre-recorded outputs, commands, logs, and reports are in <code>demos/</code> in the repository.</p>
+  <p class="small muted">Notes: <code>user_existing</code> kept the repository's original Dockerfile in place and repaired it only after runtime/functional validation failed; <code>success</code>, <code>repair</code>, and <code>leakage</code> used the evaluation/from-scratch protocol that archives originals before any model call; <code>itsdangerous</code> and <code>mime-types</code> contain zero Dockerfile-like paths at the pinned commits. <code>repair</code> and <code>leakage</code> supplied no L2 probe, so their required statuses are <code>build_only</code> and <code>runtime_verified</code> respectively — not <code>functional_verified</code>.</p>
 </section>
 
 <section id="screenshots">
-  <h2>Report screenshots</h2>
-  <p class="muted small">Captured from the saved self-contained HTML reports in the public repository.</p>
+  <h2>Screenshots</h2>
+  <p class="muted small">Freshly captured with Playwright/Chromium from the local Web UI and the staged sanitized reports.</p>
   <div class="gallery">
     <figure class="wide">
-      <img src="assets/success-report-overview.png" alt="DockWeaver report overview for benjaminoakes/moment-strftime showing functional_verified status, build/runtime/functional pass cards, token and time metrics, and the verification status tier legend." loading="lazy">
-      <figcaption><strong>Success report overview.</strong> Tiered status, L0/L1/L2 cards, token/time metrics, and status definitions are visible at the top of the self-contained HTML report.</figcaption>
+      <img src="assets/web-ui-home.png" alt="Zero-config DockWeaver Web UI home page with repository URL form, collapsed advanced options, and offline demo browser">
+      <figcaption><strong>Zero-config local Web UI (<code>dweaver web</code>).</strong> The main form asks only for a repository URL and Run; advanced options are collapsed by default; the offline demo browser lists all six saved scenarios without Docker, network, or an API key.</figcaption>
     </figure>
     <figure>
-      <img src="assets/success-validation-l2.png" alt="Validation section of the success report showing build L0 success, runtime smoke passed, and the npm test functional probe output with 42 tests, 54 assertions, 0 failures." loading="lazy">
-      <figcaption><strong>L2 functional validation.</strong> The validation matrix and <code>npm test</code> probe output: 42 tests, 54 assertions, 0 failures.</figcaption>
+      <img src="assets/web-ui-report-preview.png" alt="Saved user_existing report previewed inside the local Web UI">
+      <figcaption><strong>Offline report preview in the Web UI.</strong> A saved demo report opens in-app (and in a new tab) directly from the offline browser.</figcaption>
     </figure>
     <figure>
-      <img src="assets/mime-types-no-dockerfile.png" alt="Attempt timeline for jshttp/mime-types showing attempt 2 with L0, L1, and L2 passing, L3 static unavailable because there is no original Dockerfile, and the validation-repair Dockerfile diff." loading="lazy">
-      <figcaption><strong>No-Dockerfile run (mime-types).</strong> Attempt 2 shows L0/L1/L2 pass with L3 marked <em>n/a (no original Dockerfile)</em> and the Dockerfile diff from validation repair.</figcaption>
+      <img src="assets/user-existing-report.png" alt="user_existing report showing use_existing mode, functional_verified status, and existing Dockerfile overview">
+      <figcaption><strong><code>user_existing</code> report.</strong> Mode <code>use_existing</code>, status <code>functional_verified</code>: the existing Dockerfile is attempt 1 and is repaired only when validation fails.</figcaption>
     </figure>
     <figure>
-      <img src="assets/leakage-guard-archive.png" alt="Leakage guard section of the node-solid-server report showing seven archived original Dockerfiles, zero Dockerfiles left in the worktree, verified clean status, and the archived original paths, sizes, and SHA-256 hashes." loading="lazy">
-      <figcaption><strong>Leakage guard archive.</strong> Seven original Dockerfiles archived before generation, zero left in the worktree, with per-file paths, sizes, and SHA-256 hashes.</figcaption>
+      <img src="assets/mime-types-report.png" alt="mime-types report showing the validation repair that adds devDependencies and tests for L2 npm test">
+      <figcaption><strong><code>mime-types</code> report.</strong> Validation repair adds devDependencies and <code>test/</code> so the L2 <code>npm test</code> probe passes (47 passing).</figcaption>
     </figure>
-    <figure class="wide">
-      <img src="assets/repair-knowledge.png" alt="Repair step in the busgo/pink report showing the matched error signature err:go-sum, the retrieved solution sol:go-mod-download with provenance, and the Dockerfile diff." loading="lazy">
-      <figcaption><strong>Knowledge-guided repair (busgo/pink).</strong> Attempt 2 shows the matched KG error signature, retrieved solution with provenance, and the Dockerfile diff applied after the previous build failure.</figcaption>
+    <figure>
+      <img src="assets/leakage-guard-archive.png" alt="leakage report showing seven archived original Dockerfiles with per-file hashes and verified clean worktree">
+      <figcaption><strong><code>leakage</code> report.</strong> Seven original Dockerfiles were archived out of the working tree before any LLM call, with per-file and combined SHA-256 and a verified clean worktree.</figcaption>
     </figure>
   </div>
 </section>
 
-<section id="quickstart">
-  <h2>Quickstart</h2>
-  <p>Requirements: Python 3.11+, a POSIX shell, and — for new live runs — Docker with buildx, network access, and an API key for the configured LLM endpoint. Saved outputs under <code>demos/</code> can be inspected and re-rendered offline.</p>
-<pre><span class="c"># 1. Install the package</span>
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e .
-dweaver --version        <span class="c"># dweaver 0.1.0</span>
-
-<span class="c"># 2. Optional: configure a live LLM endpoint (no key is included in the repo)</span>
-source scripts/env.sh
-export DOCKWEAVER_LLM_API_KEY='&lt;your key&gt;'
-
-<span class="c"># 3. Generate, validate, and write a self-contained report</span>
-dweaver generate https://github.com/benjaminoakes/moment-strftime \
-  --commit 9b94680e252158709687c93abfdcfc81d1ebc1a9 \
-  --out /tmp/dockweaver_success \
-  --kg data/kg/docs_kg.json \
-  --functional-probe "npm test" \
-  --max-rounds 5
-
-<span class="c"># 4. Audit the knowledge graph (58 nodes / 63 edges, 0 overlap, CLEAN)</span>
-dweaver audit --kg data/kg/docs_kg.json
-
-<span class="c"># 5. Re-render a report from saved outputs (offline)</span>
-dweaver report demos/success --out /tmp/dockweaver_success_report.html
-
-<span class="c"># 6. Run the test suite</span>
-pytest -q                <span class="c"># 47 passed</span></pre>
-  <div class="callout note">The two no-Dockerfile runs use their own pinned commands and saved outputs under <code>demos/no_dockerfile/</code>; their commands, proof artifacts, and limitations are documented in <code>demos/no_dockerfile/README.md</code>.</div>
+<section id="kg">
+  <h2>Knowledge graph and audit</h2>
+  <p>The docs-seeded knowledge graph <code>data/kg/docs_kg.json</code> contains <strong>58 nodes and 63 edges</strong>. Every node and edge carries provenance (<code>source_type</code>, <code>retrieved_at</code>, <code>source_url</code>) and a grounded <code>evidence</code> quote (all <code>official_docs</code>, 29 unique source URLs). <code>dweaver audit</code> validates the schema and provenance, checks evidence length, and reports overlap with evaluation repositories:</p>
+<pre><code>Schema validation: PASS (58 nodes, 63 edges)
+nodes with source_type+retrieved_at: 58/58   nodes with evidence: 58/58
+edges with source_type+retrieved_at: 63/63   edges with evidence: 63/63
+data/manifests/pilot_24_checkedout.jsonl: 24 repos checked, 0 overlapping — CLEAN
+data/manifests/pilot_24.jsonl: 24 repos checked, 0 overlapping — CLEAN
+data/manifests/demo_repos.jsonl: 5 repos checked, 0 overlapping — CLEAN
+Result: CLEAN</code></pre>
+  <p class="small muted">KG sha256: <code>30448dd71d8a6c8630943d7e59df3f6c265a480f36821f6d1661e788542ac46a</code>. The <code>success</code>, <code>repair</code>, and <code>leakage</code> reports retain their capture-time 57/62 KG snapshot in raw evidence; <code>user_existing</code>, the two no-Dockerfile reports, the current audited KG, and <code>demos/audit.txt</code> use the 58/63 version shown here.</p>
 </section>
 
-<section id="availability">
+<section id="limitations">
   <h2>Availability, maturity, and limitations</h2>
-  <div class="two-col">
+  <p>DockWeaver is a <strong>research prototype</strong> released as a public artifact (v0.1.0, MIT License), not a production-hardened tool. We report its scope honestly:</p>
+  <ul class="clean">
+    <li><strong>No external users yet.</strong> The evaluation is limited to pre-recorded demo runs and the pilot manifests used for knowledge-graph overlap auditing.</li>
+    <li><strong>Six pinned demo repositories, three languages.</strong> The saved scenarios cover Node.js, Go, and Python on five pinned repositories; this is a demonstration set, not a broad benchmark.</li>
+    <li><strong>One LLM snapshot.</strong> The saved runs use one model snapshot (<code>deepseek-flash</code>, one machine, captured 2026-12-22); no cross-model or cross-machine variance study is reported.</li>
+    <li><strong>No agent baseline or user study.</strong> No comparison against agent-based Dockerfile generation and no human user study are included.</li>
+    <li><strong>Small docs-seeded knowledge graph.</strong> The KG has 58 nodes / 63 edges with provenance and evidence quotes; it is not a comprehensive Docker knowledge base.</li>
+    <li><strong>L2 auto-detection heuristics.</strong> Automatic functional-probe detection relies on deterministic repository heuristics. A repository without recognized tests gets no L2 probe and can reach at most <code>runtime_verified</code>.</li>
+    <li><strong><code>--optimize</code> is unit-tested but not live-demoed.</strong> The optimization comparison path is covered by unit tests with mocked LLM responses; none of the six saved demo scenarios runs <code>--optimize</code> live.</li>
+    <li><strong>Local Web UI only.</strong> <code>dweaver web</code> has no authentication and binds to <code>127.0.0.1</code> by default; use an SSH tunnel for remote machines and do not expose it on untrusted networks.</li>
+    <li><strong>Live runs need infrastructure.</strong> Generation, repair, and optimization need an LLM API key, Docker with buildx, and network access. Validating an existing Dockerfile and the offline demo browser do not.</li>
+  </ul>
+  <div class="two-col" style="margin-top:16px">
     <div>
-      <h3>Availability</h3>
-      <dl class="kv">
-        <dt>Repository</dt><dd><a href="https://github.com/YiwenWu233/dockweaver">https://github.com/YiwenWu233/dockweaver</a></dd>
-        <dt>Website</dt><dd><a href="https://yiwenwu233.github.io/dockweaver/">https://yiwenwu233.github.io/dockweaver/</a></dd>
-        <dt>License</dt><dd>MIT License</dd>
-        <dt>Author</dt><dd>Yiwen Wu, College of Systems Engineering, National University of Defense Technology<br><a href="mailto:wuyiwen14@nudt.edu.cn">wuyiwen14@nudt.edu.cn</a></dd>
-        <dt>Screencast</dt><dd>Coming soon</dd>
-      </dl>
+      <h3>Author and license</h3>
+      <p><strong>Yiwen Wu</strong><br>College of Systems Engineering, National University of Defense Technology (NUDT)<br><a href="mailto:wuyiwen14@nudt.edu.cn">wuyiwen14@nudt.edu.cn</a></p>
+      <p>Released under the <strong>MIT License</strong>.</p>
     </div>
     <div>
-      <h3>Honest scope and limitations</h3>
-      <ul class="clean">
-        <li><strong>Research prototype</strong> (v0.1.0), with no external users or deployment yet.</li>
-        <li>Validated on <strong>5 pinned demo repositories</strong> in 3 languages (Node.js, Go, Python), with one saved run per scenario.</li>
-        <li>One LLM snapshot (<code>deepseek-flash</code>, one machine); repeated-run variance is not characterized.</li>
-        <li>The KG is docs-seeded (58 nodes / 63 edges) and audited for zero overlap with pilot and demo repositories; it has not been mined from arbitrary repositories.</li>
-        <li>L3 static equivalence is <strong>diagnostic only</strong> and never gates a status; it is unavailable when no original Dockerfile exists.</li>
-        <li>Services requiring external dependencies (e.g., etcd/MySQL for <code>busgo/pink</code>) fail runtime validation honestly as <code>build_only</code> rather than being auto-provisioned.</li>
-        <li>An L2 functional probe must be supplied to earn <code>functional_verified</code>; without it, a run is at most <code>runtime_verified</code>.</li>
-      </ul>
+      <h3>Links</h3>
+      <p><a href="https://github.com/YiwenWu233/dockweaver">GitHub repository</a><br><a href="https://yiwenwu233.github.io/dockweaver/">Project website</a> (this page)<br>Screencast: <em>coming soon</em> (a link will be added here when available).</p>
     </div>
   </div>
 </section>
@@ -298,9 +388,593 @@ pytest -q                <span class="c"># 47 passed</span></pre>
 </main>
 
 <footer class="site">
-  <span>DockWeaver · MIT License · Yiwen Wu</span>
-  <span><a href="https://github.com/YiwenWu233/dockweaver">GitHub</a> · <a href="https://yiwenwu233.github.io/dockweaver/">Website</a> · <a href="mailto:wuyiwen14@nudt.edu.cn">Contact</a></span>
+  <div>DockWeaver · Knowledge-Grounded Dockerfile Generation, Validation, and Repair · Research prototype · MIT License</div>
+  <div>Yiwen Wu, College of Systems Engineering, NUDT · <a href="mailto:wuyiwen14@nudt.edu.cn">wuyiwen14@nudt.edu.cn</a></div>
+  <div><a href="https://github.com/YiwenWu233/dockweaver">GitHub repo</a> · <a href="https://yiwenwu233.github.io/dockweaver/">Website</a> · Screencast: coming soon</div>
 </footer>
 
+<script id="demo-data-inline" type="application/json">{
+  "generated_from": "release/dockweaver/demos/ saved evidence (six pinned demo scenarios)",
+  "note": "Pre-recorded demo — real runs via local `dweaver web`. The offline demo browser needs no Docker, network, or LLM key.",
+  "model": "deepseek-flash",
+  "kg": {
+    "path": "data/kg/docs_kg.json",
+    "sha256": "30448dd71d8a6c8630943d7e59df3f6c265a480f36821f6d1661e788542ac46a",
+    "nodes": 58,
+    "edges": 63,
+    "audit": "CLEAN (0 overlap over 24 + 24 pilot and 5 demo repositories)"
+  },
+  "status_definitions": {
+    "functional_verified": "L0 build + L1 runtime + L2 functional probe all pass",
+    "runtime_verified": "L0 build + L1 runtime pass; no L2 probe was supplied",
+    "build_only": "L0 build passes, but L1 runtime or L2 functional verification fails",
+    "failed": "L0 build fails",
+    "error": "Run aborted with an unexpected exception"
+  },
+  "demos": [
+    {
+      "id": "user_existing",
+      "scene": "user_existing",
+      "title": "moment-strftime — validate and repair the existing Dockerfile",
+      "repo": "benjaminoakes/moment-strftime",
+      "repo_url": "https://github.com/benjaminoakes/moment-strftime",
+      "language": "Node.js",
+      "commit": "9b94680e252158709687c93abfdcfc81d1ebc1a9",
+      "commit_short": "9b94680e25",
+      "mode": "use_existing",
+      "mode_label": "Default user mode (existing Dockerfile as attempt 1)",
+      "status": "functional_verified",
+      "status_desc": "L0 build + L1 runtime + L2 functional probe all pass",
+      "attempts": 3,
+      "llm_calls": 2,
+      "tokens": 2681,
+      "prompt_tokens": 633,
+      "completion_tokens": 2048,
+      "elapsed_s": 123.4,
+      "original_dockerfile_present": true,
+      "archived_originals": 0,
+      "archive_combined_sha256": null,
+      "functional_probe": "npm test",
+      "model": "deepseek-flash",
+      "validation": {
+        "l0": "pass on all 3 attempts (61.1 s, 16.4 s, 15.6 s)",
+        "l1": "fail attempts 1–2 (CMD false, exit 1); pass attempt 3 (exit 0)",
+        "l2": "pass attempt 3: npm test — 42 tests, 54 assertions, 0 failures (attempt 1 did not actually run the specs)",
+        "l3": "diagnostic only; attempt 1 matches the existing Dockerfile, final attempt differs only in cmd"
+      },
+      "summary": "The repository already had a Dockerfile (FROM node:latest, CMD false, old /usr/local/npm layout). DockWeaver kept it in place and used it as attempt 1: it built (L0 pass) but failed runtime L1 because CMD false exits 1. Two LLM validation repairs fixed the COPY source and the CMD; attempt 3 passes L0 + L1 + L2 (npm test: 42 tests, 54 assertions, 0 failures) with 2 LLM calls and 2,681 tokens (~123 s). No original Dockerfile was archived.",
+      "command": "dweaver generate https://github.com/benjaminoakes/moment-strftime --commit 9b94680e252158709687c93abfdcfc81d1ebc1a9 --out demos/user_existing --functional-probe 'npm test' --max-rounds 5",
+      "report": "demos/user_existing/report.html",
+      "dockerfile": "FROM node:latest\n\n# I'm floored that `npm install --global` doesn't install devDependencies.  That's literally the only thing I really want.\nRUN mkdir -p /usr/local/npm\nENV NODE_PATH /usr/local/npm/node_modules\nENV PATH \"$PATH:/usr/local/npm/node_modules/.bin\"\nCOPY . /usr/local/npm/\nWORKDIR /usr/local/npm/\nRUN npm install\n\nCMD [\"npm\", \"test\"]",
+      "dockerfile_attempt": 3,
+      "dockerfile_note": "Attempt 3 — LLM validation repair (final)",
+      "dockerfiles": [
+        {
+          "attempt": 1,
+          "label": "Attempt 1 — existing Dockerfile (unmodified)",
+          "source": "existing",
+          "sha256": "24f5ff281f6a0efa70e45ca21384353fd28a12af4804a1b5a826a2a6b6fb6726",
+          "text": "FROM node:latest\n\n# I'm floored that `npm install --global` doesn't install devDependencies.  That's literally the only thing I really want.\nRUN mkdir -p /usr/local/npm\nENV NODE_PATH /usr/local/npm/node_modules\nENV PATH \"$PATH:/usr/local/npm/node_modules/.bin\"\nCOPY package.json /usr/local/npm/package.json\nWORKDIR /usr/local/npm/\nRUN npm install\n\nCMD false\n"
+        },
+        {
+          "attempt": 2,
+          "label": "Attempt 2 — LLM validation repair",
+          "source": "repair",
+          "sha256": "e18ff4c30089d69bb2819f94eab742400bc0d07270149721ba1df0007848a3fc",
+          "text": "FROM node:latest\n\n# I'm floored that `npm install --global` doesn't install devDependencies.  That's literally the only thing I really want.\nRUN mkdir -p /usr/local/npm\nENV NODE_PATH /usr/local/npm/node_modules\nENV PATH \"$PATH:/usr/local/npm/node_modules/.bin\"\nCOPY . /usr/local/npm/\nWORKDIR /usr/local/npm/\nRUN npm install\n\nCMD false"
+        },
+        {
+          "attempt": 3,
+          "label": "Attempt 3 — LLM validation repair (final)",
+          "source": "repair",
+          "sha256": "a782da8ba39afb85046da038c9ae45f0a6facdd260e7847aa850cd3927790df4",
+          "text": "FROM node:latest\n\n# I'm floored that `npm install --global` doesn't install devDependencies.  That's literally the only thing I really want.\nRUN mkdir -p /usr/local/npm\nENV NODE_PATH /usr/local/npm/node_modules\nENV PATH \"$PATH:/usr/local/npm/node_modules/.bin\"\nCOPY . /usr/local/npm/\nWORKDIR /usr/local/npm/\nRUN npm install\n\nCMD [\"npm\", \"test\"]"
+        }
+      ],
+      "existing_dockerfile": {
+        "path": "Dockerfile",
+        "sha256": "24f5ff281f6a0efa70e45ca21384353fd28a12af4804a1b5a826a2a6b6fb6726",
+        "mode": "0664",
+        "used": true
+      }
+    },
+    {
+      "id": "success",
+      "scene": "success",
+      "title": "moment-strftime — evaluation/from-scratch generation with functional validation",
+      "repo": "benjaminoakes/moment-strftime",
+      "repo_url": "https://github.com/benjaminoakes/moment-strftime",
+      "language": "Node.js",
+      "commit": "9b94680e252158709687c93abfdcfc81d1ebc1a9",
+      "commit_short": "9b94680e25",
+      "mode": "ignore_existing",
+      "mode_label": "Evaluation/from-scratch mode (--ignore-existing)",
+      "status": "functional_verified",
+      "status_desc": "L0 build + L1 runtime + L2 functional probe all pass",
+      "attempts": 1,
+      "llm_calls": 3,
+      "tokens": 10036,
+      "prompt_tokens": 7697,
+      "completion_tokens": 2339,
+      "elapsed_s": 30.4,
+      "original_dockerfile_present": true,
+      "archived_originals": 1,
+      "archive_combined_sha256": "0270523b755e06e9752885aead821a49042b7e33aaccf1ac019d2f471e136f2a",
+      "functional_probe": "npm test",
+      "model": "deepseek-flash",
+      "validation": {
+        "l0": "pass (attempt 1, 16.2 s)",
+        "l1": "pass (exit 0)",
+        "l2": "pass: npm test — 42 tests, 54 assertions, 0 failures",
+        "l3": "diagnostic only; mismatch vs archived original (working dir, cmd, env); never gates status"
+      },
+      "summary": "In the evaluation/from-scratch protocol the original Dockerfile was archived behind the leakage guard and a Dockerfile was generated from scratch. One round reached functional_verified: the generated node:20-alpine image installs dependencies, copies the source, runs as a non-root user, and runs npm test inside the image (42 tests, 54 assertions, 0 failures). 3 LLM calls, 10,036 tokens (~30 s). The original Dockerfile would have failed runtime (CMD false) — build success and static similarity alone are not functional correctness.",
+      "command": "dweaver generate https://github.com/benjaminoakes/moment-strftime --commit 9b94680e252158709687c93abfdcfc81d1ebc1a9 --out demos/success --kg data/kg/docs_kg.json --functional-probe 'npm test' --max-rounds 5",
+      "report": "demos/success/report.html",
+      "dockerfile": "FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN if [ -f package-lock.json ]; then npm ci; else npm install; fi && npm cache clean --force\nCOPY . .\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\nUSER app\nCMD [\"npm\", \"test\"]",
+      "dockerfile_attempt": 1,
+      "dockerfile_note": "Attempt 1 — generated from scratch (final)",
+      "dockerfiles": [
+        {
+          "attempt": 1,
+          "label": "Attempt 1 — generated from scratch (final)",
+          "source": null,
+          "sha256": "0a103df87929c9dace6219618c2c5182da390855d08eae032d8410afcb460b5a",
+          "text": "FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN if [ -f package-lock.json ]; then npm ci; else npm install; fi && npm cache clean --force\nCOPY . .\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\nUSER app\nCMD [\"npm\", \"test\"]"
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "scene": "repair",
+      "title": "busgo/pink — build failure repaired with knowledge-graph provenance",
+      "repo": "busgo/pink",
+      "repo_url": "https://github.com/busgo/pink",
+      "language": "Go",
+      "commit": "60c0c32b61b2641c2a2cff25d424c28085d2d548",
+      "commit_short": "60c0c32b61",
+      "mode": "ignore_existing",
+      "mode_label": "Evaluation/from-scratch mode (--ignore-existing)",
+      "status": "build_only",
+      "status_desc": "L0 build passes, but L1 runtime or L2 functional verification fails",
+      "attempts": 3,
+      "llm_calls": 5,
+      "tokens": 24329,
+      "prompt_tokens": 11313,
+      "completion_tokens": 13016,
+      "elapsed_s": 122.9,
+      "original_dockerfile_present": true,
+      "archived_originals": 5,
+      "archive_combined_sha256": "94c00b124eba4df2ca81bfe0e2a92874df8f667facf5ac877cf45e5b3815ee02",
+      "functional_probe": "curl -sS -o /dev/null http://localhost:8001/",
+      "model": "deepseek-flash",
+      "validation": {
+        "l0": "attempts 1–2 fail (missing go.sum); pass attempt 3 (22.1 s)",
+        "l1": "fail: container exits 2 — external etcd/MySQL are absent (lookup etcd: no such host)",
+        "l2": "n/a (no functional probe supplied)",
+        "l3": "diagnostic only; mismatch vs archived originals"
+      },
+      "summary": "Five original Dockerfiles were archived before generation. Attempt 1 failed the build because the repository has no go.sum; the knowledge graph matched err:go-sum and retrieved sol:go-mod-download with provenance (go.dev/ref/mod). Attempt 3 added go mod tidy and built successfully on a distroless image, but runtime L1 fails honestly because external etcd/MySQL services are absent, so the status is build_only (no L2 probe supplied), reported as-is. 5 LLM calls, 24,329 tokens (~123 s).",
+      "command": "dweaver generate https://github.com/busgo/pink --commit 60c0c32b61b2641c2a2cff25d424c28085d2d548 --out demos/repair --kg data/kg/docs_kg.json --max-rounds 5 --no-repair-on-validation",
+      "report": "demos/repair/report.html",
+      "dockerfile": "FROM golang:1.23-alpine AS builder\n\nWORKDIR /src\n\nCOPY go.* ./\nRUN go mod download\n\nCOPY . .\n\nRUN go mod tidy && \\\n    mkdir -p /out/app /out/work && \\\n    CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=\"-s -w\" -o /out/app/pink main.go && \\\n    cp app-docker.yaml /out/app/app-docker.yaml && \\\n    touch /out/work/.keep\n\nFROM gcr.io/distroless/static-debian12:nonroot\n\nCOPY --chown=nonroot:nonroot --from=builder /out/app /app\nCOPY --chown=nonroot:nonroot --from=builder /out/work /work\n\nWORKDIR /work\nUSER nonroot:nonroot\n\nEXPOSE 8001\n\nENTRYPOINT [\"/app/pink\", \"-conf\", \"/app/app-docker.yaml\"]",
+      "dockerfile_attempt": 3,
+      "dockerfile_note": "Attempt 3 — KG repair (final)",
+      "dockerfiles": [
+        {
+          "attempt": 1,
+          "label": "Attempt 1 — generated from scratch",
+          "source": null,
+          "sha256": "cccd2650bbc865c8e17304965248ad6dfc00251998126748ab60b6bf57c2e4e0",
+          "text": "FROM golang:1.23-alpine AS builder\n\nWORKDIR /src\n\nCOPY go.mod go.sum ./\nRUN go mod download\n\nCOPY . .\n\nRUN mkdir -p /out/app /out/work && \\\n    CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=\"-s -w\" -o /out/app/pink main.go && \\\n    cp app-docker.yaml /out/app/app-docker.yaml && \\\n    touch /out/work/.keep\n\nFROM gcr.io/distroless/static-debian12:nonroot\n\nCOPY --chown=nonroot:nonroot --from=builder /out/app /app\nCOPY --chown=nonroot:nonroot --from=builder /out/work /work\n\nWORKDIR /work\nUSER nonroot:nonroot\n\nEXPOSE 8001\n\nENTRYPOINT [\"/app/pink\", \"-conf\", \"/app/app-docker.yaml\"]"
+        },
+        {
+          "attempt": 2,
+          "label": "Attempt 2 — KG repair",
+          "source": null,
+          "sha256": "0bcc78f85bf571b9b41eb74c45779a8c67fa2ba0928fe6d69951d599ee3bc2af",
+          "text": "FROM golang:1.23-alpine AS builder\n\nWORKDIR /src\n\nCOPY go.* ./\nRUN go mod download\n\nCOPY . .\n\nRUN mkdir -p /out/app /out/work && \\\n    CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=\"-s -w\" -o /out/app/pink main.go && \\\n    cp app-docker.yaml /out/app/app-docker.yaml && \\\n    touch /out/work/.keep\n\nFROM gcr.io/distroless/static-debian12:nonroot\n\nCOPY --chown=nonroot:nonroot --from=builder /out/app /app\nCOPY --chown=nonroot:nonroot --from=builder /out/work /work\n\nWORKDIR /work\nUSER nonroot:nonroot\n\nEXPOSE 8001\n\nENTRYPOINT [\"/app/pink\", \"-conf\", \"/app/app-docker.yaml\"]"
+        },
+        {
+          "attempt": 3,
+          "label": "Attempt 3 — KG repair (final)",
+          "source": null,
+          "sha256": "5395be6fa791d08d308f400c1464ca0780353e882ee6a2a2fe9f854ff8d2af46",
+          "text": "FROM golang:1.23-alpine AS builder\n\nWORKDIR /src\n\nCOPY go.* ./\nRUN go mod download\n\nCOPY . .\n\nRUN go mod tidy && \\\n    mkdir -p /out/app /out/work && \\\n    CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=\"-s -w\" -o /out/app/pink main.go && \\\n    cp app-docker.yaml /out/app/app-docker.yaml && \\\n    touch /out/work/.keep\n\nFROM gcr.io/distroless/static-debian12:nonroot\n\nCOPY --chown=nonroot:nonroot --from=builder /out/app /app\nCOPY --chown=nonroot:nonroot --from=builder /out/work /work\n\nWORKDIR /work\nUSER nonroot:nonroot\n\nEXPOSE 8001\n\nENTRYPOINT [\"/app/pink\", \"-conf\", \"/app/app-docker.yaml\"]"
+        }
+      ]
+    },
+    {
+      "id": "leakage",
+      "scene": "leakage",
+      "title": "node-solid-server — leakage guard archives seven original Dockerfiles",
+      "repo": "nodeSolidServer/node-solid-server",
+      "repo_url": "https://github.com/nodeSolidServer/node-solid-server",
+      "language": "Node.js",
+      "commit": "e023755cf8793ced757d1693bf871639aacc06d7",
+      "commit_short": "e023755cf8",
+      "mode": "ignore_existing",
+      "mode_label": "Evaluation/from-scratch mode (--ignore-existing)",
+      "status": "runtime_verified",
+      "status_desc": "L0 build + L1 runtime pass; no L2 probe was supplied",
+      "attempts": 1,
+      "llm_calls": 3,
+      "tokens": 22212,
+      "prompt_tokens": 17801,
+      "completion_tokens": 4411,
+      "elapsed_s": 187.1,
+      "original_dockerfile_present": true,
+      "archived_originals": 7,
+      "archive_combined_sha256": "293e22e37ecb722127dce72414bdda0cf0680a1e46d64d916566568c37f7d908",
+      "functional_probe": "node ./bin/solid --help",
+      "model": "deepseek-flash",
+      "validation": {
+        "l0": "pass (attempt 1, 148.1 s)",
+        "l1": "pass: server stays alive for the 10 s window",
+        "l2": "n/a (no functional probe supplied)",
+        "l3": "diagnostic only; mismatch vs archived originals"
+      },
+      "summary": "Seven original Dockerfiles (root, docker-image/src, and five test-surface fixtures) were moved out of the working tree before any LLM call, with per-file and combined SHA-256 recorded and the cleaned worktree verified. The generated image builds and the server stays alive in the runtime smoke test; no L2 functional probe was supplied, so the honest status is runtime_verified, not functional_verified. 3 LLM calls, 22,212 tokens (~187 s).",
+      "command": "dweaver generate https://github.com/nodeSolidServer/node-solid-server --commit e023755cf8793ced757d1693bf871639aacc06d7 --out demos/leakage --kg data/kg/docs_kg.json --max-rounds 2 --no-repair-on-validation --build-timeout 600",
+      "report": "demos/leakage/report.html",
+      "dockerfile": "FROM node:22.14-alpine\n\nENV NODE_ENV=production \\\n    PORT=8443\n\nWORKDIR /app\n\nCOPY package*.json ./\nRUN npm ci --omit=dev && npm cache clean --force\n\nCOPY . .\n\nRUN addgroup -S app && adduser -S app -G app \\\n    && mkdir -p /app/data /app/config /app/.db \\\n    && chown -R app:app /app\n\nUSER app\n\nEXPOSE 8443\n\nVOLUME [\"/app/data\", \"/app/config\", \"/app/.db\"]\n\nCMD [\"node\", \"./bin/solid\", \"start\"]",
+      "dockerfile_attempt": 1,
+      "dockerfile_note": "Attempt 1 — generated from scratch (final)",
+      "dockerfiles": [
+        {
+          "attempt": 1,
+          "label": "Attempt 1 — generated from scratch (final)",
+          "source": null,
+          "sha256": "cb838b159204f0597a56f6f006c5635be7bfe91a32d0eb356b95bfe0ff46f6d5",
+          "text": "FROM node:22.14-alpine\n\nENV NODE_ENV=production \\\n    PORT=8443\n\nWORKDIR /app\n\nCOPY package*.json ./\nRUN npm ci --omit=dev && npm cache clean --force\n\nCOPY . .\n\nRUN addgroup -S app && adduser -S app -G app \\\n    && mkdir -p /app/data /app/config /app/.db \\\n    && chown -R app:app /app\n\nUSER app\n\nEXPOSE 8443\n\nVOLUME [\"/app/data\", \"/app/config\", \"/app/.db\"]\n\nCMD [\"node\", \"./bin/solid\", \"start\"]"
+        }
+      ]
+    },
+    {
+      "id": "itsdangerous",
+      "scene": "no_dockerfile/itsdangerous",
+      "title": "pallets/itsdangerous — repository with no Dockerfile (Python)",
+      "repo": "pallets/itsdangerous",
+      "repo_url": "https://github.com/pallets/itsdangerous",
+      "language": "Python",
+      "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "commit_short": "672971d66a",
+      "mode": "from_scratch",
+      "mode_label": "From scratch (no original Dockerfile)",
+      "status": "functional_verified",
+      "status_desc": "L0 build + L1 runtime + L2 functional probe all pass",
+      "attempts": 3,
+      "llm_calls": 5,
+      "tokens": 38543,
+      "prompt_tokens": 18424,
+      "completion_tokens": 20119,
+      "elapsed_s": 227.6,
+      "original_dockerfile_present": false,
+      "archived_originals": 0,
+      "archive_combined_sha256": null,
+      "functional_probe": "python -m pytest -q",
+      "model": "deepseek-flash",
+      "validation": {
+        "l0": "pass on all 3 attempts (54.1 s, 39.6 s, 41.1 s)",
+        "l1": "pass on all 3 attempts (exit 0)",
+        "l2": "fail attempts 1–2 (No module named pytest); pass attempt 3: python -m pytest -q — 297 passed in 0.85 s",
+        "l3": "unavailable: no original Dockerfile to compare against (reported as n/a, not a mismatch)"
+      },
+      "summary": "Verified zero Dockerfile-like paths at the pinned commit. The generated Dockerfile builds and runs, but attempt 1 and 2 fail the L2 pytest probe because the uv virtualenv was not on PATH; the second validation repair exposes /app/.venv/bin so attempt 3 passes all 297 tests. Leakage guard is a verified no-op (0 archived), L3 is unavailable, status functional_verified. 5 LLM calls, 38,543 tokens (~228 s).",
+      "command": "dweaver generate https://github.com/pallets/itsdangerous --commit 672971d66a2ef9f85151e53283113f33d642dabd --out demos/no_dockerfile/itsdangerous --kg data/kg/docs_kg.json --functional-probe 'python -m pytest -q' --max-rounds 3",
+      "report": "demos/itsdangerous/report.html",
+      "dockerfile": "FROM python:3.12-slim\n\nENV PYTHONDONTWRITEBYTECODE=1 \\\n    PYTHONUNBUFFERED=1 \\\n    UV_LINK_MODE=copy \\\n    UV_PYTHON_PREFERENCE=only-system\n\nENV VIRTUAL_ENV=/app/.venv \\\n    PATH=\"/app/.venv/bin:$PATH\"\n\nWORKDIR /app\n\n# Install uv (pinned) for reproducible, lockfile-based installs.\nRUN pip install --no-cache-dir \"uv==0.7.0\"\n\n# Copy dependency manifests first to maximize layer caching.\nCOPY pyproject.toml uv.lock ./\n\n# Pre-install locked dependency groups without the project itself.\nRUN uv sync --locked --group tests --no-install-project\n\n# Copy source, tests, and metadata required to build the distribution.\nCOPY src ./src\nCOPY tests ./tests\nCOPY README.md ./\nCOPY LICENSE.txt ./\n\n# Install the project into the locked environment and build the wheel.\nRUN uv sync --locked --group tests \\\n && uv build --out-dir /app/dist\n\n# Run as an unprivileged user.\nRUN useradd --create-home --uid 10001 app && chown -R app:app /app\n\nUSER app\n\n# ItsDangerous is a library (no service/port); default to the test suite.\nCMD [\"python\", \"-m\", \"pytest\", \"-v\", \"--tb=short\"]",
+      "dockerfile_attempt": 3,
+      "dockerfile_note": "Attempt 3 — validation repair (final)",
+      "dockerfiles": [
+        {
+          "attempt": 1,
+          "label": "Attempt 1 — generated from scratch",
+          "source": null,
+          "sha256": "e22884fb76d3522780c782c31fb712befebfe0c4c42f4666520362b166061393",
+          "text": "FROM python:3.12-slim\n\nENV PYTHONDONTWRITEBYTECODE=1 \\\n    PYTHONUNBUFFERED=1 \\\n    UV_LINK_MODE=copy \\\n    UV_PYTHON_PREFERENCE=only-system\n\nWORKDIR /app\n\n# Install uv (pinned) for reproducible, lockfile-based installs.\nRUN pip install --no-cache-dir \"uv==0.7.0\"\n\n# Copy dependency manifests first to maximize layer caching.\nCOPY pyproject.toml uv.lock ./\n\n# Pre-install locked dependency groups without the project itself.\nRUN uv sync --locked --group tests --no-install-project\n\n# Copy source, tests, and metadata required to build the distribution.\nCOPY src ./src\nCOPY tests ./tests\nCOPY README.md ./\nCOPY LICENSE.txt ./\n\n# Install the project into the locked environment and build the wheel.\nRUN uv sync --locked --group tests \\\n && uv build --out-dir /app/dist\n\n# Run as an unprivileged user.\nRUN useradd --create-home --uid 10001 app && chown -R app:app /app\n\nUSER app\n\n# ItsDangerous is a library (no service/port); default to the test suite.\nCMD [\"uv\", \"run\", \"--locked\", \"pytest\", \"-v\", \"--tb=short\"]"
+        },
+        {
+          "attempt": 2,
+          "label": "Attempt 2 — validation repair",
+          "source": null,
+          "sha256": "e57f2d1a3acdce17f57646e9d991b398a0a1020d6078e601bc35148dd4814d56",
+          "text": "FROM python:3.12-slim\n\nENV PYTHONDONTWRITEBYTECODE=1 \\\n    PYTHONUNBUFFERED=1 \\\n    UV_LINK_MODE=copy \\\n    UV_PYTHON_PREFERENCE=only-system\n\nWORKDIR /app\n\n# Install uv (pinned) for reproducible, lockfile-based installs.\nRUN pip install --no-cache-dir \"uv==0.7.0\"\n\n# Copy dependency manifests first to maximize layer caching.\nCOPY pyproject.toml uv.lock ./\n\n# Pre-install locked dependency groups without the project itself.\nRUN uv sync --locked --group tests --no-install-project\n\n# Copy source, tests, and metadata required to build the distribution.\nCOPY src ./src\nCOPY tests ./tests\nCOPY README.md ./\nCOPY LICENSE.txt ./\n\n# Install the project into the locked environment and build the wheel.\nRUN uv sync --locked --group tests \\\n && uv build --out-dir /app/dist\n\n# Run as an unprivileged user.\nRUN useradd --create-home --uid 10001 app && chown -R app:app /app\n\nUSER app\n\n# ItsDangerous is a library (no service/port); default to the test suite.\nCMD [\"uv\", \"run\", \"--locked\", \"--group\", \"tests\", \"pytest\", \"-v\", \"--tb=short\"]"
+        },
+        {
+          "attempt": 3,
+          "label": "Attempt 3 — validation repair (final)",
+          "source": null,
+          "sha256": "0a1da3f1481e0c10a0871ba8bcf8f9f8080f247d6fff31b94231125698deca67",
+          "text": "FROM python:3.12-slim\n\nENV PYTHONDONTWRITEBYTECODE=1 \\\n    PYTHONUNBUFFERED=1 \\\n    UV_LINK_MODE=copy \\\n    UV_PYTHON_PREFERENCE=only-system\n\nENV VIRTUAL_ENV=/app/.venv \\\n    PATH=\"/app/.venv/bin:$PATH\"\n\nWORKDIR /app\n\n# Install uv (pinned) for reproducible, lockfile-based installs.\nRUN pip install --no-cache-dir \"uv==0.7.0\"\n\n# Copy dependency manifests first to maximize layer caching.\nCOPY pyproject.toml uv.lock ./\n\n# Pre-install locked dependency groups without the project itself.\nRUN uv sync --locked --group tests --no-install-project\n\n# Copy source, tests, and metadata required to build the distribution.\nCOPY src ./src\nCOPY tests ./tests\nCOPY README.md ./\nCOPY LICENSE.txt ./\n\n# Install the project into the locked environment and build the wheel.\nRUN uv sync --locked --group tests \\\n && uv build --out-dir /app/dist\n\n# Run as an unprivileged user.\nRUN useradd --create-home --uid 10001 app && chown -R app:app /app\n\nUSER app\n\n# ItsDangerous is a library (no service/port); default to the test suite.\nCMD [\"python\", \"-m\", \"pytest\", \"-v\", \"--tb=short\"]"
+        }
+      ]
+    },
+    {
+      "id": "mime-types",
+      "scene": "no_dockerfile/mime-types",
+      "title": "jshttp/mime-types — repository with no Dockerfile (Node.js)",
+      "repo": "jshttp/mime-types",
+      "repo_url": "https://github.com/jshttp/mime-types",
+      "language": "Node.js",
+      "commit": "3a1187ee21388efe46b916d4991589d595bcb26c",
+      "commit_short": "3a1187ee21",
+      "mode": "from_scratch",
+      "mode_label": "From scratch (no original Dockerfile)",
+      "status": "functional_verified",
+      "status_desc": "L0 build + L1 runtime + L2 functional probe all pass",
+      "attempts": 2,
+      "llm_calls": 4,
+      "tokens": 17890,
+      "prompt_tokens": 13163,
+      "completion_tokens": 4727,
+      "elapsed_s": 68.1,
+      "original_dockerfile_present": false,
+      "archived_originals": 0,
+      "archive_combined_sha256": null,
+      "functional_probe": "npm test",
+      "model": "deepseek-flash",
+      "validation": {
+        "l0": "pass on attempts 1–2 (15.4 s, 29.3 s)",
+        "l1": "pass on attempts 1–2 (exit 0)",
+        "l2": "fail attempt 1 (sh: mocha: not found); pass attempt 2: npm test — 47 passing (13 ms)",
+        "l3": "unavailable: no original Dockerfile to compare against (reported as n/a, not a mismatch)"
+      },
+      "summary": "Verified zero Dockerfile-like paths at the pinned commit. Attempt 1 produced a production-leaning node:20-alpine image that builds and exits 0, but L2 npm test fails because devDependencies and tests were omitted; validation repair adds devDependencies and test/, and attempt 2 passes 47 tests. Leakage guard is a verified no-op, L3 is unavailable, status functional_verified. 4 LLM calls, 17,890 tokens (~68 s).",
+      "command": "dweaver generate https://github.com/jshttp/mime-types --commit 3a1187ee21388efe46b916d4991589d595bcb26c --out demos/no_dockerfile/mime-types --kg data/kg/docs_kg.json --functional-probe 'npm test' --max-rounds 3",
+      "report": "demos/mime-types/report.html",
+      "dockerfile": "FROM node:20-alpine\n\nENV NODE_ENV=production\n\nWORKDIR /app\n\n# Copy dependency manifests first for better layer caching\nCOPY package*.json ./\n\n# Install dependencies including devDependencies (tests require mocha)\nRUN (npm ci --include=dev --no-audit --no-fund \\\n    || npm install --include=dev --no-audit --no-fund) \\\n    && npm cache clean --force\n\n# Copy library source files and test suite\nCOPY index.js mimeScore.js ./\nCOPY test ./test\n\n# Create non-root user and grant ownership of the app directory\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\n\nUSER app\n\n# Verify that the entry module loads correctly in the built image\nRUN node -e \"const m = require('./'); if (m.lookup('file.json') !== 'application/json') process.exit(1)\"\n\n# This is a library package with no server/CLI; default to the Node REPL\nCMD [\"node\"]",
+      "dockerfile_attempt": 2,
+      "dockerfile_note": "Attempt 2 — validation repair (final)",
+      "dockerfiles": [
+        {
+          "attempt": 1,
+          "label": "Attempt 1 — generated from scratch",
+          "source": null,
+          "sha256": "f61efc43a75f0b7402b83a8275e38af7114c244655a78cf988be8e37bb5e0f26",
+          "text": "FROM node:20-alpine\n\nENV NODE_ENV=production\n\nWORKDIR /app\n\n# Copy dependency manifests first for better layer caching\nCOPY package*.json ./\n\n# Install only production dependencies (fallback to npm install if no lockfile)\nRUN npm ci --omit=dev --no-audit --no-fund \\\n    || npm install --omit=dev --no-audit --no-fund \\\n    && npm cache clean --force\n\n# Copy library source files (package.json already present from earlier layer)\nCOPY index.js mimeScore.js ./\n\n# Create non-root user and grant ownership of the app directory\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\n\nUSER app\n\n# Verify that the entry module loads correctly in the built image\nRUN node -e \"const m = require('./'); if (m.lookup('file.json') !== 'application/json') process.exit(1)\"\n\n# This is a library package with no server/CLI; default to the Node REPL\nCMD [\"node\"]"
+        },
+        {
+          "attempt": 2,
+          "label": "Attempt 2 — validation repair (final)",
+          "source": null,
+          "sha256": "39ec816767c6168f53d97b6bdb91e2013719fd2bd80fbd311ca5fc433c3dafcd",
+          "text": "FROM node:20-alpine\n\nENV NODE_ENV=production\n\nWORKDIR /app\n\n# Copy dependency manifests first for better layer caching\nCOPY package*.json ./\n\n# Install dependencies including devDependencies (tests require mocha)\nRUN (npm ci --include=dev --no-audit --no-fund \\\n    || npm install --include=dev --no-audit --no-fund) \\\n    && npm cache clean --force\n\n# Copy library source files and test suite\nCOPY index.js mimeScore.js ./\nCOPY test ./test\n\n# Create non-root user and grant ownership of the app directory\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\n\nUSER app\n\n# Verify that the entry module loads correctly in the built image\nRUN node -e \"const m = require('./'); if (m.lookup('file.json') !== 'application/json') process.exit(1)\"\n\n# This is a library package with no server/CLI; default to the Node REPL\nCMD [\"node\"]"
+        }
+      ]
+    }
+  ]
+}</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = null;
+  var currentId = null;
+  var currentDfIndex = 0;
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) { return; }
+        if (k === "class") { node.className = v; }
+        else if (k === "text") { node.textContent = v; }
+        else if (k === "onclick") { node.addEventListener("click", v); }
+        else if (v === true) { node.setAttribute(k, ""); }
+        else { node.setAttribute(k, String(v)); }
+      });
+    }
+    if (children !== undefined && children !== null) {
+      if (Array.isArray(children)) {
+        children.forEach(function (c) { append(node, c); });
+      } else {
+        append(node, children);
+      }
+    }
+    return node;
+  }
+  function append(parent, child) {
+    if (child === null || child === undefined || child === false) { return; }
+    if (Array.isArray(child)) { child.forEach(function (x) { append(parent, x); }); return; }
+    if (child instanceof Node) { parent.appendChild(child); }
+    else { parent.appendChild(document.createTextNode(String(child))); }
+  }
+  function fmtNum(n) {
+    if (n === null || n === undefined || n === "") { return "—"; }
+    var v = Number(n);
+    return isFinite(v) ? v.toLocaleString("en-US") : String(n);
+  }
+  function fmtElapsed(sec) {
+    if (sec === null || sec === undefined || sec === "") { return "—"; }
+    var v = Number(sec);
+    return isFinite(v) ? v.toFixed(1) + " s" : String(sec);
+  }
+  function statusClass(status) {
+    if (status === "functional_verified") { return "ok"; }
+    if (status === "runtime_verified") { return "info"; }
+    if (status === "build_only") { return "warn"; }
+    return "bad";
+  }
+  function badge(status) {
+    return el("span", { class: "badge " + statusClass(status), title: status }, status || "unknown");
+  }
+  function byId(id) {
+    var list = (DATA && DATA.demos) || [];
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) { return list[i]; } }
+    return null;
+  }
+  function renderCards() {
+    var box = document.getElementById("demo-cards");
+    box.replaceChildren();
+    (DATA.demos || []).forEach(function (d) {
+      var card = el("button", {
+        type: "button",
+        class: "scenario-card" + (d.id === currentId ? " active" : ""),
+        "data-demo": d.id,
+        "aria-pressed": d.id === currentId ? "true" : "false",
+        onclick: function () { selectDemo(d.id); }
+      }, [
+        el("div", { class: "scenario-top" }, [
+          el("span", { class: "scenario-id", text: d.id }),
+          badge(d.status)
+        ]),
+        el("div", { class: "scenario-repo", text: d.repo }),
+        el("div", { class: "scenario-meta", text: d.mode_label + " · " + d.attempts + " attempts · " + fmtNum(d.tokens) + " tokens" })
+      ]);
+      box.appendChild(card);
+    });
+  }
+  function selectDemo(id) {
+    var d = byId(id);
+    if (!d) { return; }
+    currentId = id;
+    currentDfIndex = Math.max(0, (d.dockerfiles || []).length - 1);
+    var cards = document.querySelectorAll(".scenario-card");
+    for (var i = 0; i < cards.length; i++) {
+      var active = cards[i].getAttribute("data-demo") === id;
+      cards[i].classList.toggle("active", active);
+      cards[i].setAttribute("aria-pressed", active ? "true" : "false");
+    }
+    renderDetail(d);
+  }
+  function renderDetail(d) {
+    var detail = document.getElementById("demo-detail");
+    detail.replaceChildren();
+
+    var titleRow = el("div", { class: "demo-title-row" }, [
+      el("h3", { text: d.title }),
+      badge(d.status)
+    ]);
+    detail.appendChild(titleRow);
+    detail.appendChild(el("div", { class: "demo-meta", text: d.repo + " · " + d.language + " · commit " + d.commit_short + " · " + d.mode_label + " · model " + d.model }));
+    detail.appendChild(el("p", { class: "demo-summary", text: d.summary }));
+
+    var facts = [
+      ["Repository", d.repo],
+      ["Language", d.language],
+      ["Commit", d.commit],
+      ["Mode", d.mode_label],
+      ["Status", d.status + " — " + d.status_desc],
+      ["Attempts / LLM calls", d.attempts + " / " + d.llm_calls],
+      ["Tokens (prompt + completion)", fmtNum(d.tokens) + " (" + fmtNum(d.prompt_tokens) + " + " + fmtNum(d.completion_tokens) + ")"],
+      ["Wall time", fmtElapsed(d.elapsed_s)],
+      ["Archived originals", String(d.archived_originals)],
+      ["L2 functional probe", d.functional_probe || "n/a (none supplied)"],
+      ["Original Dockerfile present", d.original_dockerfile_present ? "true" : "false"]
+    ];
+    var factsBox = el("div", { class: "demo-facts" });
+    facts.forEach(function (kv) {
+      factsBox.appendChild(el("div", { class: "demo-fact" }, [
+        el("span", { class: "k", text: kv[0] }),
+        el("span", { class: "v", text: kv[1] })
+      ]));
+    });
+    detail.appendChild(factsBox);
+
+    var v = d.validation || {};
+    var vgrid = el("div", { class: "valid-grid" }, [
+      el("div", { class: "valid-cell" }, [el("strong", { text: "L0 Build" }), el("span", { text: v.l0 || "—" })]),
+      el("div", { class: "valid-cell" }, [el("strong", { text: "L1 Runtime" }), el("span", { text: v.l1 || "—" })]),
+      el("div", { class: "valid-cell" }, [el("strong", { text: "L2 Functional" }), el("span", { text: v.l2 || "—" })]),
+      el("div", { class: "valid-cell" }, [el("strong", { text: "L3 Static (diagnostic)" }), el("span", { text: v.l3 || "—" })])
+    ]);
+    detail.appendChild(el("h4", { text: "Validation evidence" }));
+    detail.appendChild(vgrid);
+
+    detail.appendChild(el("h4", { text: "Exact command" }));
+    detail.appendChild(el("pre", { class: "demo-command" }, el("code", { text: d.command || "" })));
+
+    detail.appendChild(el("h4", { text: "Generated / validated Dockerfiles" }));
+    var dockerfiles = d.dockerfiles || [];
+    var tabsBox = el("div", { class: "df-tabs" });
+    var note = el("p", { class: "df-note" });
+    var codeEl = el("code", { text: "" });
+    var pre = el("pre", { class: "df-code" }, codeEl);
+    var copyBtn = el("button", { type: "button", class: "copy-btn", text: "Copy Dockerfile" });
+    copyBtn.addEventListener("click", function () {
+      var text = codeEl.textContent || "";
+      function done() {
+        copyBtn.textContent = "Copied ✓";
+        setTimeout(function () { copyBtn.textContent = "Copy Dockerfile"; }, 1400);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    });
+    function fallbackCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    function showDf(index) {
+      if (!dockerfiles.length) {
+        codeEl.textContent = "(no Dockerfile captured)";
+        note.textContent = "";
+        return;
+      }
+      if (index < 0 || index >= dockerfiles.length) { index = dockerfiles.length - 1; }
+      currentDfIndex = index;
+      var item = dockerfiles[index];
+      codeEl.textContent = item.text;
+      note.textContent = item.label + (item.source ? " · source=" + item.source : "") + " · sha256 " + item.sha256;
+      var btns = tabsBox.querySelectorAll(".df-tab");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("active", Number(btns[i].getAttribute("data-index")) === index);
+      }
+    }
+    dockerfiles.forEach(function (item, idx) {
+      tabsBox.appendChild(el("button", {
+        type: "button",
+        class: "df-tab" + (idx === dockerfiles.length - 1 ? " active" : ""),
+        "data-index": String(idx),
+        text: "Attempt " + item.attempt + (idx === dockerfiles.length - 1 ? " (final)" : ""),
+        onclick: function () { showDf(idx); }
+      }));
+    });
+    var dfHead = el("div", { class: "df-head" }, [el("strong", { text: "Attempt Dockerfile(s)" }), copyBtn]);
+    var dfBox = el("div", { class: "df-box" }, [dfHead, tabsBox, note, pre]);
+    detail.appendChild(dfBox);
+    showDf(currentDfIndex);
+
+    var reportHref = d.report;
+    var reportHead = el("div", { class: "report-head" }, [
+      el("h4", { text: "Full pre-recorded report" }),
+      el("a", { href: reportHref, target: "_blank", rel: "noopener", text: "Open report in a new tab ↗" })
+    ]);
+    detail.appendChild(reportHead);
+    var frame = el("iframe", {
+      class: "report-frame",
+      src: reportHref,
+      title: "Pre-recorded report for " + d.id,
+      loading: "lazy"
+    });
+    detail.appendChild(frame);
+  }
+  async function loadData() {
+    try {
+      var res = await fetch("demo-data.json", { cache: "no-store" });
+      if (!res.ok) { throw new Error("HTTP " + res.status); }
+      DATA = await res.json();
+    } catch (err) {
+      var inline = document.getElementById("demo-data-inline");
+      DATA = JSON.parse(inline.textContent);
+    }
+    currentId = (DATA.demos && DATA.demos.length) ? DATA.demos[0].id : null;
+    renderCards();
+    if (currentId) { selectDemo(currentId); }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadData);
+  } else {
+    loadData();
+  }
+})();
+</script>
 </body>
 </html>

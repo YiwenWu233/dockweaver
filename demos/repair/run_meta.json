@@ -163,5 +163,7 @@
       "completion_tokens": 13016
     }
   },
-  "dweaver_version": "0.1.0"
+  "dweaver_version": "0.1.0",
+  "mode": "ignore_existing",
+  "ignore_existing": true
 }

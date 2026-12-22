@@ -7,12 +7,13 @@
 *.pem
 
 # Workspace-level run artifacts (root-anchored so the saved demo evidence under
-# demos/*/runs, demos/*/work and demos/*/work/reference stays trackable)
+# demos/*/runs and demos/*/work stays trackable)
 /work/
 /runs/
 /reference/
 /audit.json
 /audit_out/
+web_runs/
 
 # Optional locally downloaded tool binaries
 /bin/
@@ -22,6 +23,8 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 *.egg-info/
+build/
+dist/
 .trivy-cache/
 
 # Local checksums / temporary files

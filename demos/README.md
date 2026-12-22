@@ -1,31 +1,55 @@
 # DockWeaver demo runs (tool demonstration)
 
-These outputs were produced on 2026-12-22 with the `dweaver` CLI (renamed in
-Phase 5), `deepseek-flash`, and the docs-seeded KG
-`data/kg/docs_kg.json`. The saved runs were captured with the earlier Phase 5
-KG snapshot (sha256
-`5ba854861fcf7fa4c7e37ce514076311775f3b405d2dd301d8272f44da70235b`); the
-current audited KG is 58 nodes / 63 edges (sha256
-`30448dd71d8a6c8630943d7e59df3f6c265a480f36821f6d1661e788542ac46a`),
-adding `sol:go-mod-tidy` and grounded `evidence` quotes to every node and edge.
-Raw saved run evidence (`runs/*`, `run_meta.json`, `report.html`) still records
-the Phase 5 KG snapshot and was not altered; `demos/audit.txt` shows the current
-KG audit. The default overlap audit now checks the two 24-repository pilot
-manifests plus the 5-repository demo manifest (the three scenes below and the
-two no-Dockerfile runs saved under `demos/no_dockerfile/`); the three saved
-runs' metadata still records the 3-repo demo manifest that existed at capture
-time.
-No prior-paper numbers, user-study data, or `reference/` code/data were used.
-The saved `runs/*/result.json` raw evidence was not altered; it still carries
-the legacy `status` value from the original run, while the reports derive the
-honest tiered status from `validation` evidence:
+Six pre-recorded runs are saved under `demos/` across five pinned repositories
+and three languages (Node.js, Go, Python). They show the tool's default user
+mode, the evaluation/from-scratch mode with archived originals, and two
+repositories that contain **no Dockerfile** at all.
+
+- `demos/user_existing/` — **default user mode** (`use_existing`): the
+  repository's existing Dockerfile is attempt 1, validated and repaired only
+  when needed.
+- `demos/success/`, `demos/repair/`, `demos/leakage/` — **evaluation /
+  from-scratch mode** (`--ignore-existing`): original Dockerfiles are archived
+  out of the working tree before any LLM call and a Dockerfile is generated
+  from scratch.
+- `demos/no_dockerfile/itsdangerous/`, `demos/no_dockerfile/mime-types/` —
+  repositories with **zero** original Dockerfile-like paths at the pinned
+  commits; generated from scratch with a verified no-op leakage guard.
+
+> **Historical note.** `success`, `repair`, and `leakage` were captured with
+> the earlier CLI default, which always archived originals and generated from
+> scratch. That behavior is now the explicit `--ignore-existing` mode; the
+> saved attempt evidence, statuses, hashes, token counts, and timings are
+> unchanged, and the staged reports are rendered from the saved runs with the
+> current report renderer (neutral eyebrow, derived tiered status, explicit
+> mode). The 2–3 saved `runs/*/result.json` files keep the legacy raw
+> `status="verified"` string from capture time, while the reports derive the
+> honest tiered status from validation evidence.
+
+These outputs were produced on 2026-12-22 with the `dweaver` CLI,
+`deepseek-flash`, and the docs-seeded KG `data/kg/docs_kg.json`. The four runs
+from the original-Dockerfile scenes were captured with the earlier Phase 5 KG
+snapshot (sha256
+`5ba854861fcf7fa4c7e37ce514076311775f3b405d2dd301d8272f44da70235b`); the two
+no-Dockerfile runs used the current 58-node / 63-edge KG (sha256
+`30448dd71d8a6c8630943d7e59df3f6c265a480f36821f6d1661e788542ac46a`). The
+current audited KG is 58 nodes / 63 edges, adding `sol:go-mod-tidy` and grounded
+`evidence` quotes to every node and edge; raw saved run evidence retains the
+snapshot recorded at capture time, and `demos/audit.txt` shows the current KG
+audit. The default overlap audit checks the two 24-repository pilot manifests
+plus the 5-repository demo manifest (`data/manifests/demo_repos.jsonl`); the
+older saved run metadata records the smaller demo manifest that existed at
+capture time. No prior-paper numbers or user-study data were used.
+
+The reports use four honest tiered statuses (L3 static equivalence is
+diagnostic only and never gates a status):
 
 - `functional_verified` — L0 build + L1 runtime + L2 functional probe all pass;
 - `runtime_verified` — L0 build + L1 runtime pass, **no L2 probe supplied**;
 - `build_only` — L0 build passes, but L1 runtime or L2 functional verification fails;
 - `failed` — L0 build fails; `error` — unexpected exception.
 
-Setup used for every run:
+Setup from the repository root:
 
 ```bash
 source .venv/bin/activate
@@ -34,21 +58,29 @@ source scripts/env.sh
 
 ## Summary
 
-| Scene | Repository | Commit | Status | Build (L0) | Runtime (L1) | Functional (L2) | Repair rounds | LLM calls | Tokens (prompt + completion) | Wall time | Report |
+| Scene | Repository (language) | Commit | Mode | Status | Build (L0) | Runtime (L1) | Functional (L2) | Attempts / LLM calls | Tokens (prompt + completion) | Wall time | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `success` | `benjaminoakes/moment-strftime` (Node.js) | `9b94680e2521` | `functional_verified` | pass | pass (exit 0) | pass (`npm test`: 42 tests, 54 assertions, 0 failures) | 1 (no repair) | 3 | 10,036 (7,697 + 2,339) | 30.4 s | `demos/success/report.html` |
-| `repair` | `busgo/pink` (Go) | `60c0c32b61b2` | `build_only` | pass (attempt 3) | fail: container exits 2 (`lookup etcd: no such host`, external etcd/MySQL absent) | not run (no probe) | 3 (2 repairs) | 5 | 24,329 (11,313 + 13,016) | 122.9 s | `demos/repair/report.html` |
-| `leakage` | `nodeSolidServer/node-solid-server` (Node.js) | `e023755cf879` | `runtime_verified` | pass | pass (server stays alive 10 s) | not run (no probe) | 1 (no repair) | 3 | 22,212 (17,801 + 4,411) | 187.1 s | `demos/leakage/report.html` |
+| `user_existing` | `benjaminoakes/moment-strftime` (Node.js) | `9b94680e2521` | `use_existing` (default) | `functional_verified` | pass | pass (exit 0, attempt 3) | pass (`npm test`: 42 tests, 54 assertions, 0 failures, attempt 3) | 3 / 2 | 2,681 (633 + 2,048) | 123.4 s | `demos/user_existing/report.html` |
+| `success` | `benjaminoakes/moment-strftime` (Node.js) | `9b94680e2521` | `ignore_existing` (evaluation) | `functional_verified` | pass | pass (exit 0) | pass (`npm test`: 42 tests, 54 assertions, 0 failures) | 1 / 3 | 10,036 (7,697 + 2,339) | 30.4 s | `demos/success/report.html` |
+| `repair` | `busgo/pink` (Go) | `60c0c32b61b2` | `ignore_existing` (evaluation) | `build_only` | pass (attempt 3) | fail: container exits 2 (`lookup etcd: no such host`, external etcd/MySQL absent) | not run (no probe) | 3 / 5 | 24,329 (11,313 + 13,016) | 122.9 s | `demos/repair/report.html` |
+| `leakage` | `nodeSolidServer/node-solid-server` (Node.js) | `e023755cf879` | `ignore_existing` (evaluation) | `runtime_verified` | pass | pass (server stays alive 10 s) | not run (no probe) | 1 / 3 | 22,212 (17,801 + 4,411) | 187.1 s | `demos/leakage/report.html` |
+| `itsdangerous` | `pallets/itsdangerous` (Python) | `672971d66a2e` | `from_scratch` (no Dockerfile) | `functional_verified` | pass (attempt 3) | pass (exit 0) | pass (`python -m pytest -q`: 297 passed, attempt 3) | 3 / 5 | 38,543 (18,424 + 20,119) | 227.6 s | `demos/no_dockerfile/itsdangerous/report.html` |
+| `mime-types` | `jshttp/mime-types` (Node.js) | `3a1187ee2138` | `from_scratch` (no Dockerfile) | `functional_verified` | pass (attempt 2) | pass (exit 0) | pass (`npm test`: 47 passing, attempt 2) | 2 / 4 | 17,890 (13,163 + 4,727) | 68.1 s | `demos/no_dockerfile/mime-types/report.html` |
 
-All three runs have an exact command in `demos/<scene>/command.txt`, run
-metadata in `demos/<scene>/run_meta.json`, structured results in
-`demos/<scene>/runs/<owner>__<repo>/result.json`, per-attempt
-`Dockerfile` / `build.log` / `validation.json` / `hadolint.json`, LLM logs in
-`llm.jsonl`, archived original Dockerfiles in
-`demos/<scene>/work/reference/<owner>__<repo>/`, and a self-contained HTML
-report at `demos/<scene>/report.html`.
+## Scene: default user mode (`user_existing`)
 
-## Scene (a): success + functional validation
+The default user mode is demonstrated in
+[`demos/user_existing/`](user_existing/README.md):
+`benjaminoakes/moment-strftime` at
+`9b94680e252158709687c93abfdcfc81d1ebc1a9`, `--functional-probe 'npm test'
+--max-rounds 5`. The existing Dockerfile (`FROM node:latest`, `CMD false`)
+stays in place and is attempt 1 (`source=existing`); it builds but fails L1
+(`CMD false` exits 1). Two validation-repair rounds follow (`source=repair`),
+and attempt 3 reaches `functional_verified` (42 tests, 54 assertions,
+0 failures). Mode `use_existing`, 3 attempts, 2 LLM calls, 2,681 tokens
+(633 + 2,048), 123.4 s; no original was archived.
+
+## Scene (a): success + functional validation (`success`)
 
 ```bash
 dweaver generate https://github.com/benjaminoakes/moment-strftime \
@@ -56,7 +88,8 @@ dweaver generate https://github.com/benjaminoakes/moment-strftime \
   --out demos/success \
   --kg data/kg/docs_kg.json \
   --functional-probe "npm test" \
-  --max-rounds 5
+  --max-rounds 5 \
+  --ignore-existing
 ```
 
 - One archived original Dockerfile; working tree verified clean before
@@ -68,10 +101,10 @@ dweaver generate https://github.com/benjaminoakes/moment-strftime \
   0 failures, exit 0.
 - L3 static equivalence is a mismatch (original Dockerfile uses workdir
   `/usr/local/npm` and `CMD ["/bin/sh", "-c", "false"]`); the report labels L3
-  as diagnostic only, matching the project's verification protocol.
+  as diagnostic only.
 - Reported status: `functional_verified` (L0 + L1 + L2 all pass).
 
-## Scene (b): build failure -> KG repair -> success
+## Scene (b): build failure -> KG repair -> success (`repair`)
 
 ```bash
 dweaver generate https://github.com/busgo/pink \
@@ -79,7 +112,8 @@ dweaver generate https://github.com/busgo/pink \
   --out demos/repair \
   --kg data/kg/docs_kg.json \
   --max-rounds 5 \
-  --no-repair-on-validation
+  --no-repair-on-validation \
+  --ignore-existing
 ```
 
 - 5 original Dockerfiles archived before generation; working tree verified
@@ -104,7 +138,7 @@ dweaver generate https://github.com/busgo/pink \
   spending rounds on missing external services; the saved result is therefore
   `status=build_only`, build success, runtime failure. This is reported as-is.
 
-## Scene (c): leakage guard + provenance audit
+## Scene (c): leakage guard + provenance audit (`leakage`)
 
 ```bash
 dweaver generate https://github.com/nodeSolidServer/node-solid-server \
@@ -113,7 +147,8 @@ dweaver generate https://github.com/nodeSolidServer/node-solid-server \
   --kg data/kg/docs_kg.json \
   --max-rounds 2 \
   --no-repair-on-validation \
-  --build-timeout 600
+  --build-timeout 600 \
+  --ignore-existing
 ```
 
 - Seven original Dockerfiles were moved out of the working tree before any LLM
@@ -131,36 +166,48 @@ dweaver generate https://github.com/nodeSolidServer/node-solid-server \
   its logs show local OIDC RP `ECONNREFUSED` warnings during startup, which is
   expected without a running server/TLS setup. No functional probe was supplied,
   so the status is `runtime_verified` (no L2 probe; not `functional_verified`).
-- `demos/audit.txt` is the full output of `dweaver audit --kg data/kg/docs_kg.json`
+- `demos/audit.txt` is the output of `dweaver audit --kg data/kg/docs_kg.json`
   for the current KG: schema valid (58 nodes, 63 edges), 58/58 nodes and 63/63
   edges carry provenance and evidence quotes (length 20-164 chars, <=200), all
   `official_docs`, retrieved `2026-12-22`, 29 unique source URLs, overlap 0 with
   both pilot manifests (24 + 24 repos) and the 5 demo repositories
-  (`data/manifests/demo_repos.jsonl`: the three scenes below plus the two
-  no-Dockerfile runs in `demos/no_dockerfile/`), result CLEAN.
+  (`data/manifests/demo_repos.jsonl`), result CLEAN.
+
+## Saved evidence layout
+
+The four original-Dockerfile scenes each contain an exact command in
+`command.txt`, run metadata in `run_meta.json`, structured results in
+`runs/<owner>__<repo>/result.json`, per-attempt `Dockerfile` / `build.log` /
+`validation.json` / `hadolint.json`, LLM logs in `llm.jsonl`, archived original
+Dockerfiles in `work/reference/<owner>__<repo>/`, a cleaned working copy in
+`work/repos/<owner>__<repo>/` (nested `.git` metadata and upstream test
+keys/config files were removed for the public artifact), and a self-contained
+HTML report at `report.html`.
+
+The two no-Dockerfile runs are under `demos/no_dockerfile/` with commands,
+metadata, attempt artifacts, proof, logs and reports; their working clones are
+omitted from the public staging tree to keep the artifact small and free of
+nested `.git` directories. See
+[`demos/no_dockerfile/README.md`](no_dockerfile/README.md).
+
+You can re-render any report offline (no Docker or API key):
+
+```bash
+dweaver report demos/user_existing --out /tmp/user_existing_report.html
+dweaver report demos/success --out /tmp/success_report.html
+dweaver report demos/no_dockerfile/itsdangerous --out /tmp/itsdangerous_report.html
+```
 
 ## Reproduce
 
 ```bash
-# from , after sourcing venv + scripts/env.sh
+# from the repository root, after sourcing .venv + scripts/env.sh
 scripts/run_demo.sh /tmp/dockweaver_demo     # or: dweaver demo --out /tmp/dockweaver_demo
 ```
 
-Both invoke the same three pinned `dweaver generate` commands for the
-original-Dockerfile scenarios above and `dweaver audit`. To overwrite these
-saved outputs in place, set `FORCE=1` (or pass `--force` to `dweaver demo`).
-
-## No-Dockerfile runs (Phase 6b)
-
-Two additional real runs start from repositories with **zero** original
-Dockerfile-like paths at the pinned commits and both reach `functional_verified`
-through validation repair (leakage guard is a no-op, L3 static is unavailable):
-
-| Run | Repository (language) | Commit | Status | L2 functional probe | Rounds | Tokens | Wall time | Report |
-|---|---|---|---|---|---|---|---|---|
-| `itsdangerous` | `pallets/itsdangerous` (Python) | `672971d66a2e` | `functional_verified` | `python -m pytest -q`: 297 passed, attempt 3 | 3 | 38,543 | 227.6 s | `demos/no_dockerfile/itsdangerous/report.html` |
-| `mime-types` | `jshttp/mime-types` (Node.js) | `3a1187ee2138` | `functional_verified` | `npm test`: 47 passing, attempt 2 | 2 | 17,890 | 68.1 s | `demos/no_dockerfile/mime-types/report.html` |
-
-Commands, proof, attempt logs, and limitations are in
-`demos/no_dockerfile/README.md` and `demos/no_dockerfile/SUMMARY.md`; the
-machine-readable summary is `demos/no_dockerfile/summary.json`.
+`scripts/run_demo.sh` and `dweaver demo` invoke the pinned `dweaver generate`
+commands for the user-mode scenario and the three evaluation/from-scratch
+scenarios (`--ignore-existing`) and then `dweaver audit`. To overwrite the saved
+outputs in place, set `FORCE=1` (or pass `--force` to `dweaver demo`). The
+no-Dockerfile runs use separate pinned commands documented in
+`demos/no_dockerfile/README.md`.

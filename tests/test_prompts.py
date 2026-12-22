@@ -51,3 +51,26 @@ def test_prompt_has_no_leak_and_has_provenance():
 
     repair = build_repair_prompt("FROM alpine\n", "boom", {"errors": [{"symptom": "s", "solution": "x", "provenance": "issue#1"}]})
     assert "issue#1" in repair
+
+
+def test_optimize_prompt_includes_context_and_knowledge():
+    from dockweaver.prompts import build_optimize_prompt
+
+    prompt = build_optimize_prompt(
+        "FROM node:latest\nCMD false\n",
+        profile={"language": "Node.js"},
+        contents={"package.json": '{"scripts": {"test": "mocha"}}'},
+        knowledge={
+            "good_instructions": [
+                {"code": "FROM node:20-alpine", "provenance": "docker-docs#1"}
+            ]
+        },
+        validation_context={"status": "functional_verified", "functional_probe": "npm test"},
+        quality_metrics={"hadolint_issues": 3, "image_size_mb": 100.0},
+    )
+    assert "Original (validated) Dockerfile" in prompt
+    assert "FROM node:latest" in prompt
+    assert "docker-docs#1" in prompt
+    assert "functional_verified" in prompt
+    assert "npm test" in prompt
+    assert "Output only the improved Dockerfile" in prompt

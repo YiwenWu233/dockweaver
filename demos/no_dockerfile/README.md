@@ -18,7 +18,7 @@ an L2 functional probe. Both runs reached `functional_verified`.
 - Full CLI logs: [`logs/itsdangerous.log`](logs/itsdangerous.log),
   [`logs/mime-types.log`](logs/mime-types.log).
 
-From the repository root:
+Setup from the repository root:
 
 ```bash
 source .venv/bin/activate
@@ -87,7 +87,7 @@ dweaver generate https://github.com/pallets/itsdangerous \
 | Elapsed | 227.6 s (`run_meta.json`; `result.json` 226.6 s) |
 | Report | `demos/no_dockerfile/itsdangerous/report.html` |
 | `original_dockerfile_present` | `false` |
-| Archived originals | 0 (`work/reference/pallets__itsdangerous/` is empty) |
+| Archived originals | 0 (no original Dockerfile; archive no-op) |
 | L3 static | unavailable / skipped: `{"available": false, "match": null, "reason": "no original Dockerfile/Containerfile in repository"}` |
 
 Attempt story (honest tiering in action):
@@ -138,7 +138,7 @@ dweaver generate https://github.com/jshttp/mime-types \
 | Elapsed | 68.1 s (`run_meta.json`; `result.json` 67.1 s) |
 | Report | `demos/no_dockerfile/mime-types/report.html` |
 | `original_dockerfile_present` | `false` |
-| Archived originals | 0 (`work/reference/jshttp__mime-types/` is empty) |
+| Archived originals | 0 (no original Dockerfile; archive no-op) |
 | L3 static | unavailable / skipped: `{"available": false, "match": null, "reason": "no original Dockerfile/Containerfile in repository"}` |
 
 Attempt story:
@@ -160,13 +160,13 @@ it only becomes `functional_verified` after the repair loop adds devDependencies
 and tests to satisfy L2. This is an honest trade-off between minimal production
 images and in-image test probes, and the tiered status keeps the two apart.
 
-## Minimal code change for the no-Dockerfile path
+## No-Dockerfile validation path
 
 The no-Dockerfile path otherwise worked (checkout, leakage guard, generation,
 L0/L1/L2), but L3 static comparison treated an absent original Dockerfile as an
 empty document and reported a misleading `mismatch` (all attributes differing
 from defaults), and the report could not distinguish a 0-archived run from a
-normal archived run. The minimal fix (covered by tests) is:
+normal archived run. A small fix (covered by the test suite) handles this:
 
 - `src/dockweaver/validate.py`: added `static_comparison()`, which returns
   `{"available": false, "match": null, "reason": "no original
@@ -180,17 +180,18 @@ normal archived run. The minimal fix (covered by tests) is:
   `Static L3: n/a (no original Dockerfile)`; adds an `Original Dockerfile
   present` overview row; and the leakage callout now says no original
   Dockerfile/Containerfile was present when `archived_count == 0`.
-- Tests added: `tests/test_validate.py` (unavailable static comparison),
-  `tests/test_report.py` (no-Dockerfile report rendering), `tests/test_cli.py`
-  (archive no-op for a repo without Dockerfiles). Test suite is now **47 tests,
-  all passing** (was 44).
+- Tests: `tests/test_validate.py` (unavailable static comparison),
+  `tests/test_report.py` (no-Dockerfile report rendering), and
+  `tests/test_cli.py` (archive no-op for a repo without Dockerfiles). The full
+  test suite is **128 tests**, all passing (see the repository README).
 
 ## Reproduce
 
 ```bash
+# from the repository root, after sourcing .venv + scripts/env.sh
 source .venv/bin/activate
 source scripts/env.sh
-.venv/bin/python -m pytest -q   # 47 passed
+.venv/bin/python -m pytest -q   # 128 passed
 
 dweaver generate https://github.com/pallets/itsdangerous \
   --commit 672971d66a2ef9f85151e53283113f33d642dabd \
@@ -206,7 +207,7 @@ dweaver generate https://github.com/jshttp/mime-types \
 Each output directory follows the standard `dweaver generate` layout:
 `command.txt`, `run_meta.json`, `report.html`,
 `runs/<owner>__<repo>/{result.json,llm.jsonl,attempt_XX/{Dockerfile,build.log,validation.json,hadolint.json}}`,
-and an empty `work/reference` archive for these no-Dockerfile inputs. The
-public staging tree ships the saved reports, logs, attempt artifacts, proof, and
-summary; the repository working clones are omitted to keep the artifact small
-and free of nested `.git` directories.
+and `work/repos` + `work/reference` (empty archive for these no-Dockerfile
+inputs). The public staging tree ships the saved reports, logs, attempt
+artifacts, proof, and summary; the repository working clones are omitted to
+keep the artifact small and free of nested `.git` directories.

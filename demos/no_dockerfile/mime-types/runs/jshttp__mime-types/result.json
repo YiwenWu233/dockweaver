@@ -353,5 +353,7 @@
   "functional_success": true,
   "verification_success": true,
   "debug_rounds": 2,
-  "elapsed_s": 67.1
+  "elapsed_s": 67.1,
+  "mode": "from_scratch",
+  "ignore_existing": false
 }

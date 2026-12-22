@@ -1,8 +1,10 @@
-"""Leakage-safe repository perception.
+"""Leakage-safe repository perception for from-scratch generation.
 
-Everything here walks the repository *after* original Dockerfiles have been
-archived.  As defense in depth, Dockerfile names are filtered again here.
-The deterministic packer is also a baseline for the ``w/o perception`` ablation.
+In from-scratch/evaluation mode everything here walks the repository *after*
+original Dockerfiles have been archived; Dockerfile names are filtered again as
+defense in depth.  Default user mode validates/repairs the existing Dockerfile
+without LLM perception and passes that Dockerfile explicitly to the repair
+prompt.  The deterministic packer is also a baseline for the ablation.
 """
 from __future__ import annotations
 

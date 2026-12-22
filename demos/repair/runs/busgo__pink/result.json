@@ -441,5 +441,7 @@
   "functional_success": null,
   "verification_success": false,
   "debug_rounds": 3,
-  "elapsed_s": 121.5
+  "elapsed_s": 121.5,
+  "mode": "ignore_existing",
+  "ignore_existing": true
 }

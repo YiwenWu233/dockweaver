@@ -1,7 +1,10 @@
-"""Prompt templates for the clean DockWeaver pipeline.
+"""Prompt templates for the DockWeaver pipeline.
 
 Design rules:
-  * The original Dockerfile is never included (it has been archived).
+  * From-scratch/evaluation mode never includes the original Dockerfile (it has
+    been archived).  Default user mode starts from the existing Dockerfile as
+    attempt 1 and passes that same Dockerfile explicitly to the repair prompt
+    only when build or validation fails.
   * Knowledge is quoted together with provenance where available.
   * Outputs are strictly Dockerfile / JSON to simplify parsing.
 """
@@ -146,7 +149,7 @@ def build_generation_prompt(
         "- Run as a non-root user where feasible.",
         "- Set a correct entrypoint/cmd and expose the runtime port if applicable.",
         "- Do not use a development server as the production entrypoint.",
-        "- The repository does not contain a Dockerfile; reason from the files above.",
+        "- This is from-scratch mode: the repository does not contain a Dockerfile; reason from the files above.",
         "",
         "Output only the Dockerfile content, with no explanation and no Markdown fences.",
     ]
@@ -184,5 +187,65 @@ def build_repair_prompt(
         "Fix the root cause, not just the symptom. Keep changes minimal and preserve",
         "working parts of the Dockerfile. Output only the corrected Dockerfile, with",
         "no explanation and no Markdown fences.",
+    ]
+    return "\n".join(parts)
+
+
+def build_optimize_prompt(
+    dockerfile: str,
+    *,
+    profile: dict[str, Any] | None = None,
+    contents: dict[str, str] | None = None,
+    knowledge: dict[str, Any] | None = None,
+    validation_context: dict[str, Any] | None = None,
+    quality_metrics: dict[str, Any] | None = None,
+) -> str:
+    """Prompt the LLM for an improved candidate given a validated Dockerfile."""
+    parts = [
+        "You are a Docker expert. The existing Dockerfile below already builds and",
+        "passes validation. Propose an improved Dockerfile that keeps the same",
+        "runtime/functional behaviour while improving container quality.",
+        "",
+        "## Original (validated) Dockerfile",
+        "```dockerfile",
+        dockerfile,
+        "```",
+        "",
+        "## Validation context",
+        "```json",
+        json.dumps(validation_context or {}, indent=2, ensure_ascii=False),
+        "```",
+        "",
+        "## Quality metrics of the original",
+        "```json",
+        json.dumps(quality_metrics or {}, indent=2, ensure_ascii=False),
+        "```",
+    ]
+    if profile:
+        parts += [
+            "",
+            "## Project profile",
+            "```json",
+            json.dumps(profile, indent=2, ensure_ascii=False),
+            "```",
+        ]
+    if contents:
+        parts.append("")
+        parts.append("## Selected repository files")
+        for name, content in list(contents.items())[:6]:
+            parts += [f"### {name}", "```", str(content)[:4000], "```"]
+    klines = _knowledge_lines(knowledge or {})
+    if klines:
+        parts += ["", "## Retrieved knowledge (provenance is shown)", *klines]
+    parts += [
+        "",
+        "## Requirements",
+        "- Preserve the working build, runtime behaviour, entrypoint/cmd, exposed ports and configuration.",
+        "- Prefer an explicit, reproducible base image tag or digest (never `:latest`).",
+        "- Run the final stage as a non-root user where feasible.",
+        "- Use multi-stage builds where they genuinely reduce the final image size.",
+        "- Reduce Hadolint issues and image size without breaking behaviour.",
+        "- Keep changes focused on quality; do not introduce new services or dependencies.",
+        "- Output only the improved Dockerfile, with no explanation and no Markdown fences.",
     ]
     return "\n".join(parts)
