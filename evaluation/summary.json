@@ -1,5 +1,5 @@
 {
- "schema": "dockweaver-eval200-d4a-analysis-v1",
+ "schema": "dockweaver-eval200-analysis-v1",
  "generated_at_utc": "2026-12-23 14:43 UTC",
  "analysis_date_utc": "2026-12-23",
  "protocol": "docs/EVAL_DESIGN.md v3.4 (frozen 2026-12-23; no protocol changes)",
