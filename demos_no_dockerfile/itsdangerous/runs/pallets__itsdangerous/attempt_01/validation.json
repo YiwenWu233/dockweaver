@@ -1,0 +1,35 @@
+{
+  "smoke": {
+    "passed": true,
+    "duration_s": 0.15511775016784668,
+    "still_running": false,
+    "exit_code": 0,
+    "mode": "either",
+    "logs_tail": "",
+    "error": ""
+  },
+  "runtime_success": true,
+  "static": {
+    "available": false,
+    "reason": "no original Dockerfile/Containerfile in repository",
+    "match": null,
+    "checks": {},
+    "env_diff": {},
+    "original": null,
+    "generated": null
+  },
+  "static_match": null,
+  "functional": {
+    "passed": false,
+    "exit_code": 1,
+    "duration_s": 0.3023245334625244,
+    "timed_out": false,
+    "reason": "unexpected_exit_code",
+    "evidence": "exit_code=1, expected=0",
+    "test_counts": null,
+    "log_tail": "\n/usr/local/bin/python: No module named pytest\n"
+  },
+  "validated": false,
+  "functional_passed": false,
+  "verification_passed": false
+}

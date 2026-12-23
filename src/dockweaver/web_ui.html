@@ -308,7 +308,7 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
   var MODE_LABELS = {
     use_existing: "使用已有 Dockerfile",
     from_scratch: "从零生成（忽略原 Dockerfile）",
-    legacy: "评估/旧版记录（从零生成）"
+    legacy: "旧版记录（从零生成）"
   };
   var STATUS_ZH = {
     functional_verified: "功能已验证",
@@ -534,7 +534,7 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
       $("demos-count").textContent = "(" + (data.count !== undefined ? data.count : demos.length) + " 个场景)";
       if (!demos.length) {
         grid.replaceChildren(el("div", { class: "empty" },
-          "没有找到已保存的演示记录（demos/）。"));
+          "没有找到已保存的演示记录（demos/ 与 demos_no_dockerfile/）。"));
         return;
       }
       grid.replaceChildren.apply(grid, demos.map(demoCard));

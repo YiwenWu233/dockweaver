@@ -1,0 +1,35 @@
+{
+  "smoke": {
+    "passed": true,
+    "duration_s": 1.0436301231384277,
+    "still_running": false,
+    "exit_code": 0,
+    "mode": "either",
+    "logs_tail": "",
+    "error": ""
+  },
+  "runtime_success": true,
+  "static": {
+    "available": false,
+    "reason": "no original Dockerfile/Containerfile in repository",
+    "match": null,
+    "checks": {},
+    "env_diff": {},
+    "original": null,
+    "generated": null
+  },
+  "static_match": null,
+  "functional": {
+    "passed": false,
+    "exit_code": 127,
+    "duration_s": 0.6574246883392334,
+    "timed_out": false,
+    "reason": "unexpected_exit_code",
+    "evidence": "exit_code=127, expected=0",
+    "test_counts": null,
+    "log_tail": "\n> mime-types@3.0.2 test\n> mocha --reporter spec test/test.js\n\n\nsh: mocha: not found\n"
+  },
+  "validated": false,
+  "functional_passed": false,
+  "verification_passed": false
+}

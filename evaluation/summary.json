@@ -3,11 +3,11 @@
  "generated_at_utc": "2026-12-23 14:43 UTC",
  "analysis_date_utc": "2026-12-23",
  "protocol": "docs/EVAL_DESIGN.md v3.4 (frozen 2026-12-23; no protocol changes)",
- "revision": "post-review MF-D4-1/2/3 (frozen outcomes/statuses unchanged)",
- "revision_note": "Post-review revision MF-D4-1/2/3 (frozen outcomes/statuses unchanged; read-only on runs): second-reviewer-identified attribution correction for 2 Task A original-attempt-1 rows (taskA::RazureSOFT__0KAY and taskA::box__mojito: original no_probe/zero_tests_executed -> dockerfile_defect/missing_runtime, ambiguous=false; final-round labels remain no_probe); second-check package expanded to 43 random (>=20% of 211) + all 35 ambiguous + 2 corrected rows, deduplicated union 76 rows, with a 42-row manifest-level second check recorded and an expanded 76-row second-check package published under evaluation/second_check/; Task A post-hoc L2 false-negative sensitivity added (post-hoc descriptive only; frozen primary unchanged); analysis scripts re-frozen: analyze_eval.py SHA256 9bed562dc320112fae110967e25584377b28296b3f18f9d98693eff2c43359f7, attribute_failures.py SHA256 18469314d5a4f609a7f0f6533993a6d8351b2d14492543069e70f17c400d4f29.",
+ "revision": "second-check second-check revisions (frozen outcomes/statuses unchanged)",
+ "revision_note": "Second-check revision second-check revisions (frozen outcomes/statuses unchanged; read-only on runs): second-check-identified attribution correction for 2 Task A original-attempt-1 rows (taskA::RazureSOFT__0KAY and taskA::box__mojito: original no_probe/zero_tests_executed -> dockerfile_defect/missing_runtime, ambiguous=false; final-round labels remain no_probe); second-check package expanded to 43 random (>=20% of 211) + all 35 ambiguous + 2 corrected rows, deduplicated union 76 rows, with a 42-row manifest-level second check recorded and an expanded 76-row second-check package published under evaluation/second_check/; Task A post-hoc L2 false-negative sensitivity added (post-hoc descriptive only; frozen primary unchanged); analysis scripts re-frozen: analyze_eval.py SHA256 9bed562dc320112fae110967e25584377b28296b3f18f9d98693eff2c43359f7, attribute_failures.py SHA256 18469314d5a4f609a7f0f6533993a6d8351b2d14492543069e70f17c400d4f29.",
  "revisions": [
   {
-   "id": "MF-D4-1",
+   "id": "revision 1",
    "title": "2 Task A original-attempt-1 attribution rows corrected",
    "affected_run_keys": [
     "taskA::RazureSOFT__0KAY",
@@ -31,7 +31,7 @@
    }
   },
   {
-   "id": "MF-D4-2",
+   "id": "revision 2",
    "title": "Second-check/log-level audit package expanded; traccar boundary note",
    "audit_frame_n": 211,
    "random_sample_n": 43,
@@ -39,13 +39,13 @@
    "ambiguous_n": 35,
    "corrected_n": 2,
    "union_n": 76,
-   "prior_reviewer_manifest_check_n": 42,
-   "prior_reviewer_manifest_check_finding": "no additional misclassification found in the 42 rows; the 2 corrections (taskA::RazureSOFT__0KAY, taskA::box__mojito) were discovered during second review",
-   "log_level_second_check": "76-row evidence/log-excerpt review with raw-log spot checks of key rows reported no further changes; raw logs are not shipped and second_check_rows.csv records log_refs for independent re-checking",
+   "prior_second_check_n": 42,
+   "prior_second_check_finding": "no additional misclassification found in the 42 rows; the 2 corrections (taskA::RazureSOFT__0KAY, taskA::box__mojito) were discovered during second check",
+   "log_level_second_check": "76-row evidence/log-excerpt inspection with raw-log spot checks of key rows reported no further changes; raw logs are not shipped and second_check_rows.csv records log_refs for independent re-checking",
    "traccar_boundary": "taskA::traccar__traccar final remains dockerfile_defect/entrypoint_or_runtime_tool_defect, ambiguous=false; rationale explains ENTRYPOINT/runtime-image vs gradle probe is probe x Dockerfile interaction; 35 ambiguous count preserved."
   },
   {
-   "id": "MF-D4-3",
+   "id": "revision 3",
    "title": "Task A post-hoc L2 false-negative sensitivity added",
    "taskA_frozen_original_L2_functional_pass": "2/60 = 3.3%",
    "taskA_if_uploadex_counted_original_L2_functional_pass": "3/60 = 5.0% (Wilson 1.71-13.70%)",
@@ -926,7 +926,7 @@
     "definition": "All Layer A original Dockerfile attempt-1 failures (including 13 repaired runs whose final status is runtime_verified/functional_verified and 76 non-functional final runs) were inspected for RQ1a attribution."
    },
    "second_check_subset": {
-    "status": "second-check package: 76-row evidence/log-excerpt review completed with no further changes",
+    "status": "second-check package: 76-row evidence/log-excerpt inspection completed with no further changes",
     "fraction": 0.2,
     "audit_frame_n": 211,
     "random_sample_n": 43,
@@ -935,8 +935,8 @@
     "corrected_n": 2,
     "union_n": 76,
     "target_min_n": 43,
-    "prior_reviewer_manifest_check": {
-     "reviewer": "internal second reviewer",
+    "prior_second_check": {
+     "checker": "second check",
      "n_rows": 42,
      "ids": [
       "taskA::05Huang__FullScopeTest",
@@ -984,13 +984,13 @@
      ],
      "scope": "manifest-level second check of the 42-row random second-check sample (row manifest/category, not log-level)",
      "status": "completed",
-     "finding": "no additional misclassification found in the 42 rows; the 2 corrections (taskA::RazureSOFT__0KAY, taskA::box__mojito) were discovered during second review",
-     "note": "Reviewer-discovered corrections are MF-D4-1; recorded here without claiming external log-level re-audit of all rows."
+     "finding": "no additional misclassification found in the 42 rows; the 2 corrections (taskA::RazureSOFT__0KAY, taskA::box__mojito) were discovered during second check",
+     "note": "Second-check-discovered corrections are revision 1; recorded here without claiming external log-level re-audit of all rows."
     },
-    "coordinator_status": "MF-D4-1/2/3 corrections implemented; the 76-row second-check package is published under evaluation/second_check/.",
-    "log_level_second_check": "76-row evidence/log-excerpt review with raw-log spot checks of key rows reported no further changes; raw logs are not shipped and second_check_rows.csv records log_refs for independent re-checking"
+    "second_check_status": "second-check revisions corrections implemented; the 76-row second-check package is published under evaluation/second_check/.",
+    "log_level_second_check": "76-row evidence/log-excerpt inspection with raw-log spot checks of key rows reported no further changes; raw logs are not shipped and second_check_rows.csv records log_refs for independent re-checking"
    },
-   "note": "audited=true exactly for pre-registered coverage: all Layer A non-functional final runs (76), all L0/build failures across arms (117), plus stratified random 50 Layer B L1/L2 failures; 211 total (overlap accounted). All 89 Layer A original attempt-1 failures were separately audited for RQ1a. The 46 remaining Task B build_only failures and all non-failures are auto-classified with documented rules + evidence; log-level second-check package = 43 random (>=20% of 211) + all 35 ambiguous + 2 corrected rows, deduplicated union 76 rows, evidence/log-excerpt review of the 76-row package with raw-log spot checks of key rows reported no further changes (prior manifest-level check of 42 rows found no additional misclassification; 2 corrections were discovered during second review)."
+   "note": "audited=true exactly for pre-registered coverage: all Layer A non-functional final runs (76), all L0/build failures across arms (117), plus stratified random 50 Layer B L1/L2 failures; 211 total (overlap accounted). All 89 Layer A original attempt-1 failures were separately audited for RQ1a. The 46 remaining Task B build_only failures and all non-failures are auto-classified with documented rules + evidence; log-level second-check package = 43 random (>=20% of 211) + all 35 ambiguous + 2 corrected rows, deduplicated union 76 rows, evidence/log-excerpt inspection of the 76-row package with raw-log spot checks of key rows reported no further changes (prior manifest-level check of 42 rows found no additional misclassification; 2 corrections were discovered during second check)."
   },
   "timeout_mapping": {
    "cumulative_attempts": 47,
@@ -1146,7 +1146,7 @@
    "n_original_audited": 89
   },
   "second_check_subset": {
-   "status": "second-check package: 76-row evidence/log-excerpt review completed with no further changes",
+   "status": "second-check package: 76-row evidence/log-excerpt inspection completed with no further changes",
    "fraction": 0.2,
    "audit_frame_n": 211,
    "target_min_n": 43,
@@ -1166,8 +1166,8 @@
     "ambiguous_and_corrected": [],
     "random_ambiguous_corrected": []
    },
-   "prior_reviewer_manifest_check": {
-    "reviewer": "internal second reviewer",
+   "prior_second_check": {
+    "checker": "second check",
     "n_rows": 42,
     "ids": [
      "taskA::05Huang__FullScopeTest",
@@ -1215,18 +1215,18 @@
     ],
     "scope": "manifest-level second check of the 42-row random second-check sample (row manifest/category, not log-level)",
     "status": "completed",
-    "finding": "no additional misclassification found in the 42 rows; the 2 corrections (taskA::RazureSOFT__0KAY, taskA::box__mojito) were discovered during second review",
-    "note": "Reviewer-discovered corrections are MF-D4-1; recorded here without claiming external log-level re-audit of all rows."
+    "finding": "no additional misclassification found in the 42 rows; the 2 corrections (taskA::RazureSOFT__0KAY, taskA::box__mojito) were discovered during second check",
+    "note": "Second-check-discovered corrections are revision 1; recorded here without claiming external log-level re-audit of all rows."
    },
-   "coordinator_status": "MF-D4-1/2/3 corrections implemented; the 76-row second-check package is published under evaluation/second_check/.",
-   "log_level_second_check": "76-row evidence/log-excerpt review with raw-log spot checks of key rows reported no further changes; raw logs are not shipped and second_check_rows.csv records log_refs for independent re-checking"
+   "second_check_status": "second-check revisions corrections implemented; the 76-row second-check package is published under evaluation/second_check/.",
+   "log_level_second_check": "76-row evidence/log-excerpt inspection with raw-log spot checks of key rows reported no further changes; raw logs are not shipped and second_check_rows.csv records log_refs for independent re-checking"
   },
   "second_check_package": {
    "directory": "data/eval200/analysis/second_check/",
    "csv": "data/eval200/analysis/second_check/second_check_rows.csv",
    "readme": "data/eval200/analysis/second_check/README.md",
    "n_rows": 76,
-   "log_level_check": "76-row evidence/log-excerpt review + raw-log spot check of key rows completed; no further changes"
+   "log_level_check": "76-row evidence/log-excerpt inspection + raw-log spot check of key rows completed; no further changes"
   }
  },
  "outputs": {

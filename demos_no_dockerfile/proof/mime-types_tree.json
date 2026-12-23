@@ -1,0 +1,148 @@
+{
+  "sha": "3a1187ee21388efe46b916d4991589d595bcb26c",
+  "url": "https://api.github.com/repos/jshttp/mime-types/git/trees/3a1187ee21388efe46b916d4991589d595bcb26c",
+  "tree": [
+    {
+      "path": ".eslintignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62562b74a3b5a79e82ca417b02e0f597d85f5e2f",
+      "size": 22,
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/blobs/62562b74a3b5a79e82ca417b02e0f597d85f5e2f"
+    },
+    {
+      "path": ".eslintrc.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf3015fb3b6ee818a7e76aff5854cde130fc5fe0",
+      "size": 154,
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/blobs/cf3015fb3b6ee818a7e76aff5854cde130fc5fe0"
+    },
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "05763633e52a690e1a2afac50a37c19ff4de3387",
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/trees/05763633e52a690e1a2afac50a37c19ff4de3387"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17c705f6c72b975a5fdcc3ac26dc357479cefe1b",
+      "size": 374,
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/blobs/17c705f6c72b975a5fdcc3ac26dc357479cefe1b"
+    },
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "21d1e140ab280ce69f4a256e03fe7e29f5beb6c0",
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/trees/21d1e140ab280ce69f4a256e03fe7e29f5beb6c0"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa62200bc15093c1b9d7e6b0e3eb0cc9f9a211a4",
+      "size": 2402,
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/blobs/fa62200bc15093c1b9d7e6b0e3eb0cc9f9a211a4"
+    },
+    {
+      "path": ".github/workflows/codeql.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e566caba9324e8760987bc8694fcc8f7a4c2b5b2",
+      "size": 2728,
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/blobs/e566caba9324e8760987bc8694fcc8f7a4c2b5b2"
+    },
+    {
+      "path": ".github/workflows/scorecard.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07bae215ff661b85961b6e3ca80c85e7089cc15e",
+      "size": 2980,
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/blobs/07bae215ff661b85961b6e3ca80c85e7089cc15e"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "207febba602fe63dfcf04cd5d2caa437cf35398d",
+      "size": 66,
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/blobs/207febba602fe63dfcf04cd5d2caa437cf35398d"
+    },
+    {
+      "path": "HISTORY.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ba2dc077dd9f5ed292fcf3d7eaa2c396765a9d1",
+      "size": 9923,
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/blobs/9ba2dc077dd9f5ed292fcf3d7eaa2c396765a9d1"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06166077be4d1f620d89b9eb33c76d89e75857da",
+      "size": 1167,
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/blobs/06166077be4d1f620d89b9eb33c76d89e75857da"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2452fbe5e84bb34c9445ea9ffc912784a381fd19",
+      "size": 4465,
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/blobs/2452fbe5e84bb34c9445ea9ffc912784a381fd19"
+    },
+    {
+      "path": "index.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9725ddf3d42d9a0fccd6c3f7b69a794bf4fb6962",
+      "size": 4546,
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/blobs/9725ddf3d42d9a0fccd6c3f7b69a794bf4fb6962"
+    },
+    {
+      "path": "mimeScore.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc2e6657aafcc80d2ca56fb9ba362cf949460478",
+      "size": 1497,
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/blobs/fc2e6657aafcc80d2ca56fb9ba362cf949460478"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c58c27afd32c5df6fd5d96dfe833b27f155770b",
+      "size": 1266,
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/blobs/6c58c27afd32c5df6fd5d96dfe833b27f155770b"
+    },
+    {
+      "path": "test",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "97b0e5d5e14679ccb68f6133499ad9da1d51bbf1",
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/trees/97b0e5d5e14679ccb68f6133499ad9da1d51bbf1"
+    },
+    {
+      "path": "test/.eslintrc.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9808c3b2b6602da61eb4afcb4caf33368e3e2bd4",
+      "size": 19,
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/blobs/9808c3b2b6602da61eb4afcb4caf33368e3e2bd4"
+    },
+    {
+      "path": "test/test.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a84b73ddedda632055d6a8749b43c893448ca125",
+      "size": 9811,
+      "url": "https://api.github.com/repos/jshttp/mime-types/git/blobs/a84b73ddedda632055d6a8749b43c893448ca125"
+    }
+  ],
+  "truncated": false
+}

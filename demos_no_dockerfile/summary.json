@@ -1,0 +1,118 @@
+{
+  "generated_from": "dweaver generate runs (fresh rerun 2026-12-23, frozen v0.1.0 code)",
+  "model": "deepseek-flash",
+  "kg": "data/kg/docs_kg.json",
+  "kg_sha256": "30448dd71d8a6c8630943d7e59df3f6c265a480f36821f6d1661e788542ac46a",
+  "runs": [
+    {
+      "repo": "pallets/itsdangerous",
+      "repo_url": "https://github.com/pallets/itsdangerous",
+      "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "language": "Python",
+      "functional_probe": "python -m pytest -q",
+      "command": "dweaver generate https://github.com/pallets/itsdangerous --commit 672971d66a2ef9f85151e53283113f33d642dabd --out demos/no_dockerfile/itsdangerous --kg data/kg/docs_kg.json --functional-probe 'python -m pytest -q' --max-rounds 3",
+      "status": "build_only",
+      "build": true,
+      "runtime": true,
+      "functional": false,
+      "original_dockerfile_present": false,
+      "archived_originals": 0,
+      "l3_static": "unavailable (no original Dockerfile)",
+      "rounds": 3,
+      "attempts": [
+        {
+          "round": 1,
+          "build": true,
+          "runtime": true,
+          "functional": false,
+          "l2_reason": "unexpected_exit_code",
+          "test_counts": null
+        },
+        {
+          "round": 2,
+          "build": true,
+          "runtime": true,
+          "functional": false,
+          "l2_reason": "unexpected_exit_code",
+          "test_counts": null
+        },
+        {
+          "round": 3,
+          "build": true,
+          "runtime": true,
+          "functional": false,
+          "l2_reason": "unexpected_exit_code",
+          "test_counts": null
+        }
+      ],
+      "llm_calls": 5,
+      "prompt_tokens": 17172,
+      "completion_tokens": 4622,
+      "total_tokens": 21794,
+      "elapsed_s": 50.2,
+      "elapsed_result_s": 49.2,
+      "report_path": "demos/no_dockerfile/itsdangerous/report.html",
+      "result_path": "demos/no_dockerfile/itsdangerous/runs/pallets__itsdangerous/result.json",
+      "dockerfile_path": "demos/no_dockerfile/itsdangerous/runs/pallets__itsdangerous/attempt_03/Dockerfile"
+    },
+    {
+      "repo": "jshttp/mime-types",
+      "repo_url": "https://github.com/jshttp/mime-types",
+      "commit": "3a1187ee21388efe46b916d4991589d595bcb26c",
+      "language": "Node.js",
+      "functional_probe": "npm test",
+      "command": "dweaver generate https://github.com/jshttp/mime-types --commit 3a1187ee21388efe46b916d4991589d595bcb26c --out demos/no_dockerfile/mime-types --kg data/kg/docs_kg.json --functional-probe 'npm test' --max-rounds 3",
+      "status": "functional_verified",
+      "build": true,
+      "runtime": true,
+      "functional": true,
+      "original_dockerfile_present": false,
+      "archived_originals": 0,
+      "l3_static": "unavailable (no original Dockerfile)",
+      "rounds": 3,
+      "attempts": [
+        {
+          "round": 1,
+          "build": false,
+          "runtime": null,
+          "functional": null,
+          "l2_reason": null,
+          "test_counts": null
+        },
+        {
+          "round": 2,
+          "build": true,
+          "runtime": true,
+          "functional": false,
+          "l2_reason": "unexpected_exit_code",
+          "test_counts": null
+        },
+        {
+          "round": 3,
+          "build": true,
+          "runtime": true,
+          "functional": true,
+          "l2_reason": null,
+          "test_counts": {
+            "tests": 47,
+            "assertions": null,
+            "passed": 47,
+            "failed": null,
+            "skipped": null,
+            "source": "mocha",
+            "raw": "47 passing (14ms)"
+          }
+        }
+      ],
+      "llm_calls": 5,
+      "prompt_tokens": 13989,
+      "completion_tokens": 14577,
+      "total_tokens": 28566,
+      "elapsed_s": 134.9,
+      "elapsed_result_s": 133.9,
+      "report_path": "demos/no_dockerfile/mime-types/report.html",
+      "result_path": "demos/no_dockerfile/mime-types/runs/jshttp__mime-types/result.json",
+      "dockerfile_path": "demos/no_dockerfile/mime-types/runs/jshttp__mime-types/attempt_03/Dockerfile"
+    }
+  ]
+}

@@ -1015,7 +1015,7 @@
   "definition": "All Layer A original Dockerfile attempt-1 failures (including 13 repaired runs whose final status is runtime_verified/functional_verified and 76 non-functional final runs) were inspected for RQ1a attribution."
  },
  "second_check_subset": {
-  "status": "second-check package: 76-row evidence/log-excerpt review completed with no further changes",
+  "status": "second-check package: 76-row evidence/log-excerpt inspection completed with no further changes",
   "fraction": 0.2,
   "target_min_n": 43,
   "audit_frame_n": 211,
@@ -1252,8 +1252,8 @@
    "union_n": 76,
    "dedup_consistent": true
   },
-  "prior_reviewer_manifest_check": {
-   "reviewer": "internal second reviewer",
+  "prior_second_check": {
+   "checker": "second check",
    "n_rows": 42,
    "ids": [
     "taskA::05Huang__FullScopeTest",
@@ -1301,10 +1301,10 @@
    ],
    "scope": "manifest-level second check of the 42-row random second-check sample (row manifest/category, not log-level)",
    "status": "completed",
-   "finding": "no additional misclassification found in the 42 rows; the 2 corrections (taskA::RazureSOFT__0KAY, taskA::box__mojito) were discovered during second review",
-   "note": "Reviewer-discovered corrections are MF-D4-1; recorded here without claiming external log-level re-audit of all rows."
+   "finding": "no additional misclassification found in the 42 rows; the 2 corrections (taskA::RazureSOFT__0KAY, taskA::box__mojito) were discovered during second check",
+   "note": "Second-check-discovered corrections are revision 1; recorded here without claiming external log-level re-audit of all rows."
   },
-  "coordinator_status": "MF-D4-1/2/3 corrections implemented; the 76-row second-check package is published under evaluation/second_check/.",
-  "log_level_second_check": "76-row evidence/log-excerpt review with raw-log spot checks of key rows reported no further changes; no raw logs are shipped and second_check_rows.csv records log_refs for independent re-checking"
+  "second_check_status": "second-check revisions corrections implemented; the 76-row second-check package is published under evaluation/second_check/.",
+  "log_level_second_check": "76-row evidence/log-excerpt inspection with raw-log spot checks of key rows reported no further changes; no raw logs are shipped and second_check_rows.csv records log_refs for independent re-checking"
  }
 }

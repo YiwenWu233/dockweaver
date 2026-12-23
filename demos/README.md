@@ -181,3 +181,8 @@ static is unavailable):
 Commands, proof, attempt logs, and limitations are in
 `demos/no_dockerfile/README.md` and `demos/no_dockerfile/SUMMARY.md`; the
 machine-readable summary is `demos/no_dockerfile/summary.json`.
+
+For the frozen v0.1.0 `dweaver web` discovery layout (which scans top-level
+`demos/` and `demos_no_dockerfile/`), the two no-Dockerfile scenarios are also
+mirrored under top-level `demos_no_dockerfile/`; the canonical scenario docs
+and evidence live under `demos/no_dockerfile/`.

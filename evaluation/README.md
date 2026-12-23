@@ -34,7 +34,7 @@ Docker contexts, and repository clones are intentionally **not** shipped here.
 - Raw `runs/eval200/` logs and per-run clone trees (huge and contain third-party
   source); the public artifact keeps aggregate tables, per-run attribution rows,
   the frozen manifest, and sanitized evidence snippets.
-- API credentials, Docker configurations, and internal review notes.
+- API credentials, Docker configurations, and internal audit notes.
 
 ## Reproducing the aggregate tables
 

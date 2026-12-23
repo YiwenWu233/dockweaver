@@ -1,0 +1,57 @@
+No-Dockerfile candidate verification (recorded 2026-12-22 UTC)
+============================================================
+
+All checks below were run before the two `dweaver generate` runs (max 2 runs).
+
+1) GitHub API recursive tree check (no Dockerfile/Containerfile anywhere)
+-------------------------------------------------------------------------
+API endpoint:
+  GET https://api.github.com/repos/<owner>/<repo>/git/trees/<commit>?recursive=1
+
+Saved responses:
+  demos/no_dockerfile/proof/itsdangerous_tree.json
+  demos/no_dockerfile/proof/mime-types_tree.json
+
+Parsed results:
+  pallets/itsdangerous @ 672971d66a2ef9f85151e53283113f33d642dabd
+    truncated=False, tree entries=60, blobs=50, dockerfile-like paths=[]
+  jshttp/mime-types @ 3a1187ee21388efe46b916d4991589d595bcb26c
+    truncated=False, tree entries=18, blobs=15, dockerfile-like paths=[]
+
+Filter used for "dockerfile-like": basename in {Dockerfile, Containerfile} or
+basename starting with Dockerfile. or Containerfile. (case-insensitive find).
+
+2) Shallow clone + find check
+-----------------------------
+Commands:
+  git clone --depth 1 https://github.com/pallets/itsdangerous /tmp/itsdangerous
+  find /tmp/itsdangerous -path '*/.git' -prune -o \( -iname 'Dockerfile*' -o -iname 'Containerfile*' \) -print | wc -l
+  # -> HEAD 672971d66a2ef9f85151e53283113f33d642dabd, count=0
+
+  git clone --depth 1 https://github.com/jshttp/mime-types /tmp/mime-types
+  find /tmp/mime-types -path '*/.git' -prune -o \( -iname 'Dockerfile*' -o -iname 'Containerfile*' \) -print | wc -l
+  # -> HEAD 3a1187ee21388efe46b916d4991589d595bcb26c, count=0
+
+3) Test-command determination and container dry-runs (before LLM spend)
+------------------------------------------------------------------------
+pallets/itsdangerous (Python):
+  - pyproject.toml: [dependency-groups] tests = ["freezegun", "pytest"];
+    [tool.pytest.ini_options] testpaths = ["tests"]; tests live in
+    tests/test_itsdangerous/test_*.py (37 `def test_` functions, 297 tests
+    after pytest parametrization).
+  - Dry-run image python:3.12-slim:
+      pip install -q pytest freezegun . && python -m pytest -q
+    Result: 297 passed in 0.82s (exit 0).
+
+jshttp/mime-types (Node.js):
+  - package.json: scripts.test = "mocha --reporter spec test/test.js";
+    devDependencies include mocha; dependency mime-db only.
+  - Dry-run image node:20-alpine:
+      npm install && npm test
+    Result: 47 passing (13ms) (exit 0).
+
+4) KG overlap with target repository
+------------------------------------
+Both runs: dweaver loaded data/kg/docs_kg.json (58 nodes / 63 edges,
+sha256 30448dd71d8a6c8630943d7e59df3f6c265a480f36821f6d1661e788542ac46a),
+overlap with target repo = 0.

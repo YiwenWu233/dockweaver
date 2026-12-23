@@ -1,0 +1,9 @@
+[dweaver] checking out https://github.com/jshttp/mime-types ...
+[dweaver] mode=from_scratch: no existing Dockerfile found; generating from scratch
+[dweaver] functional_probe=npm test source=user reason=explicit --functional-probe
+[dweaver] loaded KG data/kg/docs_kg.json: 58 nodes / 63 edges, overlap with target repo=0
+[dweaver] repo=jshttp__mime-types commit=3a1187ee2138 language=Node.js mode=from_scratch model=deepseek-flash max_rounds=3
+[dweaver] status=functional_verified build=True runtime=True functional=True rounds=3
+[dweaver] tokens={'model': 'deepseek-flash', 'calls': 5, 'prompt_tokens': 13989, 'completion_tokens': 14577}
+[dweaver] run dir: demos/no_dockerfile/mime-types/runs/jshttp__mime-types
+[dweaver] report:  demos/no_dockerfile/mime-types/report.html

@@ -79,7 +79,7 @@ Generated from the same deterministic analysis pipeline; see [`docs/EVALUATION.m
 | root_selected | 54 | 35 | 41 | 23 | 2/35 | 0/18 (0.0%; CI [0.0%, 17.6%]) | 2/54 (3.7%) |
 | non_root_selected | 46 | 25 | 16 | 9 | 0/25 | 1/20 (5.0%; CI [0.9%, 23.6%]) | 1/46 (2.17%) |
 
-### 3.5 Task A post-hoc L2 false-negative sensitivity (MF-D4-3; descriptive only; frozen primary unchanged)
+### 3.5 Task A post-hoc L2 false-negative sensitivity (revision 3; descriptive only; frozen primary unchanged)
 
 | Scenario | Frozen (primary) | If `yassineelidrissi__uploadex` counted as pass (post-hoc) |
 |---|---|---|

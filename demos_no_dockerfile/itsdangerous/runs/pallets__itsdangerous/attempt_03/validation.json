@@ -1,0 +1,35 @@
+{
+  "smoke": {
+    "passed": true,
+    "duration_s": 0.15947866439819336,
+    "still_running": false,
+    "exit_code": 0,
+    "mode": "either",
+    "logs_tail": "",
+    "error": ""
+  },
+  "runtime_success": true,
+  "static": {
+    "available": false,
+    "reason": "no original Dockerfile/Containerfile in repository",
+    "match": null,
+    "checks": {},
+    "env_diff": {},
+    "original": null,
+    "generated": null
+  },
+  "static_match": null,
+  "functional": {
+    "passed": false,
+    "exit_code": 5,
+    "duration_s": 0.8381788730621338,
+    "timed_out": false,
+    "reason": "unexpected_exit_code",
+    "evidence": "exit_code=5, expected=0",
+    "test_counts": null,
+    "log_tail": "\nno tests ran in 0.00s\n\n"
+  },
+  "validated": false,
+  "functional_passed": false,
+  "verification_passed": false
+}

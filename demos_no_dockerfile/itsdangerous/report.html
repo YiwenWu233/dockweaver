@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DockWeaver report — pallets__itsdangerous</title>
+<style>
+:root{--bg:#f6f8fa;--panel:#ffffff;--ink:#1f2328;--muted:#656d76;--line:#d0d7de;--ok:#1a7f37;--okbg:#dafbe1;--bad:#cf222e;--badbg:#ffebe9;--warn:#9a6700;--warnbg:#fff8c5;--info:#0969da;--infobg:#ddf4ff;--code:#f6f8fa;--accent:#0969da}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5}
+.hero{background:#0d1117;color:#fff;padding:28px 36px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8b949e;margin-bottom:6px}
+.hero h1{margin:0 0 6px;font-size:26px;font-weight:650}
+.subtitle{color:#c9d1d9;font-size:13px;word-break:break-all}
+.subtitle code{color:#fff;background:#21262d;padding:1px 5px;border-radius:4px}
+main{max-width:1180px;margin:0 auto;padding:22px 28px 48px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0}
+h2{margin:0 0 14px;font-size:18px;border-bottom:1px solid var(--line);padding-bottom:8px}
+h3{margin:18px 0 8px;font-size:15px}
+h4{margin:14px 0 6px;font-size:13px;color:#24292f}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;background:none;border:0;padding:0;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.card.good{border-left:4px solid var(--ok)}
+.card.bad{border-left:4px solid var(--bad)}
+.card-label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+.card-value{font-size:17px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.toc a{color:var(--accent);text-decoration:none;font-size:13px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 11px}
+.toc a:hover{background:var(--infobg)}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;line-height:1.6;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.bad{background:var(--badbg);color:var(--bad)}
+.badge.warn{background:var(--warnbg);color:var(--warn)}
+.badge.info{background:var(--infobg);color:var(--info)}
+.badge.neutral{background:#eaeef2;color:#57606a}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.status .badge{font-size:13px;padding:4px 12px}
+.attempt{border:1px solid var(--line);border-radius:9px;padding:16px 18px;margin:14px 0;background:#fff}
+.attempt-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}
+.attempt-head h3{margin:0;font-size:17px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{text-align:left;border:1px solid var(--line);padding:5px 8px;vertical-align:top;overflow-wrap:anywhere}
+th{background:#f6f8fa;font-weight:600;width:32%}
+table.kv th{width:270px}
+table.compact th{width:auto}
+td.hash,.hash{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;word-break:break-all}
+pre{margin:8px 0;padding:12px;border-radius:8px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;background:var(--code);border:1px solid var(--line)}
+pre.code{white-space:pre;color:#0a3069}
+pre.log{white-space:pre-wrap;word-break:break-word;background:#0d1117;color:#e6edf3;border-color:#30363d}
+pre.json{white-space:pre-wrap;max-height:460px}
+pre.diff{white-space:pre;background:#fff}
+.diff-add{color:#116329;background:#e6ffec;display:block}
+.diff-del{color:#82071e;background:#ffebe9;display:block}
+.diff-hunk{color:#0550ae;background:#ddf4ff;display:block}
+.diff-meta{color:#57606a;display:block}
+.diff-ctx{display:block}
+.callout{border-radius:8px;padding:10px 13px;margin:10px 0;border:1px solid var(--line);background:#f6f8fa}
+.callout.ok{background:var(--okbg);border-color:#8ddb9c}
+.callout.bad{background:var(--badbg);border-color:#ffaba8}
+.callout.info{background:var(--infobg);border-color:#9ad4ff}
+.callout.warn{background:var(--warnbg);border-color:#ffdf5d}
+.callout.neutral{background:#f6f8fa}
+.callout p{margin:5px 0}
+.callout ul{margin:6px 0 0 18px;padding:0}
+.callout li{margin:3px 0}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px;margin:8px 0}
+.tier{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#f6f8fa}
+.tier-title{font-weight:650;font-size:12px;margin-bottom:5px}
+.grid2{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}.hero{flex-direction:column}}
+.repair-block{border-left:4px solid var(--info);background:#f6fbff;padding:8px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:600;font-size:13px;color:#24292f}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#eff1f3;border-radius:4px;padding:1px 4px}
+pre code{background:none;padding:0}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+.button{float:right;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 9px;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="hero"><div><div class="eyebrow">DockWeaver · Run Report</div><h1>pallets__itsdangerous</h1><div class="subtitle">https://github.com/pallets/itsdangerous · commit <code>672971d66a2e</code> · 2026-12-23T02:20:58.130902+00:00</div></div><div class="status"><span class="badge warn">build_only</span></div></header><section class="cards"><div class="card good"><div class="card-label">Build (L0)</div><div class="card-value">pass</div></div><div class="card good"><div class="card-label">Runtime (L1)</div><div class="card-value">pass</div></div><div class="card bad"><div class="card-label">Functional (L2)</div><div class="card-value">fail</div></div><div class="card"><div class="card-label">Repair rounds</div><div class="card-value">3</div></div><div class="card"><div class="card-label">LLM calls</div><div class="card-value">5</div></div><div class="card"><div class="card-label">Total tokens</div><div class="card-value">21,794</div></div><div class="card"><div class="card-label">Wall time</div><div class="card-value">50.2s</div></div></section><section class="legend"><h2>Verification status tiers</h2><p class="muted">This run is <strong>build_only</strong>: L0 build passed, but L1 runtime or L2 functional verification did not pass.</p><ul><li><code>functional_verified</code> — L0 build + L1 runtime + L2 functional probe all passed.</li><li><code>runtime_verified</code> — L0 build + L1 runtime passed; no L2 functional probe was supplied.</li><li><code>build_only</code> — L0 build passed, but L1 runtime or L2 functional verification did not pass.</li><li><code>failed</code> — L0 build failed.</li><li><code>error</code> — Run aborted with an unexpected exception.</li></ul></section><nav class="toc"><a href="#overview">Overview</a><a href="#leakage">Leakage guard (no-op)</a><a href="#kg">KG provenance</a><a href="#timeline">Attempt timeline</a><a href="#cost">Tokens &amp; time</a><a href="#config">Configuration</a></nav><section id="overview"><h2>Overview</h2><table class="kv"><tr><th>Repository</th><td>pallets__itsdangerous</td></tr><tr><th>Repository URL</th><td>https://github.com/pallets/itsdangerous</td></tr><tr><th>Commit</th><td>672971d66a2ef9f85151e53283113f33d642dabd</td></tr><tr><th>Mode</th><td>from_scratch (no existing Dockerfile)</td></tr><tr><th>Original Dockerfile present</th><td>False</td></tr><tr><th>Existing Dockerfile used as starting point</th><td>False</td></tr><tr><th>Initial attempt source</th><td>generated</td></tr><tr><th>Language</th><td>Python</td></tr><tr><th>Functional probe</th><td>python -m pytest -q</td></tr><tr><th>Functional probe source</th><td>user</td></tr><tr><th>Functional probe rule</th><td>user</td></tr><tr><th>Functional probe evidence</th><td>cli:--functional-probe</td></tr><tr><th>Functional probe reason</th><td>explicit --functional-probe</td></tr><tr><th>Model</th><td>deepseek-flash</td></tr><tr><th>Run ID</th><td>itsdangerous</td></tr><tr><th>Method</th><td>dweaver</td></tr><tr><th>Status</th><td>build_only</td></tr><tr><th>Status meaning</th><td>L0 build passed, but L1 runtime or L2 functional verification did not pass.</td></tr><tr><th>Repair rounds</th><td>3</td></tr><tr><th>Verification success (L0+L1[+L2])</th><td>False</td></tr><tr><th>Legacy static-gated validated</th><td>False</td></tr><tr><th>LLM required</th><td>True</td></tr><tr><th>Exact command</th><td>dweaver generate https://github.com/pallets/itsdangerous --commit 672971d66a2ef9f85151e53283113f33d642dabd --out demos/no_dockerfile/itsdangerous --kg data/kg/docs_kg.json --functional-probe &#x27;python -m pytest -q&#x27; --max-rounds 3</td></tr></table></section><section id="leakage"><h2>Leakage guard (from-scratch mode)</h2><div class="callout ok"><strong>Leakage guard verified.</strong> No original Dockerfile or Containerfile was present in the repository; the working tree was verified clean before any LLM call. The generation prompt contains only the repository tree and selected source files. Generated Dockerfiles live outside the repository context.</div><table class="kv"><tr><th>Archived original Dockerfiles</th><td>0</td></tr><tr><th>Dockerfiles in worktree before archiving</th><td>0</td></tr><tr><th>Dockerfiles in worktree after archiving</th><td>0</td></tr><tr><th>Verified clean before generation</th><td>True</td></tr></table></section><section id="kg"><h2>KG provenance &amp; retrieval</h2><table class="kv"><tr><th>KG file</th><td>data/kg/docs_kg.json</td></tr><tr><th>KG sha256</th><td>30448dd71d8a6c8630943d7e59df3f6c265a480f36821f6d1661e788542ac46a</td></tr><tr><th>Schema validation</th><td>valid</td></tr><tr><th>Nodes / edges</th><td>58 / 63</td></tr><tr><th>Provenance source types</th><td>official_docs: 58</td></tr><tr><th>Retrieved at</th><td>2026-12-22: 58</td></tr></table><div class="callout ok"><strong>KG provenance overlap check passed:</strong> 0 provenance references to <code>https://github.com/pallets/itsdangerous</code>.</div><p><strong>Pilot-manifest overlap audit</strong></p><ul><li>data/manifests/pilot_24_checkedout.jsonl: checked 24, overlapping repos = 0</li><li>data/manifests/pilot_24.jsonl: checked 24, overlapping repos = 0</li><li>data/manifests/demo_repos.jsonl: checked 5, overlapping repos = 0</li></ul><h3>Node types</h3><table class="compact"><thead><tr><th>type</th><th>count</th></tr></thead><tbody><tr><td>BaseImage</td><td>5</td></tr><tr><td>Error</td><td>5</td></tr><tr><td>Exemplar</td><td>4</td></tr><tr><td>Instruction</td><td>22</td></tr><tr><td>Language</td><td>4</td></tr><tr><td>Rule</td><td>12</td></tr><tr><td>Solution</td><td>6</td></tr></tbody></table><h3>Retrieved generation path</h3><table class="kv"><tr><th>Language path</th><td>python</td></tr><tr><th>Recommended base image</th><td>python:3.12-slim</td></tr><tr><th>Base image provenance</th><td>https://hub.docker.com/_/python</td></tr><tr><th>Exemplar</th><td>Python-Flask-Best-Practice</td></tr><tr><th>Exemplar provenance</th><td>https://docs.docker.com/build/building/best-practices/</td></tr><tr><th>Good instructions</th><td>4</td></tr><tr><th>Anti-pattern instructions</th><td>3</td></tr></table></section><section id="timeline"><h2>Attempt timeline</h2><div style="text-align:right"><button id="toggle-details" class="button" type="button">Expand all</button></div><article class="attempt" id="attempt-1"><div class="attempt-head"><h3>Attempt 1</h3><div class="badges"><span class="badge ok">Build L0: pass</span><span class="badge ok">Runtime L1: pass</span><span class="badge bad">Functional L2: fail</span><span class="badge neutral">source: generated</span><span class="badge neutral">Static L3: n/a (no original Dockerfile)</span></div></div><div class="muted small">Dockerfile sha256 <code>720634d1866dd248f6e6e89c576f146365da7cbdeab563af6d588d95cc620489</code> · build 12.9s · exit 0</div><details open><summary>Generated Dockerfile (attempt 1, source: generated)</summary><pre class="code">FROM python:3.12-slim AS builder
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /build
+
+RUN pip install --no-cache-dir &quot;flit_core&lt;4&quot;
+
+COPY pyproject.toml README.md LICENSE.txt ./
+COPY src/ ./src/
+
+RUN python -m flit_core.wheel
+
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY --from=builder /build/dist/*.whl /tmp/dist/
+
+RUN pip install --no-cache-dir /tmp/dist/*.whl \
+    &amp;&amp; rm -rf /tmp/dist
+
+RUN useradd --create-home --uid 10001 app
+
+USER app
+
+CMD [&quot;python3&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>True</td></tr><tr><th>Exit code</th><td>0</td></tr><tr><th>Duration</th><td>12.9s</td></tr><tr><th>Image tag</th><td>dw-itsdangerous-pallets-itsdangerous-r1</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-itsdangerous-pallets-itsdangerous --no-cache --pull --load --progress=plain -t dw-itsdangerous-pallets-itsdangerous-r1 -f demos/no_dockerfile/itsdangerous/runs/pallets__itsdangerous/attempt_01/Dockerfile demos/no_dockerfile/itsdangerous/work/repos/pallets__itsdangerous</code></p></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">… (truncated)
+acting sha256:a60f705b6f2be224b2b7e953f0ca53465e9738ff1e549a65b77864c3252bdfcd 0.1s done
+#6 extracting sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964
+#6 extracting sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 0.3s done
+#6 DONE 4.3s
+
+#6 [builder 1/6] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#6 extracting sha256:7e491ac8ab84d7386bdafa69ec97ad3503f4e0f958386f3b4174afb4d3ed9158 done
+#6 DONE 4.3s
+
+#7 [stage-1 2/5] WORKDIR /app
+#7 DONE 0.1s
+
+#8 [builder 2/6] WORKDIR /build
+#8 DONE 0.1s
+
+#9 [builder 3/6] RUN pip install --no-cache-dir &quot;flit_core&lt;4&quot;
+#9 1.322 Collecting flit_core&lt;4
+#9 1.340   Downloading flit_core-3.12.0-py3-none-any.whl.metadata (888 bytes)
+#9 1.345 Downloading flit_core-3.12.0-py3-none-any.whl (45 kB)
+#9 1.354 Installing collected packages: flit_core
+#9 1.392 Successfully installed flit_core-3.12.0
+#9 1.392 WARNING: Running pip as the &#x27;root&#x27; user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 1.457 
+#9 1.457 [notice] A new release of pip is available: 25.0.1 -&gt; 26.3.1
+#9 1.457 [notice] To update, run: pip install --upgrade pip
+#9 DONE 1.5s
+
+#10 [builder 4/6] COPY pyproject.toml README.md LICENSE.txt ./
+#10 DONE 0.0s
+
+#11 [builder 5/6] COPY src/ ./src/
+#11 DONE 0.0s
+
+#12 [builder 6/6] RUN python -m flit_core.wheel
+#12 0.324 Building wheel from /build
+#12 0.400 Version number normalised: &#x27;2.3.0.dev&#x27; -&gt; &#x27;2.3.0.dev0&#x27; (see PEP 440)
+#12 0.404 Wheel built /build/dist/itsdangerous-2.3.0.dev0-py3-none-any.whl
+#12 DONE 0.4s
+
+#13 [stage-1 3/5] COPY --from=builder /build/dist/*.whl /tmp/dist/
+#13 DONE 0.0s
+
+#14 [stage-1 4/5] RUN pip install --no-cache-dir /tmp/dist/*.whl     &amp;&amp; rm -rf /tmp/dist
+#14 1.278 Processing /tmp/dist/itsdangerous-2.3.0.dev0-py3-none-any.whl
+#14 1.285 Installing collected packages: itsdangerous
+#14 1.306 Successfully installed itsdangerous-2.3.0.dev0
+#14 1.306 WARNING: Running pip as the &#x27;root&#x27; user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#14 1.372 
+#14 1.372 [notice] A new release of pip is available: 25.0.1 -&gt; 26.3.1
+#14 1.372 [notice] To update, run: pip install --upgrade pip
+#14 DONE 1.4s
+
+#15 [stage-1 5/5] RUN useradd --create-home --uid 10001 app
+#15 DONE 0.1s
+
+#16 exporting to docker image format
+#16 exporting layers 0.1s done
+#16 exporting manifest sha256:2d746a7f72db186e0b8c581dc1b9f53995ec8c92b285cb8767d13db41005c82a done
+#16 exporting config sha256:f1335f557d31214033c3e8e7d20ddc4c6f390f69933d3411af26eaabd2302c5d
+#16 exporting config sha256:f1335f557d31214033c3e8e7d20ddc4c6f390f69933d3411af26eaabd2302c5d done
+#16 sending tarball
+#16 sending tarball 0.3s done
+#16 DONE 0.4s
+
+#17 importing to docker
+#17 loading layer 169dd265936a 93B / 93B 0.1s done
+#17 loading layer c0e9191c15c7 15.34kB / 15.34kB 0.1s done
+#17 loading layer 61814a9487d3 31.86kB / 31.86kB 0.0s done
+#17 loading layer 8dc4e78f6e07 3.31kB / 3.31kB 0.0s done
+#17 DONE 0.1s</pre><details><summary>Full build log (6,788 chars)</summary><pre class="log" style="max-height:460px">
+#0 building with &quot;dp-itsdangerous-pallets-itsdangerous&quot; instance using docker-container driver
+
+#1 [internal] booting buildkit
+#1 pulling image moby/buildkit:buildx-stable-1
+#1 pulling image moby/buildkit:buildx-stable-1 1.7s done
+#1 creating container buildx_buildkit_dp-itsdangerous-pallets-itsdangerous0
+#1 creating container buildx_buildkit_dp-itsdangerous-pallets-itsdangerous0 0.4s done
+#1 DONE 2.1s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 570B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 2.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 49.88kB done
+#5 DONE 0.0s
+
+#6 [builder 1/6] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#6 resolve docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 done
+#6 sha256:7e491ac8ab84d7386bdafa69ec97ad3503f4e0f958386f3b4174afb4d3ed9158 0B / 248B 0.2s
+#6 sha256:7e491ac8ab84d7386bdafa69ec97ad3503f4e0f958386f3b4174afb4d3ed9158 248B / 248B 0.3s done
+#6 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 0B / 12.13MB 0.2s
+#6 sha256:a60f705b6f2be224b2b7e953f0ca53465e9738ff1e549a65b77864c3252bdfcd 0B / 1.25MB 0.2s
+#6 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 0B / 29.93MB 0.2s
+#6 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 12.13MB / 12.13MB 0.5s done
+#6 sha256:a60f705b6f2be224b2b7e953f0ca53465e9738ff1e549a65b77864c3252bdfcd 1.25MB / 1.25MB 0.7s done
+#6 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 3.15MB / 29.93MB 1.1s
+#6 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 6.29MB / 29.93MB 1.4s
+#6 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 9.44MB / 29.93MB 1.5s
+#6 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 11.53MB / 29.93MB 1.7s
+#6 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 13.63MB / 29.93MB 1.8s
+#6 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 15.73MB / 29.93MB 2.0s
+#6 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 18.87MB / 29.93MB 2.3s
+#6 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 20.97MB / 29.93MB 2.4s
+#6 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 24.12MB / 29.93MB 2.7s
+#6 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 26.21MB / 29.93MB 3.0s
+#6 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 28.31MB / 29.93MB 3.2s
+#6 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 29.93MB / 29.93MB 3.3s
+#6 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 29.93MB / 29.93MB 3.3s done
+#6 extracting sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b
+#6 extracting sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 0.5s done
+#6 DONE 3.9s
+
+#6 [builder 1/6] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#6 extracting sha256:a60f705b6f2be224b2b7e953f0ca53465e9738ff1e549a65b77864c3252bdfcd 0.1s done
+#6 extracting sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964
+#6 extracting sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 0.3s done
+#6 DONE 4.3s
+
+#6 [builder 1/6] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#6 extracting sha256:7e491ac8ab84d7386bdafa69ec97ad3503f4e0f958386f3b4174afb4d3ed9158 done
+#6 DONE 4.3s
+
+#7 [stage-1 2/5] WORKDIR /app
+#7 DONE 0.1s
+
+#8 [builder 2/6] WORKDIR /build
+#8 DONE 0.1s
+
+#9 [builder 3/6] RUN pip install --no-cache-dir &quot;flit_core&lt;4&quot;
+#9 1.322 Collecting flit_core&lt;4
+#9 1.340   Downloading flit_core-3.12.0-py3-none-any.whl.metadata (888 bytes)
+#9 1.345 Downloading flit_core-3.12.0-py3-none-any.whl (45 kB)
+#9 1.354 Installing collected packages: flit_core
+#9 1.392 Successfully installed flit_core-3.12.0
+#9 1.392 WARNING: Running pip as the &#x27;root&#x27; user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 1.457 
+#9 1.457 [notice] A new release of pip is available: 25.0.1 -&gt; 26.3.1
+#9 1.457 [notice] To update, run: pip install --upgrade pip
+#9 DONE 1.5s
+
+#10 [builder 4/6] COPY pyproject.toml README.md LICENSE.txt ./
+#10 DONE 0.0s
+
+#11 [builder 5/6] COPY src/ ./src/
+#11 DONE 0.0s
+
+#12 [builder 6/6] RUN python -m flit_core.wheel
+#12 0.324 Building wheel from /build
+#12 0.400 Version number normalised: &#x27;2.3.0.dev&#x27; -&gt; &#x27;2.3.0.dev0&#x27; (see PEP 440)
+#12 0.404 Wheel built /build/dist/itsdangerous-2.3.0.dev0-py3-none-any.whl
+#12 DONE 0.4s
+
+#13 [stage-1 3/5] COPY --from=builder /build/dist/*.whl /tmp/dist/
+#13 DONE 0.0s
+
+#14 [stage-1 4/5] RUN pip install --no-cache-dir /tmp/dist/*.whl     &amp;&amp; rm -rf /tmp/dist
+#14 1.278 Processing /tmp/dist/itsdangerous-2.3.0.dev0-py3-none-any.whl
+#14 1.285 Installing collected packages: itsdangerous
+#14 1.306 Successfully installed itsdangerous-2.3.0.dev0
+#14 1.306 WARNING: Running pip as the &#x27;root&#x27; user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#14 1.372 
+#14 1.372 [notice] A new release of pip is available: 25.0.1 -&gt; 26.3.1
+#14 1.372 [notice] To update, run: pip install --upgrade pip
+#14 DONE 1.4s
+
+#15 [stage-1 5/5] RUN useradd --create-home --uid 10001 app
+#15 DONE 0.1s
+
+#16 exporting to docker image format
+#16 exporting layers 0.1s done
+#16 exporting manifest sha256:2d746a7f72db186e0b8c581dc1b9f53995ec8c92b285cb8767d13db41005c82a done
+#16 exporting config sha256:f1335f557d31214033c3e8e7d20ddc4c6f390f69933d3411af26eaabd2302c5d
+#16 exporting config sha256:f1335f557d31214033c3e8e7d20ddc4c6f390f69933d3411af26eaabd2302c5d done
+#16 sending tarball
+#16 sending tarball 0.3s done
+#16 DONE 0.4s
+
+#17 importing to docker
+#17 loading layer 169dd265936a 93B / 93B 0.1s done
+#17 loading layer c0e9191c15c7 15.34kB / 15.34kB 0.1s done
+#17 loading layer 61814a9487d3 31.86kB / 31.86kB 0.0s done
+#17 loading layer 8dc4e78f6e07 3.31kB / 3.31kB 0.0s done
+#17 DONE 0.1s
+</pre></details></div></div><h4>Validation</h4><div class="tiers"><div class="tier"><div class="tier-title">L0 · Build</div><div><span class="badge ok">success</span></div><div class="muted small">exit=0 · 12.9s</div></div><div class="tier"><div class="tier-title">L1 · Runtime smoke</div><div><span class="badge ok">passed</span></div><div class="muted small">mode=either · still_running=False · exit=0 · 0.2s</div></div><div class="tier"><div class="tier-title">L2 · Functional</div><div><span class="badge bad">failed</span></div><div class="muted small">exit=1 · 0.3s</div><div class="muted small">reason: unexpected_exit_code</div><div class="muted small">evidence: exit_code=1, expected=0</div></div><div class="tier"><div class="tier-title">L3 · Static (diagnostic)</div><div><span class="badge neutral">n/a</span></div><div class="muted small">no original Dockerfile to compare against</div></div></div><p><strong>Functional probe command:</strong> <code>python -m pytest -q</code></p><h4>L2 functional probe output (reason: unexpected_exit_code)</h4><pre class="code" style="max-height:360px">
+/usr/local/bin/python: No module named pytest
+</pre><h4>L3 static comparison (diagnostic only)</h4><p class="muted">L3 static equivalence skipped: the repository contains no original Dockerfile or Containerfile to compare against.</p><details><summary>Validation JSON</summary><pre class="json">{
+  &quot;smoke&quot;: {
+    &quot;passed&quot;: true,
+    &quot;duration_s&quot;: 0.15511775016784668,
+    &quot;still_running&quot;: false,
+    &quot;exit_code&quot;: 0,
+    &quot;mode&quot;: &quot;either&quot;,
+    &quot;logs_tail&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  &quot;runtime_success&quot;: true,
+  &quot;static&quot;: {
+    &quot;available&quot;: false,
+    &quot;reason&quot;: &quot;no original Dockerfile/Containerfile in repository&quot;,
+    &quot;match&quot;: null,
+    &quot;checks&quot;: {},
+    &quot;env_diff&quot;: {},
+    &quot;original&quot;: null,
+    &quot;generated&quot;: null
+  },
+  &quot;static_match&quot;: null,
+  &quot;functional&quot;: {
+    &quot;passed&quot;: false,
+    &quot;exit_code&quot;: 1,
+    &quot;duration_s&quot;: 0.3023245334625244,
+    &quot;timed_out&quot;: false,
+    &quot;reason&quot;: &quot;unexpected_exit_code&quot;,
+    &quot;evidence&quot;: &quot;exit_code=1, expected=0&quot;,
+    &quot;test_counts&quot;: null,
+    &quot;log_tail&quot;: &quot;\n/usr/local/bin/python: No module named pytest\n&quot;
+  },
+  &quot;validated&quot;: false,
+  &quot;functional_passed&quot;: false,
+  &quot;verification_passed&quot;: false
+}</pre></details><div class="extras"><h4>Hadolint</h4><table class="kv"><tr><th>Total issues</th><td>1</td></tr><tr><th>By severity</th><td>{&#x27;info&#x27;: 1}</td></tr></table><h4>Image metrics</h4><table class="kv"><tr><th>Size (MB)</th><td>114.18</td></tr><tr><th>Layers</th><td>8</td></tr><tr><th>Cmd</th><td>[&#x27;python3&#x27;]</td></tr><tr><th>Working dir</th><td>/app</td></tr><tr><th>Exposed ports</th><td>[]</td></tr></table></div></article><article class="attempt" id="attempt-2"><div class="attempt-head"><h3>Attempt 2</h3><div class="badges"><span class="badge ok">Build L0: pass</span><span class="badge ok">Runtime L1: pass</span><span class="badge bad">Functional L2: fail</span><span class="badge neutral">source: repair</span><span class="badge neutral">Static L3: n/a (no original Dockerfile)</span></div></div><div class="muted small">Dockerfile sha256 <code>44e8a14f47bd51eedb2d653716a38dbbbe550e3628678b8b909b4fc9faf6b6dc</code> · build 6.4s · exit 0</div><div class="repair-block"><h4>Repair step: attempt 1 → 2</h4><div class="callout info"><strong>KG repair path was selected after the previous failure</strong><p>Matched error <code>err:python-module</code> — ModuleNotFoundError: No module named ... (root cause: Python requirements were not installed into the runtime stage, or the wrong interpreter/stage is used.)<br><span class="muted small">provenance: https://docs.docker.com/reference/dockerfile/</span></p><p>Retrieved solutions:</p><ul><li><code>sol:pip-requirements</code> — Copy requirements.txt and install it with --no-cache-dir in the same stage that runs the app.<br><span class="muted small">code: <code>COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt</code></span><br><span class="muted small">provenance: https://pip.pypa.io/en/stable/user_guide/</span></li></ul></div><h4>Dockerfile diff</h4><pre class="diff"><span class="diff-meta">--- previous</span>
+<span class="diff-meta">+++ current</span>
+<span class="diff-hunk">@@ -21,7 +21,7 @@</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> COPY --from=builder /build/dist/*.whl /tmp/dist/</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-RUN pip install --no-cache-dir /tmp/dist/*.whl \</span>
+<span class="diff-add">+RUN pip install --no-cache-dir /tmp/dist/*.whl pytest \</span>
+<span class="diff-ctx">     &amp;&amp; rm -rf /tmp/dist</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> RUN useradd --create-home --uid 10001 app</span></pre></div><details open><summary>Generated Dockerfile (attempt 2, source: repair)</summary><pre class="code">FROM python:3.12-slim AS builder
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /build
+
+RUN pip install --no-cache-dir &quot;flit_core&lt;4&quot;
+
+COPY pyproject.toml README.md LICENSE.txt ./
+COPY src/ ./src/
+
+RUN python -m flit_core.wheel
+
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY --from=builder /build/dist/*.whl /tmp/dist/
+
+RUN pip install --no-cache-dir /tmp/dist/*.whl pytest \
+    &amp;&amp; rm -rf /tmp/dist
+
+RUN useradd --create-home --uid 10001 app
+
+USER app
+
+CMD [&quot;python3&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>True</td></tr><tr><th>Exit code</th><td>0</td></tr><tr><th>Duration</th><td>6.4s</td></tr><tr><th>Image tag</th><td>dw-itsdangerous-pallets-itsdangerous-r2</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-itsdangerous-pallets-itsdangerous --no-cache --pull --load --progress=plain -t dw-itsdangerous-pallets-itsdangerous-r2 -f demos/no_dockerfile/itsdangerous/runs/pallets__itsdangerous/attempt_02/Dockerfile demos/no_dockerfile/itsdangerous/work/repos/pallets__itsdangerous</code></p></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">… (truncated)
+viour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 1.439 
+#8 1.439 [notice] A new release of pip is available: 25.0.1 -&gt; 26.3.1
+#8 1.439 [notice] To update, run: pip install --upgrade pip
+#8 DONE 1.5s
+
+#9 [builder 4/6] COPY pyproject.toml README.md LICENSE.txt ./
+#9 DONE 0.0s
+
+#10 [builder 5/6] COPY src/ ./src/
+#10 DONE 0.0s
+
+#11 [builder 6/6] RUN python -m flit_core.wheel
+#11 0.326 Building wheel from /build
+#11 0.399 Version number normalised: &#x27;2.3.0.dev&#x27; -&gt; &#x27;2.3.0.dev0&#x27; (see PEP 440)
+#11 0.403 Wheel built /build/dist/itsdangerous-2.3.0.dev0-py3-none-any.whl
+#11 DONE 0.4s
+
+#12 [stage-1 3/5] COPY --from=builder /build/dist/*.whl /tmp/dist/
+#12 DONE 0.0s
+
+#13 [stage-1 4/5] RUN pip install --no-cache-dir /tmp/dist/*.whl pytest     &amp;&amp; rm -rf /tmp/dist
+#13 1.285 Processing /tmp/dist/itsdangerous-2.3.0.dev0-py3-none-any.whl
+#13 1.342 Collecting pytest
+#13 1.360   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#13 1.370 Collecting iniconfig&gt;=2 (from pytest)
+#13 1.373   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#13 1.386 Collecting packaging&gt;=24 (from pytest)
+#13 1.388   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#13 1.397 Collecting pluggy&lt;2,&gt;=1.6 (from pytest)
+#13 1.400   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#13 1.416 Collecting pygments&gt;=2.15 (from pytest)
+#13 1.418   Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+#13 1.424 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#13 1.434 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#13 1.438 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#13 1.441 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#13 1.444 Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+#13 1.449    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 734.2 MB/s eta 0:00:00
+#13 1.467 Installing collected packages: pygments, pluggy, packaging, itsdangerous, iniconfig, pytest
+#13 2.483 Successfully installed iniconfig-2.3.1 itsdangerous-2.3.0.dev0 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-9.2.0
+#13 2.483 WARNING: Running pip as the &#x27;root&#x27; user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 2.546 
+#13 2.546 [notice] A new release of pip is available: 25.0.1 -&gt; 26.3.1
+#13 2.546 [notice] To update, run: pip install --upgrade pip
+#13 DONE 2.7s
+
+#14 [stage-1 5/5] RUN useradd --create-home --uid 10001 app
+#14 DONE 0.1s
+
+#15 exporting to docker image format
+#15 exporting layers
+#15 exporting layers 0.5s done
+#15 exporting manifest sha256:cce5e543247973371e45b70f44056cbce18a84682d78d25226f33e9c4fd30783 done
+#15 exporting config sha256:f8c83761f8c3a48b40c2c3041b91ed937ab7bdbe7691474075e24d94b699f6cb done
+#15 sending tarball
+#15 sending tarball 0.5s done
+#15 DONE 1.0s
+
+#16 importing to docker
+#16 loading layer 169dd265936a 93B / 93B 0.3s done
+#16 loading layer 2ed2d1067d8f 15.34kB / 15.34kB 0.3s done
+#16 loading layer 62128a2f0cc1 4.30MB / 4.30MB 0.3s done
+#16 loading layer b5011580341c 3.31kB / 3.31kB 0.0s done
+#16 DONE 0.3s</pre><details><summary>Full build log (4,731 chars)</summary><pre class="log" style="max-height:460px">
+#0 building with &quot;dp-itsdangerous-pallets-itsdangerous&quot; instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 577B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [builder 1/6] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#4 resolve docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 done
+#4 DONE 0.0s
+
+#5 [builder 2/6] WORKDIR /build
+#5 CACHED
+
+#6 [stage-1 2/5] WORKDIR /app
+#6 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 570B done
+#7 DONE 0.0s
+
+#8 [builder 3/6] RUN pip install --no-cache-dir &quot;flit_core&lt;4&quot;
+#8 1.301 Collecting flit_core&lt;4
+#8 1.320   Downloading flit_core-3.12.0-py3-none-any.whl.metadata (888 bytes)
+#8 1.325 Downloading flit_core-3.12.0-py3-none-any.whl (45 kB)
+#8 1.335 Installing collected packages: flit_core
+#8 1.374 Successfully installed flit_core-3.12.0
+#8 1.374 WARNING: Running pip as the &#x27;root&#x27; user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 1.439 
+#8 1.439 [notice] A new release of pip is available: 25.0.1 -&gt; 26.3.1
+#8 1.439 [notice] To update, run: pip install --upgrade pip
+#8 DONE 1.5s
+
+#9 [builder 4/6] COPY pyproject.toml README.md LICENSE.txt ./
+#9 DONE 0.0s
+
+#10 [builder 5/6] COPY src/ ./src/
+#10 DONE 0.0s
+
+#11 [builder 6/6] RUN python -m flit_core.wheel
+#11 0.326 Building wheel from /build
+#11 0.399 Version number normalised: &#x27;2.3.0.dev&#x27; -&gt; &#x27;2.3.0.dev0&#x27; (see PEP 440)
+#11 0.403 Wheel built /build/dist/itsdangerous-2.3.0.dev0-py3-none-any.whl
+#11 DONE 0.4s
+
+#12 [stage-1 3/5] COPY --from=builder /build/dist/*.whl /tmp/dist/
+#12 DONE 0.0s
+
+#13 [stage-1 4/5] RUN pip install --no-cache-dir /tmp/dist/*.whl pytest     &amp;&amp; rm -rf /tmp/dist
+#13 1.285 Processing /tmp/dist/itsdangerous-2.3.0.dev0-py3-none-any.whl
+#13 1.342 Collecting pytest
+#13 1.360   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#13 1.370 Collecting iniconfig&gt;=2 (from pytest)
+#13 1.373   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#13 1.386 Collecting packaging&gt;=24 (from pytest)
+#13 1.388   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#13 1.397 Collecting pluggy&lt;2,&gt;=1.6 (from pytest)
+#13 1.400   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#13 1.416 Collecting pygments&gt;=2.15 (from pytest)
+#13 1.418   Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+#13 1.424 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#13 1.434 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#13 1.438 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#13 1.441 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#13 1.444 Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+#13 1.449    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 734.2 MB/s eta 0:00:00
+#13 1.467 Installing collected packages: pygments, pluggy, packaging, itsdangerous, iniconfig, pytest
+#13 2.483 Successfully installed iniconfig-2.3.1 itsdangerous-2.3.0.dev0 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-9.2.0
+#13 2.483 WARNING: Running pip as the &#x27;root&#x27; user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 2.546 
+#13 2.546 [notice] A new release of pip is available: 25.0.1 -&gt; 26.3.1
+#13 2.546 [notice] To update, run: pip install --upgrade pip
+#13 DONE 2.7s
+
+#14 [stage-1 5/5] RUN useradd --create-home --uid 10001 app
+#14 DONE 0.1s
+
+#15 exporting to docker image format
+#15 exporting layers
+#15 exporting layers 0.5s done
+#15 exporting manifest sha256:cce5e543247973371e45b70f44056cbce18a84682d78d25226f33e9c4fd30783 done
+#15 exporting config sha256:f8c83761f8c3a48b40c2c3041b91ed937ab7bdbe7691474075e24d94b699f6cb done
+#15 sending tarball
+#15 sending tarball 0.5s done
+#15 DONE 1.0s
+
+#16 importing to docker
+#16 loading layer 169dd265936a 93B / 93B 0.3s done
+#16 loading layer 2ed2d1067d8f 15.34kB / 15.34kB 0.3s done
+#16 loading layer 62128a2f0cc1 4.30MB / 4.30MB 0.3s done
+#16 loading layer b5011580341c 3.31kB / 3.31kB 0.0s done
+#16 DONE 0.3s
+</pre></details></div></div><h4>Validation</h4><div class="tiers"><div class="tier"><div class="tier-title">L0 · Build</div><div><span class="badge ok">success</span></div><div class="muted small">exit=0 · 6.4s</div></div><div class="tier"><div class="tier-title">L1 · Runtime smoke</div><div><span class="badge ok">passed</span></div><div class="muted small">mode=either · still_running=False · exit=0 · 0.1s</div></div><div class="tier"><div class="tier-title">L2 · Functional</div><div><span class="badge bad">failed</span></div><div class="muted small">exit=5 · 0.9s</div><div class="muted small">reason: unexpected_exit_code</div><div class="muted small">evidence: exit_code=5, expected=0</div></div><div class="tier"><div class="tier-title">L3 · Static (diagnostic)</div><div><span class="badge neutral">n/a</span></div><div class="muted small">no original Dockerfile to compare against</div></div></div><p><strong>Functional probe command:</strong> <code>python -m pytest -q</code></p><h4>L2 functional probe output (reason: unexpected_exit_code)</h4><pre class="code" style="max-height:360px">
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:487
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:487: PytestCacheWarning: could not create cache path /app/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: &#x27;/app/pytest-cache-files-_qa7ck78&#x27;
+    config.cache.set(&quot;cache/nodeids&quot;, sorted(str(n) for n in self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 warning in 0.00s
+
+</pre><h4>L3 static comparison (diagnostic only)</h4><p class="muted">L3 static equivalence skipped: the repository contains no original Dockerfile or Containerfile to compare against.</p><details><summary>Validation JSON</summary><pre class="json">{
+  &quot;smoke&quot;: {
+    &quot;passed&quot;: true,
+    &quot;duration_s&quot;: 0.1486806869506836,
+    &quot;still_running&quot;: false,
+    &quot;exit_code&quot;: 0,
+    &quot;mode&quot;: &quot;either&quot;,
+    &quot;logs_tail&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  &quot;runtime_success&quot;: true,
+  &quot;static&quot;: {
+    &quot;available&quot;: false,
+    &quot;reason&quot;: &quot;no original Dockerfile/Containerfile in repository&quot;,
+    &quot;match&quot;: null,
+    &quot;checks&quot;: {},
+    &quot;env_diff&quot;: {},
+    &quot;original&quot;: null,
+    &quot;generated&quot;: null
+  },
+  &quot;static_match&quot;: null,
+  &quot;functional&quot;: {
+    &quot;passed&quot;: false,
+    &quot;exit_code&quot;: 5,
+    &quot;duration_s&quot;: 0.8649682998657227,
+    &quot;timed_out&quot;: false,
+    &quot;reason&quot;: &quot;unexpected_exit_code&quot;,
+    &quot;evidence&quot;: &quot;exit_code=5, expected=0&quot;,
+    &quot;test_counts&quot;: null,
+    &quot;log_tail&quot;: &quot;\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:487\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:487: PytestCacheWarning: could not create cache path /app/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: &#x27;/app/pytest-cache-files-_qa7ck78&#x27;\n    config.cache.set(\&quot;cache/nodeids\&quot;, sorted(str(n) for n in self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 warning in 0.00s\n\n&quot;
+  },
+  &quot;validated&quot;: false,
+  &quot;functional_passed&quot;: false,
+  &quot;verification_passed&quot;: false
+}</pre></details><div class="extras"><h4>Hadolint</h4><table class="kv"><tr><th>Total issues</th><td>2</td></tr><tr><th>By severity</th><td>{&#x27;warning&#x27;: 1, &#x27;info&#x27;: 1}</td></tr></table><h4>Image metrics</h4><table class="kv"><tr><th>Size (MB)</th><td>126.57</td></tr><tr><th>Layers</th><td>8</td></tr><tr><th>Cmd</th><td>[&#x27;python3&#x27;]</td></tr><tr><th>Working dir</th><td>/app</td></tr><tr><th>Exposed ports</th><td>[]</td></tr></table></div></article><article class="attempt" id="attempt-3"><div class="attempt-head"><h3>Attempt 3</h3><div class="badges"><span class="badge ok">Build L0: pass</span><span class="badge ok">Runtime L1: pass</span><span class="badge bad">Functional L2: fail</span><span class="badge neutral">source: repair</span><span class="badge neutral">Static L3: n/a (no original Dockerfile)</span></div></div><div class="muted small">Dockerfile sha256 <code>0a57142736629f3c87527f77255193de91fda8331206a09badc57bb79fc7fff5</code> · build 6.3s · exit 0</div><div class="repair-block"><h4>Repair step: attempt 2 → 3</h4><div class="callout neutral"><strong>KG repair path:</strong> selected by the pipeline; no curated error signature matched, so the LLM repaired from the raw log.</div><h4>Dockerfile diff</h4><pre class="diff"><span class="diff-meta">--- previous</span>
+<span class="diff-meta">+++ current</span>
+<span class="diff-hunk">@@ -24,7 +24,8 @@</span>
+<span class="diff-ctx"> RUN pip install --no-cache-dir /tmp/dist/*.whl pytest \</span>
+<span class="diff-ctx">     &amp;&amp; rm -rf /tmp/dist</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-RUN useradd --create-home --uid 10001 app</span>
+<span class="diff-add">+RUN useradd --create-home --uid 10001 app \</span>
+<span class="diff-add">+    &amp;&amp; chown -R app:app /app</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> USER app</span>
+<span class="diff-ctx"> </span></pre></div><details open><summary>Generated Dockerfile (attempt 3, source: repair)</summary><pre class="code">FROM python:3.12-slim AS builder
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /build
+
+RUN pip install --no-cache-dir &quot;flit_core&lt;4&quot;
+
+COPY pyproject.toml README.md LICENSE.txt ./
+COPY src/ ./src/
+
+RUN python -m flit_core.wheel
+
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY --from=builder /build/dist/*.whl /tmp/dist/
+
+RUN pip install --no-cache-dir /tmp/dist/*.whl pytest \
+    &amp;&amp; rm -rf /tmp/dist
+
+RUN useradd --create-home --uid 10001 app \
+    &amp;&amp; chown -R app:app /app
+
+USER app
+
+CMD [&quot;python3&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>True</td></tr><tr><th>Exit code</th><td>0</td></tr><tr><th>Duration</th><td>6.3s</td></tr><tr><th>Image tag</th><td>dw-itsdangerous-pallets-itsdangerous-r3</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-itsdangerous-pallets-itsdangerous --no-cache --pull --load --progress=plain -t dw-itsdangerous-pallets-itsdangerous-r3 -f demos/no_dockerfile/itsdangerous/runs/pallets__itsdangerous/attempt_03/Dockerfile demos/no_dockerfile/itsdangerous/work/repos/pallets__itsdangerous</code></p></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">… (truncated)
+ manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 1.429 
+#8 1.429 [notice] A new release of pip is available: 25.0.1 -&gt; 26.3.1
+#8 1.429 [notice] To update, run: pip install --upgrade pip
+#8 DONE 1.5s
+
+#9 [builder 4/6] COPY pyproject.toml README.md LICENSE.txt ./
+#9 DONE 0.0s
+
+#10 [builder 5/6] COPY src/ ./src/
+#10 DONE 0.0s
+
+#11 [builder 6/6] RUN python -m flit_core.wheel
+#11 0.324 Building wheel from /build
+#11 0.398 Version number normalised: &#x27;2.3.0.dev&#x27; -&gt; &#x27;2.3.0.dev0&#x27; (see PEP 440)
+#11 0.402 Wheel built /build/dist/itsdangerous-2.3.0.dev0-py3-none-any.whl
+#11 DONE 0.4s
+
+#12 [stage-1 3/5] COPY --from=builder /build/dist/*.whl /tmp/dist/
+#12 DONE 0.0s
+
+#13 [stage-1 4/5] RUN pip install --no-cache-dir /tmp/dist/*.whl pytest     &amp;&amp; rm -rf /tmp/dist
+#13 1.274 Processing /tmp/dist/itsdangerous-2.3.0.dev0-py3-none-any.whl
+#13 1.339 Collecting pytest
+#13 1.357   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#13 1.367 Collecting iniconfig&gt;=2 (from pytest)
+#13 1.370   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#13 1.383 Collecting packaging&gt;=24 (from pytest)
+#13 1.385   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#13 1.394 Collecting pluggy&lt;2,&gt;=1.6 (from pytest)
+#13 1.396   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#13 1.412 Collecting pygments&gt;=2.15 (from pytest)
+#13 1.415   Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+#13 1.420 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#13 1.431 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#13 1.434 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#13 1.437 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#13 1.439 Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+#13 1.446    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 254.4 MB/s eta 0:00:00
+#13 1.465 Installing collected packages: pygments, pluggy, packaging, itsdangerous, iniconfig, pytest
+#13 2.478 Successfully installed iniconfig-2.3.1 itsdangerous-2.3.0.dev0 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-9.2.0
+#13 2.478 WARNING: Running pip as the &#x27;root&#x27; user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 2.540 
+#13 2.540 [notice] A new release of pip is available: 25.0.1 -&gt; 26.3.1
+#13 2.540 [notice] To update, run: pip install --upgrade pip
+#13 DONE 2.6s
+
+#14 [stage-1 5/5] RUN useradd --create-home --uid 10001 app     &amp;&amp; chown -R app:app /app
+#14 DONE 0.1s
+
+#15 exporting to docker image format
+#15 exporting layers
+#15 exporting layers 0.5s done
+#15 exporting manifest sha256:b40b573eff3353fdebc735fd79017cdc6270a620ef4f1ca274534f74cd9748d5 done
+#15 exporting config sha256:b005f1101dfde1a8e49b6be7aca7fe03ba15d41365f22bcf0b40b6e45b6f7a93 done
+#15 sending tarball
+#15 sending tarball 0.5s done
+#15 DONE 1.0s
+
+#16 importing to docker
+#16 loading layer 169dd265936a 93B / 93B 0.3s done
+#16 loading layer 2ee0030b74aa 15.34kB / 15.34kB 0.3s done
+#16 loading layer 716678cc0661 4.30MB / 4.30MB 0.2s done
+#16 loading layer 5430d95f83f4 3.33kB / 3.33kB 0.0s done
+#16 DONE 0.3s</pre><details><summary>Full build log (4,826 chars)</summary><pre class="log" style="max-height:460px">
+#0 building with &quot;dp-itsdangerous-pallets-itsdangerous&quot; instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 608B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [builder 1/6] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#4 resolve docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 done
+#4 DONE 0.0s
+
+#5 [builder 2/6] WORKDIR /build
+#5 CACHED
+
+#6 [stage-1 2/5] WORKDIR /app
+#6 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 570B done
+#7 DONE 0.0s
+
+#8 [builder 3/6] RUN pip install --no-cache-dir &quot;flit_core&lt;4&quot;
+#8 1.296 Collecting flit_core&lt;4
+#8 1.315   Downloading flit_core-3.12.0-py3-none-any.whl.metadata (888 bytes)
+#8 1.319 Downloading flit_core-3.12.0-py3-none-any.whl (45 kB)
+#8 1.328 Installing collected packages: flit_core
+#8 1.366 Successfully installed flit_core-3.12.0
+#8 1.366 WARNING: Running pip as the &#x27;root&#x27; user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 1.429 
+#8 1.429 [notice] A new release of pip is available: 25.0.1 -&gt; 26.3.1
+#8 1.429 [notice] To update, run: pip install --upgrade pip
+#8 DONE 1.5s
+
+#9 [builder 4/6] COPY pyproject.toml README.md LICENSE.txt ./
+#9 DONE 0.0s
+
+#10 [builder 5/6] COPY src/ ./src/
+#10 DONE 0.0s
+
+#11 [builder 6/6] RUN python -m flit_core.wheel
+#11 0.324 Building wheel from /build
+#11 0.398 Version number normalised: &#x27;2.3.0.dev&#x27; -&gt; &#x27;2.3.0.dev0&#x27; (see PEP 440)
+#11 0.402 Wheel built /build/dist/itsdangerous-2.3.0.dev0-py3-none-any.whl
+#11 DONE 0.4s
+
+#12 [stage-1 3/5] COPY --from=builder /build/dist/*.whl /tmp/dist/
+#12 DONE 0.0s
+
+#13 [stage-1 4/5] RUN pip install --no-cache-dir /tmp/dist/*.whl pytest     &amp;&amp; rm -rf /tmp/dist
+#13 1.274 Processing /tmp/dist/itsdangerous-2.3.0.dev0-py3-none-any.whl
+#13 1.339 Collecting pytest
+#13 1.357   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#13 1.367 Collecting iniconfig&gt;=2 (from pytest)
+#13 1.370   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#13 1.383 Collecting packaging&gt;=24 (from pytest)
+#13 1.385   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#13 1.394 Collecting pluggy&lt;2,&gt;=1.6 (from pytest)
+#13 1.396   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#13 1.412 Collecting pygments&gt;=2.15 (from pytest)
+#13 1.415   Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+#13 1.420 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#13 1.431 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#13 1.434 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#13 1.437 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#13 1.439 Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+#13 1.446    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 254.4 MB/s eta 0:00:00
+#13 1.465 Installing collected packages: pygments, pluggy, packaging, itsdangerous, iniconfig, pytest
+#13 2.478 Successfully installed iniconfig-2.3.1 itsdangerous-2.3.0.dev0 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-9.2.0
+#13 2.478 WARNING: Running pip as the &#x27;root&#x27; user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 2.540 
+#13 2.540 [notice] A new release of pip is available: 25.0.1 -&gt; 26.3.1
+#13 2.540 [notice] To update, run: pip install --upgrade pip
+#13 DONE 2.6s
+
+#14 [stage-1 5/5] RUN useradd --create-home --uid 10001 app     &amp;&amp; chown -R app:app /app
+#14 DONE 0.1s
+
+#15 exporting to docker image format
+#15 exporting layers
+#15 exporting layers 0.5s done
+#15 exporting manifest sha256:b40b573eff3353fdebc735fd79017cdc6270a620ef4f1ca274534f74cd9748d5 done
+#15 exporting config sha256:b005f1101dfde1a8e49b6be7aca7fe03ba15d41365f22bcf0b40b6e45b6f7a93 done
+#15 sending tarball
+#15 sending tarball 0.5s done
+#15 DONE 1.0s
+
+#16 importing to docker
+#16 loading layer 169dd265936a 93B / 93B 0.3s done
+#16 loading layer 2ee0030b74aa 15.34kB / 15.34kB 0.3s done
+#16 loading layer 716678cc0661 4.30MB / 4.30MB 0.2s done
+#16 loading layer 5430d95f83f4 3.33kB / 3.33kB 0.0s done
+#16 DONE 0.3s
+</pre></details></div></div><h4>Validation</h4><div class="tiers"><div class="tier"><div class="tier-title">L0 · Build</div><div><span class="badge ok">success</span></div><div class="muted small">exit=0 · 6.3s</div></div><div class="tier"><div class="tier-title">L1 · Runtime smoke</div><div><span class="badge ok">passed</span></div><div class="muted small">mode=either · still_running=False · exit=0 · 0.2s</div></div><div class="tier"><div class="tier-title">L2 · Functional</div><div><span class="badge bad">failed</span></div><div class="muted small">exit=5 · 0.8s</div><div class="muted small">reason: unexpected_exit_code</div><div class="muted small">evidence: exit_code=5, expected=0</div></div><div class="tier"><div class="tier-title">L3 · Static (diagnostic)</div><div><span class="badge neutral">n/a</span></div><div class="muted small">no original Dockerfile to compare against</div></div></div><p><strong>Functional probe command:</strong> <code>python -m pytest -q</code></p><h4>L2 functional probe output (reason: unexpected_exit_code)</h4><pre class="code" style="max-height:360px">
+no tests ran in 0.00s
+
+</pre><h4>L3 static comparison (diagnostic only)</h4><p class="muted">L3 static equivalence skipped: the repository contains no original Dockerfile or Containerfile to compare against.</p><details><summary>Validation JSON</summary><pre class="json">{
+  &quot;smoke&quot;: {
+    &quot;passed&quot;: true,
+    &quot;duration_s&quot;: 0.15947866439819336,
+    &quot;still_running&quot;: false,
+    &quot;exit_code&quot;: 0,
+    &quot;mode&quot;: &quot;either&quot;,
+    &quot;logs_tail&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  &quot;runtime_success&quot;: true,
+  &quot;static&quot;: {
+    &quot;available&quot;: false,
+    &quot;reason&quot;: &quot;no original Dockerfile/Containerfile in repository&quot;,
+    &quot;match&quot;: null,
+    &quot;checks&quot;: {},
+    &quot;env_diff&quot;: {},
+    &quot;original&quot;: null,
+    &quot;generated&quot;: null
+  },
+  &quot;static_match&quot;: null,
+  &quot;functional&quot;: {
+    &quot;passed&quot;: false,
+    &quot;exit_code&quot;: 5,
+    &quot;duration_s&quot;: 0.8381788730621338,
+    &quot;timed_out&quot;: false,
+    &quot;reason&quot;: &quot;unexpected_exit_code&quot;,
+    &quot;evidence&quot;: &quot;exit_code=5, expected=0&quot;,
+    &quot;test_counts&quot;: null,
+    &quot;log_tail&quot;: &quot;\nno tests ran in 0.00s\n\n&quot;
+  },
+  &quot;validated&quot;: false,
+  &quot;functional_passed&quot;: false,
+  &quot;verification_passed&quot;: false
+}</pre></details><div class="extras"><h4>Hadolint</h4><table class="kv"><tr><th>Total issues</th><td>2</td></tr><tr><th>By severity</th><td>{&#x27;warning&#x27;: 1, &#x27;info&#x27;: 1}</td></tr></table><h4>Image metrics</h4><table class="kv"><tr><th>Size (MB)</th><td>126.57</td></tr><tr><th>Layers</th><td>8</td></tr><tr><th>Cmd</th><td>[&#x27;python3&#x27;]</td></tr><tr><th>Working dir</th><td>/app</td></tr><tr><th>Exposed ports</th><td>[]</td></tr></table></div></article></section><section id="cost"><h2>Tokens &amp; time</h2><table class="kv"><tr><th>LLM model</th><td>deepseek-flash</td></tr><tr><th>LLM calls</th><td>5</td></tr><tr><th>Prompt tokens</th><td>17172</td></tr><tr><th>Completion tokens</th><td>4622</td></tr><tr><th>Total tokens</th><td>21794</td></tr><tr><th>LLM request latency (sum)</th><td>19.7s</td></tr><tr><th>Build time (sum)</th><td>25.6s</td></tr><tr><th>Wall-clock time</th><td>50.2s</td></tr></table><h3>LLM calls</h3><table class="compact"><thead><tr><th>tag</th><th>model</th><th>latency</th><th>prompt tok</th><th>completion tok</th><th>status</th></tr></thead><tbody><tr><td><code>perception:select_files</code></td><td>deepseek-flash</td><td>1.8s</td><td>482</td><td>386</td><td>ok</td></tr><tr><td><code>perception:understand</code></td><td>deepseek-flash</td><td>2.3s</td><td>10566</td><td>472</td><td>ok</td></tr><tr><td><code>generate</code></td><td>deepseek-flash</td><td>9.0s</td><td>5272</td><td>2300</td><td>ok</td></tr><tr><td><code>repair-validation-1</code></td><td>deepseek-flash</td><td>4.1s</td><td>356</td><td>923</td><td>ok</td></tr><tr><td><code>repair-validation-2</code></td><td>deepseek-flash</td><td>2.5s</td><td>496</td><td>541</td><td>ok</td></tr></tbody></table></section><section id="config"><h2>Configuration &amp; environment</h2><table class="kv"><tr><th>Exact command</th><td>dweaver generate https://github.com/pallets/itsdangerous --commit 672971d66a2ef9f85151e53283113f33d642dabd --out demos/no_dockerfile/itsdangerous --kg data/kg/docs_kg.json --functional-probe &#x27;python -m pytest -q&#x27; --max-rounds 3</td></tr><tr><th>Run directory</th><td>demos/no_dockerfile/itsdangerous/runs/pallets__itsdangerous</td></tr><tr><th>Created at</th><td>2026-12-23T02:20:58.130902+00:00</td></tr><tr><th>LLM base URL</th><td>https://api.deepseek.com</td></tr><tr><th>LLM temperature</th><td>0.2</td></tr><tr><th>LLM max tokens</th><td>16384</td></tr><tr><th>LLM reasoning effort</th><td>low</td></tr><tr><th>Functional probe</th><td>python -m pytest -q</td></tr><tr><th>Functional probe source</th><td>user</td></tr><tr><th>Functional probe rule</th><td>user</td></tr><tr><th>Functional probe evidence</th><td>cli:--functional-probe</td></tr><tr><th>Functional probe reason</th><td>explicit --functional-probe</td></tr><tr><th>Runtime mode</th><td>either</td></tr></table><h3>Environment</h3><table class="kv"><tr><th>Python</th><td>3.12.3</td></tr><tr><th>Platform</th><td>Linux-6.8.0-71-generic-x86_64-with-glibc2.39</td></tr><tr><th>Docker</th><td>Docker version 28.2.2, build 28.2.2-0ubuntu1~24.04.1</td></tr><tr><th>Docker server</th><td>28.2.2</td></tr><tr><th>Buildx</th><td>github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25</td></tr><tr><th>Hadolint</th><td>Haskell Dockerfile Linter 2.17.0</td></tr><tr><th>Trivy</th><td>Version: 0.77.0</td></tr><tr><th>Git</th><td>git version 2.43.0</td></tr></table><details><summary>Raw run configuration</summary><pre class="json">{
+  &quot;mode&quot;: &quot;from_scratch&quot;,
+  &quot;ignore_existing&quot;: false,
+  &quot;runner_config&quot;: {
+    &quot;run_id&quot;: &quot;itsdangerous&quot;,
+    &quot;method&quot;: &quot;dweaver&quot;,
+    &quot;max_rounds&quot;: 3,
+    &quot;build_timeout&quot;: 1200,
+    &quot;smoke_duration&quot;: 10.0,
+    &quot;llm_perception&quot;: true,
+    &quot;use_kg_generation&quot;: true,
+    &quot;use_kg_repair&quot;: true,
+    &quot;repair_on_validation&quot;: true,
+    &quot;runtime_mode&quot;: &quot;either&quot;,
+    &quot;trivy&quot;: false,
+    &quot;hadolint&quot;: true,
+    &quot;keep_images&quot;: false,
+    &quot;mode&quot;: &quot;from_scratch&quot;,
+    &quot;optimize&quot;: false
+  },
+  &quot;llm&quot;: {
+    &quot;base_url&quot;: &quot;https://api.deepseek.com&quot;,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;temperature&quot;: 0.2,
+    &quot;max_tokens&quot;: 16384,
+    &quot;reasoning_effort&quot;: &quot;low&quot;,
+    &quot;seed&quot;: null,
+    &quot;required&quot;: true,
+    &quot;skipped&quot;: []
+  },
+  &quot;optimization&quot;: null,
+  &quot;check&quot;: null,
+  &quot;language_detection&quot;: {
+    &quot;counts&quot;: {
+      &quot;Python&quot;: 15
+    },
+    &quot;manifests&quot;: {
+      &quot;Python&quot;: 1000
+    }
+  }
+}</pre></details><h3>Perception</h3><p><strong>Selected files:</strong> pyproject.toml, uv.lock, README.md, .devcontainer/devcontainer.json, .devcontainer/on-create-command.sh, .github/workflows/tests.yaml, src/itsdangerous/__init__.py, src/itsdangerous/serializer.py, src/itsdangerous/signer.py</p><details><summary>Inferred project profile</summary><pre class="json">{
+  &quot;language&quot;: &quot;python&quot;,
+  &quot;package_manager&quot;: &quot;other&quot;,
+  &quot;is_monorepo&quot;: false,
+  &quot;build_tool&quot;: &quot;flit_core&quot;,
+  &quot;entrypoint&quot;: null,
+  &quot;exposed_port&quot;: null,
+  &quot;build_artifact_path&quot;: &quot;dist/&quot;,
+  &quot;system_packages&quot;: [],
+  &quot;runtime_version&quot;: &quot;3.10&quot;,
+  &quot;env_vars&quot;: [],
+  &quot;test_command&quot;: &quot;uv run --locked pytest&quot;,
+  &quot;functional_probe&quot;: &quot;uv run python -c \&quot;from itsdangerous import URLSafeSerializer; s=URLSafeSerializer(&#x27;secret&#x27;); t=s.dumps({&#x27;a&#x27;:1}); assert s.loads(t)=={&#x27;a&#x27;:1}\&quot;&quot;,
+  &quot;notes&quot;: &quot;Python library using pyproject.toml with flit_core build backend and uv for dependency locking. Supports Python &gt;=3.10. Tox environments cover tests, typing, and docs; pytest is configured under tests/ with warnings as errors. No standalone application entrypoint or exposed port.&quot;
+}</pre></details></section><footer>Generated by DockWeaver <code>dweaver report</code> (v0.1.0) at 2026-12-23T15:05:35Z. Self-contained HTML: inline CSS/JS only, no external resources.</footer>
+<script>
+(function(){
+  var all=document.querySelectorAll('details');
+  var btn=document.getElementById('toggle-details');
+  if(btn){var open=false;btn.addEventListener('click',function(){open=!open;all.forEach(function(d){d.open=open;});btn.textContent=open?'Collapse all':'Expand all';});}
+})();
+</script>
+</body>
+</html>

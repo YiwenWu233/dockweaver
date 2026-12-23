@@ -1,0 +1,18 @@
+{
+  "returncode": 1,
+  "total": 1,
+  "by_severity": {
+    "info": 1
+  },
+  "issues": [
+    {
+      "code": "DL3066",
+      "column": 1,
+      "file": "demos/no_dockerfile/mime-types/runs/jshttp__mime-types/attempt_03/Dockerfile",
+      "level": "info",
+      "line": 8,
+      "message": "Non-numeric user-id may not be resolvable by host system"
+    }
+  ],
+  "stderr": ""
+}

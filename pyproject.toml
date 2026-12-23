@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dockweaver"
 version = "0.1.0"
-description = "DockWeaver: a validation-driven workbench for Dockerfile generation, repair, and CI gating"
+description = "DockWeaver: provenance-grounded Dockerfile generation with leakage control and tiered validation"
 requires-python = ">=3.11"
 dependencies = [
   "openai>=1.0",

@@ -3,8 +3,7 @@
 Pure Python standard library (``http.server.ThreadingHTTPServer``) serving a
 self-contained single-page app (inline CSS/JS, no external CDN) with two jobs:
 
-* **Offline demo browser** — lists the saved demo runs under ``demos/``
-  (including nested scenarios such as ``demos/no_dockerfile/``) and
+* **Offline demo browser** — lists the saved demo runs under ``demos/`` and
   ``demos_no_dockerfile/`` and serves their self-contained ``report.html``
   files.  Works without Docker, network, or an LLM key.
 * **Run a new repository** — validates a small form, then spawns
@@ -58,7 +57,7 @@ DEMO_ORDER = ["user_existing", "success", "repair", "leakage", "itsdangerous", "
 DEMO_BLURBS = {
     "user_existing": "默认用户模式：已有 Dockerfile 先验证，失败后由 LLM 修复",
     "success": "从零生成（--ignore-existing）+ L2 功能测试 npm test",
-    "repair": "从零生成：构建失败 → KG 修复（本次仍未成功，如实报告）",
+    "repair": "从零生成：构建失败 → KG 修复 → 构建成功",
     "leakage": "泄漏防护：归档 7 个原 Dockerfile + 溯源审计",
     "itsdangerous": "无原 Dockerfile：从零生成 + pytest 功能验证",
     "mime-types": "无原 Dockerfile：从零生成 + mocha 功能验证",
@@ -449,7 +448,7 @@ def build_generate_command(
 
 
 def discover_demos(repo_root: str | Path | None = None, *, include_internal: bool = False) -> list[dict[str, Any]]:
-    """Discover saved demo runs under ``demos/`` (recursively) and ``demos_no_dockerfile/``."""
+    """Discover saved demo runs under ``demos/`` and ``demos_no_dockerfile/``."""
     root = Path(repo_root) if repo_root is not None else ROOT
     root = root.resolve()
     demos: list[dict[str, Any]] = []
@@ -459,7 +458,7 @@ def discover_demos(repo_root: str | Path | None = None, *, include_internal: boo
         if not base.is_dir():
             continue
         base_resolved = base.resolve()
-        for result_path in sorted(base.rglob("runs/*/result.json")):
+        for result_path in sorted(base.glob("*/runs/*/result.json")):
             scene_dir = result_path.parents[2]
             resolved_scene = resolve_within(base_resolved, scene_dir)
             resolved_result = resolve_within(base_resolved, result_path)

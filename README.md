@@ -172,7 +172,7 @@ this study.
   ambiguous; 211 runs audited (all 89 Task A original failures audited
   separately); second-check package 76 deduplicated rows (43 random = 20.38% of
   211, all 35 ambiguous, 2 corrected rows), with no further changes reported in
-  the evidence/log-excerpt review.
+  the evidence/log-excerpt inspection.
 - **Attribution correction:** 2 Task A original attempt-1 rows
   (`RazureSOFT__0KAY`, `box__mojito`) were corrected from
   `no_probe/zero_tests_executed` to `dockerfile_defect/missing_runtime`; frozen
@@ -419,6 +419,17 @@ is offered as a provenance-first, auditable repair knowledge base.
   second-check package).
 
 Raw run logs and repository clones are not published in the artifact.
+
+
+### Frozen tool and v0.1.0 artifact refresh
+
+The frozen 36-file tool surface (`src/dockweaver/`, `tests/`, `pyproject.toml`,
+`data/kg/docs_kg.json`) hashes to
+`c279f70a99b03bca8c1f8ae432b858e61aaf842cea0c2c24a1f8400907ed4636`
+(version `0.1.0`). **v0.1.0 artifact refreshed 2026-12-23 to match the evaluated
+frozen code c279f70a99b03bca8c1f8ae432b858e61aaf842cea0c2c24a1f8400907ed4636;
+initial Dec-22 pre-evaluation assets replaced; no external users existed.**
+No version bump was made.
 
 ---
 

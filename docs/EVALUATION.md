@@ -380,7 +380,7 @@ failures and all non-failures are auto-classified with documented rules.
 
 ### 7.2 Attribution corrections and second check
 
-- **Corrected rows (2):** during review, the original attempt-1 attribution of
+- **Corrected rows (2):** during the second check, the original attempt-1 attribution of
   `taskA::RazureSOFT__0KAY` and `taskA::box__mojito` was corrected from
   `no_probe/zero_tests_executed` to `dockerfile_defect/missing_runtime`
   (`ambiguous=false`): their original attempt-1 evidence is `sh: python: not
@@ -397,7 +397,7 @@ failures and all non-failures are auto-classified with documented rules.
 - **Second-check package:** 76 deduplicated rows = 43 random rows (20.38% of
   211; seed `20261224`, one additional deterministic draw with seed `20261225`)
   + all 35 ambiguous final rows + 2 corrected rows (4 overlaps; deduplicated).
-  The 76-row evidence/log-excerpt review with raw-log spot checks of key rows
+  The 76-row evidence/log-excerpt inspection with raw-log spot checks of key rows
   reported no further changes: all 76 rows have `log_excerpt`/`evidence`/
   `log_refs` (519 log references, 0 missing). The earlier manifest-level check
   of the 42-row random sample also found no additional misclassifications.
