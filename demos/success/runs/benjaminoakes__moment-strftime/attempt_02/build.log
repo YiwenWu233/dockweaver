@@ -1,0 +1,63 @@
+
+#0 building with "dp-success-benjaminoakes-moment-strftime" instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 374B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:20-alpine
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#4 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 done
+#4 DONE 0.0s
+
+#5 [2/6] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 2.49kB done
+#6 DONE 0.0s
+
+#7 [3/6] COPY package*.json ./
+#7 DONE 0.0s
+
+#8 [4/6] RUN npm install --omit=dev && npm cache clean --force
+#8 1.308 
+#8 1.308 added 1 package, and audited 2 packages in 1s
+#8 1.309 
+#8 1.309 found 0 vulnerabilities
+#8 1.310 npm notice
+#8 1.310 npm notice New major version of npm available! 10.8.2 -> 12.2.3
+#8 1.310 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#8 1.310 npm notice To update run: npm install -g npm@12.2.3
+#8 1.310 npm notice
+#8 1.427 npm warn using --force Recommended protections disabled.
+#8 DONE 1.6s
+
+#9 [5/6] COPY . .
+#9 DONE 0.0s
+
+#10 [6/6] RUN addgroup -S app && adduser -S app -G app && chown -R app:app /app
+#10 DONE 0.9s
+
+#11 exporting to docker image format
+#11 exporting layers
+#11 exporting layers 0.2s done
+#11 exporting manifest sha256:4329d10a67e5150ff5ec470f7b5bb9477ac4e7b9d7e414659ec77a091ec230b5 done
+#11 exporting config sha256:792bdafe4bbf0307611242f2b96130fa6b93e7bc6184cfb0e506e91a6befc815 done
+#11 sending tarball
+#11 sending tarball 0.5s done
+#11 DONE 0.8s
+
+#12 importing to docker
+#12 loading layer 3c51d1e0df7e 93B / 93B 0.3s done
+#12 loading layer 4281958d8fc4 484B / 484B 0.3s done
+#12 loading layer 3a71a9c7437d 875.80kB / 875.80kB 0.3s done
+#12 loading layer aad0b8ca4046 28.68kB / 28.68kB 0.2s done
+#12 loading layer 3aeaa88964ee 902.89kB / 902.89kB 0.1s done
+#12 DONE 0.3s

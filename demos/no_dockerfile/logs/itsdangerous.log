@@ -1,8 +1,9 @@
 [dweaver] checking out https://github.com/pallets/itsdangerous ...
-[dweaver] archived 0 original Dockerfile(s); worktree clean=True
+[dweaver] mode=from_scratch: no existing Dockerfile found; generating from scratch
+[dweaver] functional_probe=python -m pytest -q source=user reason=explicit --functional-probe
 [dweaver] loaded KG data/kg/docs_kg.json: 58 nodes / 63 edges, overlap with target repo=0
-[dweaver] repo=pallets__itsdangerous commit=672971d66a2e language=Python model=deepseek-flash max_rounds=3
-[dweaver] status=functional_verified build=True runtime=True functional=True rounds=3
-[dweaver] tokens={'model': 'deepseek-flash', 'calls': 5, 'prompt_tokens': 18424, 'completion_tokens': 20119}
+[dweaver] repo=pallets__itsdangerous commit=672971d66a2e language=Python mode=from_scratch model=deepseek-flash max_rounds=3
+[dweaver] status=build_only build=True runtime=True functional=False rounds=3
+[dweaver] tokens={'model': 'deepseek-flash', 'calls': 5, 'prompt_tokens': 17172, 'completion_tokens': 4622}
 [dweaver] run dir: demos/no_dockerfile/itsdangerous/runs/pallets__itsdangerous
 [dweaver] report:  demos/no_dockerfile/itsdangerous/report.html

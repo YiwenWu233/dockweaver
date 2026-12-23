@@ -81,7 +81,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
 </style>
 </head>
 <body>
-<header class="hero"><div><div class="eyebrow">DockWeaver · Run Report</div><h1>busgo__pink</h1><div class="subtitle">https://github.com/busgo/pink · commit <code>60c0c32b61b2</code> · 2026-12-22T02:09:27.049742+00:00</div></div><div class="status"><span class="badge warn">build_only</span></div></header><section class="cards"><div class="card good"><div class="card-label">Build (L0)</div><div class="card-value">pass</div></div><div class="card bad"><div class="card-label">Runtime (L1)</div><div class="card-value">fail</div></div><div class="card"><div class="card-label">Functional (L2)</div><div class="card-value">n/a</div></div><div class="card"><div class="card-label">Repair rounds</div><div class="card-value">3</div></div><div class="card"><div class="card-label">LLM calls</div><div class="card-value">5</div></div><div class="card"><div class="card-label">Total tokens</div><div class="card-value">24,329</div></div><div class="card"><div class="card-label">Wall time</div><div class="card-value">122.9s</div></div></section><section class="legend"><h2>Verification status tiers</h2><p class="muted">This run is <strong>build_only</strong>: L0 build passed, but L1 runtime or L2 functional verification did not pass.</p><ul><li><code>functional_verified</code> — L0 build + L1 runtime + L2 functional probe all passed.</li><li><code>runtime_verified</code> — L0 build + L1 runtime passed; no L2 functional probe was supplied.</li><li><code>build_only</code> — L0 build passed, but L1 runtime or L2 functional verification did not pass.</li><li><code>failed</code> — L0 build failed.</li><li><code>error</code> — Run aborted with an unexpected exception.</li></ul></section><nav class="toc"><a href="#overview">Overview</a><a href="#leakage">Leakage guard (evaluation)</a><a href="#kg">KG provenance</a><a href="#timeline">Attempt timeline</a><a href="#cost">Tokens &amp; time</a><a href="#config">Configuration</a></nav><section id="overview"><h2>Overview</h2><table class="kv"><tr><th>Repository</th><td>busgo__pink</td></tr><tr><th>Repository URL</th><td>https://github.com/busgo/pink</td></tr><tr><th>Commit</th><td>60c0c32b61b2641c2a2cff25d424c28085d2d548</td></tr><tr><th>Mode</th><td>ignore_existing (from scratch, evaluation/leakage-guarded)</td></tr><tr><th>Original Dockerfile present</th><td>True</td></tr><tr><th>Language</th><td>Go</td></tr><tr><th>Functional probe</th><td>curl -sS -o /dev/null http://localhost:8001/</td></tr><tr><th>Model</th><td>deepseek-flash</td></tr><tr><th>Run ID</th><td>repair</td></tr><tr><th>Method</th><td>dweaver</td></tr><tr><th>Status</th><td>build_only</td></tr><tr><th>Status meaning</th><td>L0 build passed, but L1 runtime or L2 functional verification did not pass.</td></tr><tr><th>Repair rounds</th><td>3</td></tr><tr><th>Verification success (L0+L1[+L2])</th><td>False</td></tr><tr><th>Legacy static-gated validated</th><td>False</td></tr><tr><th>Exact command</th><td>dweaver generate https://github.com/busgo/pink --commit 60c0c32b61b2641c2a2cff25d424c28085d2d548 --out demos/repair --kg data/kg/docs_kg.json --max-rounds 5 --no-repair-on-validation</td></tr></table></section><section id="leakage"><h2>Leakage guard (from-scratch evaluation mode)</h2><div class="callout ok"><strong>Leakage guard verified.</strong> Every original Dockerfile was moved out of the working tree before any LLM call; the generation prompt contains only the cleaned tree and selected source files. Generated Dockerfiles live outside the repository context.</div><table class="kv"><tr><th>Archived original Dockerfiles</th><td>5</td></tr><tr><th>Dockerfiles in worktree before archiving</th><td>5</td></tr><tr><th>Dockerfiles in worktree after archiving</th><td>0</td></tr><tr><th>Verified clean before generation</th><td>True</td></tr><tr><th>Combined archive sha256</th><td>94c00b124eba4df2ca81bfe0e2a92874df8f667facf5ac877cf45e5b3815ee02</td></tr><tr><th>Archive location</th><td>work/reference/busgo__pink</td></tr></table><h3>Archived originals</h3><table class="compact"><thead><tr><th>path</th><th>bytes</th><th>sha256</th></tr></thead><tbody><tr><td><code>Dockerfile</code></td><td>316</td><td class="hash">41905c8801f36660311396050777105eb1b9074a327c58f77989d448340eac1e</td></tr><tr><td><code>example/pink-trade/Dockerfile</code></td><td>292</td><td class="hash">a528782c3d4f0d1205a3031e3f3211bfb22a7df3c7f6cf2066999e877378fdaa</td></tr><tr><td><code>example/pink-user/Dockerfile</code></td><td>289</td><td class="hash">0e8c0b2406ca36bb6372b00fef434106ac571c7ba33cc1b7ef73577b4330e160</td></tr><tr><td><code>static/Dockerfile</code></td><td>210</td><td class="hash">0270cee3eb8444205f3937f8ae6528ead2efee6744402441cd03b9a1ac798133</td></tr><tr><td><code>static/build/Dockerfile</code></td><td>98</td><td class="hash">5b365dee785c1fa153b6cabb1e5b18d8ac63d2438def7ab345a766aeaf39f747</td></tr></tbody></table></section><section id="kg"><h2>KG provenance &amp; retrieval</h2><table class="kv"><tr><th>KG file</th><td>data/kg/docs_kg.json</td></tr><tr><th>KG sha256</th><td>5ba854861fcf7fa4c7e37ce514076311775f3b405d2dd301d8272f44da70235b</td></tr><tr><th>Schema validation</th><td>valid</td></tr><tr><th>Nodes / edges</th><td>57 / 62</td></tr><tr><th>Provenance source types</th><td>official_docs: 57</td></tr><tr><th>Retrieved at</th><td>2026-12-21: 57</td></tr></table><div class="callout ok"><strong>KG provenance overlap check passed:</strong> 0 provenance references to <code>https://github.com/busgo/pink</code>.</div><p><strong>Pilot-manifest overlap audit</strong></p><ul><li>data/manifests/pilot_24_checkedout.jsonl: checked 24, overlapping repos = 0</li><li>data/manifests/pilot_24.jsonl: checked 24, overlapping repos = 0</li></ul><h3>Node types</h3><table class="compact"><thead><tr><th>type</th><th>count</th></tr></thead><tbody><tr><td>BaseImage</td><td>5</td></tr><tr><td>Error</td><td>5</td></tr><tr><td>Exemplar</td><td>4</td></tr><tr><td>Instruction</td><td>22</td></tr><tr><td>Language</td><td>4</td></tr><tr><td>Rule</td><td>12</td></tr><tr><td>Solution</td><td>5</td></tr></tbody></table><h3>Retrieved generation path</h3><table class="kv"><tr><th>Language path</th><td>go</td></tr><tr><th>Recommended base image</th><td>golang:1.23-alpine</td></tr><tr><th>Base image provenance</th><td>https://hub.docker.com/_/golang</td></tr><tr><th>Exemplar</th><td>Go-Distroless-Multi-Stage</td></tr><tr><th>Exemplar provenance</th><td>https://docs.docker.com/build/building/best-practices/</td></tr><tr><th>Good instructions</th><td>3</td></tr><tr><th>Anti-pattern instructions</th><td>2</td></tr></table></section><section id="timeline"><h2>Attempt timeline</h2><div style="text-align:right"><button id="toggle-details" class="button" type="button">Expand all</button></div><article class="attempt" id="attempt-1"><div class="attempt-head"><h3>Attempt 1</h3><div class="badges"><span class="badge bad">Build L0: fail</span><span class="badge neutral">Runtime L1: n/a</span><span class="badge neutral">Functional L2: n/a</span><span class="badge neutral">Static L3: n/a</span></div></div><div class="muted small">Dockerfile sha256 <code>cccd2650bbc865c8e17304965248ad6dfc00251998126748ab60b6bf57c2e4e0</code> · build 5.2s · exit 1</div><details open><summary>Generated Dockerfile (attempt 1)</summary><pre class="code">FROM golang:1.23-alpine AS builder
+<header class="hero"><div><div class="eyebrow">DockWeaver · Run Report</div><h1>busgo__pink</h1><div class="subtitle">https://github.com/busgo/pink · commit <code>60c0c32b61b2</code> · 2026-12-23T02:15:52.399386+00:00</div></div><div class="status"><span class="badge bad">failed</span></div></header><div class="callout bad"><strong>Run errors</strong><ul><li>max rounds exceeded</li></ul></div><section class="cards"><div class="card bad"><div class="card-label">Build (L0)</div><div class="card-value">fail</div></div><div class="card bad"><div class="card-label">Runtime (L1)</div><div class="card-value">fail</div></div><div class="card"><div class="card-label">Functional (L2)</div><div class="card-value">n/a</div></div><div class="card"><div class="card-label">Repair rounds</div><div class="card-value">5</div></div><div class="card"><div class="card-label">LLM calls</div><div class="card-value">7</div></div><div class="card"><div class="card-label">Total tokens</div><div class="card-value">24,775</div></div><div class="card"><div class="card-label">Wall time</div><div class="card-value">104.3s</div></div></section><section class="legend"><h2>Verification status tiers</h2><p class="muted">This run is <strong>failed</strong>: L0 build failed.</p><ul><li><code>functional_verified</code> — L0 build + L1 runtime + L2 functional probe all passed.</li><li><code>runtime_verified</code> — L0 build + L1 runtime passed; no L2 functional probe was supplied.</li><li><code>build_only</code> — L0 build passed, but L1 runtime or L2 functional verification did not pass.</li><li><code>failed</code> — L0 build failed.</li><li><code>error</code> — Run aborted with an unexpected exception.</li></ul></section><nav class="toc"><a href="#overview">Overview</a><a href="#leakage">Leakage guard (evaluation)</a><a href="#kg">KG provenance</a><a href="#timeline">Attempt timeline</a><a href="#cost">Tokens &amp; time</a><a href="#config">Configuration</a></nav><section id="overview"><h2>Overview</h2><table class="kv"><tr><th>Repository</th><td>busgo__pink</td></tr><tr><th>Repository URL</th><td>https://github.com/busgo/pink</td></tr><tr><th>Commit</th><td>60c0c32b61b2641c2a2cff25d424c28085d2d548</td></tr><tr><th>Mode</th><td>ignore_existing (from scratch, evaluation/leakage-guarded)</td></tr><tr><th>Original Dockerfile present</th><td>True</td></tr><tr><th>Existing Dockerfile used as starting point</th><td>False</td></tr><tr><th>Existing Dockerfile path</th><td>Dockerfile</td></tr><tr><th>Initial attempt source</th><td>generated</td></tr><tr><th>Language</th><td>Go</td></tr><tr><th>Functional probe</th><td>go test ./...</td></tr><tr><th>Functional probe source</th><td>auto</td></tr><tr><th>Functional probe rule</th><td>go-mod-test-files</td></tr><tr><th>Functional probe evidence</th><td>go.mod; pkg/etcd/etcd_test.go</td></tr><tr><th>Functional probe reason</th><td>auto-detected from go.mod and pkg/etcd/etcd_test.go</td></tr><tr><th>Model</th><td>deepseek-flash</td></tr><tr><th>Run ID</th><td>repair</td></tr><tr><th>Method</th><td>dweaver</td></tr><tr><th>Status</th><td>failed</td></tr><tr><th>Status meaning</th><td>L0 build failed.</td></tr><tr><th>Repair rounds</th><td>5</td></tr><tr><th>Verification success (L0+L1[+L2])</th><td>False</td></tr><tr><th>Legacy static-gated validated</th><td>False</td></tr><tr><th>LLM required</th><td>True</td></tr><tr><th>Exact command</th><td>dweaver generate https://github.com/busgo/pink --commit 60c0c32b61b2641c2a2cff25d424c28085d2d548 --out demos/repair --kg data/kg/docs_kg.json --max-rounds 5 --no-repair-on-validation --ignore-existing</td></tr></table></section><section id="leakage"><h2>Leakage guard (from-scratch evaluation mode)</h2><div class="callout ok"><strong>Leakage guard verified.</strong> Every original Dockerfile was moved out of the working tree before any LLM call; the generation prompt contains only the cleaned tree and selected source files. Generated Dockerfiles live outside the repository context.</div><table class="kv"><tr><th>Archived original Dockerfiles</th><td>5</td></tr><tr><th>Dockerfiles in worktree before archiving</th><td>5</td></tr><tr><th>Dockerfiles in worktree after archiving</th><td>0</td></tr><tr><th>Verified clean before generation</th><td>True</td></tr><tr><th>Combined archive sha256</th><td>94c00b124eba4df2ca81bfe0e2a92874df8f667facf5ac877cf45e5b3815ee02</td></tr><tr><th>Archive location</th><td>work/reference/busgo__pink</td></tr></table><h3>Archived originals</h3><table class="compact"><thead><tr><th>path</th><th>bytes</th><th>sha256</th></tr></thead><tbody><tr><td><code>Dockerfile</code></td><td>316</td><td class="hash">41905c8801f36660311396050777105eb1b9074a327c58f77989d448340eac1e</td></tr><tr><td><code>example/pink-trade/Dockerfile</code></td><td>292</td><td class="hash">a528782c3d4f0d1205a3031e3f3211bfb22a7df3c7f6cf2066999e877378fdaa</td></tr><tr><td><code>example/pink-user/Dockerfile</code></td><td>289</td><td class="hash">0e8c0b2406ca36bb6372b00fef434106ac571c7ba33cc1b7ef73577b4330e160</td></tr><tr><td><code>static/Dockerfile</code></td><td>210</td><td class="hash">0270cee3eb8444205f3937f8ae6528ead2efee6744402441cd03b9a1ac798133</td></tr><tr><td><code>static/build/Dockerfile</code></td><td>98</td><td class="hash">5b365dee785c1fa153b6cabb1e5b18d8ac63d2438def7ab345a766aeaf39f747</td></tr></tbody></table></section><section id="kg"><h2>KG provenance &amp; retrieval</h2><table class="kv"><tr><th>KG file</th><td>data/kg/docs_kg.json</td></tr><tr><th>KG sha256</th><td>30448dd71d8a6c8630943d7e59df3f6c265a480f36821f6d1661e788542ac46a</td></tr><tr><th>Schema validation</th><td>valid</td></tr><tr><th>Nodes / edges</th><td>58 / 63</td></tr><tr><th>Provenance source types</th><td>official_docs: 58</td></tr><tr><th>Retrieved at</th><td>2026-12-22: 58</td></tr></table><div class="callout ok"><strong>KG provenance overlap check passed:</strong> 0 provenance references to <code>https://github.com/busgo/pink</code>.</div><p><strong>Pilot-manifest overlap audit</strong></p><ul><li>data/manifests/pilot_24_checkedout.jsonl: checked 24, overlapping repos = 0</li><li>data/manifests/pilot_24.jsonl: checked 24, overlapping repos = 0</li><li>data/manifests/demo_repos.jsonl: checked 5, overlapping repos = 0</li></ul><h3>Node types</h3><table class="compact"><thead><tr><th>type</th><th>count</th></tr></thead><tbody><tr><td>BaseImage</td><td>5</td></tr><tr><td>Error</td><td>5</td></tr><tr><td>Exemplar</td><td>4</td></tr><tr><td>Instruction</td><td>22</td></tr><tr><td>Language</td><td>4</td></tr><tr><td>Rule</td><td>12</td></tr><tr><td>Solution</td><td>6</td></tr></tbody></table><h3>Retrieved generation path</h3><table class="kv"><tr><th>Language path</th><td>go</td></tr><tr><th>Recommended base image</th><td>golang:1.23-alpine</td></tr><tr><th>Base image provenance</th><td>https://hub.docker.com/_/golang</td></tr><tr><th>Exemplar</th><td>Go-Distroless-Multi-Stage</td></tr><tr><th>Exemplar provenance</th><td>https://docs.docker.com/build/building/best-practices/</td></tr><tr><th>Good instructions</th><td>3</td></tr><tr><th>Anti-pattern instructions</th><td>2</td></tr></table></section><section id="timeline"><h2>Attempt timeline</h2><div style="text-align:right"><button id="toggle-details" class="button" type="button">Expand all</button></div><article class="attempt" id="attempt-1"><div class="attempt-head"><h3>Attempt 1</h3><div class="badges"><span class="badge bad">Build L0: fail</span><span class="badge neutral">Runtime L1: n/a</span><span class="badge neutral">Functional L2: n/a</span><span class="badge neutral">source: generated</span><span class="badge neutral">Static L3: n/a</span></div></div><div class="muted small">Dockerfile sha256 <code>97b4b62679f07e1006ffb7872da3526e057214bfb56ca0444dd2bfa659209c61</code> · build 5.3s · exit 1</div><details open><summary>Generated Dockerfile (attempt 1, source: generated)</summary><pre class="code">FROM golang:1.23-alpine AS builder
 
 WORKDIR /src
 
@@ -90,22 +90,21 @@ RUN go mod download
 
 COPY . .
 
-RUN mkdir -p /out/app /out/work &amp;&amp; \
-    CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/app/pink main.go &amp;&amp; \
-    cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp; \
-    touch /out/work/.keep
+RUN mkdir -p /out &amp;&amp; \
+    CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .
 
 FROM gcr.io/distroless/static-debian12:nonroot
 
-COPY --chown=nonroot:nonroot --from=builder /out/app /app
-COPY --chown=nonroot:nonroot --from=builder /out/work /work
+WORKDIR /tmp
 
-WORKDIR /work
-USER nonroot:nonroot
+COPY --from=builder --chown=65532:65532 /out/pink /app/pink
+COPY --chown=65532:65532 app-docker.yaml /app/app-docker.yaml
+
+USER 65532:65532
 
 EXPOSE 8001
 
-ENTRYPOINT [&quot;/app/pink&quot;, &quot;-conf&quot;, &quot;/app/app-docker.yaml&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>False</td></tr><tr><th>Exit code</th><td>1</td></tr><tr><th>Duration</th><td>5.2s</td></tr><tr><th>Image tag</th><td>dp-repair-busgo-pink-r1</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-repair-busgo-pink --no-cache --pull --load --progress=plain -t dp-repair-busgo-pink-r1 -f demos/repair/runs/busgo__pink/attempt_01/Dockerfile demos/repair/work/repos/busgo__pink</code></p><p><strong>Error tail</strong></p><pre class="log" style="max-height:260px">#0 building with &quot;dp-repair-busgo-pink&quot; instance using docker-container driver
+ENTRYPOINT [&quot;/app/pink&quot;, &quot;-conf&quot;, &quot;/app/app-docker.yaml&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>False</td></tr><tr><th>Exit code</th><td>1</td></tr><tr><th>Duration</th><td>5.3s</td></tr><tr><th>Image tag</th><td>dw-repair-busgo-pink-r1</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-repair-busgo-pink --no-cache --pull --load --progress=plain -t dw-repair-busgo-pink-r1 -f demos/repair/runs/busgo__pink/attempt_01/Dockerfile demos/repair/work/repos/busgo__pink</code></p><p><strong>Error tail</strong></p><pre class="log" style="max-height:260px">#0 building with &quot;dp-repair-busgo-pink&quot; instance using docker-container driver
 
 #1 [internal] booting buildkit
 #1 pulling image moby/buildkit:buildx-stable-1
@@ -115,32 +114,32 @@ ENTRYPOINT [&quot;/app/pink&quot;, &quot;-conf&quot;, &quot;/app/app-docker.yaml
 #1 DONE 2.1s
 
 #2 [internal] load build definition from Dockerfile
-#2 transferring dockerfile: 627B done
+#2 transferring dockerfile: 508B done
 #2 DONE 0.0s
 
 #3 [internal] load metadata for docker.io/library/golang:1.23-alpine
 #3 DONE 2.2s
 
 #4 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
-#4 DONE 2.7s
+#4 DONE 2.9s
 
 #5 [internal] load .dockerignore
 #5 transferring context: 2B done
 #5 DONE 0.0s
 
-#6 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
-#6 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#6 [internal] load build context
+#6 transferring context: 4.38MB 0.0s done
 #6 DONE 0.1s
 
-#7 [internal] load build context
-#7 transferring context: 4.38MB 0.0s done
-#7 DONE 0.1s
+#7 [builder 2/6] WORKDIR /src
+#7 CACHED
 
-#8 [builder 2/6] WORKDIR /src
-#8 CACHED
+#8 [builder 3/6] COPY go.mod go.sum ./
+#8 ERROR: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::zo3mlthd9dwwen76uzk6h6gg7: &quot;/go.sum&quot;: not found
 
-#9 [builder 3/6] COPY go.mod go.sum ./
-#9 ERROR: failed to calculate checksum of ref uvk3z3ad352nw430mkiknboiy::0fzrl52zuenoa70a9tue4lof0: &quot;/go.sum&quot;: not found
+#9 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#9 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#9 DONE 0.1s
 
 #10 [stage-1 1/4] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
 #10 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.0s done
@@ -156,7 +155,7 @@ Dockerfile:5
    6 |     RUN go mod download
    7 |     
 --------------------
-ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref uvk3z3ad352nw430mkiknboiy::0fzrl52zuenoa70a9tue4lof0: &quot;/go.sum&quot;: not found</pre></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">#0 building with &quot;dp-repair-busgo-pink&quot; instance using docker-container driver
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::zo3mlthd9dwwen76uzk6h6gg7: &quot;/go.sum&quot;: not found</pre></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">#0 building with &quot;dp-repair-busgo-pink&quot; instance using docker-container driver
 
 #1 [internal] booting buildkit
 #1 pulling image moby/buildkit:buildx-stable-1
@@ -166,32 +165,32 @@ ERROR: failed to build: failed to solve: failed to compute cache key: failed to 
 #1 DONE 2.1s
 
 #2 [internal] load build definition from Dockerfile
-#2 transferring dockerfile: 627B done
+#2 transferring dockerfile: 508B done
 #2 DONE 0.0s
 
 #3 [internal] load metadata for docker.io/library/golang:1.23-alpine
 #3 DONE 2.2s
 
 #4 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
-#4 DONE 2.7s
+#4 DONE 2.9s
 
 #5 [internal] load .dockerignore
 #5 transferring context: 2B done
 #5 DONE 0.0s
 
-#6 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
-#6 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#6 [internal] load build context
+#6 transferring context: 4.38MB 0.0s done
 #6 DONE 0.1s
 
-#7 [internal] load build context
-#7 transferring context: 4.38MB 0.0s done
-#7 DONE 0.1s
+#7 [builder 2/6] WORKDIR /src
+#7 CACHED
 
-#8 [builder 2/6] WORKDIR /src
-#8 CACHED
+#8 [builder 3/6] COPY go.mod go.sum ./
+#8 ERROR: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::zo3mlthd9dwwen76uzk6h6gg7: &quot;/go.sum&quot;: not found
 
-#9 [builder 3/6] COPY go.mod go.sum ./
-#9 ERROR: failed to calculate checksum of ref uvk3z3ad352nw430mkiknboiy::0fzrl52zuenoa70a9tue4lof0: &quot;/go.sum&quot;: not found
+#9 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#9 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#9 DONE 0.1s
 
 #10 [stage-1 1/4] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
 #10 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.0s done
@@ -207,7 +206,7 @@ Dockerfile:5
    6 |     RUN go mod download
    7 |     
 --------------------
-ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref uvk3z3ad352nw430mkiknboiy::0fzrl52zuenoa70a9tue4lof0: &quot;/go.sum&quot;: not found</pre><details><summary>Full build log (1,970 chars)</summary><pre class="log" style="max-height:460px">
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::zo3mlthd9dwwen76uzk6h6gg7: &quot;/go.sum&quot;: not found</pre><details><summary>Full build log (1,970 chars)</summary><pre class="log" style="max-height:460px">
 #0 building with &quot;dp-repair-busgo-pink&quot; instance using docker-container driver
 
 #1 [internal] booting buildkit
@@ -218,32 +217,32 @@ ERROR: failed to build: failed to solve: failed to compute cache key: failed to 
 #1 DONE 2.1s
 
 #2 [internal] load build definition from Dockerfile
-#2 transferring dockerfile: 627B done
+#2 transferring dockerfile: 508B done
 #2 DONE 0.0s
 
 #3 [internal] load metadata for docker.io/library/golang:1.23-alpine
 #3 DONE 2.2s
 
 #4 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
-#4 DONE 2.7s
+#4 DONE 2.9s
 
 #5 [internal] load .dockerignore
 #5 transferring context: 2B done
 #5 DONE 0.0s
 
-#6 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
-#6 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#6 [internal] load build context
+#6 transferring context: 4.38MB 0.0s done
 #6 DONE 0.1s
 
-#7 [internal] load build context
-#7 transferring context: 4.38MB 0.0s done
-#7 DONE 0.1s
+#7 [builder 2/6] WORKDIR /src
+#7 CACHED
 
-#8 [builder 2/6] WORKDIR /src
-#8 CACHED
+#8 [builder 3/6] COPY go.mod go.sum ./
+#8 ERROR: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::zo3mlthd9dwwen76uzk6h6gg7: &quot;/go.sum&quot;: not found
 
-#9 [builder 3/6] COPY go.mod go.sum ./
-#9 ERROR: failed to calculate checksum of ref uvk3z3ad352nw430mkiknboiy::0fzrl52zuenoa70a9tue4lof0: &quot;/go.sum&quot;: not found
+#9 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#9 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#9 DONE 0.1s
 
 #10 [stage-1 1/4] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
 #10 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.0s done
@@ -259,8 +258,11 @@ Dockerfile:5
    6 |     RUN go mod download
    7 |     
 --------------------
-ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref uvk3z3ad352nw430mkiknboiy::0fzrl52zuenoa70a9tue4lof0: &quot;/go.sum&quot;: not found
-</pre></details></div></div><h4>Validation</h4><p class="muted">Validation did not run for this attempt (build failed before L1/L2/L3).</p></article><article class="attempt" id="attempt-2"><div class="attempt-head"><h3>Attempt 2</h3><div class="badges"><span class="badge bad">Build L0: fail</span><span class="badge neutral">Runtime L1: n/a</span><span class="badge neutral">Functional L2: n/a</span><span class="badge neutral">Static L3: n/a</span></div></div><div class="muted small">Dockerfile sha256 <code>0bcc78f85bf571b9b41eb74c45779a8c67fa2ba0928fe6d69951d599ee3bc2af</code> · build 29.5s · exit 1</div><div class="repair-block"><h4>Repair step: attempt 1 → 2</h4><div class="callout info"><strong>KG repair path was selected after the previous failure</strong><p>Matched error <code>err:go-sum</code> — go: missing go.sum entry or go.mod needs updates (root cause: The module cache/go.sum is stale or missing because dependencies were not downloaded before the build.)<br><span class="muted small">provenance: https://docs.docker.com/reference/dockerfile/</span></p><p>Retrieved solutions:</p><ul><li><code>sol:go-mod-download</code> — Copy go.mod and go.sum, then download modules before copying the rest of the source.<br><span class="muted small">code: <code>COPY go.mod go.sum ./
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::zo3mlthd9dwwen76uzk6h6gg7: &quot;/go.sum&quot;: not found
+</pre></details></div></div><h4>Validation</h4><p class="muted">Validation did not run for this attempt (build failed before L1/L2/L3).</p></article><article class="attempt" id="attempt-2"><div class="attempt-head"><h3>Attempt 2</h3><div class="badges"><span class="badge bad">Build L0: fail</span><span class="badge neutral">Runtime L1: n/a</span><span class="badge neutral">Functional L2: n/a</span><span class="badge neutral">source: repair</span><span class="badge neutral">Static L3: n/a</span></div></div><div class="muted small">Dockerfile sha256 <code>49364e970dc7ab074d0cb929e0728ba3bdc1e76fd8c696b027aa23d0e0d3c0ae</code> · build 25.0s · exit 1</div><div class="repair-block"><h4>Repair step: attempt 1 → 2</h4><div class="callout info"><strong>KG repair path was selected after the previous failure</strong><p>Matched error <code>err:go-sum</code> — go: missing go.sum entry, go.mod needs updates, or go.sum not found (root cause: The repository has no go.sum, or go.sum/go.mod entries are stale or incomplete because modules were not tidied or downloaded before the build.)<br><span class="muted small">provenance: https://go.dev/ref/mod#go-mod-tidy</span></p><p>Retrieved solutions:</p><ul><li><code>sol:go-mod-tidy</code> — When the repository has no go.sum or go.sum is missing/uncommitted entries, copy go.mod and the sources, run go mod tidy to generate go.sum and download modules, then build; adapt the build layout to the project.<br><span class="muted small">code: <code>COPY go.mod ./
+COPY . .
+RUN go mod tidy
+RUN CGO_ENABLED=0 go build -o /out/app .</code></span><br><span class="muted small">provenance: https://go.dev/ref/mod#go-mod-tidy</span></li><li><code>sol:go-mod-download</code> — When go.sum exists and is up to date, copy go.mod and go.sum, then download modules before copying the rest of the source.<br><span class="muted small">code: <code>COPY go.mod go.sum ./
 RUN go mod download</code></span><br><span class="muted small">provenance: https://go.dev/ref/mod#go-mod-download</span></li></ul></div><h4>Dockerfile diff</h4><pre class="diff"><span class="diff-meta">--- previous</span>
 <span class="diff-meta">+++ current</span>
 <span class="diff-hunk">@@ -2,7 +2,7 @@</span>
@@ -268,112 +270,117 @@ RUN go mod download</code></span><br><span class="muted small">provenance: https
 <span class="diff-ctx"> WORKDIR /src</span>
 <span class="diff-ctx"> </span>
 <span class="diff-del">-COPY go.mod go.sum ./</span>
-<span class="diff-add">+COPY go.* ./</span>
+<span class="diff-add">+COPY go.mod ./</span>
 <span class="diff-ctx"> RUN go mod download</span>
 <span class="diff-ctx"> </span>
-<span class="diff-ctx"> COPY . .</span></pre></div><details open><summary>Generated Dockerfile (attempt 2)</summary><pre class="code">FROM golang:1.23-alpine AS builder
+<span class="diff-ctx"> COPY . .</span></pre></div><details open><summary>Generated Dockerfile (attempt 2, source: repair)</summary><pre class="code">FROM golang:1.23-alpine AS builder
 
 WORKDIR /src
 
-COPY go.* ./
+COPY go.mod ./
 RUN go mod download
 
 COPY . .
 
-RUN mkdir -p /out/app /out/work &amp;&amp; \
-    CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/app/pink main.go &amp;&amp; \
-    cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp; \
-    touch /out/work/.keep
+RUN mkdir -p /out &amp;&amp; \
+    CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .
 
 FROM gcr.io/distroless/static-debian12:nonroot
 
-COPY --chown=nonroot:nonroot --from=builder /out/app /app
-COPY --chown=nonroot:nonroot --from=builder /out/work /work
+WORKDIR /tmp
 
-WORKDIR /work
-USER nonroot:nonroot
+COPY --from=builder --chown=65532:65532 /out/pink /app/pink
+COPY --chown=65532:65532 app-docker.yaml /app/app-docker.yaml
+
+USER 65532:65532
 
 EXPOSE 8001
 
-ENTRYPOINT [&quot;/app/pink&quot;, &quot;-conf&quot;, &quot;/app/app-docker.yaml&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>False</td></tr><tr><th>Exit code</th><td>1</td></tr><tr><th>Duration</th><td>29.5s</td></tr><tr><th>Image tag</th><td>dp-repair-busgo-pink-r2</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-repair-busgo-pink --no-cache --pull --load --progress=plain -t dp-repair-busgo-pink-r2 -f demos/repair/runs/busgo__pink/attempt_02/Dockerfile demos/repair/work/repos/busgo__pink</code></p><p><strong>Error tail</strong></p><pre class="log" style="max-height:260px">… (truncated)
-#12 0.203 	go get github.com/busgo/pink/node
-#12 0.203 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
-#12 0.203 	go get github.com/busgo/pink/http
-#12 0.203 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig; to add:
-#12 0.203 	go mod download go.uber.org/dig
-#12 ERROR: process &quot;/bin/sh -c mkdir -p /out/app /out/work &amp;&amp;     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/app/pink main.go &amp;&amp;     cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp;     touch /out/work/.keep&quot; did not complete successfully: exit code: 1
+ENTRYPOINT [&quot;/app/pink&quot;, &quot;-conf&quot;, &quot;/app/app-docker.yaml&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>False</td></tr><tr><th>Exit code</th><td>1</td></tr><tr><th>Duration</th><td>25.0s</td></tr><tr><th>Image tag</th><td>dw-repair-busgo-pink-r2</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-repair-busgo-pink --no-cache --pull --load --progress=plain -t dw-repair-busgo-pink-r2 -f demos/repair/runs/busgo__pink/attempt_02/Dockerfile demos/repair/work/repos/busgo__pink</code></p><p><strong>Error tail</strong></p><pre class="log" style="max-height:260px">… (truncated)
+ add:
+#13 0.195 	go get github.com/busgo/pink/schedule
+#13 0.195 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
+#13 0.195 	go get github.com/busgo/pink/http
+#13 0.195 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
+#13 0.195 	go get github.com/busgo/pink/node
+#13 0.195 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
+#13 0.195 	go get github.com/busgo/pink/http
+#13 0.195 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig (imported by github.com/busgo/pink); to add:
+#13 0.195 	go get github.com/busgo/pink
+#13 ERROR: process &quot;/bin/sh -c mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/pink .&quot; did not complete successfully: exit code: 1
 ------
- &gt; [builder 6/6] RUN mkdir -p /out/app /out/work &amp;&amp;     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/app/pink main.go &amp;&amp;     cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp;     touch /out/work/.keep:
-0.203 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
-0.203 	go get github.com/busgo/pink/schedule
-0.203 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
-0.203 	go get github.com/busgo/pink/http
-0.203 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
-0.203 	go get github.com/busgo/pink/node
-0.203 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
-0.203 	go get github.com/busgo/pink/http
-0.203 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig; to add:
-0.203 	go mod download go.uber.org/dig
-------
-Dockerfile:10
---------------------
-   9 |     
-  10 | &gt;&gt;&gt; RUN mkdir -p /out/app /out/work &amp;&amp; \
-  11 | &gt;&gt;&gt;     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/app/pink main.go &amp;&amp; \
-  12 | &gt;&gt;&gt;     cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp; \
-  13 | &gt;&gt;&gt;     touch /out/work/.keep
-  14 |     
---------------------
-ERROR: failed to build: failed to solve: process &quot;/bin/sh -c mkdir -p /out/app /out/work &amp;&amp;     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/app/pink main.go &amp;&amp;     cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp;     touch /out/work/.keep&quot; did not complete successfully: exit code: 1</pre></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">… (truncated)
-03 pkg/etcd/etcd.go:7:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3 (imported by github.com/busgo/pink/pkg/etcd); to add:
-#12 0.203 	go get github.com/busgo/pink/pkg/etcd
-#12 0.203 pkg/etcd/etcd.go:8:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3/concurrency (imported by github.com/busgo/pink/node); to add:
-#12 0.203 	go get github.com/busgo/pink/node
-#12 0.203 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
-#12 0.203 	go get github.com/busgo/pink/schedule
-#12 0.203 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
-#12 0.203 	go get github.com/busgo/pink/http
-#12 0.203 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
-#12 0.203 	go get github.com/busgo/pink/node
-#12 0.203 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
-#12 0.203 	go get github.com/busgo/pink/http
-#12 0.203 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig; to add:
-#12 0.203 	go mod download go.uber.org/dig
-#12 ERROR: process &quot;/bin/sh -c mkdir -p /out/app /out/work &amp;&amp;     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/app/pink main.go &amp;&amp;     cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp;     touch /out/work/.keep&quot; did not complete successfully: exit code: 1
-------
- &gt; [builder 6/6] RUN mkdir -p /out/app /out/work &amp;&amp;     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/app/pink main.go &amp;&amp;     cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp;     touch /out/work/.keep:
-0.203 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
-0.203 	go get github.com/busgo/pink/schedule
-0.203 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
-0.203 	go get github.com/busgo/pink/http
-0.203 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
-0.203 	go get github.com/busgo/pink/node
-0.203 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
-0.203 	go get github.com/busgo/pink/http
-0.203 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig; to add:
-0.203 	go mod download go.uber.org/dig
+ &gt; [builder 6/6] RUN mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .:
+0.195 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
+0.195 	go get github.com/busgo/pink/schedule
+0.195 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
+0.195 	go get github.com/busgo/pink/http
+0.195 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
+0.195 	go get github.com/busgo/pink/node
+0.195 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
+0.195 	go get github.com/busgo/pink/http
+0.195 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig (imported by github.com/busgo/pink); to add:
+0.195 	go get github.com/busgo/pink
 ------
 Dockerfile:10
 --------------------
    9 |     
-  10 | &gt;&gt;&gt; RUN mkdir -p /out/app /out/work &amp;&amp; \
-  11 | &gt;&gt;&gt;     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/app/pink main.go &amp;&amp; \
-  12 | &gt;&gt;&gt;     cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp; \
-  13 | &gt;&gt;&gt;     touch /out/work/.keep
-  14 |     
+  10 | &gt;&gt;&gt; RUN mkdir -p /out &amp;&amp; \
+  11 | &gt;&gt;&gt;     CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .
+  12 |     
 --------------------
-ERROR: failed to build: failed to solve: process &quot;/bin/sh -c mkdir -p /out/app /out/work &amp;&amp;     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/app/pink main.go &amp;&amp;     cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp;     touch /out/work/.keep&quot; did not complete successfully: exit code: 1</pre><details><summary>Full build log (11,891 chars)</summary><pre class="log" style="max-height:460px">
+ERROR: failed to build: failed to solve: process &quot;/bin/sh -c mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/pink .&quot; did not complete successfully: exit code: 1</pre></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">… (truncated)
+/pink/db
+#13 0.195 db/db.go:7:2: missing go.sum entry for module providing package github.com/jmoiron/sqlx (imported by github.com/busgo/pink/db); to add:
+#13 0.195 	go get github.com/busgo/pink/db
+#13 0.195 pkg/etcd/etcd.go:6:2: missing go.sum entry for module providing package go.etcd.io/etcd/api/v3/mvccpb (imported by github.com/busgo/pink/pkg/etcd); to add:
+#13 0.195 	go get github.com/busgo/pink/pkg/etcd
+#13 0.195 pkg/etcd/etcd.go:7:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3 (imported by github.com/busgo/pink/pkg/etcd); to add:
+#13 0.195 	go get github.com/busgo/pink/pkg/etcd
+#13 0.195 pkg/etcd/etcd.go:8:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3/concurrency (imported by github.com/busgo/pink/node); to add:
+#13 0.195 	go get github.com/busgo/pink/node
+#13 0.195 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
+#13 0.195 	go get github.com/busgo/pink/schedule
+#13 0.195 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
+#13 0.195 	go get github.com/busgo/pink/http
+#13 0.195 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
+#13 0.195 	go get github.com/busgo/pink/node
+#13 0.195 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
+#13 0.195 	go get github.com/busgo/pink/http
+#13 0.195 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig (imported by github.com/busgo/pink); to add:
+#13 0.195 	go get github.com/busgo/pink
+#13 ERROR: process &quot;/bin/sh -c mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/pink .&quot; did not complete successfully: exit code: 1
+------
+ &gt; [builder 6/6] RUN mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .:
+0.195 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
+0.195 	go get github.com/busgo/pink/schedule
+0.195 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
+0.195 	go get github.com/busgo/pink/http
+0.195 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
+0.195 	go get github.com/busgo/pink/node
+0.195 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
+0.195 	go get github.com/busgo/pink/http
+0.195 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig (imported by github.com/busgo/pink); to add:
+0.195 	go get github.com/busgo/pink
+------
+Dockerfile:10
+--------------------
+   9 |     
+  10 | &gt;&gt;&gt; RUN mkdir -p /out &amp;&amp; \
+  11 | &gt;&gt;&gt;     CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .
+  12 |     
+--------------------
+ERROR: failed to build: failed to solve: process &quot;/bin/sh -c mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/pink .&quot; did not complete successfully: exit code: 1</pre><details><summary>Full build log (11,299 chars)</summary><pre class="log" style="max-height:460px">
 #0 building with &quot;dp-repair-busgo-pink&quot; instance using docker-container driver
 
 #1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 618B done
+#1 transferring dockerfile: 501B done
 #1 DONE 0.0s
 
 #2 [internal] load metadata for docker.io/library/golang:1.23-alpine
 #2 DONE 0.3s
 
 #3 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
-#3 DONE 0.4s
+#3 DONE 0.9s
 
 #4 [internal] load .dockerignore
 #4 transferring context: 2B done
@@ -389,36 +396,43 @@ ERROR: failed to build: failed to solve: process &quot;/bin/sh -c mkdir -p /out/
 #6 sha256:96ed2737ae312e0bc637b40783f7c2f23416cb72ca957aa01855f1614278e64b 0B / 143.35kB 0.2s
 #6 sha256:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a 0B / 351B 0.2s
 #6 sha256:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112 0B / 80B 0.2s
-#6 sha256:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112 80B / 80B 0.3s done
-#6 sha256:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296 0B / 162B 0.2s
-#6 sha256:dcaa5a89b0ccda4b283e16d0b4d0891cd93d5fe05c6798f7806781a6a2d84354 314B / 314B 0.7s done
+#6 sha256:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a 351B / 351B 0.4s done
+#6 sha256:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296 0B / 162B 0.3s
 #6 sha256:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296 162B / 162B 0.4s done
-#6 sha256:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4 0B / 123B 0.3s
-#6 sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212 0B / 188B 0.2s
+#6 sha256:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4 0B / 123B 0.2s
 #6 sha256:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4 123B / 123B 0.3s done
-#6 sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212 188B / 188B 0.4s done
-#6 sha256:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a 351B / 351B 1.2s done
+#6 sha256:dcaa5a89b0ccda4b283e16d0b4d0891cd93d5fe05c6798f7806781a6a2d84354 314B / 314B 1.2s done
+#6 sha256:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112 80B / 80B 1.3s done
+#6 sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212 0B / 188B 0.2s
 #6 sha256:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a 0B / 67B 0.2s
 #6 sha256:bf7a4185f01524837d19abde915ffde84e64368b250f5b5e9f6f75aea62a11d4 0B / 29.00kB 0.2s
 #6 sha256:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a 67B / 67B 0.3s done
+#6 sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212 188B / 188B 0.6s done
 #6 sha256:39dc083afc39bd8dc43d456fe7ff7d39292e593bb2769972c11bb2e5f9119386 0B / 445.71kB 0.2s
 #6 sha256:990a9c434e5e0f11549a8d4a41a1991e621b04e30cd63269adbc97b1dc38fd7e 0B / 12.48kB 0.2s
 #6 sha256:990a9c434e5e0f11549a8d4a41a1991e621b04e30cd63269adbc97b1dc38fd7e 12.48kB / 12.48kB 0.4s done
 #6 sha256:a5789fc40e828c4e7467626e3f69ec5dea8e5da22fe660db8ae6d16f777b0bbf 0B / 83.90kB 0.2s
-#6 sha256:96ed2737ae312e0bc637b40783f7c2f23416cb72ca957aa01855f1614278e64b 143.35kB / 143.35kB 2.6s done
-#6 sha256:bf7a4185f01524837d19abde915ffde84e64368b250f5b5e9f6f75aea62a11d4 29.00kB / 29.00kB 1.8s done
-#6 sha256:39dc083afc39bd8dc43d456fe7ff7d39292e593bb2769972c11bb2e5f9119386 445.71kB / 445.71kB 2.2s done
-#6 sha256:a5789fc40e828c4e7467626e3f69ec5dea8e5da22fe660db8ae6d16f777b0bbf 83.90kB / 83.90kB 1.7s done
+#6 sha256:96ed2737ae312e0bc637b40783f7c2f23416cb72ca957aa01855f1614278e64b 143.35kB / 143.35kB 2.9s done
+#6 sha256:bf7a4185f01524837d19abde915ffde84e64368b250f5b5e9f6f75aea62a11d4 29.00kB / 29.00kB 1.6s done
+#6 sha256:a5789fc40e828c4e7467626e3f69ec5dea8e5da22fe660db8ae6d16f777b0bbf 83.90kB / 83.90kB 1.8s done
 #6 extracting sha256:a5789fc40e828c4e7467626e3f69ec5dea8e5da22fe660db8ae6d16f777b0bbf 0.0s done
-#6 extracting sha256:990a9c434e5e0f11549a8d4a41a1991e621b04e30cd63269adbc97b1dc38fd7e done
+#6 extracting sha256:990a9c434e5e0f11549a8d4a41a1991e621b04e30cd63269adbc97b1dc38fd7e 0.0s done
+#6 sha256:39dc083afc39bd8dc43d456fe7ff7d39292e593bb2769972c11bb2e5f9119386 445.71kB / 445.71kB 2.8s done
+#6 extracting sha256:39dc083afc39bd8dc43d456fe7ff7d39292e593bb2769972c11bb2e5f9119386
 #6 extracting sha256:39dc083afc39bd8dc43d456fe7ff7d39292e593bb2769972c11bb2e5f9119386 0.1s done
-#6 DONE 3.6s
+#6 extracting sha256:bf7a4185f01524837d19abde915ffde84e64368b250f5b5e9f6f75aea62a11d4 done
+#6 extracting sha256:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a done
+#6 extracting sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212 done
+#6 extracting sha256:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4 done
+#6 extracting sha256:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296 done
+#6 extracting sha256:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112 done
+#6 DONE 4.5s
 
 #7 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
 #7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
-#7 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 0.3s done
-#7 sha256:d3178a7b27090e22bc2464346d1cdc8f59d0fd7a241452e8148342edf3d0b1e9 126B / 126B 0.5s done
-#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 41.94MB / 74.07MB 3.5s
+#7 sha256:d3178a7b27090e22bc2464346d1cdc8f59d0fd7a241452e8148342edf3d0b1e9 126B / 126B 0.3s done
+#7 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 0.5s done
+#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 54.53MB / 74.07MB 4.4s
 #7 sha256:8371a51cbc44c1323f96695eaeaeeb1c44b2d30d138a279b348af5c18b2c5e24 282.45kB / 282.45kB 0.7s done
 #7 sha256:9824c27679d3b27c5e1cb00a73adb6f4f8d556994111c12db3c5d61a0c843df8 3.80MB / 3.80MB 0.5s done
 #7 extracting sha256:9824c27679d3b27c5e1cb00a73adb6f4f8d556994111c12db3c5d61a0c843df8 0.1s done
@@ -426,77 +440,322 @@ ERROR: failed to build: failed to solve: process &quot;/bin/sh -c mkdir -p /out/
 #7 ...
 
 #6 [stage-1 1/4] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
-#6 extracting sha256:bf7a4185f01524837d19abde915ffde84e64368b250f5b5e9f6f75aea62a11d4 done
-#6 extracting sha256:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a done
-#6 extracting sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212 done
-#6 extracting sha256:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4 done
-#6 extracting sha256:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296 done
-#6 extracting sha256:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112 done
 #6 extracting sha256:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a done
-#6 extracting sha256:dcaa5a89b0ccda4b283e16d0b4d0891cd93d5fe05c6798f7806781a6a2d84354 0.0s done
+#6 extracting sha256:dcaa5a89b0ccda4b283e16d0b4d0891cd93d5fe05c6798f7806781a6a2d84354 done
 #6 extracting sha256:96ed2737ae312e0bc637b40783f7c2f23416cb72ca957aa01855f1614278e64b 0.0s done
-#6 DONE 3.7s
+#6 DONE 4.5s
+
+#8 [stage-1 2/4] WORKDIR /tmp
+#8 DONE 0.1s
 
 #7 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
-#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 48.23MB / 74.07MB 3.9s
-#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 53.48MB / 74.07MB 4.2s
-#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 58.72MB / 74.07MB 4.7s
-#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 63.96MB / 74.07MB 5.1s
-#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 69.21MB / 74.07MB 5.6s
+#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 60.82MB / 74.07MB 5.0s
+#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 66.06MB / 74.07MB 5.4s
+#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 70.25MB / 74.07MB 5.7s
 #7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 74.07MB / 74.07MB 6.1s done
 #7 extracting sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3
 #7 extracting sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 2.1s done
-#7 DONE 8.2s
+#7 DONE 8.3s
 
 #7 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
-#7 extracting sha256:d3178a7b27090e22bc2464346d1cdc8f59d0fd7a241452e8148342edf3d0b1e9 done
+#7 extracting sha256:d3178a7b27090e22bc2464346d1cdc8f59d0fd7a241452e8148342edf3d0b1e9 0.0s done
 #7 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
-#7 DONE 8.2s
+#7 DONE 8.3s
 
-#8 [builder 2/6] WORKDIR /src
-#8 DONE 0.3s
+#9 [builder 2/6] WORKDIR /src
+#9 DONE 0.2s
 
-#9 [builder 3/6] COPY go.* ./
-#9 DONE 0.0s
+#10 [builder 3/6] COPY go.mod ./
+#10 DONE 0.0s
 
-#10 [builder 4/6] RUN go mod download
-#10 DONE 19.7s
+#11 [builder 4/6] RUN go mod download
+#11 DONE 15.0s
 
-#11 [builder 5/6] COPY . .
-#11 DONE 0.2s
+#12 [builder 5/6] COPY . .
+#12 DONE 0.2s
 
-#12 [builder 6/6] RUN mkdir -p /out/app /out/work &amp;&amp;     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/app/pink main.go &amp;&amp;     cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp;     touch /out/work/.keep
-#12 0.203 pkg/log/log.go:4:2: missing go.sum entry for module providing package github.com/natefinch/lumberjack (imported by github.com/busgo/pink/pkg/log); to add:
-#12 0.203 	go get github.com/busgo/pink/pkg/log
-#12 0.203 pkg/log/log.go:5:2: missing go.sum entry for module providing package go.uber.org/zap (imported by github.com/busgo/pink/pkg/log); to add:
-#12 0.203 	go get github.com/busgo/pink/pkg/log
-#12 0.203 pkg/log/log.go:6:2: missing go.sum entry for module providing package go.uber.org/zap/zapcore (imported by github.com/busgo/pink/pkg/log); to add:
-#12 0.203 	go get github.com/busgo/pink/pkg/log
-#12 0.203 conf/app.go:5:2: missing go.sum entry for module providing package github.com/spf13/viper (imported by github.com/busgo/pink/conf); to add:
-#12 0.203 	go get github.com/busgo/pink/conf
-#12 0.203 db/db.go:6:2: missing go.sum entry for module providing package github.com/go-sql-driver/mysql (imported by github.com/busgo/pink/db); to add:
-#12 0.203 	go get github.com/busgo/pink/db
-#12 0.203 db/db.go:7:2: missing go.sum entry for module providing package github.com/jmoiron/sqlx (imported by github.com/busgo/pink/db); to add:
-#12 0.203 	go get github.com/busgo/pink/db
-#12 0.203 pkg/etcd/etcd.go:6:2: missing go.sum entry for module providing package go.etcd.io/etcd/api/v3/mvccpb (imported by github.com/busgo/pink/pkg/etcd); to add:
-#12 0.203 	go get github.com/busgo/pink/pkg/etcd
-#12 0.203 pkg/etcd/etcd.go:7:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3 (imported by github.com/busgo/pink/pkg/etcd); to add:
-#12 0.203 	go get github.com/busgo/pink/pkg/etcd
-#12 0.203 pkg/etcd/etcd.go:8:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3/concurrency (imported by github.com/busgo/pink/node); to add:
-#12 0.203 	go get github.com/busgo/pink/node
-#12 0.203 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
-#12 0.203 	go get github.com/busgo/pink/schedule
-#12 0.203 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
-#12 0.203 	go get github.com/busgo/pink/http
-#12 0.203 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
-#12 0.203 	go get github.com/busgo/pink/node
-#12 0.203 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
-#12 0.203 	go get github.com/busgo/pink/http
-#12 0.203 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig; to add:
-#12 0.203 	go mod download go.uber.org/dig
-#12 ERROR: process &quot;/bin/sh -c mkdir -p /out/app /out/work &amp;&amp;     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/app/pink main.go &amp;&amp;     cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp;     touch /out/work/.keep&quot; did not complete successfully: exit code: 1
+#13 [builder 6/6] RUN mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .
+#13 0.195 pkg/log/log.go:4:2: missing go.sum entry for module providing package github.com/natefinch/lumberjack (imported by github.com/busgo/pink/pkg/log); to add:
+#13 0.195 	go get github.com/busgo/pink/pkg/log
+#13 0.195 pkg/log/log.go:5:2: missing go.sum entry for module providing package go.uber.org/zap (imported by github.com/busgo/pink/pkg/log); to add:
+#13 0.195 	go get github.com/busgo/pink/pkg/log
+#13 0.195 pkg/log/log.go:6:2: missing go.sum entry for module providing package go.uber.org/zap/zapcore (imported by github.com/busgo/pink/pkg/log); to add:
+#13 0.195 	go get github.com/busgo/pink/pkg/log
+#13 0.195 conf/app.go:5:2: missing go.sum entry for module providing package github.com/spf13/viper (imported by github.com/busgo/pink/conf); to add:
+#13 0.195 	go get github.com/busgo/pink/conf
+#13 0.195 db/db.go:6:2: missing go.sum entry for module providing package github.com/go-sql-driver/mysql (imported by github.com/busgo/pink/db); to add:
+#13 0.195 	go get github.com/busgo/pink/db
+#13 0.195 db/db.go:7:2: missing go.sum entry for module providing package github.com/jmoiron/sqlx (imported by github.com/busgo/pink/db); to add:
+#13 0.195 	go get github.com/busgo/pink/db
+#13 0.195 pkg/etcd/etcd.go:6:2: missing go.sum entry for module providing package go.etcd.io/etcd/api/v3/mvccpb (imported by github.com/busgo/pink/pkg/etcd); to add:
+#13 0.195 	go get github.com/busgo/pink/pkg/etcd
+#13 0.195 pkg/etcd/etcd.go:7:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3 (imported by github.com/busgo/pink/pkg/etcd); to add:
+#13 0.195 	go get github.com/busgo/pink/pkg/etcd
+#13 0.195 pkg/etcd/etcd.go:8:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3/concurrency (imported by github.com/busgo/pink/node); to add:
+#13 0.195 	go get github.com/busgo/pink/node
+#13 0.195 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
+#13 0.195 	go get github.com/busgo/pink/schedule
+#13 0.195 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
+#13 0.195 	go get github.com/busgo/pink/http
+#13 0.195 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
+#13 0.195 	go get github.com/busgo/pink/node
+#13 0.195 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
+#13 0.195 	go get github.com/busgo/pink/http
+#13 0.195 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig (imported by github.com/busgo/pink); to add:
+#13 0.195 	go get github.com/busgo/pink
+#13 ERROR: process &quot;/bin/sh -c mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/pink .&quot; did not complete successfully: exit code: 1
 ------
- &gt; [builder 6/6] RUN mkdir -p /out/app /out/work &amp;&amp;     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/app/pink main.go &amp;&amp;     cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp;     touch /out/work/.keep:
+ &gt; [builder 6/6] RUN mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .:
+0.195 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
+0.195 	go get github.com/busgo/pink/schedule
+0.195 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
+0.195 	go get github.com/busgo/pink/http
+0.195 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
+0.195 	go get github.com/busgo/pink/node
+0.195 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
+0.195 	go get github.com/busgo/pink/http
+0.195 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig (imported by github.com/busgo/pink); to add:
+0.195 	go get github.com/busgo/pink
+------
+Dockerfile:10
+--------------------
+   9 |     
+  10 | &gt;&gt;&gt; RUN mkdir -p /out &amp;&amp; \
+  11 | &gt;&gt;&gt;     CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .
+  12 |     
+--------------------
+ERROR: failed to build: failed to solve: process &quot;/bin/sh -c mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/pink .&quot; did not complete successfully: exit code: 1
+</pre></details></div></div><h4>Validation</h4><p class="muted">Validation did not run for this attempt (build failed before L1/L2/L3).</p></article><article class="attempt" id="attempt-3"><div class="attempt-head"><h3>Attempt 3</h3><div class="badges"><span class="badge bad">Build L0: fail</span><span class="badge neutral">Runtime L1: n/a</span><span class="badge neutral">Functional L2: n/a</span><span class="badge neutral">source: repair</span><span class="badge neutral">Static L3: n/a</span></div></div><div class="muted small">Dockerfile sha256 <code>97b4b62679f07e1006ffb7872da3526e057214bfb56ca0444dd2bfa659209c61</code> · build 0.6s · exit 1</div><div class="repair-block"><h4>Repair step: attempt 2 → 3</h4><div class="callout info"><strong>KG repair path was selected after the previous failure</strong><p>Matched error <code>err:go-sum</code> — go: missing go.sum entry, go.mod needs updates, or go.sum not found (root cause: The repository has no go.sum, or go.sum/go.mod entries are stale or incomplete because modules were not tidied or downloaded before the build.)<br><span class="muted small">provenance: https://go.dev/ref/mod#go-mod-tidy</span></p><p>Retrieved solutions:</p><ul><li><code>sol:go-mod-tidy</code> — When the repository has no go.sum or go.sum is missing/uncommitted entries, copy go.mod and the sources, run go mod tidy to generate go.sum and download modules, then build; adapt the build layout to the project.<br><span class="muted small">code: <code>COPY go.mod ./
+COPY . .
+RUN go mod tidy
+RUN CGO_ENABLED=0 go build -o /out/app .</code></span><br><span class="muted small">provenance: https://go.dev/ref/mod#go-mod-tidy</span></li><li><code>sol:go-mod-download</code> — When go.sum exists and is up to date, copy go.mod and go.sum, then download modules before copying the rest of the source.<br><span class="muted small">code: <code>COPY go.mod go.sum ./
+RUN go mod download</code></span><br><span class="muted small">provenance: https://go.dev/ref/mod#go-mod-download</span></li></ul></div><h4>Dockerfile diff</h4><pre class="diff"><span class="diff-meta">--- previous</span>
+<span class="diff-meta">+++ current</span>
+<span class="diff-hunk">@@ -2,7 +2,7 @@</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> WORKDIR /src</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-COPY go.mod ./</span>
+<span class="diff-add">+COPY go.mod go.sum ./</span>
+<span class="diff-ctx"> RUN go mod download</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> COPY . .</span></pre></div><details open><summary>Generated Dockerfile (attempt 3, source: repair)</summary><pre class="code">FROM golang:1.23-alpine AS builder
+
+WORKDIR /src
+
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY . .
+
+RUN mkdir -p /out &amp;&amp; \
+    CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .
+
+FROM gcr.io/distroless/static-debian12:nonroot
+
+WORKDIR /tmp
+
+COPY --from=builder --chown=65532:65532 /out/pink /app/pink
+COPY --chown=65532:65532 app-docker.yaml /app/app-docker.yaml
+
+USER 65532:65532
+
+EXPOSE 8001
+
+ENTRYPOINT [&quot;/app/pink&quot;, &quot;-conf&quot;, &quot;/app/app-docker.yaml&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>False</td></tr><tr><th>Exit code</th><td>1</td></tr><tr><th>Duration</th><td>0.6s</td></tr><tr><th>Image tag</th><td>dw-repair-busgo-pink-r3</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-repair-busgo-pink --no-cache --pull --load --progress=plain -t dw-repair-busgo-pink-r3 -f demos/repair/runs/busgo__pink/attempt_03/Dockerfile demos/repair/work/repos/busgo__pink</code></p><p><strong>Error tail</strong></p><pre class="log" style="max-height:260px">#0 building with &quot;dp-repair-busgo-pink&quot; instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 508B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#2 DONE 0.3s
+
+#3 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#5 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#5 DONE 0.0s
+
+#6 [builder 2/6] WORKDIR /src
+#6 CACHED
+
+#7 [stage-1 1/4] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#7 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 11.71kB 0.0s done
+#8 DONE 0.0s
+
+#9 [stage-1 2/4] WORKDIR /tmp
+#9 CACHED
+
+#10 [builder 3/6] COPY go.mod go.sum ./
+#10 ERROR: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::lsjtynkf0qrewpc3gi6namhxo: &quot;/go.sum&quot;: not found
+------
+ &gt; [builder 3/6] COPY go.mod go.sum ./:
+------
+Dockerfile:5
+--------------------
+   3 |     WORKDIR /src
+   4 |     
+   5 | &gt;&gt;&gt; COPY go.mod go.sum ./
+   6 |     RUN go mod download
+   7 |     
+--------------------
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::lsjtynkf0qrewpc3gi6namhxo: &quot;/go.sum&quot;: not found</pre></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">#0 building with &quot;dp-repair-busgo-pink&quot; instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 508B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#2 DONE 0.3s
+
+#3 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#5 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#5 DONE 0.0s
+
+#6 [builder 2/6] WORKDIR /src
+#6 CACHED
+
+#7 [stage-1 1/4] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#7 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 11.71kB 0.0s done
+#8 DONE 0.0s
+
+#9 [stage-1 2/4] WORKDIR /tmp
+#9 CACHED
+
+#10 [builder 3/6] COPY go.mod go.sum ./
+#10 ERROR: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::lsjtynkf0qrewpc3gi6namhxo: &quot;/go.sum&quot;: not found
+------
+ &gt; [builder 3/6] COPY go.mod go.sum ./:
+------
+Dockerfile:5
+--------------------
+   3 |     WORKDIR /src
+   4 |     
+   5 | &gt;&gt;&gt; COPY go.mod go.sum ./
+   6 |     RUN go mod download
+   7 |     
+--------------------
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::lsjtynkf0qrewpc3gi6namhxo: &quot;/go.sum&quot;: not found</pre><details><summary>Full build log (1,732 chars)</summary><pre class="log" style="max-height:460px">
+#0 building with &quot;dp-repair-busgo-pink&quot; instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 508B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#2 DONE 0.3s
+
+#3 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#5 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#5 DONE 0.0s
+
+#6 [builder 2/6] WORKDIR /src
+#6 CACHED
+
+#7 [stage-1 1/4] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#7 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 11.71kB 0.0s done
+#8 DONE 0.0s
+
+#9 [stage-1 2/4] WORKDIR /tmp
+#9 CACHED
+
+#10 [builder 3/6] COPY go.mod go.sum ./
+#10 ERROR: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::lsjtynkf0qrewpc3gi6namhxo: &quot;/go.sum&quot;: not found
+------
+ &gt; [builder 3/6] COPY go.mod go.sum ./:
+------
+Dockerfile:5
+--------------------
+   3 |     WORKDIR /src
+   4 |     
+   5 | &gt;&gt;&gt; COPY go.mod go.sum ./
+   6 |     RUN go mod download
+   7 |     
+--------------------
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::lsjtynkf0qrewpc3gi6namhxo: &quot;/go.sum&quot;: not found
+</pre></details></div></div><h4>Validation</h4><p class="muted">Validation did not run for this attempt (build failed before L1/L2/L3).</p></article><article class="attempt" id="attempt-4"><div class="attempt-head"><h3>Attempt 4</h3><div class="badges"><span class="badge bad">Build L0: fail</span><span class="badge neutral">Runtime L1: n/a</span><span class="badge neutral">Functional L2: n/a</span><span class="badge neutral">source: repair</span><span class="badge neutral">Static L3: n/a</span></div></div><div class="muted small">Dockerfile sha256 <code>49364e970dc7ab074d0cb929e0728ba3bdc1e76fd8c696b027aa23d0e0d3c0ae</code> · build 23.8s · exit 1</div><div class="repair-block"><h4>Repair step: attempt 3 → 4</h4><div class="callout info"><strong>KG repair path was selected after the previous failure</strong><p>Matched error <code>err:go-sum</code> — go: missing go.sum entry, go.mod needs updates, or go.sum not found (root cause: The repository has no go.sum, or go.sum/go.mod entries are stale or incomplete because modules were not tidied or downloaded before the build.)<br><span class="muted small">provenance: https://go.dev/ref/mod#go-mod-tidy</span></p><p>Retrieved solutions:</p><ul><li><code>sol:go-mod-tidy</code> — When the repository has no go.sum or go.sum is missing/uncommitted entries, copy go.mod and the sources, run go mod tidy to generate go.sum and download modules, then build; adapt the build layout to the project.<br><span class="muted small">code: <code>COPY go.mod ./
+COPY . .
+RUN go mod tidy
+RUN CGO_ENABLED=0 go build -o /out/app .</code></span><br><span class="muted small">provenance: https://go.dev/ref/mod#go-mod-tidy</span></li><li><code>sol:go-mod-download</code> — When go.sum exists and is up to date, copy go.mod and go.sum, then download modules before copying the rest of the source.<br><span class="muted small">code: <code>COPY go.mod go.sum ./
+RUN go mod download</code></span><br><span class="muted small">provenance: https://go.dev/ref/mod#go-mod-download</span></li></ul></div><h4>Dockerfile diff</h4><pre class="diff"><span class="diff-meta">--- previous</span>
+<span class="diff-meta">+++ current</span>
+<span class="diff-hunk">@@ -2,7 +2,7 @@</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> WORKDIR /src</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-COPY go.mod go.sum ./</span>
+<span class="diff-add">+COPY go.mod ./</span>
+<span class="diff-ctx"> RUN go mod download</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> COPY . .</span></pre></div><details open><summary>Generated Dockerfile (attempt 4, source: repair)</summary><pre class="code">FROM golang:1.23-alpine AS builder
+
+WORKDIR /src
+
+COPY go.mod ./
+RUN go mod download
+
+COPY . .
+
+RUN mkdir -p /out &amp;&amp; \
+    CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .
+
+FROM gcr.io/distroless/static-debian12:nonroot
+
+WORKDIR /tmp
+
+COPY --from=builder --chown=65532:65532 /out/pink /app/pink
+COPY --chown=65532:65532 app-docker.yaml /app/app-docker.yaml
+
+USER 65532:65532
+
+EXPOSE 8001
+
+ENTRYPOINT [&quot;/app/pink&quot;, &quot;-conf&quot;, &quot;/app/app-docker.yaml&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>False</td></tr><tr><th>Exit code</th><td>1</td></tr><tr><th>Duration</th><td>23.8s</td></tr><tr><th>Image tag</th><td>dw-repair-busgo-pink-r4</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-repair-busgo-pink --no-cache --pull --load --progress=plain -t dw-repair-busgo-pink-r4 -f demos/repair/runs/busgo__pink/attempt_04/Dockerfile demos/repair/work/repos/busgo__pink</code></p><p><strong>Error tail</strong></p><pre class="log" style="max-height:260px">… (truncated)
+ add:
+#13 0.203 	go get github.com/busgo/pink/schedule
+#13 0.203 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
+#13 0.203 	go get github.com/busgo/pink/http
+#13 0.203 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
+#13 0.203 	go get github.com/busgo/pink/node
+#13 0.203 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
+#13 0.203 	go get github.com/busgo/pink/http
+#13 0.203 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig (imported by github.com/busgo/pink); to add:
+#13 0.203 	go get github.com/busgo/pink
+#13 ERROR: process &quot;/bin/sh -c mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/pink .&quot; did not complete successfully: exit code: 1
+------
+ &gt; [builder 6/6] RUN mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .:
 0.203 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
 0.203 	go get github.com/busgo/pink/schedule
 0.203 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
@@ -505,67 +764,206 @@ ERROR: failed to build: failed to solve: process &quot;/bin/sh -c mkdir -p /out/
 0.203 	go get github.com/busgo/pink/node
 0.203 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
 0.203 	go get github.com/busgo/pink/http
-0.203 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig; to add:
-0.203 	go mod download go.uber.org/dig
+0.203 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig (imported by github.com/busgo/pink); to add:
+0.203 	go get github.com/busgo/pink
 ------
 Dockerfile:10
 --------------------
    9 |     
-  10 | &gt;&gt;&gt; RUN mkdir -p /out/app /out/work &amp;&amp; \
-  11 | &gt;&gt;&gt;     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/app/pink main.go &amp;&amp; \
-  12 | &gt;&gt;&gt;     cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp; \
-  13 | &gt;&gt;&gt;     touch /out/work/.keep
-  14 |     
+  10 | &gt;&gt;&gt; RUN mkdir -p /out &amp;&amp; \
+  11 | &gt;&gt;&gt;     CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .
+  12 |     
 --------------------
-ERROR: failed to build: failed to solve: process &quot;/bin/sh -c mkdir -p /out/app /out/work &amp;&amp;     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/app/pink main.go &amp;&amp;     cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp;     touch /out/work/.keep&quot; did not complete successfully: exit code: 1
-</pre></details></div></div><h4>Validation</h4><p class="muted">Validation did not run for this attempt (build failed before L1/L2/L3).</p></article><article class="attempt" id="attempt-3"><div class="attempt-head"><h3>Attempt 3</h3><div class="badges"><span class="badge ok">Build L0: pass</span><span class="badge bad">Runtime L1: fail</span><span class="badge neutral">Functional L2: n/a</span><span class="badge neutral">Static L3: mismatch</span></div></div><div class="muted small">Dockerfile sha256 <code>5395be6fa791d08d308f400c1464ca0780353e882ee6a2a2fe9f854ff8d2af46</code> · build 22.1s · exit 0</div><div class="repair-block"><h4>Repair step: attempt 2 → 3</h4><div class="callout info"><strong>KG repair path was selected after the previous failure</strong><p>Matched error <code>err:go-sum</code> — go: missing go.sum entry or go.mod needs updates (root cause: The module cache/go.sum is stale or missing because dependencies were not downloaded before the build.)<br><span class="muted small">provenance: https://docs.docker.com/reference/dockerfile/</span></p><p>Retrieved solutions:</p><ul><li><code>sol:go-mod-download</code> — Copy go.mod and go.sum, then download modules before copying the rest of the source.<br><span class="muted small">code: <code>COPY go.mod go.sum ./
+ERROR: failed to build: failed to solve: process &quot;/bin/sh -c mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/pink .&quot; did not complete successfully: exit code: 1</pre></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">… (truncated)
+/pink/db
+#13 0.203 db/db.go:7:2: missing go.sum entry for module providing package github.com/jmoiron/sqlx (imported by github.com/busgo/pink/db); to add:
+#13 0.203 	go get github.com/busgo/pink/db
+#13 0.203 pkg/etcd/etcd.go:6:2: missing go.sum entry for module providing package go.etcd.io/etcd/api/v3/mvccpb (imported by github.com/busgo/pink/pkg/etcd); to add:
+#13 0.203 	go get github.com/busgo/pink/pkg/etcd
+#13 0.203 pkg/etcd/etcd.go:7:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3 (imported by github.com/busgo/pink/pkg/etcd); to add:
+#13 0.203 	go get github.com/busgo/pink/pkg/etcd
+#13 0.203 pkg/etcd/etcd.go:8:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3/concurrency (imported by github.com/busgo/pink/node); to add:
+#13 0.203 	go get github.com/busgo/pink/node
+#13 0.203 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
+#13 0.203 	go get github.com/busgo/pink/schedule
+#13 0.203 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
+#13 0.203 	go get github.com/busgo/pink/http
+#13 0.203 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
+#13 0.203 	go get github.com/busgo/pink/node
+#13 0.203 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
+#13 0.203 	go get github.com/busgo/pink/http
+#13 0.203 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig (imported by github.com/busgo/pink); to add:
+#13 0.203 	go get github.com/busgo/pink
+#13 ERROR: process &quot;/bin/sh -c mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/pink .&quot; did not complete successfully: exit code: 1
+------
+ &gt; [builder 6/6] RUN mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .:
+0.203 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
+0.203 	go get github.com/busgo/pink/schedule
+0.203 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
+0.203 	go get github.com/busgo/pink/http
+0.203 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
+0.203 	go get github.com/busgo/pink/node
+0.203 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
+0.203 	go get github.com/busgo/pink/http
+0.203 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig (imported by github.com/busgo/pink); to add:
+0.203 	go get github.com/busgo/pink
+------
+Dockerfile:10
+--------------------
+   9 |     
+  10 | &gt;&gt;&gt; RUN mkdir -p /out &amp;&amp; \
+  11 | &gt;&gt;&gt;     CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .
+  12 |     
+--------------------
+ERROR: failed to build: failed to solve: process &quot;/bin/sh -c mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/pink .&quot; did not complete successfully: exit code: 1</pre><details><summary>Full build log (6,031 chars)</summary><pre class="log" style="max-height:460px">
+#0 building with &quot;dp-repair-busgo-pink&quot; instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 501B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#2 DONE 0.3s
+
+#3 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#6 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#6 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 11.71kB 0.0s done
+#5 DONE 0.0s
+
+#7 [stage-1 1/4] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#7 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.0s done
+#7 DONE 0.0s
+
+#8 [stage-1 2/4] WORKDIR /tmp
+#8 CACHED
+
+#9 [builder 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [builder 3/6] COPY go.mod ./
+#10 DONE 0.0s
+
+#11 [builder 4/6] RUN go mod download
+#11 DONE 22.7s
+
+#12 [builder 5/6] COPY . .
+#12 DONE 0.2s
+
+#13 [builder 6/6] RUN mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .
+#13 0.203 pkg/log/log.go:4:2: missing go.sum entry for module providing package github.com/natefinch/lumberjack (imported by github.com/busgo/pink/pkg/log); to add:
+#13 0.203 	go get github.com/busgo/pink/pkg/log
+#13 0.203 pkg/log/log.go:5:2: missing go.sum entry for module providing package go.uber.org/zap (imported by github.com/busgo/pink/pkg/log); to add:
+#13 0.203 	go get github.com/busgo/pink/pkg/log
+#13 0.203 pkg/log/log.go:6:2: missing go.sum entry for module providing package go.uber.org/zap/zapcore (imported by github.com/busgo/pink/pkg/log); to add:
+#13 0.203 	go get github.com/busgo/pink/pkg/log
+#13 0.203 conf/app.go:5:2: missing go.sum entry for module providing package github.com/spf13/viper (imported by github.com/busgo/pink/conf); to add:
+#13 0.203 	go get github.com/busgo/pink/conf
+#13 0.203 db/db.go:6:2: missing go.sum entry for module providing package github.com/go-sql-driver/mysql (imported by github.com/busgo/pink/db); to add:
+#13 0.203 	go get github.com/busgo/pink/db
+#13 0.203 db/db.go:7:2: missing go.sum entry for module providing package github.com/jmoiron/sqlx (imported by github.com/busgo/pink/db); to add:
+#13 0.203 	go get github.com/busgo/pink/db
+#13 0.203 pkg/etcd/etcd.go:6:2: missing go.sum entry for module providing package go.etcd.io/etcd/api/v3/mvccpb (imported by github.com/busgo/pink/pkg/etcd); to add:
+#13 0.203 	go get github.com/busgo/pink/pkg/etcd
+#13 0.203 pkg/etcd/etcd.go:7:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3 (imported by github.com/busgo/pink/pkg/etcd); to add:
+#13 0.203 	go get github.com/busgo/pink/pkg/etcd
+#13 0.203 pkg/etcd/etcd.go:8:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3/concurrency (imported by github.com/busgo/pink/node); to add:
+#13 0.203 	go get github.com/busgo/pink/node
+#13 0.203 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
+#13 0.203 	go get github.com/busgo/pink/schedule
+#13 0.203 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
+#13 0.203 	go get github.com/busgo/pink/http
+#13 0.203 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
+#13 0.203 	go get github.com/busgo/pink/node
+#13 0.203 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
+#13 0.203 	go get github.com/busgo/pink/http
+#13 0.203 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig (imported by github.com/busgo/pink); to add:
+#13 0.203 	go get github.com/busgo/pink
+#13 ERROR: process &quot;/bin/sh -c mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/pink .&quot; did not complete successfully: exit code: 1
+------
+ &gt; [builder 6/6] RUN mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .:
+0.203 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
+0.203 	go get github.com/busgo/pink/schedule
+0.203 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
+0.203 	go get github.com/busgo/pink/http
+0.203 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
+0.203 	go get github.com/busgo/pink/node
+0.203 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
+0.203 	go get github.com/busgo/pink/http
+0.203 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig (imported by github.com/busgo/pink); to add:
+0.203 	go get github.com/busgo/pink
+------
+Dockerfile:10
+--------------------
+   9 |     
+  10 | &gt;&gt;&gt; RUN mkdir -p /out &amp;&amp; \
+  11 | &gt;&gt;&gt;     CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .
+  12 |     
+--------------------
+ERROR: failed to build: failed to solve: process &quot;/bin/sh -c mkdir -p /out &amp;&amp;     CGO_ENABLED=0 go build -trimpath -ldflags=\&quot;-s -w\&quot; -o /out/pink .&quot; did not complete successfully: exit code: 1
+</pre></details></div></div><h4>Validation</h4><p class="muted">Validation did not run for this attempt (build failed before L1/L2/L3).</p></article><article class="attempt" id="attempt-5"><div class="attempt-head"><h3>Attempt 5</h3><div class="badges"><span class="badge bad">Build L0: fail</span><span class="badge neutral">Runtime L1: n/a</span><span class="badge neutral">Functional L2: n/a</span><span class="badge neutral">source: repair</span><span class="badge neutral">Static L3: n/a</span></div></div><div class="muted small">Dockerfile sha256 <code>97b4b62679f07e1006ffb7872da3526e057214bfb56ca0444dd2bfa659209c61</code> · build 0.7s · exit 1</div><div class="repair-block"><h4>Repair step: attempt 4 → 5</h4><div class="callout info"><strong>KG repair path was selected after the previous failure</strong><p>Matched error <code>err:go-sum</code> — go: missing go.sum entry, go.mod needs updates, or go.sum not found (root cause: The repository has no go.sum, or go.sum/go.mod entries are stale or incomplete because modules were not tidied or downloaded before the build.)<br><span class="muted small">provenance: https://go.dev/ref/mod#go-mod-tidy</span></p><p>Retrieved solutions:</p><ul><li><code>sol:go-mod-tidy</code> — When the repository has no go.sum or go.sum is missing/uncommitted entries, copy go.mod and the sources, run go mod tidy to generate go.sum and download modules, then build; adapt the build layout to the project.<br><span class="muted small">code: <code>COPY go.mod ./
+COPY . .
+RUN go mod tidy
+RUN CGO_ENABLED=0 go build -o /out/app .</code></span><br><span class="muted small">provenance: https://go.dev/ref/mod#go-mod-tidy</span></li><li><code>sol:go-mod-download</code> — When go.sum exists and is up to date, copy go.mod and go.sum, then download modules before copying the rest of the source.<br><span class="muted small">code: <code>COPY go.mod go.sum ./
 RUN go mod download</code></span><br><span class="muted small">provenance: https://go.dev/ref/mod#go-mod-download</span></li></ul></div><h4>Dockerfile diff</h4><pre class="diff"><span class="diff-meta">--- previous</span>
 <span class="diff-meta">+++ current</span>
-<span class="diff-hunk">@@ -7,7 +7,8 @@</span>
+<span class="diff-hunk">@@ -2,7 +2,7 @@</span>
 <span class="diff-ctx"> </span>
-<span class="diff-ctx"> COPY . .</span>
+<span class="diff-ctx"> WORKDIR /src</span>
 <span class="diff-ctx"> </span>
-<span class="diff-del">-RUN mkdir -p /out/app /out/work &amp;&amp; \</span>
-<span class="diff-add">+RUN go mod tidy &amp;&amp; \</span>
-<span class="diff-add">+    mkdir -p /out/app /out/work &amp;&amp; \</span>
-<span class="diff-ctx">     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/app/pink main.go &amp;&amp; \</span>
-<span class="diff-ctx">     cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp; \</span>
-<span class="diff-ctx">     touch /out/work/.keep</span></pre></div><details open><summary>Generated Dockerfile (attempt 3)</summary><pre class="code">FROM golang:1.23-alpine AS builder
+<span class="diff-del">-COPY go.mod ./</span>
+<span class="diff-add">+COPY go.mod go.sum ./</span>
+<span class="diff-ctx"> RUN go mod download</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> COPY . .</span></pre></div><details open><summary>Generated Dockerfile (attempt 5, source: repair)</summary><pre class="code">FROM golang:1.23-alpine AS builder
 
 WORKDIR /src
 
-COPY go.* ./
+COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
 
-RUN go mod tidy &amp;&amp; \
-    mkdir -p /out/app /out/work &amp;&amp; \
-    CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/app/pink main.go &amp;&amp; \
-    cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp; \
-    touch /out/work/.keep
+RUN mkdir -p /out &amp;&amp; \
+    CGO_ENABLED=0 go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/pink .
 
 FROM gcr.io/distroless/static-debian12:nonroot
 
-COPY --chown=nonroot:nonroot --from=builder /out/app /app
-COPY --chown=nonroot:nonroot --from=builder /out/work /work
+WORKDIR /tmp
 
-WORKDIR /work
-USER nonroot:nonroot
+COPY --from=builder --chown=65532:65532 /out/pink /app/pink
+COPY --chown=65532:65532 app-docker.yaml /app/app-docker.yaml
+
+USER 65532:65532
 
 EXPOSE 8001
 
-ENTRYPOINT [&quot;/app/pink&quot;, &quot;-conf&quot;, &quot;/app/app-docker.yaml&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>True</td></tr><tr><th>Exit code</th><td>0</td></tr><tr><th>Duration</th><td>22.1s</td></tr><tr><th>Image tag</th><td>dp-repair-busgo-pink-r3</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-repair-busgo-pink --no-cache --pull --load --progress=plain -t dp-repair-busgo-pink-r3 -f demos/repair/runs/busgo__pink/attempt_03/Dockerfile demos/repair/work/repos/busgo__pink</code></p></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">#0 building with &quot;dp-repair-busgo-pink&quot; instance using docker-container driver
+ENTRYPOINT [&quot;/app/pink&quot;, &quot;-conf&quot;, &quot;/app/app-docker.yaml&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>False</td></tr><tr><th>Exit code</th><td>1</td></tr><tr><th>Duration</th><td>0.7s</td></tr><tr><th>Image tag</th><td>dw-repair-busgo-pink-r5</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-repair-busgo-pink --no-cache --pull --load --progress=plain -t dw-repair-busgo-pink-r5 -f demos/repair/runs/busgo__pink/attempt_05/Dockerfile demos/repair/work/repos/busgo__pink</code></p><p><strong>Error tail</strong></p><pre class="log" style="max-height:260px">#0 building with &quot;dp-repair-busgo-pink&quot; instance using docker-container driver
 
 #1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 639B done
+#1 transferring dockerfile: 508B done
 #1 DONE 0.0s
 
 #2 [internal] load metadata for docker.io/library/golang:1.23-alpine
 #2 DONE 0.3s
 
 #3 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
-#3 DONE 0.4s
+#3 DONE 0.5s
 
 #4 [internal] load .dockerignore
 #4 transferring context: 2B done
@@ -580,70 +978,87 @@ ENTRYPOINT [&quot;/app/pink&quot;, &quot;-conf&quot;, &quot;/app/app-docker.yaml
 
 #7 [stage-1 1/4] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
 #7 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.0s done
-#7 CACHED
+#7 DONE 0.0s
 
-#8 [internal] load build context
-#8 transferring context: 11.71kB 0.0s done
-#8 DONE 0.0s
+#8 [stage-1 2/4] WORKDIR /tmp
+#8 CACHED
 
-#9 [builder 3/6] COPY go.* ./
+#9 [internal] load build context
+#9 transferring context: 11.71kB 0.0s done
 #9 DONE 0.0s
 
-#10 [builder 4/6] RUN go mod download
-#10 DONE 9.0s
+#10 [builder 3/6] COPY go.mod go.sum ./
+#10 ERROR: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::sxxu2r2jf52niraman5do4f3l: &quot;/go.sum&quot;: not found
+------
+ &gt; [builder 3/6] COPY go.mod go.sum ./:
+------
+Dockerfile:5
+--------------------
+   3 |     WORKDIR /src
+   4 |     
+   5 | &gt;&gt;&gt; COPY go.mod go.sum ./
+   6 |     RUN go mod download
+   7 |     
+--------------------
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::sxxu2r2jf52niraman5do4f3l: &quot;/go.sum&quot;: not found</pre></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">#0 building with &quot;dp-repair-busgo-pink&quot; instance using docker-container driver
 
-#11 [builder 5/6] COPY . .
-#11 DONE 0.2s
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 508B done
+#1 DONE 0.0s
 
-#12 [builder 6/6] RUN go mod tidy &amp;&amp;     mkdir -p /out/app /out/work &amp;&amp;     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/app/pink main.go &amp;&amp;     cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp;     touch /out/work/.keep
-#12 DONE 10.9s
+#2 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#2 DONE 0.3s
 
-#13 [stage-1 2/4] COPY --chown=nonroot:nonroot --from=builder /out/app /app
-#13 DONE 0.0s
+#3 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+#3 DONE 0.5s
 
-#14 [stage-1 3/4] COPY --chown=nonroot:nonroot --from=builder /out/work /work
-#14 DONE 0.0s
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
 
-#15 [stage-1 4/4] WORKDIR /work
-#15 DONE 0.0s
+#5 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#5 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#5 DONE 0.0s
 
-#16 exporting to docker image format
-#16 exporting layers
-#16 exporting layers 0.7s done
-#16 exporting manifest sha256:a6f72ce3c7ea26d3c2e16c987a64f393d4eba93e20059673ce39f61a0210d32f done
-#16 exporting config sha256:77d5c78b0499a2f485b482c6a0f49e738a41584150da60878e8b52dea9c26f4f done
-#16 sending tarball
-#16 sending tarball 0.5s done
-#16 DONE 1.2s
+#6 [builder 2/6] WORKDIR /src
+#6 CACHED
 
-#17 importing to docker
-#17 loading layer 7223ea1323e8 83.90kB / 83.90kB 0.5s done
-#17 loading layer 8fa10c0194df 12.48kB / 12.48kB 0.4s done
-#17 loading layer 35b5ba6e08cd 445.71kB / 445.71kB 0.4s done
-#17 loading layer 114dde0fefeb 29.00kB / 29.00kB 0.2s done
-#17 loading layer 4d049f83d9cf 67B / 67B 0.2s done
-#17 loading layer af5aa97ebe6c 188B / 188B 0.2s done
-#17 loading layer 6f1cdceb6a31 123B / 123B 0.2s done
-#17 loading layer bd3cdfae1d3f 162B / 162B 0.2s done
-#17 loading layer 4cde6b0bb6f5 80B / 80B 0.2s done
-#17 loading layer ad51d0769d16 351B / 351B 0.2s done
-#17 loading layer 6e7fbcf090d0 314B / 314B 0.1s done
-#17 loading layer 5904c32f457c 143.35kB / 143.35kB 0.1s done
-#17 loading layer e25d23df783b 6.46MB / 6.46MB 0.1s done
-#17 loading layer cbe679ae3133 128B / 128B 0.0s done
-#17 loading layer 5f70bf18a086 32B / 32B 0.0s done
-#17 DONE 0.5s</pre><details><summary>Full build log (2,969 chars)</summary><pre class="log" style="max-height:460px">
+#7 [stage-1 1/4] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#7 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.0s done
+#7 DONE 0.0s
+
+#8 [stage-1 2/4] WORKDIR /tmp
+#8 CACHED
+
+#9 [internal] load build context
+#9 transferring context: 11.71kB 0.0s done
+#9 DONE 0.0s
+
+#10 [builder 3/6] COPY go.mod go.sum ./
+#10 ERROR: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::sxxu2r2jf52niraman5do4f3l: &quot;/go.sum&quot;: not found
+------
+ &gt; [builder 3/6] COPY go.mod go.sum ./:
+------
+Dockerfile:5
+--------------------
+   3 |     WORKDIR /src
+   4 |     
+   5 | &gt;&gt;&gt; COPY go.mod go.sum ./
+   6 |     RUN go mod download
+   7 |     
+--------------------
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::sxxu2r2jf52niraman5do4f3l: &quot;/go.sum&quot;: not found</pre><details><summary>Full build log (1,732 chars)</summary><pre class="log" style="max-height:460px">
 #0 building with &quot;dp-repair-busgo-pink&quot; instance using docker-container driver
 
 #1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 639B done
+#1 transferring dockerfile: 508B done
 #1 DONE 0.0s
 
 #2 [internal] load metadata for docker.io/library/golang:1.23-alpine
 #2 DONE 0.3s
 
 #3 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
-#3 DONE 0.4s
+#3 DONE 0.5s
 
 #4 [internal] load .dockerignore
 #4 transferring context: 2B done
@@ -658,192 +1073,30 @@ ENTRYPOINT [&quot;/app/pink&quot;, &quot;-conf&quot;, &quot;/app/app-docker.yaml
 
 #7 [stage-1 1/4] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
 #7 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.0s done
-#7 CACHED
+#7 DONE 0.0s
 
-#8 [internal] load build context
-#8 transferring context: 11.71kB 0.0s done
-#8 DONE 0.0s
+#8 [stage-1 2/4] WORKDIR /tmp
+#8 CACHED
 
-#9 [builder 3/6] COPY go.* ./
+#9 [internal] load build context
+#9 transferring context: 11.71kB 0.0s done
 #9 DONE 0.0s
 
-#10 [builder 4/6] RUN go mod download
-#10 DONE 9.0s
-
-#11 [builder 5/6] COPY . .
-#11 DONE 0.2s
-
-#12 [builder 6/6] RUN go mod tidy &amp;&amp;     mkdir -p /out/app /out/work &amp;&amp;     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=&quot;-s -w&quot; -o /out/app/pink main.go &amp;&amp;     cp app-docker.yaml /out/app/app-docker.yaml &amp;&amp;     touch /out/work/.keep
-#12 DONE 10.9s
-
-#13 [stage-1 2/4] COPY --chown=nonroot:nonroot --from=builder /out/app /app
-#13 DONE 0.0s
-
-#14 [stage-1 3/4] COPY --chown=nonroot:nonroot --from=builder /out/work /work
-#14 DONE 0.0s
-
-#15 [stage-1 4/4] WORKDIR /work
-#15 DONE 0.0s
-
-#16 exporting to docker image format
-#16 exporting layers
-#16 exporting layers 0.7s done
-#16 exporting manifest sha256:a6f72ce3c7ea26d3c2e16c987a64f393d4eba93e20059673ce39f61a0210d32f done
-#16 exporting config sha256:77d5c78b0499a2f485b482c6a0f49e738a41584150da60878e8b52dea9c26f4f done
-#16 sending tarball
-#16 sending tarball 0.5s done
-#16 DONE 1.2s
-
-#17 importing to docker
-#17 loading layer 7223ea1323e8 83.90kB / 83.90kB 0.5s done
-#17 loading layer 8fa10c0194df 12.48kB / 12.48kB 0.4s done
-#17 loading layer 35b5ba6e08cd 445.71kB / 445.71kB 0.4s done
-#17 loading layer 114dde0fefeb 29.00kB / 29.00kB 0.2s done
-#17 loading layer 4d049f83d9cf 67B / 67B 0.2s done
-#17 loading layer af5aa97ebe6c 188B / 188B 0.2s done
-#17 loading layer 6f1cdceb6a31 123B / 123B 0.2s done
-#17 loading layer bd3cdfae1d3f 162B / 162B 0.2s done
-#17 loading layer 4cde6b0bb6f5 80B / 80B 0.2s done
-#17 loading layer ad51d0769d16 351B / 351B 0.2s done
-#17 loading layer 6e7fbcf090d0 314B / 314B 0.1s done
-#17 loading layer 5904c32f457c 143.35kB / 143.35kB 0.1s done
-#17 loading layer e25d23df783b 6.46MB / 6.46MB 0.1s done
-#17 loading layer cbe679ae3133 128B / 128B 0.0s done
-#17 loading layer 5f70bf18a086 32B / 32B 0.0s done
-#17 DONE 0.5s
-</pre></details></div></div><h4>Validation</h4><div class="tiers"><div class="tier"><div class="tier-title">L0 · Build</div><div><span class="badge ok">success</span></div><div class="muted small">exit=0 · 22.1s</div></div><div class="tier"><div class="tier-title">L1 · Runtime smoke</div><div><span class="badge bad">failed</span></div><div class="muted small">mode=either · still_running=False · exit=2 · 5.2s</div></div><div class="tier"><div class="tier-title">L2 · Functional</div><div><span class="badge neutral">not run</span></div><div class="muted small">no functional probe supplied</div></div><div class="tier"><div class="tier-title">L3 · Static (diagnostic)</div><div><span class="badge neutral">mismatch</span></div><div class="muted small">not a correctness gate</div></div></div><p><strong>Functional probe command:</strong> <code>curl -sS -o /dev/null http://localhost:8001/</code></p><h4>L1 runtime logs</h4><pre class="code" style="max-height:220px">{&quot;level&quot;:&quot;error&quot;,&quot;timestamp&quot;:&quot;2026-12-22 02:11:26&quot;,&quot;message&quot;:&quot;can not connect the etcd endpoints [etcd:2379].......context deadline exceeded&quot;,&quot;service_name&quot;:&quot;pink&quot;}
-{&quot;level&quot;:&quot;error&quot;,&quot;timestamp&quot;:&quot;2026-12-22 02:11:26&quot;,&quot;message&quot;:&quot;the pink service start fail could not build arguments for function \&quot;main\&quot;.main.func1\n\t./main.go:58:\nfailed to build *http.Service:\ncould not build arguments for function \&quot;github.com/busgo/pink/http\&quot;.NewHttpService\n\tgithub.com/busgo/pink/http/http.go:49:\nfailed to build *etcd.Cli:\nreceived non-nil error from function \&quot;main\&quot;.BuildApp.func2\n\t./main.go:31:\ncontext deadline exceeded&quot;,&quot;service_name&quot;:&quot;pink&quot;}
-{&quot;level&quot;:&quot;warn&quot;,&quot;ts&quot;:&quot;2026-12-22T02:11:26.511Z&quot;,&quot;logger&quot;:&quot;etcd-client&quot;,&quot;caller&quot;:&quot;v3@v3.5.0/retry_interceptor.go:62&quot;,&quot;msg&quot;:&quot;retrying of unary invoker failed&quot;,&quot;target&quot;:&quot;etcd-endpoints://0xc000231340/#initially=[etcd:2379]&quot;,&quot;attempt&quot;:0,&quot;error&quot;:&quot;rpc error: code = DeadlineExceeded desc = latest balancer error: last connection error: connection error: desc = \&quot;transport: Error while dialing dial tcp: lookup etcd on 183.60.83.19:53: no such host\&quot;&quot;}
-panic: could not build arguments for function &quot;main&quot;.main.func1 (./main.go:58): failed to build *http.Service: could not build arguments for function &quot;github.com/busgo/pink/http&quot;.NewHttpService (github.com/busgo/pink/http/http.go:49): failed to build *etcd.Cli: received non-nil error from function &quot;main&quot;.BuildApp.func2 (./main.go:31): context deadline exceeded
-
-goroutine 1 [running]:
-main.main()
-	./main.go:64 +0xfd
-</pre><h4>L3 static comparison (diagnostic only)</h4><table class="compact"><thead><tr><th>attribute</th><th>result</th></tr></thead><tbody><tr><td>entrypoint</td><td><span class="badge warn">differ</span></td></tr><tr><td>cmd</td><td><span class="badge ok">match</span></td></tr><tr><td>working_dir</td><td><span class="badge warn">differ</span></td></tr><tr><td>exposed_ports</td><td><span class="badge warn">differ</span></td></tr><tr><td>env</td><td><span class="badge warn">differ</span></td></tr></tbody></table><details><summary>Static attribute details</summary><pre class="json">{
-  &quot;original&quot;: {
-    &quot;entrypoint&quot;: [
-      &quot;/bin/sh&quot;,
-      &quot;-c&quot;,
-      &quot;./$APP_NAME -conf=$CONF_FILLE&quot;
-    ],
-    &quot;cmd&quot;: null,
-    &quot;working_dir&quot;: &quot;/build&quot;,
-    &quot;exposed_ports&quot;: [
-      &quot;${HTTP_PORT}&quot;
-    ],
-    &quot;env&quot;: {
-      &quot;GOPROXY&quot;: &quot;https://goproxy.cn&quot;,
-      &quot;HTTP_PORT&quot;: &quot;8001&quot;,
-      &quot;APP_NAME&quot;: &quot;pink&quot;,
-      &quot;CONF_FILLE&quot;: &quot;app-docker.yaml&quot;
-    }
-  },
-  &quot;generated&quot;: {
-    &quot;entrypoint&quot;: [
-      &quot;/app/pink&quot;,
-      &quot;-conf&quot;,
-      &quot;/app/app-docker.yaml&quot;
-    ],
-    &quot;cmd&quot;: null,
-    &quot;working_dir&quot;: &quot;/work&quot;,
-    &quot;exposed_ports&quot;: [
-      &quot;8001&quot;
-    ],
-    &quot;env&quot;: {}
-  },
-  &quot;env_diff&quot;: {
-    &quot;APP_NAME&quot;: {
-      &quot;original&quot;: &quot;pink&quot;,
-      &quot;generated&quot;: null
-    },
-    &quot;CONF_FILLE&quot;: {
-      &quot;original&quot;: &quot;app-docker.yaml&quot;,
-      &quot;generated&quot;: null
-    },
-    &quot;GOPROXY&quot;: {
-      &quot;original&quot;: &quot;https://goproxy.cn&quot;,
-      &quot;generated&quot;: null
-    },
-    &quot;HTTP_PORT&quot;: {
-      &quot;original&quot;: &quot;8001&quot;,
-      &quot;generated&quot;: null
-    }
-  }
-}</pre></details><details><summary>Validation JSON</summary><pre class="json">{
-  &quot;smoke&quot;: {
-    &quot;passed&quot;: false,
-    &quot;duration_s&quot;: 5.150951623916626,
-    &quot;still_running&quot;: false,
-    &quot;exit_code&quot;: 2,
-    &quot;mode&quot;: &quot;either&quot;,
-    &quot;logs_tail&quot;: &quot;{\&quot;level\&quot;:\&quot;error\&quot;,\&quot;timestamp\&quot;:\&quot;2026-12-22 02:11:26\&quot;,\&quot;message\&quot;:\&quot;can not connect the etcd endpoints [etcd:2379].......context deadline exceeded\&quot;,\&quot;service_name\&quot;:\&quot;pink\&quot;}\n{\&quot;level\&quot;:\&quot;error\&quot;,\&quot;timestamp\&quot;:\&quot;2026-12-22 02:11:26\&quot;,\&quot;message\&quot;:\&quot;the pink service start fail could not build arguments for function \\\&quot;main\\\&quot;.main.func1\\n\\t./main.go:58:\\nfailed to build *http.Service:\\ncould not build arguments for function \\\&quot;github.com/busgo/pink/http\\\&quot;.NewHttpService\\n\\tgithub.com/busgo/pink/http/http.go:49:\\nfailed to build *etcd.Cli:\\nreceived non-nil error from function \\\&quot;main\\\&quot;.BuildApp.func2\\n\\t./main.go:31:\\ncontext deadline exceeded\&quot;,\&quot;service_name\&quot;:\&quot;pink\&quot;}\n{\&quot;level\&quot;:\&quot;warn\&quot;,\&quot;ts\&quot;:\&quot;2026-12-22T02:11:26.511Z\&quot;,\&quot;logger\&quot;:\&quot;etcd-client\&quot;,\&quot;caller\&quot;:\&quot;v3@v3.5.0/retry_interceptor.go:62\&quot;,\&quot;msg\&quot;:\&quot;retrying of unary invoker failed\&quot;,\&quot;target\&quot;:\&quot;etcd-endpoints://0xc000231340/#initially=[etcd:2379]\&quot;,\&quot;attempt\&quot;:0,\&quot;error\&quot;:\&quot;rpc error: code = DeadlineExceeded desc = latest balancer error: last connection error: connection error: desc = \\\&quot;transport: Error while dialing dial tcp: lookup etcd on 183.60.83.19:53: no such host\\\&quot;\&quot;}\npanic: could not build arguments for function \&quot;main\&quot;.main.func1 (./main.go:58): failed to build *http.Service: could not build arguments for function \&quot;github.com/busgo/pink/http\&quot;.NewHttpService (github.com/busgo/pink/http/http.go:49): failed to build *etcd.Cli: received non-nil error from function \&quot;main\&quot;.BuildApp.func2 (./main.go:31): context deadline exceeded\n\ngoroutine 1 [running]:\nmain.main()\n\t./main.go:64 +0xfd\n&quot;,
-    &quot;error&quot;: &quot;&quot;
-  },
-  &quot;runtime_success&quot;: false,
-  &quot;static&quot;: {
-    &quot;match&quot;: false,
-    &quot;checks&quot;: {
-      &quot;entrypoint&quot;: false,
-      &quot;cmd&quot;: true,
-      &quot;working_dir&quot;: false,
-      &quot;exposed_ports&quot;: false,
-      &quot;env&quot;: false
-    },
-    &quot;env_diff&quot;: {
-      &quot;APP_NAME&quot;: {
-        &quot;original&quot;: &quot;pink&quot;,
-        &quot;generated&quot;: null
-      },
-      &quot;CONF_FILLE&quot;: {
-        &quot;original&quot;: &quot;app-docker.yaml&quot;,
-        &quot;generated&quot;: null
-      },
-      &quot;GOPROXY&quot;: {
-        &quot;original&quot;: &quot;https://goproxy.cn&quot;,
-        &quot;generated&quot;: null
-      },
-      &quot;HTTP_PORT&quot;: {
-        &quot;original&quot;: &quot;8001&quot;,
-        &quot;generated&quot;: null
-      }
-    },
-    &quot;original&quot;: {
-      &quot;entrypoint&quot;: [
-        &quot;/bin/sh&quot;,
-        &quot;-c&quot;,
-        &quot;./$APP_NAME -conf=$CONF_FILLE&quot;
-      ],
-      &quot;cmd&quot;: null,
-      &quot;working_dir&quot;: &quot;/build&quot;,
-      &quot;exposed_ports&quot;: [
-        &quot;${HTTP_PORT}&quot;
-      ],
-      &quot;env&quot;: {
-        &quot;GOPROXY&quot;: &quot;https://goproxy.cn&quot;,
-        &quot;HTTP_PORT&quot;: &quot;8001&quot;,
-        &quot;APP_NAME&quot;: &quot;pink&quot;,
-        &quot;CONF_FILLE&quot;: &quot;app-docker.yaml&quot;
-      }
-    },
-    &quot;generated&quot;: {
-      &quot;entrypoint&quot;: [
-        &quot;/app/pink&quot;,
-        &quot;-conf&quot;,
-        &quot;/app/app-docker.yaml&quot;
-      ],
-      &quot;cmd&quot;: null,
-      &quot;working_dir&quot;: &quot;/work&quot;,
-      &quot;exposed_ports&quot;: [
-        &quot;8001&quot;
-      ],
-      &quot;env&quot;: {}
-    }
-  },
-  &quot;static_match&quot;: false,
-  &quot;functional&quot;: null,
-  &quot;validated&quot;: false,
-  &quot;verification_passed&quot;: false
-}</pre></details><div class="extras"><h4>Hadolint</h4><table class="kv"><tr><th>Total issues</th><td>1</td></tr><tr><th>By severity</th><td>{&#x27;info&#x27;: 1}</td></tr></table><h4>Image metrics</h4><table class="kv"><tr><th>Size (MB)</th><td>18.11</td></tr><tr><th>Layers</th><td>15</td></tr><tr><th>Entrypoint</th><td>[&#x27;/app/pink&#x27;, &#x27;-conf&#x27;, &#x27;/app/app-docker.yaml&#x27;]</td></tr><tr><th>Working dir</th><td>/work</td></tr><tr><th>Exposed ports</th><td>[&#x27;8001/tcp&#x27;]</td></tr></table></div></article></section><section id="cost"><h2>Tokens &amp; time</h2><table class="kv"><tr><th>LLM model</th><td>deepseek-flash</td></tr><tr><th>LLM calls</th><td>5</td></tr><tr><th>Prompt tokens</th><td>11313</td></tr><tr><th>Completion tokens</th><td>13016</td></tr><tr><th>Total tokens</th><td>24329</td></tr><tr><th>LLM request latency (sum)</th><td>57.1s</td></tr><tr><th>Build time (sum)</th><td>56.8s</td></tr><tr><th>Wall-clock time</th><td>122.9s</td></tr></table><h3>LLM calls</h3><table class="compact"><thead><tr><th>tag</th><th>model</th><th>latency</th><th>prompt tok</th><th>completion tok</th><th>status</th></tr></thead><tbody><tr><td><code>perception:select_files</code></td><td>deepseek-flash</td><td>2.4s</td><td>841</td><td>396</td><td>ok</td></tr><tr><td><code>perception:understand</code></td><td>deepseek-flash</td><td>11.7s</td><td>4417</td><td>2619</td><td>ok</td></tr><tr><td><code>generate</code></td><td>deepseek-flash</td><td>27.3s</td><td>3322</td><td>6377</td><td>ok</td></tr><tr><td><code>repair-1</code></td><td>deepseek-flash</td><td>2.6s</td><td>1097</td><td>533</td><td>ok</td></tr><tr><td><code>repair-2</code></td><td>deepseek-flash</td><td>13.1s</td><td>1636</td><td>3091</td><td>ok</td></tr></tbody></table></section><section id="config"><h2>Configuration &amp; environment</h2><table class="kv"><tr><th>Exact command</th><td>dweaver generate https://github.com/busgo/pink --commit 60c0c32b61b2641c2a2cff25d424c28085d2d548 --out demos/repair --kg data/kg/docs_kg.json --max-rounds 5 --no-repair-on-validation</td></tr><tr><th>Run directory</th><td>demos/repair/runs/busgo__pink</td></tr><tr><th>Created at</th><td>2026-12-22T02:09:27.049742+00:00</td></tr><tr><th>LLM base URL</th><td>https://api.deepseek.com</td></tr><tr><th>LLM temperature</th><td>0.2</td></tr><tr><th>LLM max tokens</th><td>16384</td></tr><tr><th>LLM reasoning effort</th><td>low</td></tr><tr><th>Functional probe</th><td>curl -sS -o /dev/null http://localhost:8001/</td></tr><tr><th>Runtime mode</th><td>either</td></tr></table><h3>Environment</h3><table class="kv"><tr><th>Python</th><td>3.12.3</td></tr><tr><th>Platform</th><td>Linux-6.8.0-71-generic-x86_64-with-glibc2.39</td></tr><tr><th>Docker</th><td>Docker version 28.2.2, build 28.2.2-0ubuntu1~24.04.1</td></tr><tr><th>Docker server</th><td>28.2.2</td></tr><tr><th>Buildx</th><td>github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25</td></tr><tr><th>Hadolint</th><td>Haskell Dockerfile Linter 2.17.0</td></tr><tr><th>Trivy</th><td>Version: 0.77.0</td></tr><tr><th>Git</th><td>git version 2.43.0</td></tr></table><details><summary>Raw run configuration</summary><pre class="json">{
+#10 [builder 3/6] COPY go.mod go.sum ./
+#10 ERROR: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::sxxu2r2jf52niraman5do4f3l: &quot;/go.sum&quot;: not found
+------
+ &gt; [builder 3/6] COPY go.mod go.sum ./:
+------
+Dockerfile:5
+--------------------
+   3 |     WORKDIR /src
+   4 |     
+   5 | &gt;&gt;&gt; COPY go.mod go.sum ./
+   6 |     RUN go mod download
+   7 |     
+--------------------
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::sxxu2r2jf52niraman5do4f3l: &quot;/go.sum&quot;: not found
+</pre></details></div></div><h4>Validation</h4><p class="muted">Validation did not run for this attempt (build failed before L1/L2/L3).</p></article></section><section id="cost"><h2>Tokens &amp; time</h2><table class="kv"><tr><th>LLM model</th><td>deepseek-flash</td></tr><tr><th>LLM calls</th><td>7</td></tr><tr><th>Prompt tokens</th><td>14407</td></tr><tr><th>Completion tokens</th><td>10368</td></tr><tr><th>Total tokens</th><td>24775</td></tr><tr><th>LLM request latency (sum)</th><td>45.9s</td></tr><tr><th>Build time (sum)</th><td>55.4s</td></tr><tr><th>Wall-clock time</th><td>104.3s</td></tr></table><h3>LLM calls</h3><table class="compact"><thead><tr><th>tag</th><th>model</th><th>latency</th><th>prompt tok</th><th>completion tok</th><th>status</th></tr></thead><tbody><tr><td><code>perception:select_files</code></td><td>deepseek-flash</td><td>2.3s</td><td>841</td><td>473</td><td>ok</td></tr><tr><td><code>perception:understand</code></td><td>deepseek-flash</td><td>5.3s</td><td>4869</td><td>1081</td><td>ok</td></tr><tr><td><code>generate</code></td><td>deepseek-flash</td><td>18.7s</td><td>3379</td><td>4338</td><td>ok</td></tr><tr><td><code>repair-1</code></td><td>deepseek-flash</td><td>8.1s</td><td>1071</td><td>1882</td><td>ok</td></tr><tr><td><code>repair-2</code></td><td>deepseek-flash</td><td>1.4s</td><td>1631</td><td>346</td><td>ok</td></tr><tr><td><code>repair-3</code></td><td>deepseek-flash</td><td>9.2s</td><td>985</td><td>2024</td><td>ok</td></tr><tr><td><code>repair-4</code></td><td>deepseek-flash</td><td>0.9s</td><td>1631</td><td>224</td><td>ok</td></tr></tbody></table></section><section id="config"><h2>Configuration &amp; environment</h2><table class="kv"><tr><th>Exact command</th><td>dweaver generate https://github.com/busgo/pink --commit 60c0c32b61b2641c2a2cff25d424c28085d2d548 --out demos/repair --kg data/kg/docs_kg.json --max-rounds 5 --no-repair-on-validation --ignore-existing</td></tr><tr><th>Run directory</th><td>demos/repair/runs/busgo__pink</td></tr><tr><th>Created at</th><td>2026-12-23T02:15:52.399386+00:00</td></tr><tr><th>LLM base URL</th><td>https://api.deepseek.com</td></tr><tr><th>LLM temperature</th><td>0.2</td></tr><tr><th>LLM max tokens</th><td>16384</td></tr><tr><th>LLM reasoning effort</th><td>low</td></tr><tr><th>Functional probe</th><td>go test ./...</td></tr><tr><th>Functional probe source</th><td>auto</td></tr><tr><th>Functional probe rule</th><td>go-mod-test-files</td></tr><tr><th>Functional probe evidence</th><td>go.mod; pkg/etcd/etcd_test.go</td></tr><tr><th>Functional probe reason</th><td>auto-detected from go.mod and pkg/etcd/etcd_test.go</td></tr><tr><th>Runtime mode</th><td>either</td></tr></table><h3>Environment</h3><table class="kv"><tr><th>Python</th><td>3.12.3</td></tr><tr><th>Platform</th><td>Linux-6.8.0-71-generic-x86_64-with-glibc2.39</td></tr><tr><th>Docker</th><td>Docker version 28.2.2, build 28.2.2-0ubuntu1~24.04.1</td></tr><tr><th>Docker server</th><td>28.2.2</td></tr><tr><th>Buildx</th><td>github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25</td></tr><tr><th>Hadolint</th><td>Haskell Dockerfile Linter 2.17.0</td></tr><tr><th>Trivy</th><td>Version: 0.77.0</td></tr><tr><th>Git</th><td>git version 2.43.0</td></tr></table><details><summary>Raw run configuration</summary><pre class="json">{
   &quot;mode&quot;: &quot;ignore_existing&quot;,
   &quot;ignore_existing&quot;: true,
   &quot;runner_config&quot;: {
@@ -859,7 +1112,9 @@ main.main()
     &quot;runtime_mode&quot;: &quot;either&quot;,
     &quot;trivy&quot;: false,
     &quot;hadolint&quot;: true,
-    &quot;keep_images&quot;: false
+    &quot;keep_images&quot;: false,
+    &quot;mode&quot;: &quot;ignore_existing&quot;,
+    &quot;optimize&quot;: false
   },
   &quot;llm&quot;: {
     &quot;base_url&quot;: &quot;https://api.deepseek.com&quot;,
@@ -867,7 +1122,9 @@ main.main()
     &quot;temperature&quot;: 0.2,
     &quot;max_tokens&quot;: 16384,
     &quot;reasoning_effort&quot;: &quot;low&quot;,
-    &quot;seed&quot;: null
+    &quot;seed&quot;: null,
+    &quot;required&quot;: true,
+    &quot;skipped&quot;: []
   },
   &quot;optimization&quot;: null,
   &quot;check&quot;: null,
@@ -880,7 +1137,7 @@ main.main()
       &quot;Go&quot;: 1000
     }
   }
-}</pre></details><h3>Perception</h3><p><strong>Selected files:</strong> go.mod, main.go, app-docker.yaml, docker-compose.yml, README.md, package.json, vue.config.js, .env.production</p><details><summary>Inferred project profile</summary><pre class="json">{
+}</pre></details><h3>Perception</h3><p><strong>Selected files:</strong> README.md, go.mod, main.go, app-docker.yaml, docker-compose.yml, screenshot/package.json, screenshot/vue.config.js, screenshot/.env.production, example/pink-trade/go.mod, example/pink-trade/main.go</p><details><summary>Inferred project profile</summary><pre class="json">{
   &quot;language&quot;: &quot;go&quot;,
   &quot;package_manager&quot;: &quot;go&quot;,
   &quot;is_monorepo&quot;: true,
@@ -892,9 +1149,9 @@ main.main()
   &quot;runtime_version&quot;: &quot;1.16&quot;,
   &quot;env_vars&quot;: [],
   &quot;test_command&quot;: &quot;go test ./...&quot;,
-  &quot;functional_probe&quot;: &quot;curl -sS -o /dev/null http://localhost:8001/&quot;,
-  &quot;notes&quot;: &quot;Primary service is a Go 1.16 distributed task scheduler. Build root binary with `go build -o pink main.go`. Runtime requires etcd v3 and MySQL; initialize MySQL using db/init/pink.sql. Configuration is YAML via `-conf`; app-docker.yaml uses Docker service hostnames (`etcd:2379`, `mysql:3306`) and port 8001. docker-compose also exposes the Vue console on 8002 and includes separate example Go modules under example/pink-user and example/pink-trade. Frontend console is under static/ and uses npm/Node tooling separately.&quot;
-}</pre></details></section><footer>Generated by DockWeaver <code>dweaver report</code> (v0.1.0) at 2026-12-22T09:35:57Z. Self-contained HTML: inline CSS/JS only, no external resources.</footer>
+  &quot;functional_probe&quot;: &quot;docker-compose up -d &amp;&amp; curl -I http://127.0.0.1:8001&quot;,
+  &quot;notes&quot;: &quot;Primary service is a Go distributed job scheduler using etcd and MySQL. Build with `go build -o pink main.go`; Docker Compose also starts etcd, MySQL, example Go clients, and a Vue console in `static/` exposed on port 8002. The repository contains multiple Go modules under `example/` and a Node/Vue frontend, so it is effectively a monorepo.&quot;
+}</pre></details></section><footer>Generated by DockWeaver <code>dweaver report</code> (v0.1.0) at 2026-12-23T15:05:34Z. Self-contained HTML: inline CSS/JS only, no external resources.</footer>
 <script>
 (function(){
   var all=document.querySelectorAll('details');

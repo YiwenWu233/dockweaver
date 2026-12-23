@@ -81,70 +81,69 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
 </style>
 </head>
 <body>
-<header class="hero"><div><div class="eyebrow">DockWeaver · Run Report</div><h1>nodeSolidServer__node-solid-server</h1><div class="subtitle">https://github.com/nodeSolidServer/node-solid-server · commit <code>e023755cf879</code> · 2026-12-22T02:11:35.584545+00:00</div></div><div class="status"><span class="badge info">runtime_verified</span></div></header><section class="cards"><div class="card good"><div class="card-label">Build (L0)</div><div class="card-value">pass</div></div><div class="card good"><div class="card-label">Runtime (L1)</div><div class="card-value">pass</div></div><div class="card"><div class="card-label">Functional (L2)</div><div class="card-value">n/a</div></div><div class="card"><div class="card-label">Repair rounds</div><div class="card-value">1</div></div><div class="card"><div class="card-label">LLM calls</div><div class="card-value">3</div></div><div class="card"><div class="card-label">Total tokens</div><div class="card-value">22,212</div></div><div class="card"><div class="card-label">Wall time</div><div class="card-value">187.1s</div></div></section><section class="legend"><h2>Verification status tiers</h2><p class="muted">This run is <strong>runtime_verified</strong>: L0 build + L1 runtime passed; no L2 functional probe was supplied.</p><ul><li><code>functional_verified</code> — L0 build + L1 runtime + L2 functional probe all passed.</li><li><code>runtime_verified</code> — L0 build + L1 runtime passed; no L2 functional probe was supplied.</li><li><code>build_only</code> — L0 build passed, but L1 runtime or L2 functional verification did not pass.</li><li><code>failed</code> — L0 build failed.</li><li><code>error</code> — Run aborted with an unexpected exception.</li></ul></section><nav class="toc"><a href="#overview">Overview</a><a href="#leakage">Leakage guard (evaluation)</a><a href="#kg">KG provenance</a><a href="#timeline">Attempt timeline</a><a href="#cost">Tokens &amp; time</a><a href="#config">Configuration</a></nav><section id="overview"><h2>Overview</h2><table class="kv"><tr><th>Repository</th><td>nodeSolidServer__node-solid-server</td></tr><tr><th>Repository URL</th><td>https://github.com/nodeSolidServer/node-solid-server</td></tr><tr><th>Commit</th><td>e023755cf8793ced757d1693bf871639aacc06d7</td></tr><tr><th>Mode</th><td>ignore_existing (from scratch, evaluation/leakage-guarded)</td></tr><tr><th>Original Dockerfile present</th><td>True</td></tr><tr><th>Language</th><td>Node.js</td></tr><tr><th>Functional probe</th><td>node ./bin/solid --help</td></tr><tr><th>Model</th><td>deepseek-flash</td></tr><tr><th>Run ID</th><td>leakage</td></tr><tr><th>Method</th><td>dweaver</td></tr><tr><th>Status</th><td>runtime_verified</td></tr><tr><th>Status meaning</th><td>L0 build + L1 runtime passed; no L2 functional probe was supplied.</td></tr><tr><th>Repair rounds</th><td>1</td></tr><tr><th>Verification success (L0+L1[+L2])</th><td>True</td></tr><tr><th>Legacy static-gated validated</th><td>False</td></tr><tr><th>Exact command</th><td>dweaver generate https://github.com/nodeSolidServer/node-solid-server --commit e023755cf8793ced757d1693bf871639aacc06d7 --out demos/leakage --kg data/kg/docs_kg.json --max-rounds 2 --no-repair-on-validation --build-timeout 600</td></tr></table></section><section id="leakage"><h2>Leakage guard (from-scratch evaluation mode)</h2><div class="callout ok"><strong>Leakage guard verified.</strong> Every original Dockerfile was moved out of the working tree before any LLM call; the generation prompt contains only the cleaned tree and selected source files. Generated Dockerfiles live outside the repository context.</div><table class="kv"><tr><th>Archived original Dockerfiles</th><td>7</td></tr><tr><th>Dockerfiles in worktree before archiving</th><td>7</td></tr><tr><th>Dockerfiles in worktree after archiving</th><td>0</td></tr><tr><th>Verified clean before generation</th><td>True</td></tr><tr><th>Combined archive sha256</th><td>293e22e37ecb722127dce72414bdda0cf0680a1e46d64d916566568c37f7d908</td></tr><tr><th>Archive location</th><td>work/reference/nodeSolidServer__node-solid-server</td></tr></table><h3>Archived originals</h3><table class="compact"><thead><tr><th>path</th><th>bytes</th><th>sha256</th></tr></thead><tbody><tr><td><code>Dockerfile</code></td><td>468</td><td class="hash">2f181468864297995ca408016617b7d5dce78880b41c0aa8760b0edddd960623</td></tr><tr><td><code>docker-image/src/Dockerfile</code></td><td>823</td><td class="hash">77d75729bdd1a5d8ecc359c3bf9f7de2f7f3edc2beda46c65d4f6d6ddffb825d</td></tr><tr><td><code>test/surface/docker/cookie/Dockerfile</code></td><td>105</td><td class="hash">99bc316cea0eb6096fcd3e88d1b6c1e76dc65e0fcf92e56975d20657f0949cf8</td></tr><tr><td><code>test/surface/docker/server/Dockerfile</code></td><td>506</td><td class="hash">1f5d5e5967fdb88391d118c8aaad0b0c518b179dd98d54749d1edc4b2726fe2a</td></tr><tr><td><code>test/surface/docker/solid-crud/Dockerfile</code></td><td>98</td><td class="hash">08e2b6a9e9ba786e0d486177c8088426cee24446206d0e934abebb736378cb66</td></tr><tr><td><code>test/surface/docker/web-access-control/Dockerfile</code></td><td>45</td><td class="hash">536848ff0a49470239f713b70472853a7b6d8502c636da63bb10ad58b2969d6f</td></tr><tr><td><code>test/surface/docker/webid-provider/Dockerfile</code></td><td>41</td><td class="hash">2cb39ae03f63a736b4ccb0b56c7fd693952589037230d7a10bc5ee203bbfac60</td></tr></tbody></table></section><section id="kg"><h2>KG provenance &amp; retrieval</h2><table class="kv"><tr><th>KG file</th><td>data/kg/docs_kg.json</td></tr><tr><th>KG sha256</th><td>5ba854861fcf7fa4c7e37ce514076311775f3b405d2dd301d8272f44da70235b</td></tr><tr><th>Schema validation</th><td>valid</td></tr><tr><th>Nodes / edges</th><td>57 / 62</td></tr><tr><th>Provenance source types</th><td>official_docs: 57</td></tr><tr><th>Retrieved at</th><td>2026-12-21: 57</td></tr></table><div class="callout ok"><strong>KG provenance overlap check passed:</strong> 0 provenance references to <code>https://github.com/nodeSolidServer/node-solid-server</code>.</div><p><strong>Pilot-manifest overlap audit</strong></p><ul><li>data/manifests/pilot_24_checkedout.jsonl: checked 24, overlapping repos = 0</li><li>data/manifests/pilot_24.jsonl: checked 24, overlapping repos = 0</li></ul><h3>Node types</h3><table class="compact"><thead><tr><th>type</th><th>count</th></tr></thead><tbody><tr><td>BaseImage</td><td>5</td></tr><tr><td>Error</td><td>5</td></tr><tr><td>Exemplar</td><td>4</td></tr><tr><td>Instruction</td><td>22</td></tr><tr><td>Language</td><td>4</td></tr><tr><td>Rule</td><td>12</td></tr><tr><td>Solution</td><td>5</td></tr></tbody></table><h3>Retrieved generation path</h3><table class="kv"><tr><th>Language path</th><td>nodejs</td></tr><tr><th>Recommended base image</th><td>node:20-alpine</td></tr><tr><th>Base image provenance</th><td>https://hub.docker.com/_/node</td></tr><tr><th>Exemplar</th><td>Node.js-Express-Best-Practice</td></tr><tr><th>Exemplar provenance</th><td>https://docs.docker.com/build/building/best-practices/</td></tr><tr><th>Good instructions</th><td>3</td></tr><tr><th>Anti-pattern instructions</th><td>2</td></tr></table></section><section id="timeline"><h2>Attempt timeline</h2><div style="text-align:right"><button id="toggle-details" class="button" type="button">Expand all</button></div><article class="attempt" id="attempt-1"><div class="attempt-head"><h3>Attempt 1</h3><div class="badges"><span class="badge ok">Build L0: pass</span><span class="badge ok">Runtime L1: pass</span><span class="badge neutral">Functional L2: n/a</span><span class="badge neutral">Static L3: mismatch</span></div></div><div class="muted small">Dockerfile sha256 <code>cb838b159204f0597a56f6f006c5635be7bfe91a32d0eb356b95bfe0ff46f6d5</code> · build 148.1s · exit 0</div><details open><summary>Generated Dockerfile (attempt 1)</summary><pre class="code">FROM node:22.14-alpine
-
-ENV NODE_ENV=production \
-    PORT=8443
+<header class="hero"><div><div class="eyebrow">DockWeaver · Run Report</div><h1>nodeSolidServer__node-solid-server</h1><div class="subtitle">https://github.com/nodeSolidServer/node-solid-server · commit <code>e023755cf879</code> · 2026-12-23T02:17:43.983244+00:00</div></div><div class="status"><span class="badge warn">build_only</span></div></header><section class="cards"><div class="card good"><div class="card-label">Build (L0)</div><div class="card-value">pass</div></div><div class="card good"><div class="card-label">Runtime (L1)</div><div class="card-value">pass</div></div><div class="card bad"><div class="card-label">Functional (L2)</div><div class="card-value">fail</div></div><div class="card"><div class="card-label">Repair rounds</div><div class="card-value">1</div></div><div class="card"><div class="card-label">LLM calls</div><div class="card-value">3</div></div><div class="card"><div class="card-label">Total tokens</div><div class="card-value">23,941</div></div><div class="card"><div class="card-label">Wall time</div><div class="card-value">191.2s</div></div></section><section class="legend"><h2>Verification status tiers</h2><p class="muted">This run is <strong>build_only</strong>: L0 build passed, but L1 runtime or L2 functional verification did not pass.</p><ul><li><code>functional_verified</code> — L0 build + L1 runtime + L2 functional probe all passed.</li><li><code>runtime_verified</code> — L0 build + L1 runtime passed; no L2 functional probe was supplied.</li><li><code>build_only</code> — L0 build passed, but L1 runtime or L2 functional verification did not pass.</li><li><code>failed</code> — L0 build failed.</li><li><code>error</code> — Run aborted with an unexpected exception.</li></ul></section><nav class="toc"><a href="#overview">Overview</a><a href="#leakage">Leakage guard (evaluation)</a><a href="#kg">KG provenance</a><a href="#timeline">Attempt timeline</a><a href="#cost">Tokens &amp; time</a><a href="#config">Configuration</a></nav><section id="overview"><h2>Overview</h2><table class="kv"><tr><th>Repository</th><td>nodeSolidServer__node-solid-server</td></tr><tr><th>Repository URL</th><td>https://github.com/nodeSolidServer/node-solid-server</td></tr><tr><th>Commit</th><td>e023755cf8793ced757d1693bf871639aacc06d7</td></tr><tr><th>Mode</th><td>ignore_existing (from scratch, evaluation/leakage-guarded)</td></tr><tr><th>Original Dockerfile present</th><td>True</td></tr><tr><th>Existing Dockerfile used as starting point</th><td>False</td></tr><tr><th>Existing Dockerfile path</th><td>Dockerfile</td></tr><tr><th>Initial attempt source</th><td>generated</td></tr><tr><th>Language</th><td>Node.js</td></tr><tr><th>Functional probe</th><td>npm test</td></tr><tr><th>Functional probe source</th><td>auto</td></tr><tr><th>Functional probe rule</th><td>node-package-json-scripts-test</td></tr><tr><th>Functional probe evidence</th><td>package.json:scripts.test</td></tr><tr><th>Functional probe reason</th><td>auto-detected from package.json scripts.test</td></tr><tr><th>Model</th><td>deepseek-flash</td></tr><tr><th>Run ID</th><td>leakage</td></tr><tr><th>Method</th><td>dweaver</td></tr><tr><th>Status</th><td>build_only</td></tr><tr><th>Status meaning</th><td>L0 build passed, but L1 runtime or L2 functional verification did not pass.</td></tr><tr><th>Repair rounds</th><td>1</td></tr><tr><th>Verification success (L0+L1[+L2])</th><td>False</td></tr><tr><th>Legacy static-gated validated</th><td>False</td></tr><tr><th>LLM required</th><td>True</td></tr><tr><th>Exact command</th><td>dweaver generate https://github.com/nodeSolidServer/node-solid-server --commit e023755cf8793ced757d1693bf871639aacc06d7 --out demos/leakage --kg data/kg/docs_kg.json --max-rounds 2 --no-repair-on-validation --build-timeout 600 --ignore-existing</td></tr></table></section><section id="leakage"><h2>Leakage guard (from-scratch evaluation mode)</h2><div class="callout ok"><strong>Leakage guard verified.</strong> Every original Dockerfile was moved out of the working tree before any LLM call; the generation prompt contains only the cleaned tree and selected source files. Generated Dockerfiles live outside the repository context.</div><table class="kv"><tr><th>Archived original Dockerfiles</th><td>7</td></tr><tr><th>Dockerfiles in worktree before archiving</th><td>7</td></tr><tr><th>Dockerfiles in worktree after archiving</th><td>0</td></tr><tr><th>Verified clean before generation</th><td>True</td></tr><tr><th>Combined archive sha256</th><td>293e22e37ecb722127dce72414bdda0cf0680a1e46d64d916566568c37f7d908</td></tr><tr><th>Archive location</th><td>work/reference/nodeSolidServer__node-solid-server</td></tr></table><h3>Archived originals</h3><table class="compact"><thead><tr><th>path</th><th>bytes</th><th>sha256</th></tr></thead><tbody><tr><td><code>Dockerfile</code></td><td>468</td><td class="hash">2f181468864297995ca408016617b7d5dce78880b41c0aa8760b0edddd960623</td></tr><tr><td><code>docker-image/src/Dockerfile</code></td><td>823</td><td class="hash">77d75729bdd1a5d8ecc359c3bf9f7de2f7f3edc2beda46c65d4f6d6ddffb825d</td></tr><tr><td><code>test/surface/docker/cookie/Dockerfile</code></td><td>105</td><td class="hash">99bc316cea0eb6096fcd3e88d1b6c1e76dc65e0fcf92e56975d20657f0949cf8</td></tr><tr><td><code>test/surface/docker/server/Dockerfile</code></td><td>506</td><td class="hash">1f5d5e5967fdb88391d118c8aaad0b0c518b179dd98d54749d1edc4b2726fe2a</td></tr><tr><td><code>test/surface/docker/solid-crud/Dockerfile</code></td><td>98</td><td class="hash">08e2b6a9e9ba786e0d486177c8088426cee24446206d0e934abebb736378cb66</td></tr><tr><td><code>test/surface/docker/web-access-control/Dockerfile</code></td><td>45</td><td class="hash">536848ff0a49470239f713b70472853a7b6d8502c636da63bb10ad58b2969d6f</td></tr><tr><td><code>test/surface/docker/webid-provider/Dockerfile</code></td><td>41</td><td class="hash">2cb39ae03f63a736b4ccb0b56c7fd693952589037230d7a10bc5ee203bbfac60</td></tr></tbody></table></section><section id="kg"><h2>KG provenance &amp; retrieval</h2><table class="kv"><tr><th>KG file</th><td>data/kg/docs_kg.json</td></tr><tr><th>KG sha256</th><td>30448dd71d8a6c8630943d7e59df3f6c265a480f36821f6d1661e788542ac46a</td></tr><tr><th>Schema validation</th><td>valid</td></tr><tr><th>Nodes / edges</th><td>58 / 63</td></tr><tr><th>Provenance source types</th><td>official_docs: 58</td></tr><tr><th>Retrieved at</th><td>2026-12-22: 58</td></tr></table><div class="callout ok"><strong>KG provenance overlap check passed:</strong> 0 provenance references to <code>https://github.com/nodeSolidServer/node-solid-server</code>.</div><p><strong>Pilot-manifest overlap audit</strong></p><ul><li>data/manifests/pilot_24_checkedout.jsonl: checked 24, overlapping repos = 0</li><li>data/manifests/pilot_24.jsonl: checked 24, overlapping repos = 0</li><li>data/manifests/demo_repos.jsonl: checked 5, overlapping repos = 0</li></ul><h3>Node types</h3><table class="compact"><thead><tr><th>type</th><th>count</th></tr></thead><tbody><tr><td>BaseImage</td><td>5</td></tr><tr><td>Error</td><td>5</td></tr><tr><td>Exemplar</td><td>4</td></tr><tr><td>Instruction</td><td>22</td></tr><tr><td>Language</td><td>4</td></tr><tr><td>Rule</td><td>12</td></tr><tr><td>Solution</td><td>6</td></tr></tbody></table><h3>Retrieved generation path</h3><table class="kv"><tr><th>Language path</th><td>nodejs</td></tr><tr><th>Recommended base image</th><td>node:20-alpine</td></tr><tr><th>Base image provenance</th><td>https://hub.docker.com/_/node</td></tr><tr><th>Exemplar</th><td>Node.js-Express-Best-Practice</td></tr><tr><th>Exemplar provenance</th><td>https://docs.docker.com/build/building/best-practices/</td></tr><tr><th>Good instructions</th><td>3</td></tr><tr><th>Anti-pattern instructions</th><td>2</td></tr></table></section><section id="timeline"><h2>Attempt timeline</h2><div style="text-align:right"><button id="toggle-details" class="button" type="button">Expand all</button></div><article class="attempt" id="attempt-1"><div class="attempt-head"><h3>Attempt 1</h3><div class="badges"><span class="badge ok">Build L0: pass</span><span class="badge ok">Runtime L1: pass</span><span class="badge bad">Functional L2: fail</span><span class="badge neutral">source: generated</span><span class="badge neutral">Static L3: mismatch</span></div></div><div class="muted small">Dockerfile sha256 <code>b0813fbf0a4de72674a6b40a9f35cdbd63685a22167b21ff365d962c268ea060</code> · build 150.3s · exit 0</div><details open><summary>Generated Dockerfile (attempt 1, source: generated)</summary><pre class="code">FROM node:22.14-alpine
 
 WORKDIR /app
+
+ENV NODE_ENV=production
 
 COPY package*.json ./
 RUN npm ci --omit=dev &amp;&amp; npm cache clean --force
 
 COPY . .
 
-RUN addgroup -S app &amp;&amp; adduser -S app -G app \
+RUN addgroup -S solid &amp;&amp; adduser -S solid -G solid \
     &amp;&amp; mkdir -p /app/data /app/config /app/.db \
-    &amp;&amp; chown -R app:app /app
+    &amp;&amp; chown -R solid:solid /app
 
-USER app
-
-EXPOSE 8443
+USER solid
 
 VOLUME [&quot;/app/data&quot;, &quot;/app/config&quot;, &quot;/app/.db&quot;]
 
-CMD [&quot;node&quot;, &quot;./bin/solid&quot;, &quot;start&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>True</td></tr><tr><th>Exit code</th><td>0</td></tr><tr><th>Duration</th><td>148.1s</td></tr><tr><th>Image tag</th><td>dp-leakage-nodesolidserver-node-solid-server-r1</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-leakage-nodeSolidServer-node-solid-server --no-cache --pull --load --progress=plain -t dp-leakage-nodesolidserver-node-solid-server-r1 -f demos/leakage/runs/nodeSolidServer__node-solid-server/attempt_01/Dockerfile demos/leakage/work/repos/nodeSolidServer__node-solid-server</code></p></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">… (truncated)
-5.0: replaced by the &#x27;expo&#x27; package, learn more: https://blog.expo.dev/whats-new-in-expo-modules-infrastructure-7a7cdda81ebc
-#9 7.132 npm warn deprecated @unimodules/core@7.2.0: replaced by the &#x27;expo&#x27; package, learn more: https://blog.expo.dev/whats-new-in-expo-modules-infrastructure-7a7cdda81ebc
-#9 9.836 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
-#9 9.988 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
-#9 10.04 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
-#9 10.41 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
-#9 10.66 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
-#9 35.60 
-#9 35.60 added 1179 packages, and audited 1180 packages in 35s
-#9 35.60 
-#9 35.60 152 packages are looking for funding
-#9 35.60   run `npm fund` for details
-#9 35.75 
-#9 35.75 74 vulnerabilities (6 low, 24 moderate, 34 high, 10 critical)
-#9 35.75 
-#9 35.75 To address issues that do not require attention, run:
-#9 35.75   npm audit fix
-#9 35.75 
-#9 35.75 To address all issues (including breaking changes), run:
-#9 35.75   npm audit fix --force
-#9 35.75 
-#9 35.75 Run `npm audit` for details.
-#9 35.75 npm notice
-#9 35.75 npm notice New major version of npm available! 10.9.2 -&gt; 12.2.3
-#9 35.75 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
-#9 35.75 npm notice To update run: npm install -g npm@12.2.3
-#9 35.75 npm notice
-#9 35.90 npm warn using --force Recommended protections disabled.
-#9 DONE 36.9s
+EXPOSE 8443
+
+CMD [&quot;node&quot;, &quot;./bin/solid&quot;, &quot;start&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>True</td></tr><tr><th>Exit code</th><td>0</td></tr><tr><th>Duration</th><td>150.3s</td></tr><tr><th>Image tag</th><td>dw-leakage-nodesolidserver-node-solid-server-r1</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-leakage-nodeSolidServer-node-solid-server --no-cache --pull --load --progress=plain -t dw-leakage-nodesolidserver-node-solid-server-r1 -f demos/leakage/runs/nodeSolidServer__node-solid-server/attempt_01/Dockerfile demos/leakage/work/repos/nodeSolidServer__node-solid-server</code></p></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">… (truncated)
+eprecated @unimodules/core@7.2.0: replaced by the &#x27;expo&#x27; package, learn more: https://blog.expo.dev/whats-new-in-expo-modules-infrastructure-7a7cdda81ebc
+#9 10.90 npm warn deprecated bootstrap@3.4.1: This version of Bootstrap is no longer supported. Please upgrade to the latest version.
+#9 12.30 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+#9 12.39 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+#9 12.39 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+#9 12.65 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+#9 12.84 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+#9 35.11 
+#9 35.11 added 1179 packages, and audited 1180 packages in 35s
+#9 35.11 
+#9 35.11 152 packages are looking for funding
+#9 35.11   run `npm fund` for details
+#9 35.26 
+#9 35.26 76 vulnerabilities (6 low, 22 moderate, 38 high, 10 critical)
+#9 35.26 
+#9 35.26 To address issues that do not require attention, run:
+#9 35.26   npm audit fix
+#9 35.26 
+#9 35.26 To address all issues (including breaking changes), run:
+#9 35.26   npm audit fix --force
+#9 35.26 
+#9 35.26 Run `npm audit` for details.
+#9 35.27 npm notice
+#9 35.27 npm notice New major version of npm available! 10.9.2 -&gt; 12.2.3
+#9 35.27 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#9 35.27 npm notice To update run: npm install -g npm@12.2.3
+#9 35.27 npm notice
+#9 35.42 npm warn using --force Recommended protections disabled.
+#9 DONE 36.0s
 
 #10 [5/6] COPY . .
 #10 DONE 0.3s
 
-#11 [6/6] RUN addgroup -S app &amp;&amp; adduser -S app -G app     &amp;&amp; mkdir -p /app/data /app/config /app/.db     &amp;&amp; chown -R app:app /app
-#11 DONE 62.9s
+#11 [6/6] RUN addgroup -S solid &amp;&amp; adduser -S solid -G solid     &amp;&amp; mkdir -p /app/data /app/config /app/.db     &amp;&amp; chown -R solid:solid /app
+#11 DONE 65.6s
 
 #12 exporting to docker image format
 #12 exporting layers
 #12 exporting layers 16.6s done
-#12 exporting manifest sha256:14e3d8a3a212c3e2b3fd17f0d10287d186bde5fe04b57af687377d78f574b205 done
-#12 exporting config sha256:d9b0aa7edf23cfd5c9845327a90cf9c6d5c65af52f7f3835e1ac115ff145e691 done
+#12 exporting manifest sha256:50bbdf723eb56ffcd1be7fb8fe3ce520f0bc15c47cd8e048f6595a97c42567d7 done
+#12 exporting config sha256:368e78e24eb6e4f3d6b63013e590ff493b8d23197dc267d865c128b1e1d48f51 done
 #12 sending tarball
 #12 ...
 
@@ -152,32 +151,32 @@ CMD [&quot;node&quot;, &quot;./bin/solid&quot;, &quot;start&quot;]</pre></detail
 #13 loading layer 5b1aa58ce982 524.29kB / 50.34MB
 #13 loading layer d5fa9fb24593 32.77kB / 1.26MB
 #13 loading layer 224bd9b34beb 446B / 446B
-#13 loading layer fff8cb882b64 93B / 93B
-#13 loading layer 00c1bcc92e51 32.77kB / 151.29kB
-#13 loading layer 2dd669c1bb45 557.06kB / 117.74MB
-#13 loading layer 2dd669c1bb45 23.40MB / 117.74MB 2.0s
-#13 loading layer 2dd669c1bb45 61.83MB / 117.74MB 4.1s
-#13 loading layer 2dd669c1bb45 95.81MB / 117.74MB 6.1s
-#13 loading layer 2dd669c1bb45 105.28MB / 117.74MB 8.2s
-#13 loading layer 1908f50f63b7 32.77kB / 1.54MB
-#13 loading layer 9ffac46bd76c 557.06kB / 118.75MB
-#13 loading layer 9ffac46bd76c 24.51MB / 118.75MB 2.1s
-#13 loading layer 9ffac46bd76c 62.95MB / 118.75MB 4.2s
-#13 loading layer 9ffac46bd76c 97.48MB / 118.75MB 6.3s
-#13 loading layer 9ffac46bd76c 115.31MB / 118.75MB 8.4s
-#13 loading layer 224bd9b34beb 446B / 446B 19.0s done
+#13 loading layer 1b223156fbf4 93B / 93B
+#13 loading layer afa7ac68b3ca 32.77kB / 151.28kB
+#13 loading layer 18fe7423ff60 557.06kB / 117.75MB
+#13 loading layer 18fe7423ff60 20.05MB / 117.75MB 2.0s
+#13 loading layer 18fe7423ff60 58.49MB / 117.75MB 4.1s
+#13 loading layer 18fe7423ff60 94.14MB / 117.75MB 6.1s
+#13 loading layer 18fe7423ff60 101.38MB / 117.75MB 8.1s
+#13 loading layer b3f866abdfd4 32.77kB / 1.54MB
+#13 loading layer 4fc9df8b5dce 557.06kB / 118.76MB
+#13 loading layer 4fc9df8b5dce 24.51MB / 118.76MB 2.1s
+#13 loading layer 4fc9df8b5dce 62.95MB / 118.76MB 4.2s
+#13 loading layer 4fc9df8b5dce 96.93MB / 118.76MB 6.3s
+#13 loading layer 4fc9df8b5dce 114.20MB / 118.76MB 8.4s
+#13 loading layer b3f866abdfd4 1.54MB / 1.54MB 9.6s done
 #13 loading layer 5b1aa58ce982 50.34MB / 50.34MB 20.2s done
 #13 loading layer d5fa9fb24593 1.26MB / 1.26MB 19.1s done
-#13 loading layer fff8cb882b64 93B / 93B 19.0s done
-#13 loading layer 00c1bcc92e51 151.29kB / 151.29kB 19.0s done
-#13 loading layer 2dd669c1bb45 117.74MB / 117.74MB 18.9s done
-#13 loading layer 1908f50f63b7 1.54MB / 1.54MB 9.5s done
-#13 loading layer 9ffac46bd76c 118.75MB / 118.75MB 9.3s done
+#13 loading layer 224bd9b34beb 446B / 446B 19.1s done
+#13 loading layer 1b223156fbf4 93B / 93B 19.1s done
+#13 loading layer afa7ac68b3ca 151.28kB / 151.28kB 19.1s done
+#13 loading layer 18fe7423ff60 117.75MB / 117.75MB 19.0s done
+#13 loading layer 4fc9df8b5dce 118.76MB / 118.76MB 9.4s done
 #13 DONE 20.2s
 
 #12 exporting to docker image format
 #12 sending tarball 21.6s done
-#12 DONE 38.2s</pre><details><summary>Full build log (8,657 chars)</summary><pre class="log" style="max-height:460px">
+#12 DONE 38.2s</pre><details><summary>Full build log (8,764 chars)</summary><pre class="log" style="max-height:460px">
 #0 building with &quot;dp-leakage-nodeSolidServer-node-solid-server&quot; instance using docker-container driver
 
 #1 [internal] booting buildkit
@@ -188,7 +187,7 @@ CMD [&quot;node&quot;, &quot;./bin/solid&quot;, &quot;start&quot;]</pre></detail
 #1 DONE 2.2s
 
 #2 [internal] load build definition from Dockerfile
-#2 transferring dockerfile: 434B done
+#2 transferring dockerfile: 430B done
 #2 DONE 0.0s
 
 #3 [internal] load metadata for docker.io/library/node:22.14-alpine
@@ -213,28 +212,29 @@ CMD [&quot;node&quot;, &quot;./bin/solid&quot;, &quot;start&quot;]</pre></detail
 #5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 0B / 50.34MB 0.2s
 #5 sha256:9d0e0719fbe047cc0770ba9ed1cb150a4ee9bc8a55480eeb8a84a736c8037dbc 1.26MB / 1.26MB 0.5s done
 #5 sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870 3.64MB / 3.64MB 0.7s done
-#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 11.53MB / 50.34MB 0.9s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 8.39MB / 50.34MB 0.9s
 #5 extracting sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870 0.1s done
-#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 14.68MB / 50.34MB 1.1s
-#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 18.87MB / 50.34MB 1.4s
-#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 22.02MB / 50.34MB 1.7s
-#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 25.17MB / 50.34MB 2.0s
-#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 28.31MB / 50.34MB 2.3s
-#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 31.46MB / 50.34MB 2.6s
-#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 34.60MB / 50.34MB 2.7s
-#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 37.75MB / 50.34MB 3.0s
-#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 41.94MB / 50.34MB 3.3s
-#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 45.09MB / 50.34MB 3.6s
-#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 49.28MB / 50.34MB 3.9s
-#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 50.34MB / 50.34MB 4.0s done
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 11.53MB / 50.34MB 1.1s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 14.68MB / 50.34MB 1.4s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 18.87MB / 50.34MB 1.7s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 22.02MB / 50.34MB 2.0s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 25.17MB / 50.34MB 2.3s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 28.31MB / 50.34MB 2.4s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 31.46MB / 50.34MB 2.7s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 34.60MB / 50.34MB 3.0s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 37.75MB / 50.34MB 3.3s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 40.89MB / 50.34MB 3.6s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 44.04MB / 50.34MB 3.9s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 47.19MB / 50.34MB 4.1s
+#5 sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 50.34MB / 50.34MB 4.3s done
 #5 extracting sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369
 #5 extracting sha256:cb2bde55f71f84688f9eb7197e0f69aa7c4457499bdf39f34989ab16455c3369 0.9s done
-#5 DONE 5.0s
+#5 DONE 5.3s
 
 #5 [1/6] FROM docker.io/library/node:22.14-alpine@sha256:9bef0ef1e268f60627da9ba7d7605e8831d5b56ad07487d24d1aa386336d1944
 #5 extracting sha256:9d0e0719fbe047cc0770ba9ed1cb150a4ee9bc8a55480eeb8a84a736c8037dbc 0.0s done
 #5 extracting sha256:6f063dbd7a5db7835273c913fc420b1082dcda3b5972d75d7478b619da284053 done
-#5 DONE 5.0s
+#5 DONE 5.4s
 
 #7 [2/6] WORKDIR /app
 #7 DONE 0.1s
@@ -243,60 +243,60 @@ CMD [&quot;node&quot;, &quot;./bin/solid&quot;, &quot;start&quot;]</pre></detail
 #8 DONE 0.0s
 
 #9 [4/6] RUN npm ci --omit=dev &amp;&amp; npm cache clean --force
-#9 1.131 npm warn EBADENGINE Unsupported engine {
-#9 1.131 npm warn EBADENGINE   package: &#x27;kvplus-files@0.0.4&#x27;,
-#9 1.131 npm warn EBADENGINE   required: { node: &#x27;^6.0&#x27; },
-#9 1.131 npm warn EBADENGINE   current: { node: &#x27;v22.14.0&#x27;, npm: &#x27;10.9.2&#x27; }
-#9 1.131 npm warn EBADENGINE }
-#9 3.039 npm warn deprecated sliced@1.0.1: Unsupported
-#9 3.128 npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
-#9 3.408 npm warn deprecated package.json@2.0.1: Use pkg.json instead.
-#9 3.859 npm warn deprecated node-mailer@0.1.1: node-mailer is not maintained
-#9 4.143 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
-#9 4.990 npm warn deprecated gar@1.0.4: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
-#9 5.463 npm warn deprecated expo-random@14.0.1: This package is now deprecated in favor of expo-crypto, which provides the same functionality. To migrate, replace all imports from expo-random with imports from expo-crypto.
-#9 6.749 npm warn deprecated bootstrap@3.4.1: This version of Bootstrap is no longer supported. Please upgrade to the latest version.
-#9 7.086 npm warn deprecated @unimodules/react-native-adapter@6.5.0: replaced by the &#x27;expo&#x27; package, learn more: https://blog.expo.dev/whats-new-in-expo-modules-infrastructure-7a7cdda81ebc
-#9 7.132 npm warn deprecated @unimodules/core@7.2.0: replaced by the &#x27;expo&#x27; package, learn more: https://blog.expo.dev/whats-new-in-expo-modules-infrastructure-7a7cdda81ebc
-#9 9.836 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
-#9 9.988 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
-#9 10.04 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
-#9 10.41 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
-#9 10.66 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
-#9 35.60 
-#9 35.60 added 1179 packages, and audited 1180 packages in 35s
-#9 35.60 
-#9 35.60 152 packages are looking for funding
-#9 35.60   run `npm fund` for details
-#9 35.75 
-#9 35.75 74 vulnerabilities (6 low, 24 moderate, 34 high, 10 critical)
-#9 35.75 
-#9 35.75 To address issues that do not require attention, run:
-#9 35.75   npm audit fix
-#9 35.75 
-#9 35.75 To address all issues (including breaking changes), run:
-#9 35.75   npm audit fix --force
-#9 35.75 
-#9 35.75 Run `npm audit` for details.
-#9 35.75 npm notice
-#9 35.75 npm notice New major version of npm available! 10.9.2 -&gt; 12.2.3
-#9 35.75 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
-#9 35.75 npm notice To update run: npm install -g npm@12.2.3
-#9 35.75 npm notice
-#9 35.90 npm warn using --force Recommended protections disabled.
-#9 DONE 36.9s
+#9 1.136 npm warn EBADENGINE Unsupported engine {
+#9 1.136 npm warn EBADENGINE   package: &#x27;kvplus-files@0.0.4&#x27;,
+#9 1.136 npm warn EBADENGINE   required: { node: &#x27;^6.0&#x27; },
+#9 1.136 npm warn EBADENGINE   current: { node: &#x27;v22.14.0&#x27;, npm: &#x27;10.9.2&#x27; }
+#9 1.136 npm warn EBADENGINE }
+#9 2.877 npm warn deprecated sliced@1.0.1: Unsupported
+#9 2.929 npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+#9 8.532 npm warn deprecated package.json@2.0.1: Use pkg.json instead.
+#9 8.716 npm warn deprecated node-mailer@0.1.1: node-mailer is not maintained
+#9 9.307 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+#9 9.426 npm warn deprecated gar@1.0.4: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+#9 9.739 npm warn deprecated expo-random@14.0.1: This package is now deprecated in favor of expo-crypto, which provides the same functionality. To migrate, replace all imports from expo-random with imports from expo-crypto.
+#9 10.55 npm warn deprecated @unimodules/react-native-adapter@6.5.0: replaced by the &#x27;expo&#x27; package, learn more: https://blog.expo.dev/whats-new-in-expo-modules-infrastructure-7a7cdda81ebc
+#9 10.55 npm warn deprecated @unimodules/core@7.2.0: replaced by the &#x27;expo&#x27; package, learn more: https://blog.expo.dev/whats-new-in-expo-modules-infrastructure-7a7cdda81ebc
+#9 10.90 npm warn deprecated bootstrap@3.4.1: This version of Bootstrap is no longer supported. Please upgrade to the latest version.
+#9 12.30 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+#9 12.39 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+#9 12.39 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+#9 12.65 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+#9 12.84 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+#9 35.11 
+#9 35.11 added 1179 packages, and audited 1180 packages in 35s
+#9 35.11 
+#9 35.11 152 packages are looking for funding
+#9 35.11   run `npm fund` for details
+#9 35.26 
+#9 35.26 76 vulnerabilities (6 low, 22 moderate, 38 high, 10 critical)
+#9 35.26 
+#9 35.26 To address issues that do not require attention, run:
+#9 35.26   npm audit fix
+#9 35.26 
+#9 35.26 To address all issues (including breaking changes), run:
+#9 35.26   npm audit fix --force
+#9 35.26 
+#9 35.26 Run `npm audit` for details.
+#9 35.27 npm notice
+#9 35.27 npm notice New major version of npm available! 10.9.2 -&gt; 12.2.3
+#9 35.27 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#9 35.27 npm notice To update run: npm install -g npm@12.2.3
+#9 35.27 npm notice
+#9 35.42 npm warn using --force Recommended protections disabled.
+#9 DONE 36.0s
 
 #10 [5/6] COPY . .
 #10 DONE 0.3s
 
-#11 [6/6] RUN addgroup -S app &amp;&amp; adduser -S app -G app     &amp;&amp; mkdir -p /app/data /app/config /app/.db     &amp;&amp; chown -R app:app /app
-#11 DONE 62.9s
+#11 [6/6] RUN addgroup -S solid &amp;&amp; adduser -S solid -G solid     &amp;&amp; mkdir -p /app/data /app/config /app/.db     &amp;&amp; chown -R solid:solid /app
+#11 DONE 65.6s
 
 #12 exporting to docker image format
 #12 exporting layers
 #12 exporting layers 16.6s done
-#12 exporting manifest sha256:14e3d8a3a212c3e2b3fd17f0d10287d186bde5fe04b57af687377d78f574b205 done
-#12 exporting config sha256:d9b0aa7edf23cfd5c9845327a90cf9c6d5c65af52f7f3835e1ac115ff145e691 done
+#12 exporting manifest sha256:50bbdf723eb56ffcd1be7fb8fe3ce520f0bc15c47cd8e048f6595a97c42567d7 done
+#12 exporting config sha256:368e78e24eb6e4f3d6b63013e590ff493b8d23197dc267d865c128b1e1d48f51 done
 #12 sending tarball
 #12 ...
 
@@ -304,59 +304,59 @@ CMD [&quot;node&quot;, &quot;./bin/solid&quot;, &quot;start&quot;]</pre></detail
 #13 loading layer 5b1aa58ce982 524.29kB / 50.34MB
 #13 loading layer d5fa9fb24593 32.77kB / 1.26MB
 #13 loading layer 224bd9b34beb 446B / 446B
-#13 loading layer fff8cb882b64 93B / 93B
-#13 loading layer 00c1bcc92e51 32.77kB / 151.29kB
-#13 loading layer 2dd669c1bb45 557.06kB / 117.74MB
-#13 loading layer 2dd669c1bb45 23.40MB / 117.74MB 2.0s
-#13 loading layer 2dd669c1bb45 61.83MB / 117.74MB 4.1s
-#13 loading layer 2dd669c1bb45 95.81MB / 117.74MB 6.1s
-#13 loading layer 2dd669c1bb45 105.28MB / 117.74MB 8.2s
-#13 loading layer 1908f50f63b7 32.77kB / 1.54MB
-#13 loading layer 9ffac46bd76c 557.06kB / 118.75MB
-#13 loading layer 9ffac46bd76c 24.51MB / 118.75MB 2.1s
-#13 loading layer 9ffac46bd76c 62.95MB / 118.75MB 4.2s
-#13 loading layer 9ffac46bd76c 97.48MB / 118.75MB 6.3s
-#13 loading layer 9ffac46bd76c 115.31MB / 118.75MB 8.4s
-#13 loading layer 224bd9b34beb 446B / 446B 19.0s done
+#13 loading layer 1b223156fbf4 93B / 93B
+#13 loading layer afa7ac68b3ca 32.77kB / 151.28kB
+#13 loading layer 18fe7423ff60 557.06kB / 117.75MB
+#13 loading layer 18fe7423ff60 20.05MB / 117.75MB 2.0s
+#13 loading layer 18fe7423ff60 58.49MB / 117.75MB 4.1s
+#13 loading layer 18fe7423ff60 94.14MB / 117.75MB 6.1s
+#13 loading layer 18fe7423ff60 101.38MB / 117.75MB 8.1s
+#13 loading layer b3f866abdfd4 32.77kB / 1.54MB
+#13 loading layer 4fc9df8b5dce 557.06kB / 118.76MB
+#13 loading layer 4fc9df8b5dce 24.51MB / 118.76MB 2.1s
+#13 loading layer 4fc9df8b5dce 62.95MB / 118.76MB 4.2s
+#13 loading layer 4fc9df8b5dce 96.93MB / 118.76MB 6.3s
+#13 loading layer 4fc9df8b5dce 114.20MB / 118.76MB 8.4s
+#13 loading layer b3f866abdfd4 1.54MB / 1.54MB 9.6s done
 #13 loading layer 5b1aa58ce982 50.34MB / 50.34MB 20.2s done
 #13 loading layer d5fa9fb24593 1.26MB / 1.26MB 19.1s done
-#13 loading layer fff8cb882b64 93B / 93B 19.0s done
-#13 loading layer 00c1bcc92e51 151.29kB / 151.29kB 19.0s done
-#13 loading layer 2dd669c1bb45 117.74MB / 117.74MB 18.9s done
-#13 loading layer 1908f50f63b7 1.54MB / 1.54MB 9.5s done
-#13 loading layer 9ffac46bd76c 118.75MB / 118.75MB 9.3s done
+#13 loading layer 224bd9b34beb 446B / 446B 19.1s done
+#13 loading layer 1b223156fbf4 93B / 93B 19.1s done
+#13 loading layer afa7ac68b3ca 151.28kB / 151.28kB 19.1s done
+#13 loading layer 18fe7423ff60 117.75MB / 117.75MB 19.0s done
+#13 loading layer 4fc9df8b5dce 118.76MB / 118.76MB 9.4s done
 #13 DONE 20.2s
 
 #12 exporting to docker image format
 #12 sending tarball 21.6s done
 #12 DONE 38.2s
-</pre></details></div></div><h4>Validation</h4><div class="tiers"><div class="tier"><div class="tier-title">L0 · Build</div><div><span class="badge ok">success</span></div><div class="muted small">exit=0 · 148.1s</div></div><div class="tier"><div class="tier-title">L1 · Runtime smoke</div><div><span class="badge ok">passed</span></div><div class="muted small">mode=either · still_running=True · exit=0 · 10.0s</div></div><div class="tier"><div class="tier-title">L2 · Functional</div><div><span class="badge neutral">not run</span></div><div class="muted small">no functional probe supplied</div></div><div class="tier"><div class="tier-title">L3 · Static (diagnostic)</div><div><span class="badge neutral">mismatch</span></div><div class="muted small">not a correctness gate</div></div></div><p><strong>Functional probe command:</strong> <code>node ./bin/solid --help</code></p><h4>L1 runtime logs</h4><pre class="code" style="max-height:220px">TIP create a config.json: `$ solid init`
+</pre></details></div></div><h4>Validation</h4><div class="tiers"><div class="tier"><div class="tier-title">L0 · Build</div><div><span class="badge ok">success</span></div><div class="muted small">exit=0 · 150.3s</div></div><div class="tier"><div class="tier-title">L1 · Runtime smoke</div><div><span class="badge ok">passed</span></div><div class="muted small">mode=either · still_running=True · exit=0 · 10.0s</div></div><div class="tier"><div class="tier-title">L2 · Functional</div><div><span class="badge bad">failed</span></div><div class="muted small">exit=2 · 1.1s</div><div class="muted small">reason: unexpected_exit_code</div><div class="muted small">evidence: exit_code=2, expected=0</div></div><div class="tier"><div class="tier-title">L3 · Static (diagnostic)</div><div><span class="badge neutral">mismatch</span></div><div class="muted small">not a correctness gate</div></div></div><p><strong>Functional probe command:</strong> <code>npm test</code></p><h4>L1 runtime logs</h4><pre class="code" style="max-height:220px">TIP create a config.json: `$ solid init`
 ESM Solid server
 Solid server (6.0.0) running on [4mhttps://localhost:3456/[0m
 Press &lt;ctrl&gt;+c to stop
-2026-12-22T02:14:27.694Z solid:settings Server URI: https://localhost:8443
-2026-12-22T02:14:27.694Z solid:settings Auth method: oidc
-2026-12-22T02:14:27.694Z solid:settings Strict origins: true
-2026-12-22T02:14:27.694Z solid:settings Allowed origins: 
-2026-12-22T02:14:27.694Z solid:settings Db path: ./.db
-2026-12-22T02:14:27.694Z solid:settings Config path: ./config
-2026-12-22T02:14:27.694Z solid:settings Suffix Acl: undefined
-2026-12-22T02:14:27.694Z solid:settings Suffix Meta: undefined
-2026-12-22T02:14:27.694Z solid:settings Allow WebID authentication: true
-2026-12-22T02:14:27.694Z solid:settings Live-updates: true
-2026-12-22T02:14:27.694Z solid:settings Multi-user: false
-2026-12-22T02:14:27.694Z solid:settings Suppress default data browser app: undefined
-2026-12-22T02:14:27.694Z solid:settings Default data browser app file path: default
+2026-12-23T02:20:39.645Z solid:settings Server URI: https://localhost:8443
+2026-12-23T02:20:39.645Z solid:settings Auth method: oidc
+2026-12-23T02:20:39.645Z solid:settings Strict origins: true
+2026-12-23T02:20:39.645Z solid:settings Allowed origins: 
+2026-12-23T02:20:39.645Z solid:settings Db path: ./.db
+2026-12-23T02:20:39.645Z solid:settings Config path: ./config
+2026-12-23T02:20:39.645Z solid:settings Suffix Acl: undefined
+2026-12-23T02:20:39.645Z solid:settings Suffix Meta: undefined
+2026-12-23T02:20:39.646Z solid:settings Allow WebID authentication: true
+2026-12-23T02:20:39.646Z solid:settings Live-updates: true
+2026-12-23T02:20:39.646Z solid:settings Multi-user: false
+2026-12-23T02:20:39.646Z solid:settings Suppress default data browser app: undefined
+2026-12-23T02:20:39.646Z solid:settings Default data browser app file path: default
 Warning: connect.session() MemoryStore is not
 designed for a production environment, as it will leak
 memory, and will not scale past a single process.
-2026-12-22T02:14:27.707Z solid:settings Base URL (--mount): /
-2026-12-22T02:14:27.709Z solid:authentication No provider keys found, generating fresh ones
-2026-12-22T02:14:29.186Z solid:authentication Provider keychain initialized
-2026-12-22T02:14:29.187Z solid:authentication Not sleeping before client registration...
-2026-12-22T02:14:29.188Z solid:authentication Client not present for issuer https://localhost:8443, initializing new client
-2026-12-22T02:14:29.188Z solid:authentication Registering new client for issuer  https://localhost:8443
-2026-12-22T02:14:29.240Z solid:authentication Error registering a new client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: 
+2026-12-23T02:20:39.658Z solid:settings Base URL (--mount): /
+2026-12-23T02:20:39.660Z solid:authentication No provider keys found, generating fresh ones
+2026-12-23T02:20:40.539Z solid:authentication Provider keychain initialized
+2026-12-23T02:20:40.539Z solid:authentication Not sleeping before client registration...
+2026-12-23T02:20:40.543Z solid:authentication Client not present for issuer https://localhost:8443, initializing new client
+2026-12-23T02:20:40.543Z solid:authentication Registering new client for issuer  https://localhost:8443
+2026-12-23T02:20:40.602Z solid:authentication Error registering a new client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: 
     at ClientRequest.&lt;anonymous&gt; (/app/node_modules/node-fetch/lib/index.js:1501:11)
     at ClientRequest.emit (node:events:518:28)
     at emitErrorEvent (node:_http_client:104:11)
@@ -369,7 +369,7 @@ memory, and will not scale past a single process.
   errno: &#x27;ECONNREFUSED&#x27;,
   code: &#x27;ECONNREFUSED&#x27;
 }
-2026-12-22T02:14:29.240Z solid:authentication Error initializing local RP client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: 
+2026-12-23T02:20:40.603Z solid:authentication Error initializing local RP client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: 
     at ClientRequest.&lt;anonymous&gt; (/app/node_modules/node-fetch/lib/index.js:1501:11)
     at ClientRequest.emit (node:events:518:28)
     at emitErrorEvent (node:_http_client:104:11)
@@ -382,6 +382,35 @@ memory, and will not scale past a single process.
   errno: &#x27;ECONNREFUSED&#x27;,
   code: &#x27;ECONNREFUSED&#x27;
 }
+</pre><h4>L2 functional probe output (reason: unexpected_exit_code)</h4><pre class="code" style="max-height:360px">
+&gt; solid-server@6.0.0 test
+&gt; npm run lint &amp;&amp; npm run validate &amp;&amp; npm run c8
+
+
+&gt; solid-server@6.0.0 lint
+&gt; eslint &quot;**/*.mjs&quot;
+
+
+
+Oops! Something went wrong! :(
+
+ESLint: 9.39.2
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package &#x27;globals&#x27; imported from /app/eslint.config.mjs
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:268:9)
+    at packageResolve (node:internal/modules/esm/resolve:768:81)
+    at moduleResolve (node:internal/modules/esm/resolve:854:18)
+    at defaultResolve (node:internal/modules/esm/resolve:984:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:634:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:135:49)
+npm notice
+npm notice New major version of npm available! 10.9.2 -&gt; 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
 </pre><h4>L3 static comparison (diagnostic only)</h4><table class="compact"><thead><tr><th>attribute</th><th>result</th></tr></thead><tbody><tr><td>entrypoint</td><td><span class="badge ok">match</span></td></tr><tr><td>cmd</td><td><span class="badge warn">differ</span></td></tr><tr><td>working_dir</td><td><span class="badge warn">differ</span></td></tr><tr><td>exposed_ports</td><td><span class="badge ok">match</span></td></tr><tr><td>env</td><td><span class="badge warn">differ</span></td></tr></tbody></table><details><summary>Static attribute details</summary><pre class="json">{
   &quot;original&quot;: {
     &quot;entrypoint&quot;: null,
@@ -408,28 +437,23 @@ memory, and will not scale past a single process.
       &quot;8443&quot;
     ],
     &quot;env&quot;: {
-      &quot;NODE_ENV&quot;: &quot;production&quot;,
-      &quot;PORT&quot;: &quot;8443&quot;
+      &quot;NODE_ENV&quot;: &quot;production&quot;
     }
   },
   &quot;env_diff&quot;: {
     &quot;NODE_ENV&quot;: {
       &quot;original&quot;: null,
       &quot;generated&quot;: &quot;production&quot;
-    },
-    &quot;PORT&quot;: {
-      &quot;original&quot;: null,
-      &quot;generated&quot;: &quot;8443&quot;
     }
   }
 }</pre></details><details><summary>Validation JSON</summary><pre class="json">{
   &quot;smoke&quot;: {
     &quot;passed&quot;: true,
-    &quot;duration_s&quot;: 10.029876232147217,
+    &quot;duration_s&quot;: 10.030377864837646,
     &quot;still_running&quot;: true,
     &quot;exit_code&quot;: 0,
     &quot;mode&quot;: &quot;either&quot;,
-    &quot;logs_tail&quot;: &quot;TIP create a config.json: `$ solid init`\nESM Solid server\nSolid server (6.0.0) running on \u001b[4mhttps://localhost:3456/\u001b[0m\nPress &lt;ctrl&gt;+c to stop\n2026-12-22T02:14:27.694Z solid:settings Server URI: https://localhost:8443\n2026-12-22T02:14:27.694Z solid:settings Auth method: oidc\n2026-12-22T02:14:27.694Z solid:settings Strict origins: true\n2026-12-22T02:14:27.694Z solid:settings Allowed origins: \n2026-12-22T02:14:27.694Z solid:settings Db path: ./.db\n2026-12-22T02:14:27.694Z solid:settings Config path: ./config\n2026-12-22T02:14:27.694Z solid:settings Suffix Acl: undefined\n2026-12-22T02:14:27.694Z solid:settings Suffix Meta: undefined\n2026-12-22T02:14:27.694Z solid:settings Allow WebID authentication: true\n2026-12-22T02:14:27.694Z solid:settings Live-updates: true\n2026-12-22T02:14:27.694Z solid:settings Multi-user: false\n2026-12-22T02:14:27.694Z solid:settings Suppress default data browser app: undefined\n2026-12-22T02:14:27.694Z solid:settings Default data browser app file path: default\nWarning: connect.session() MemoryStore is not\ndesigned for a production environment, as it will leak\nmemory, and will not scale past a single process.\n2026-12-22T02:14:27.707Z solid:settings Base URL (--mount): /\n2026-12-22T02:14:27.709Z solid:authentication No provider keys found, generating fresh ones\n2026-12-22T02:14:29.186Z solid:authentication Provider keychain initialized\n2026-12-22T02:14:29.187Z solid:authentication Not sleeping before client registration...\n2026-12-22T02:14:29.188Z solid:authentication Client not present for issuer https://localhost:8443, initializing new client\n2026-12-22T02:14:29.188Z solid:authentication Registering new client for issuer  https://localhost:8443\n2026-12-22T02:14:29.240Z solid:authentication Error registering a new client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: \n    at ClientRequest.&lt;anonymous&gt; (/app/node_modules/node-fetch/lib/index.js:1501:11)\n    at ClientRequest.emit (node:events:518:28)\n    at emitErrorEvent (node:_http_client:104:11)\n    at TLSSocket.socketErrorListener (node:_http_client:518:5)\n    at TLSSocket.emit (node:events:518:28)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  type: &#x27;system&#x27;,\n  errno: &#x27;ECONNREFUSED&#x27;,\n  code: &#x27;ECONNREFUSED&#x27;\n}\n2026-12-22T02:14:29.240Z solid:authentication Error initializing local RP client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: \n    at ClientRequest.&lt;anonymous&gt; (/app/node_modules/node-fetch/lib/index.js:1501:11)\n    at ClientRequest.emit (node:events:518:28)\n    at emitErrorEvent (node:_http_client:104:11)\n    at TLSSocket.socketErrorListener (node:_http_client:518:5)\n    at TLSSocket.emit (node:events:518:28)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  type: &#x27;system&#x27;,\n  errno: &#x27;ECONNREFUSED&#x27;,\n  code: &#x27;ECONNREFUSED&#x27;\n}\n&quot;,
+    &quot;logs_tail&quot;: &quot;TIP create a config.json: `$ solid init`\nESM Solid server\nSolid server (6.0.0) running on \u001b[4mhttps://localhost:3456/\u001b[0m\nPress &lt;ctrl&gt;+c to stop\n2026-12-23T02:20:39.645Z solid:settings Server URI: https://localhost:8443\n2026-12-23T02:20:39.645Z solid:settings Auth method: oidc\n2026-12-23T02:20:39.645Z solid:settings Strict origins: true\n2026-12-23T02:20:39.645Z solid:settings Allowed origins: \n2026-12-23T02:20:39.645Z solid:settings Db path: ./.db\n2026-12-23T02:20:39.645Z solid:settings Config path: ./config\n2026-12-23T02:20:39.645Z solid:settings Suffix Acl: undefined\n2026-12-23T02:20:39.645Z solid:settings Suffix Meta: undefined\n2026-12-23T02:20:39.646Z solid:settings Allow WebID authentication: true\n2026-12-23T02:20:39.646Z solid:settings Live-updates: true\n2026-12-23T02:20:39.646Z solid:settings Multi-user: false\n2026-12-23T02:20:39.646Z solid:settings Suppress default data browser app: undefined\n2026-12-23T02:20:39.646Z solid:settings Default data browser app file path: default\nWarning: connect.session() MemoryStore is not\ndesigned for a production environment, as it will leak\nmemory, and will not scale past a single process.\n2026-12-23T02:20:39.658Z solid:settings Base URL (--mount): /\n2026-12-23T02:20:39.660Z solid:authentication No provider keys found, generating fresh ones\n2026-12-23T02:20:40.539Z solid:authentication Provider keychain initialized\n2026-12-23T02:20:40.539Z solid:authentication Not sleeping before client registration...\n2026-12-23T02:20:40.543Z solid:authentication Client not present for issuer https://localhost:8443, initializing new client\n2026-12-23T02:20:40.543Z solid:authentication Registering new client for issuer  https://localhost:8443\n2026-12-23T02:20:40.602Z solid:authentication Error registering a new client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: \n    at ClientRequest.&lt;anonymous&gt; (/app/node_modules/node-fetch/lib/index.js:1501:11)\n    at ClientRequest.emit (node:events:518:28)\n    at emitErrorEvent (node:_http_client:104:11)\n    at TLSSocket.socketErrorListener (node:_http_client:518:5)\n    at TLSSocket.emit (node:events:518:28)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  type: &#x27;system&#x27;,\n  errno: &#x27;ECONNREFUSED&#x27;,\n  code: &#x27;ECONNREFUSED&#x27;\n}\n2026-12-23T02:20:40.603Z solid:authentication Error initializing local RP client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: \n    at ClientRequest.&lt;anonymous&gt; (/app/node_modules/node-fetch/lib/index.js:1501:11)\n    at ClientRequest.emit (node:events:518:28)\n    at emitErrorEvent (node:_http_client:104:11)\n    at TLSSocket.socketErrorListener (node:_http_client:518:5)\n    at TLSSocket.emit (node:events:518:28)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  type: &#x27;system&#x27;,\n  errno: &#x27;ECONNREFUSED&#x27;,\n  code: &#x27;ECONNREFUSED&#x27;\n}\n&quot;,
     &quot;error&quot;: &quot;&quot;
   },
   &quot;runtime_success&quot;: true,
@@ -446,10 +470,6 @@ memory, and will not scale past a single process.
       &quot;NODE_ENV&quot;: {
         &quot;original&quot;: null,
         &quot;generated&quot;: &quot;production&quot;
-      },
-      &quot;PORT&quot;: {
-        &quot;original&quot;: null,
-        &quot;generated&quot;: &quot;8443&quot;
       }
     },
     &quot;original&quot;: {
@@ -477,16 +497,26 @@ memory, and will not scale past a single process.
         &quot;8443&quot;
       ],
       &quot;env&quot;: {
-        &quot;NODE_ENV&quot;: &quot;production&quot;,
-        &quot;PORT&quot;: &quot;8443&quot;
+        &quot;NODE_ENV&quot;: &quot;production&quot;
       }
-    }
+    },
+    &quot;available&quot;: true
   },
   &quot;static_match&quot;: false,
-  &quot;functional&quot;: null,
+  &quot;functional&quot;: {
+    &quot;passed&quot;: false,
+    &quot;exit_code&quot;: 2,
+    &quot;duration_s&quot;: 1.0754899978637695,
+    &quot;timed_out&quot;: false,
+    &quot;reason&quot;: &quot;unexpected_exit_code&quot;,
+    &quot;evidence&quot;: &quot;exit_code=2, expected=0&quot;,
+    &quot;test_counts&quot;: null,
+    &quot;log_tail&quot;: &quot;\n&gt; solid-server@6.0.0 test\n&gt; npm run lint &amp;&amp; npm run validate &amp;&amp; npm run c8\n\n\n&gt; solid-server@6.0.0 lint\n&gt; eslint \&quot;**/*.mjs\&quot;\n\n\n\nOops! Something went wrong! :(\n\nESLint: 9.39.2\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find package &#x27;globals&#x27; imported from /app/eslint.config.mjs\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:268:9)\n    at packageResolve (node:internal/modules/esm/resolve:768:81)\n    at moduleResolve (node:internal/modules/esm/resolve:854:18)\n    at defaultResolve (node:internal/modules/esm/resolve:984:11)\n    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:135:49)\nnpm notice\nnpm notice New major version of npm available! 10.9.2 -&gt; 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n&quot;
+  },
   &quot;validated&quot;: false,
-  &quot;verification_passed&quot;: true
-}</pre></details><div class="extras"><h4>Hadolint</h4><table class="kv"><tr><th>Total issues</th><td>1</td></tr><tr><th>By severity</th><td>{&#x27;info&#x27;: 1}</td></tr></table><h4>Image metrics</h4><table class="kv"><tr><th>Size (MB)</th><td>1009.06</td></tr><tr><th>Layers</th><td>9</td></tr><tr><th>Entrypoint</th><td>[&#x27;docker-entrypoint.sh&#x27;]</td></tr><tr><th>Cmd</th><td>[&#x27;node&#x27;, &#x27;./bin/solid&#x27;, &#x27;start&#x27;]</td></tr><tr><th>Working dir</th><td>/app</td></tr><tr><th>Exposed ports</th><td>[&#x27;8443/tcp&#x27;]</td></tr></table></div></article></section><section id="cost"><h2>Tokens &amp; time</h2><table class="kv"><tr><th>LLM model</th><td>deepseek-flash</td></tr><tr><th>LLM calls</th><td>3</td></tr><tr><th>Prompt tokens</th><td>17801</td></tr><tr><th>Completion tokens</th><td>4411</td></tr><tr><th>Total tokens</th><td>22212</td></tr><tr><th>LLM request latency (sum)</th><td>19.2s</td></tr><tr><th>Build time (sum)</th><td>148.1s</td></tr><tr><th>Wall-clock time</th><td>187.1s</td></tr></table><h3>LLM calls</h3><table class="compact"><thead><tr><th>tag</th><th>model</th><th>latency</th><th>prompt tok</th><th>completion tok</th><th>status</th></tr></thead><tbody><tr><td><code>perception:select_files</code></td><td>deepseek-flash</td><td>5.0s</td><td>1978</td><td>1176</td><td>ok</td></tr><tr><td><code>perception:understand</code></td><td>deepseek-flash</td><td>11.2s</td><td>10365</td><td>2490</td><td>ok</td></tr><tr><td><code>generate</code></td><td>deepseek-flash</td><td>3.0s</td><td>5458</td><td>745</td><td>ok</td></tr></tbody></table></section><section id="config"><h2>Configuration &amp; environment</h2><table class="kv"><tr><th>Exact command</th><td>dweaver generate https://github.com/nodeSolidServer/node-solid-server --commit e023755cf8793ced757d1693bf871639aacc06d7 --out demos/leakage --kg data/kg/docs_kg.json --max-rounds 2 --no-repair-on-validation --build-timeout 600</td></tr><tr><th>Run directory</th><td>demos/leakage/runs/nodeSolidServer__node-solid-server</td></tr><tr><th>Created at</th><td>2026-12-22T02:11:35.584545+00:00</td></tr><tr><th>LLM base URL</th><td>https://api.deepseek.com</td></tr><tr><th>LLM temperature</th><td>0.2</td></tr><tr><th>LLM max tokens</th><td>16384</td></tr><tr><th>LLM reasoning effort</th><td>low</td></tr><tr><th>Functional probe</th><td>node ./bin/solid --help</td></tr><tr><th>Runtime mode</th><td>either</td></tr></table><h3>Environment</h3><table class="kv"><tr><th>Python</th><td>3.12.3</td></tr><tr><th>Platform</th><td>Linux-6.8.0-71-generic-x86_64-with-glibc2.39</td></tr><tr><th>Docker</th><td>Docker version 28.2.2, build 28.2.2-0ubuntu1~24.04.1</td></tr><tr><th>Docker server</th><td>28.2.2</td></tr><tr><th>Buildx</th><td>github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25</td></tr><tr><th>Hadolint</th><td>Haskell Dockerfile Linter 2.17.0</td></tr><tr><th>Trivy</th><td>Version: 0.77.0</td></tr><tr><th>Git</th><td>git version 2.43.0</td></tr></table><details><summary>Raw run configuration</summary><pre class="json">{
+  &quot;functional_passed&quot;: false,
+  &quot;verification_passed&quot;: false
+}</pre></details><div class="extras"><h4>Hadolint</h4><table class="kv"><tr><th>Total issues</th><td>1</td></tr><tr><th>By severity</th><td>{&#x27;info&#x27;: 1}</td></tr></table><h4>Image metrics</h4><table class="kv"><tr><th>Size (MB)</th><td>1009.06</td></tr><tr><th>Layers</th><td>9</td></tr><tr><th>Entrypoint</th><td>[&#x27;docker-entrypoint.sh&#x27;]</td></tr><tr><th>Cmd</th><td>[&#x27;node&#x27;, &#x27;./bin/solid&#x27;, &#x27;start&#x27;]</td></tr><tr><th>Working dir</th><td>/app</td></tr><tr><th>Exposed ports</th><td>[&#x27;8443/tcp&#x27;]</td></tr></table></div></article></section><section id="cost"><h2>Tokens &amp; time</h2><table class="kv"><tr><th>LLM model</th><td>deepseek-flash</td></tr><tr><th>LLM calls</th><td>3</td></tr><tr><th>Prompt tokens</th><td>19095</td></tr><tr><th>Completion tokens</th><td>4846</td></tr><tr><th>Total tokens</th><td>23941</td></tr><tr><th>LLM request latency (sum)</th><td>21.0s</td></tr><tr><th>Build time (sum)</th><td>150.3s</td></tr><tr><th>Wall-clock time</th><td>191.2s</td></tr></table><h3>LLM calls</h3><table class="compact"><thead><tr><th>tag</th><th>model</th><th>latency</th><th>prompt tok</th><th>completion tok</th><th>status</th></tr></thead><tbody><tr><td><code>perception:select_files</code></td><td>deepseek-flash</td><td>7.8s</td><td>1978</td><td>1800</td><td>ok</td></tr><tr><td><code>perception:understand</code></td><td>deepseek-flash</td><td>10.0s</td><td>11625</td><td>2197</td><td>ok</td></tr><tr><td><code>generate</code></td><td>deepseek-flash</td><td>3.2s</td><td>5492</td><td>849</td><td>ok</td></tr></tbody></table></section><section id="config"><h2>Configuration &amp; environment</h2><table class="kv"><tr><th>Exact command</th><td>dweaver generate https://github.com/nodeSolidServer/node-solid-server --commit e023755cf8793ced757d1693bf871639aacc06d7 --out demos/leakage --kg data/kg/docs_kg.json --max-rounds 2 --no-repair-on-validation --build-timeout 600 --ignore-existing</td></tr><tr><th>Run directory</th><td>demos/leakage/runs/nodeSolidServer__node-solid-server</td></tr><tr><th>Created at</th><td>2026-12-23T02:17:43.983244+00:00</td></tr><tr><th>LLM base URL</th><td>https://api.deepseek.com</td></tr><tr><th>LLM temperature</th><td>0.2</td></tr><tr><th>LLM max tokens</th><td>16384</td></tr><tr><th>LLM reasoning effort</th><td>low</td></tr><tr><th>Functional probe</th><td>npm test</td></tr><tr><th>Functional probe source</th><td>auto</td></tr><tr><th>Functional probe rule</th><td>node-package-json-scripts-test</td></tr><tr><th>Functional probe evidence</th><td>package.json:scripts.test</td></tr><tr><th>Functional probe reason</th><td>auto-detected from package.json scripts.test</td></tr><tr><th>Runtime mode</th><td>either</td></tr></table><h3>Environment</h3><table class="kv"><tr><th>Python</th><td>3.12.3</td></tr><tr><th>Platform</th><td>Linux-6.8.0-71-generic-x86_64-with-glibc2.39</td></tr><tr><th>Docker</th><td>Docker version 28.2.2, build 28.2.2-0ubuntu1~24.04.1</td></tr><tr><th>Docker server</th><td>28.2.2</td></tr><tr><th>Buildx</th><td>github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25</td></tr><tr><th>Hadolint</th><td>Haskell Dockerfile Linter 2.17.0</td></tr><tr><th>Trivy</th><td>Version: 0.77.0</td></tr><tr><th>Git</th><td>git version 2.43.0</td></tr></table><details><summary>Raw run configuration</summary><pre class="json">{
   &quot;mode&quot;: &quot;ignore_existing&quot;,
   &quot;ignore_existing&quot;: true,
   &quot;runner_config&quot;: {
@@ -502,7 +532,9 @@ memory, and will not scale past a single process.
     &quot;runtime_mode&quot;: &quot;either&quot;,
     &quot;trivy&quot;: false,
     &quot;hadolint&quot;: true,
-    &quot;keep_images&quot;: false
+    &quot;keep_images&quot;: false,
+    &quot;mode&quot;: &quot;ignore_existing&quot;,
+    &quot;optimize&quot;: false
   },
   &quot;llm&quot;: {
     &quot;base_url&quot;: &quot;https://api.deepseek.com&quot;,
@@ -510,7 +542,9 @@ memory, and will not scale past a single process.
     &quot;temperature&quot;: 0.2,
     &quot;max_tokens&quot;: 16384,
     &quot;reasoning_effort&quot;: &quot;low&quot;,
-    &quot;seed&quot;: null
+    &quot;seed&quot;: null,
+    &quot;required&quot;: true,
+    &quot;skipped&quot;: []
   },
   &quot;optimization&quot;: null,
   &quot;check&quot;: null,
@@ -523,11 +557,11 @@ memory, and will not scale past a single process.
       &quot;Node.js&quot;: 1000
     }
   }
-}</pre></details><h3>Perception</h3><p><strong>Selected files:</strong> package.json, package-lock.json, .nvmrc, index.mjs, README.md, config.json-default, defaults.mjs, docker-compose.yml, docker-image/entrypoint.sh, bin/solid</p><details><summary>Inferred project profile</summary><pre class="json">{
+}</pre></details><h3>Perception</h3><p><strong>Selected files:</strong> package.json, package-lock.json, .nvmrc, README.md, index.mjs, config.json-default, docker-compose.yml, docker-image/Makefile, docker-image/entrypoint.sh, lib/create-server.mjs</p><details><summary>Inferred project profile</summary><pre class="json">{
   &quot;language&quot;: &quot;nodejs&quot;,
   &quot;package_manager&quot;: &quot;npm&quot;,
   &quot;is_monorepo&quot;: false,
-  &quot;build_tool&quot;: null,
+  &quot;build_tool&quot;: &quot;none (plain Node.js ESM; `npm run build` is a no-op)&quot;,
   &quot;entrypoint&quot;: &quot;node ./bin/solid start&quot;,
   &quot;exposed_port&quot;: &quot;8443&quot;,
   &quot;build_artifact_path&quot;: null,
@@ -538,9 +572,9 @@ memory, and will not scale past a single process.
     &quot;DEBUG&quot;
   ],
   &quot;test_command&quot;: &quot;npm test&quot;,
-  &quot;functional_probe&quot;: &quot;node ./bin/solid --help&quot;,
-  &quot;notes&quot;: &quot;No compilation/build step is required; package.json defines build as &#x27;echo nothing to build&#x27;. Default server port is 8443 from config.json-default and docker-compose.yml. Production startup generally requires a config.json and valid SSL key/certificate; the CLI supports &#x27;solid init&#x27; and &#x27;solid start&#x27;. Tests use NODE_TLS_REJECT_UNAUTHORIZED=0. package.json engines requires Node &gt;=22.14.0, while .nvmrc still lists v18.19.0, so use Node 22.14+ for this version.&quot;
-}</pre></details></section><footer>Generated by DockWeaver <code>dweaver report</code> (v0.1.0) at 2026-12-22T09:35:58Z. Self-contained HTML: inline CSS/JS only, no external resources.</footer>
+  &quot;functional_probe&quot;: &quot;node ./bin/solid start --help&quot;,
+  &quot;notes&quot;: &quot;Solid server on top of the filesystem, distributed as the `solid` CLI and as an ESM library. There is no compilation/build step. Default config uses port 8443 and HTTPS; SSL key/cert paths are required for TLS. `npm test` runs ESLint, Turtle validation, and Mocha coverage tests. Use Node &gt;=22.14.0 per package.json engines; `.nvmrc` still lists v18.19.0 and is stale. Docker Compose disables TLS verification via NODE_TLS_REJECT_UNAUTHORIZED=0 for local use.&quot;
+}</pre></details></section><footer>Generated by DockWeaver <code>dweaver report</code> (v0.1.0) at 2026-12-23T15:05:34Z. Self-contained HTML: inline CSS/JS only, no external resources.</footer>
 <script>
 (function(){
   var all=document.querySelectorAll('details');

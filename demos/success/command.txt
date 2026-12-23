@@ -1,1 +1,1 @@
-dweaver generate https://github.com/benjaminoakes/moment-strftime --commit 9b94680e252158709687c93abfdcfc81d1ebc1a9 --out demos/success --kg data/kg/docs_kg.json --functional-probe 'npm test' --max-rounds 5
+dweaver generate https://github.com/benjaminoakes/moment-strftime --commit 9b94680e252158709687c93abfdcfc81d1ebc1a9 --out demos/success --kg data/kg/docs_kg.json --functional-probe 'npm test' --max-rounds 5 --ignore-existing

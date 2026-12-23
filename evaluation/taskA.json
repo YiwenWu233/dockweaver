@@ -1,0 +1,945 @@
+{
+ "n": 100,
+ "probe_available": 60,
+ "probe_available_prop": {
+  "k": 60,
+  "n": 100,
+  "pct": 60.0,
+  "prop": 0.6,
+  "ci95_low_pct": 50.2,
+  "ci95_high_pct": 69.06,
+  "ci95_low": 0.502003,
+  "ci95_high": 0.690599
+ },
+ "no_probe": 40,
+ "no_probe_prop": {
+  "k": 40,
+  "n": 100,
+  "pct": 40.0,
+  "prop": 0.4,
+  "ci95_low_pct": 30.94,
+  "ci95_high_pct": 49.8,
+  "ci95_low": 0.309401,
+  "ci95_high": 0.497997
+ },
+ "original_attempt1": {
+  "L0_build_pass": {
+   "k": 57,
+   "n": 100,
+   "pct": 57.0,
+   "prop": 0.57,
+   "ci95_low_pct": 47.22,
+   "ci95_high_pct": 66.27,
+   "ci95_low": 0.472154,
+   "ci95_high": 0.662667
+  },
+  "L1_runtime_pass": {
+   "k": 32,
+   "n": 100,
+   "pct": 32.0,
+   "prop": 0.32,
+   "ci95_low_pct": 23.67,
+   "ci95_high_pct": 41.66,
+   "ci95_low": 0.236691,
+   "ci95_high": 0.416626
+  },
+  "L1_runtime_pass_among_build_pass": {
+   "k": 32,
+   "n": 57,
+   "pct": 56.14,
+   "prop": 0.561404,
+   "ci95_low_pct": 43.28,
+   "ci95_high_pct": 68.23,
+   "ci95_low": 0.43278,
+   "ci95_high": 0.682273
+  },
+  "L2_functional_pass_probe_available": {
+   "k": 2,
+   "n": 60,
+   "pct": 3.33,
+   "prop": 0.033333,
+   "ci95_low_pct": 0.92,
+   "ci95_high_pct": 11.36,
+   "ci95_low": 0.009189,
+   "ci95_high": 0.113638
+  },
+  "L2_functional_pass_all_sample": {
+   "k": 2,
+   "n": 100,
+   "pct": 2.0,
+   "prop": 0.02,
+   "ci95_low_pct": 0.55,
+   "ci95_high_pct": 7.0,
+   "ci95_low": 0.005502,
+   "ci95_high": 0.070012
+  },
+  "no_probe": {
+   "k": 40,
+   "n": 100,
+   "pct": 40.0,
+   "prop": 0.4,
+   "ci95_low_pct": 30.94,
+   "ci95_high_pct": 49.8,
+   "ci95_low": 0.309401,
+   "ci95_high": 0.497997
+  },
+  "probe_available": {
+   "k": 60,
+   "n": 100,
+   "pct": 60.0,
+   "prop": 0.6,
+   "ci95_low_pct": 50.2,
+   "ci95_high_pct": 69.06,
+   "ci95_low": 0.502003,
+   "ci95_high": 0.690599
+  },
+  "outcome_counts": {
+   "L0_build_fail": 43,
+   "L1_pass_no_probe": 9,
+   "L1_runtime_fail": 25,
+   "L2_functional_fail": 21,
+   "L2_functional_pass": 2
+  },
+  "passing_repos_L2": [
+   "cu-sanjay__Free-Turnitin-Plagiarism-Checker",
+   "gabrielumatch__yolo_api"
+  ],
+  "passing_repos_L1_no_probe": [
+   "TannerGabriel__WebRTC-Video-Broadcast",
+   "Yoan98__ai-key-manage",
+   "apache__incubator-xtable",
+   "mlopatkin__andlogview",
+   "nextcloud__live_transcription",
+   "sadreck__ThermalMarky",
+   "sanasol__hytale-auth-server",
+   "surveyjs__surveyjs-php-laravel",
+   "yangyi5678__DOCAgent"
+  ]
+ },
+ "zero_llm_keyless": {
+  "n_zero_llm_runs": 11,
+  "status_counts": {
+   "runtime_verified": 9,
+   "functional_verified": 2
+  },
+  "n_original_pass": 11,
+  "n_original_L2_functional_pass": 2,
+  "n_original_L1_no_probe_pass": 9,
+  "all_original_passers_zero_llm": true,
+  "note": "All 11 original attempt-1 passers had 0 LLM calls/tokens (2 functional_verified + 9 runtime_verified no-probe). No 0-LLM run failed original validation."
+ },
+ "final_status": {
+  "counts": {
+   "build_only": 44,
+   "failed": 32,
+   "functional_verified": 3,
+   "runtime_verified": 21
+  },
+  "functional_verified": {
+   "k": 3,
+   "n": 100,
+   "pct": 3.0,
+   "prop": 0.03,
+   "ci95_low_pct": 1.03,
+   "ci95_high_pct": 8.45,
+   "ci95_low": 0.010255,
+   "ci95_high": 0.084519
+  },
+  "runtime_verified": {
+   "k": 21,
+   "n": 100,
+   "pct": 21.0,
+   "prop": 0.21,
+   "ci95_low_pct": 14.17,
+   "ci95_high_pct": 29.98,
+   "ci95_low": 0.141657,
+   "ci95_high": 0.2998
+  },
+  "build_only": {
+   "k": 44,
+   "n": 100,
+   "pct": 44.0,
+   "prop": 0.44,
+   "ci95_low_pct": 34.67,
+   "ci95_high_pct": 53.77,
+   "ci95_low": 0.34672,
+   "ci95_high": 0.537719
+  },
+  "failed": {
+   "k": 32,
+   "n": 100,
+   "pct": 32.0,
+   "prop": 0.32,
+   "ci95_low_pct": 23.67,
+   "ci95_high_pct": 41.66,
+   "ci95_low": 0.236691,
+   "ci95_high": 0.416626
+  }
+ },
+ "repair_outcomes": {
+  "n_original_failures": 89,
+  "n_original_successes": 11,
+  "final_status_among_original_failures": {
+   "functional_verified": 1,
+   "runtime_verified": 12,
+   "build_only": 44,
+   "failed": 32
+  }
+ },
+ "primary_endpoint_RQ1a": {
+  "definition": "Among probe-available Layer A repos whose original Dockerfile fails and whose original failure is attributed dockerfile_defect, proportion repaired to functional_verified (audited labels).",
+  "denominator_n": 38,
+  "denominator_strict_n": 38,
+  "numerator_repaired_functional": 1,
+  "loose_audited": {
+   "k": 1,
+   "n": 38,
+   "pct": 2.63,
+   "prop": 0.026316,
+   "ci95_low_pct": 0.47,
+   "ci95_high_pct": 13.49,
+   "ci95_low": 0.004661,
+   "ci95_high": 0.134949,
+   "repaired_ids": [
+    "huohua325__Memslides"
+   ],
+   "ambiguous_in_denominator": 0
+  },
+  "strict_excluding_ambiguous": {
+   "k": 1,
+   "n": 38,
+   "pct": 2.63,
+   "prop": 0.026316,
+   "ci95_low_pct": 0.47,
+   "ci95_high_pct": 13.49,
+   "ci95_low": 0.004661,
+   "ci95_high": 0.134949,
+   "repaired_ids": [
+    "huohua325__Memslides"
+   ],
+   "ambiguous_in_denominator": 0
+  },
+  "ambiguous_in_denominator": 0,
+  "original_probe_failure_categories": {
+   "dockerfile_defect": 38,
+   "external_dependency": 13,
+   "infra_error_timeout": 1,
+   "no_probe": 3,
+   "test_failure": 3
+  },
+  "original_probe_failures_n": 58
+ },
+ "secondary": {
+  "all_dockerfile_defect_including_no_probe_tier_improvement": {
+   "k": 24,
+   "n": 66,
+   "pct": 36.36,
+   "prop": 0.363636,
+   "ci95_low_pct": 25.81,
+   "ci95_high_pct": 48.42,
+   "ci95_low": 0.25807,
+   "ci95_high": 0.484204,
+   "ambiguous_in_denominator": 1,
+   "functional_verified": {
+    "k": 1,
+    "n": 66,
+    "pct": 1.52,
+    "prop": 0.015152,
+    "ci95_low_pct": 0.27,
+    "ci95_high_pct": 8.1,
+    "ci95_low": 0.00268,
+    "ci95_high": 0.080959
+   }
+  },
+  "all_failure_denominator_tier_improvement": {
+   "k": 27,
+   "n": 89,
+   "pct": 30.34,
+   "prop": 0.303371,
+   "ci95_low_pct": 21.76,
+   "ci95_high_pct": 40.54,
+   "ci95_low": 0.217642,
+   "ci95_high": 0.405371,
+   "functional_verified": {
+    "k": 1,
+    "n": 89,
+    "pct": 1.12,
+    "prop": 0.011236,
+    "ci95_low_pct": 0.2,
+    "ci95_high_pct": 6.09,
+    "ci95_low": 0.001986,
+    "ci95_high": 0.060932
+   }
+  },
+  "all_failure_denominator_functional_verified": {
+   "k": 1,
+   "n": 89,
+   "pct": 1.12,
+   "prop": 0.011236,
+   "ci95_low_pct": 0.2,
+   "ci95_high_pct": 6.09,
+   "ci95_low": 0.001986,
+   "ci95_high": 0.060932
+  },
+  "full_sample_ITT_functional_verified": {
+   "k": 3,
+   "n": 100,
+   "pct": 3.0,
+   "prop": 0.03,
+   "ci95_low_pct": 1.03,
+   "ci95_high_pct": 8.45,
+   "ci95_low": 0.010255,
+   "ci95_high": 0.084519
+  },
+  "full_sample_ITT_runtime_or_better": {
+   "k": 24,
+   "n": 100,
+   "pct": 24.0,
+   "prop": 0.24,
+   "ci95_low_pct": 16.69,
+   "ci95_high_pct": 33.23,
+   "ci95_low": 0.166913,
+   "ci95_high": 0.332323
+  },
+  "final_L1_runtime_success": {
+   "k": 55,
+   "n": 100,
+   "pct": 55.0,
+   "prop": 0.55,
+   "ci95_low_pct": 45.24,
+   "ci95_high_pct": 64.39,
+   "ci95_low": 0.452446,
+   "ci95_high": 0.643855
+  },
+  "final_L0_build_success": {
+   "k": 68,
+   "n": 100,
+   "pct": 68.0,
+   "prop": 0.68,
+   "ci95_low_pct": 58.34,
+   "ci95_high_pct": 76.33,
+   "ci95_low": 0.583374,
+   "ci95_high": 0.763309
+  },
+  "per_language": {
+   "Python": {
+    "n": 25,
+    "probe_available": 18,
+    "no_probe": 7,
+    "original_L0_build_pass": 16,
+    "original_L1_runtime_pass": 11,
+    "original_L2_functional_pass": {
+     "k": 1,
+     "n": 18,
+     "pct": 5.56,
+     "prop": 0.055556,
+     "ci95_low_pct": 0.99,
+     "ci95_high_pct": 25.76,
+     "ci95_low": 0.009875,
+     "ci95_high": 0.257573
+    },
+    "final_status": {
+     "build_only": 9,
+     "failed": 9,
+     "functional_verified": 2,
+     "runtime_verified": 5
+    },
+    "primary_denominator": 12,
+    "primary_repaired_functional": 1,
+    "final_functional_verified": {
+     "k": 2,
+     "n": 25,
+     "pct": 8.0,
+     "prop": 0.08,
+     "ci95_low_pct": 2.22,
+     "ci95_high_pct": 24.97,
+     "ci95_low": 0.02222,
+     "ci95_high": 0.249661
+    }
+   },
+   "Node.js": {
+    "n": 25,
+    "probe_available": 11,
+    "no_probe": 14,
+    "original_L0_build_pass": 16,
+    "original_L1_runtime_pass": 9,
+    "original_L2_functional_pass": {
+     "k": 1,
+     "n": 11,
+     "pct": 9.09,
+     "prop": 0.090909,
+     "ci95_low_pct": 1.62,
+     "ci95_high_pct": 37.74,
+     "ci95_low": 0.016232,
+     "ci95_high": 0.377358
+    },
+    "final_status": {
+     "build_only": 8,
+     "failed": 7,
+     "functional_verified": 1,
+     "runtime_verified": 9
+    },
+    "primary_denominator": 7,
+    "primary_repaired_functional": 0,
+    "final_functional_verified": {
+     "k": 1,
+     "n": 25,
+     "pct": 4.0,
+     "prop": 0.04,
+     "ci95_low_pct": 0.71,
+     "ci95_high_pct": 19.54,
+     "ci95_low": 0.007096,
+     "ci95_high": 0.195441
+    }
+   },
+   "Go": {
+    "n": 25,
+    "probe_available": 24,
+    "no_probe": 1,
+    "original_L0_build_pass": 18,
+    "original_L1_runtime_pass": 7,
+    "original_L2_functional_pass": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "prop": 0.0,
+     "ci95_low_pct": 0.0,
+     "ci95_high_pct": 13.8,
+     "ci95_low": 0.0,
+     "ci95_high": 0.137976
+    },
+    "final_status": {
+     "build_only": 20,
+     "failed": 5
+    },
+    "primary_denominator": 15,
+    "primary_repaired_functional": 0,
+    "final_functional_verified": {
+     "k": 0,
+     "n": 25,
+     "pct": 0.0,
+     "prop": 0.0,
+     "ci95_low_pct": 0.0,
+     "ci95_high_pct": 13.32,
+     "ci95_low": 0.0,
+     "ci95_high": 0.133192
+    }
+   },
+   "Java": {
+    "n": 25,
+    "probe_available": 7,
+    "no_probe": 18,
+    "original_L0_build_pass": 7,
+    "original_L1_runtime_pass": 5,
+    "original_L2_functional_pass": {
+     "k": 0,
+     "n": 7,
+     "pct": 0.0,
+     "prop": 0.0,
+     "ci95_low_pct": 0.0,
+     "ci95_high_pct": 35.43,
+     "ci95_low": 0.0,
+     "ci95_high": 0.35433
+    },
+    "final_status": {
+     "build_only": 7,
+     "failed": 11,
+     "runtime_verified": 7
+    },
+    "primary_denominator": 4,
+    "primary_repaired_functional": 0,
+    "final_functional_verified": {
+     "k": 0,
+     "n": 25,
+     "pct": 0.0,
+     "prop": 0.0,
+     "ci95_low_pct": 0.0,
+     "ci95_high_pct": 13.32,
+     "ci95_low": 0.0,
+     "ci95_high": 0.133192
+    }
+   }
+  },
+  "root_vs_non_root_sensitivity": {
+   "root_selected": {
+    "n": 54,
+    "probe_available": 35,
+    "original_L0_build_pass": 41,
+    "original_L1_runtime_pass": 23,
+    "original_L2_functional_pass": {
+     "k": 2,
+     "n": 35,
+     "pct": 5.71,
+     "prop": 0.057143,
+     "ci95_low_pct": 1.58,
+     "ci95_high_pct": 18.61,
+     "ci95_low": 0.015813,
+     "ci95_high": 0.186071
+    },
+    "final_status": {
+     "build_only": 32,
+     "failed": 8,
+     "functional_verified": 2,
+     "runtime_verified": 12
+    },
+    "primary": {
+     "k": 0,
+     "n": 18,
+     "pct": 0.0,
+     "prop": 0.0,
+     "ci95_low_pct": 0.0,
+     "ci95_high_pct": 17.59,
+     "ci95_low": 0.0,
+     "ci95_high": 0.175879
+    },
+    "final_functional_verified": {
+     "k": 2,
+     "n": 54,
+     "pct": 3.7,
+     "prop": 0.037037,
+     "ci95_low_pct": 1.02,
+     "ci95_high_pct": 12.54,
+     "ci95_low": 0.010216,
+     "ci95_high": 0.125352
+    }
+   },
+   "non_root_selected": {
+    "n": 46,
+    "probe_available": 25,
+    "original_L0_build_pass": 16,
+    "original_L1_runtime_pass": 9,
+    "original_L2_functional_pass": {
+     "k": 0,
+     "n": 25,
+     "pct": 0.0,
+     "prop": 0.0,
+     "ci95_low_pct": 0.0,
+     "ci95_high_pct": 13.32,
+     "ci95_low": 0.0,
+     "ci95_high": 0.133192
+    },
+    "final_status": {
+     "build_only": 12,
+     "failed": 24,
+     "functional_verified": 1,
+     "runtime_verified": 9
+    },
+    "primary": {
+     "k": 1,
+     "n": 20,
+     "pct": 5.0,
+     "prop": 0.05,
+     "ci95_low_pct": 0.89,
+     "ci95_high_pct": 23.61,
+     "ci95_low": 0.008881,
+     "ci95_high": 0.236131
+    },
+    "final_functional_verified": {
+     "k": 1,
+     "n": 46,
+     "pct": 2.17,
+     "prop": 0.021739,
+     "ci95_low_pct": 0.38,
+     "ci95_high_pct": 11.34,
+     "ci95_low": 0.003848,
+     "ci95_high": 0.113353
+    }
+   }
+  },
+  "exclude_language_mismatch_sensitivity": {
+   "excluded_ids": [
+    "05Huang__FullScopeTest",
+    "RazureSOFT__0KAY",
+    "caoqianming__django-vue-admin",
+    "dub-flow__secure-code-review-challenges",
+    "hoangsonww__The-StickyNotes-App",
+    "kuegi__kuegiBot",
+    "mjarkk__mini-mail-dev",
+    "orneryd__Mimir"
+   ],
+   "n_remaining": 92,
+   "original_L0_build_pass": 53,
+   "original_L1_runtime_pass": 28,
+   "original_L2_functional_pass": {
+    "k": 2,
+    "n": 54,
+    "pct": 3.7,
+    "prop": 0.037037,
+    "ci95_low_pct": 1.02,
+    "ci95_high_pct": 12.54,
+    "ci95_low": 0.010216,
+    "ci95_high": 0.125352
+   },
+   "primary": {
+    "k": 1,
+    "n": 33,
+    "pct": 3.03,
+    "prop": 0.030303,
+    "ci95_low_pct": 0.54,
+    "ci95_high_pct": 15.32,
+    "ci95_low": 0.005369,
+    "ci95_high": 0.153187
+   },
+   "final_functional_verified": {
+    "k": 3,
+    "n": 92,
+    "pct": 3.26,
+    "prop": 0.032609,
+    "ci95_low_pct": 1.12,
+    "ci95_high_pct": 9.15,
+    "ci95_low": 0.011151,
+    "ci95_high": 0.091534
+   }
+  }
+ },
+ "timeout_infra_ITT_complete_case": {
+  "timeout_attempts": 3,
+  "timeout_runs": 3,
+  "timeout_run_ids": [
+   "05Huang__FullScopeTest",
+   "chillzhuang__SpringBlade",
+   "microsoft__syntheseus"
+  ],
+  "timeout_run_status": {
+   "build_only": 1,
+   "failed": 2
+  },
+  "final_infra_category_runs": [
+   {
+    "repo_id": "ashutosh1919__masterPortfolio",
+    "category": "infra_error_other"
+   },
+   {
+    "repo_id": "chillzhuang__SpringBlade",
+    "category": "infra_error_timeout"
+   }
+  ],
+  "complete_case_n": 98,
+  "complete_case_functional_verified": {
+   "k": 3,
+   "n": 98,
+   "pct": 3.06,
+   "prop": 0.030612,
+   "ci95_low_pct": 1.05,
+   "ci95_high_pct": 8.62,
+   "ci95_low": 0.010465,
+   "ci95_high": 0.08617
+  },
+  "full_ITT_functional_verified": {
+   "k": 3,
+   "n": 100,
+   "pct": 3.0,
+   "prop": 0.03,
+   "ci95_low_pct": 1.03,
+   "ci95_high_pct": 8.45,
+   "ci95_low": 0.010255,
+   "ci95_high": 0.084519
+  },
+  "complete_case_definition": "ITT excluding runs whose final primary attribution category is infra_error_timeout or infra_error_other (taskA final infra: chillzhuang__SpringBlade timeout; ashutosh1919__masterPortfolio npm ECONNRESET). Primary RQ1a denominator is restricted to dockerfile_defect and therefore already excludes the original infra timeout (microsoft__syntheseus)."
+ },
+ "failure_attribution": {
+  "final_categories": {
+   "dockerfile_defect": 50,
+   "external_dependency": 10,
+   "infra_error_other": 1,
+   "infra_error_timeout": 1,
+   "no_probe": 30,
+   "none_verified": 3,
+   "test_failure": 5
+  },
+  "final_ambiguous": 9,
+  "original_failure_categories": {
+   "dockerfile_defect": 66,
+   "external_dependency": 16,
+   "infra_error_timeout": 1,
+   "no_probe": 3,
+   "test_failure": 3
+  },
+  "original_ambiguous": 11
+ },
+ "costs": {
+  "label": "taskA",
+  "n_runs": 100,
+  "calls": 218,
+  "usage": {
+   "prompt_tokens": 331611,
+   "prompt_cache_hit_tokens": 6528,
+   "prompt_cache_miss_tokens": 325083,
+   "completion_tokens": 1417279,
+   "reasoning_tokens": 1330504,
+   "total_tokens": 1748890
+  },
+  "wall_seconds_sum": 38716.583,
+  "build_seconds_sum": 24453.389,
+  "mean_wall_seconds_per_run": 387.17,
+  "mean_build_seconds_per_run": 244.53,
+  "mean_tokens_per_run": 17488.9,
+  "cost_estimate": {
+   "off_peak_low_usd": 0.8991,
+   "off_peak_high_usd": 0.8992,
+   "peak_usd": 1.7983
+  },
+  "n_functional_verified": 3,
+  "n_build_success": 68,
+  "tokens_per_functional_success": 582963.3,
+  "wall_seconds_per_functional_success": 12905.5,
+  "cost_per_functional_success": {
+   "off_peak_low_usd": 0.2997,
+   "off_peak_high_usd": 0.2997,
+   "peak_usd": 0.5994
+  },
+  "successful_runs_only": {
+   "n": 3,
+   "mean_tokens_per_run": 2128.0,
+   "mean_wall_seconds_per_run": 583.01,
+   "cost_estimate": {
+    "off_peak_low_usd": 0.0025,
+    "off_peak_high_usd": 0.0025,
+    "peak_usd": 0.0049
+   }
+  },
+  "tokens_per_build_success": 25719.0,
+  "mean_tokens_of_build_successful_runs": 14889.1
+ },
+ "original_attribution_audited": {
+  "n_original_failures": 89,
+  "n_audited": 89
+ },
+ "post_hoc_L2_false_negative_sensitivity": {
+  "label": "Post-hoc descriptive sensitivity only; frozen primary outcomes/statuses unchanged",
+  "description": "If taskA::yassineelidrissi__uploadex (88 Jest tests all pass; frozen no-tests heuristic false negative) were counted as a functional pass: original L2 functional pass 2/60 -> 3/60 = 5.0% (Wilson 1.71-13.70%) and final functional_verified 3/100 -> 4/100 = 4.0% (Wilson 1.57-9.84%); RQ1a primary denominator unchanged (1/38 = 2.63%) because uploadex original attempt-1 is no_probe/probe_false_negative_tests_passed, not dockerfile_defect.",
+  "frozen_original_L2_functional_pass": {
+   "k": 2,
+   "n": 60,
+   "pct": 3.33,
+   "prop": 0.033333,
+   "ci95_low_pct": 0.92,
+   "ci95_high_pct": 11.36,
+   "ci95_low": 0.009189,
+   "ci95_high": 0.113638
+  },
+  "if_uploadex_counted_pass_original_L2_functional_pass": {
+   "k": 3,
+   "n": 60,
+   "pct": 5.0,
+   "prop": 0.05,
+   "ci95_low_pct": 1.71,
+   "ci95_high_pct": 13.7,
+   "ci95_low": 0.01715,
+   "ci95_high": 0.137005
+  },
+  "frozen_final_functional_verified": {
+   "k": 3,
+   "n": 100,
+   "pct": 3.0,
+   "prop": 0.03,
+   "ci95_low_pct": 1.03,
+   "ci95_high_pct": 8.45,
+   "ci95_low": 0.010255,
+   "ci95_high": 0.084519
+  },
+  "if_uploadex_counted_pass_final_functional_verified": {
+   "k": 4,
+   "n": 100,
+   "pct": 4.0,
+   "prop": 0.04,
+   "ci95_low_pct": 1.57,
+   "ci95_high_pct": 9.84,
+   "ci95_low": 0.015663,
+   "ci95_high": 0.098371
+  },
+  "RQ1a_primary_denominator_unchanged": true,
+  "RQ1a_primary_frozen": {
+   "k": 1,
+   "n": 38,
+   "pct": 2.63,
+   "prop": 0.026316,
+   "ci95_low_pct": 0.47,
+   "ci95_high_pct": 13.49,
+   "ci95_low": 0.004661,
+   "ci95_high": 0.134949,
+   "repaired_ids": [
+    "huohua325__Memslides"
+   ],
+   "ambiguous_in_denominator": 0
+  },
+  "RQ1a_primary_note": "uploadex original attempt-1 is no_probe/probe_false_negative_tests_passed (not dockerfile_defect); RQ1a primary denominator remains 38 and numerator 1 (1/38 = 2.63%).",
+  "uploadex_original_attribution": {
+   "category": "no_probe",
+   "subcategory": "probe_false_negative_tests_passed",
+   "ambiguous": false
+  },
+  "uploadex_final_attribution": {
+   "status": "build_only",
+   "category": "no_probe",
+   "subcategory": "probe_false_negative_tests_passed"
+  },
+  "false_negative_count": 9,
+  "false_negative_details": [
+   {
+    "run_key": "taskA::yassineelidrissi__uploadex",
+    "arm": "taskA",
+    "repo": "yassineelidrissi__uploadex",
+    "final_status": "build_only",
+    "category": "no_probe",
+    "subcategory": "probe_false_negative_tests_passed",
+    "rationale": "L2 probe executed 88 Jest tests and all 88 passed, but frozen no-tests heuristic matched '0 test' inside version string '1.0.0 test'; coverage/classification anomaly, not a failure.",
+    "evidence": "reason=no_tests_detected | evidence=> uploadex@1.0.0 test > jest PASS test/helpers/vali | test_counts=tests=88, passed=88, failed=None, skipped=None, source=jest | PASS test/providers/upload-azure.provider.spec.ts (8.056 s) || PASS test/providers/upload-cloudinary.provider.spec.ts (8.128 s) || PASS test/providers/upload-local.provider.spec.ts (8.068 s) || PASS test/providers/upload-s3.provider.spec.ts (8.123 s) || PASS test/helpers/safe-upload.helper.spec.ts (10.436 s) || Test Suites: 13 passed, 13 total || Tests:       88 passed, 88 total || Snapshots:   0 total || Time:        11.333 s || Ran all test suites."
+   },
+   {
+    "run_key": "taskB_baseline::awnumar__memguard",
+    "arm": "taskB_baseline",
+    "repo": "awnumar__memguard",
+    "final_status": "build_only",
+    "category": "no_probe",
+    "subcategory": "probe_false_negative_tests_passed",
+    "rationale": "go test ./... ran real tests with ok packages, but frozen no-test heuristic matched '[no test files]' in one package; tests passed, coverage anomaly.",
+    "evidence": "reason=no_tests_detected | evidence=umar/memguard/examples/stdin [no test files] ok github.com/awnumar/memgua | ok  \tgithub.com/awnumar/memguard\t0.914s || ok  \tgithub.com/awnumar/memguard/core\t2.812s || ok  \tgithub.com/awnumar/memguard/examples/casting\t0.003s || ok  \tgithub.com/awnumar/memguard/examples/deadlock/x01\t11.004s || ok  \tgithub.com/awnumar/memguard/examples/deadlock/x02\t0.003s || ok  \tgithub.com/awnumar/memguard/examples/socketkey\t0.005s || ?   \tgithub.com/awnumar/memguard/examples/stdin\t[no test files] || ok  \tgithub.com/awnumar/memguard/examples/stream\t0.004s || ?   \tgithub.com/awnumar/memguard/examples/streams\t[no test files]"
+   },
+   {
+    "run_key": "taskB_baseline::minio__madmin-go",
+    "arm": "taskB_baseline",
+    "repo": "minio__madmin-go",
+    "final_status": "build_only",
+    "category": "no_probe",
+    "subcategory": "probe_false_negative_tests_passed",
+    "rationale": "go test ./... ran real tests with ok packages, but frozen no-test heuristic matched '[no test files]' in one package; tests passed, coverage anomaly.",
+    "evidence": "reason=no_tests_detected | evidence=.com/minio/madmin-go/v4/jobs [no test files] ok github.com/minio/madmin-g | ok  \tgithub.com/minio/madmin-go/v4/cgroup\t0.005s || ok  \tgithub.com/minio/madmin-go/v4/estream\t0.715s || ok  \tgithub.com/minio/madmin-go/v4/filesaccess\t0.042s || ?   \tgithub.com/minio/madmin-go/v4/jobs\t[no test files] || ok  \tgithub.com/minio/madmin-go/v4/kernel\t0.004s || ok  \tgithub.com/minio/madmin-go/v4/log\t0.011s || ok  \tgithub.com/minio/madmin-go/v4/logger/audit\t0.006s || ok  \tgithub.com/minio/madmin-go/v4/logger/log\t0.018s || ok  \tgithub.com/minio/madmin-go/v4/mnav\t0.024s || ok  \tgithub.com/minio/madmin-go/v4/xtime\t0.008s"
+   },
+   {
+    "run_key": "taskB_final::GiGurra__boa",
+    "arm": "taskB_final",
+    "repo": "GiGurra__boa",
+    "final_status": "build_only",
+    "category": "no_probe",
+    "subcategory": "probe_false_negative_tests_passed",
+    "rationale": "go test ./... ran real tests with ok packages, but frozen no-test heuristic matched '[no test files]' in one package; tests passed, coverage anomaly.",
+    "evidence": "reason=no_tests_detected | evidence=iGurra/boa/internal/example1 [no test files] ? github.com/GiGurra/boa/int | ok  \tgithub.com/GiGurra/boa/internal/testmain2\t0.006s || ok  \tgithub.com/GiGurra/boa/internal/testmain_aliases_groups\t0.021s || ok  \tgithub.com/GiGurra/boa/internal/testmain_compose\t0.018s || ok  \tgithub.com/GiGurra/boa/internal/testmain_disabled_param\t0.004s || ok  \tgithub.com/GiGurra/boa/internal/testmain_enrich_short\t0.005s || ?   \tgithub.com/GiGurra/boa/internal/testmain_flag_alternatives\t[no test files] || ok  \tgithub.com/GiGurra/boa/internal/testmain_min\t0.003s || ok  \tgithub.com/GiGurra/boa/internal/testmain_slices\t0.003s || ok  \tgithub.com/GiGurra/boa/pkg/boa\t0.475s || ok  \tgithub.com/GiGurra/boa/pkg/boaviper\t0.005s"
+   },
+   {
+    "run_key": "taskB_final::filecoin-project__go-jsonrpc",
+    "arm": "taskB_final",
+    "repo": "filecoin-project__go-jsonrpc",
+    "final_status": "build_only",
+    "category": "no_probe",
+    "subcategory": "probe_false_negative_tests_passed",
+    "rationale": "go test ./... ran real tests with ok packages, but frozen no-test heuristic matched '[no test files]' in one package; tests passed, coverage anomaly.",
+    "evidence": "reason=no_tests_detected | evidence=coin-project/go-jsonrpc/auth [no test files] ok github.com/filecoin-proje | ok  \tgithub.com/filecoin-project/go-jsonrpc\t8.842s || ?   \tgithub.com/filecoin-project/go-jsonrpc/auth\t[no test files] || ok  \tgithub.com/filecoin-project/go-jsonrpc/httpio\t0.006s || ?   \tgithub.com/filecoin-project/go-jsonrpc/metrics\t[no test files]"
+   },
+   {
+    "run_key": "taskB_final::kjkrol__goke",
+    "arm": "taskB_final",
+    "repo": "kjkrol__goke",
+    "final_status": "build_only",
+    "category": "no_probe",
+    "subcategory": "probe_false_negative_tests_passed",
+    "rationale": "go test ./... ran real tests with ok packages, but frozen no-test heuristic matched '[no test files]' in one package; tests passed, coverage anomaly.",
+    "evidence": "reason=no_tests_detected | evidence=/kjkrol/goke/v3/bench 0.003s [no tests to run] ? github.com/kjkrol/goke/v3/ | ?   \tgithub.com/kjkrol/goke/v3/internal/bulk\t[no test files] || ok  \tgithub.com/kjkrol/goke/v3/internal/chunk\t0.006s || ok  \tgithub.com/kjkrol/goke/v3/internal/colstore\t0.101s || ok  \tgithub.com/kjkrol/goke/v3/internal/comp\t0.012s || ok  \tgithub.com/kjkrol/goke/v3/internal/ent\t0.102s || ok  \tgithub.com/kjkrol/goke/v3/internal/orch\t0.028s || ok  \tgithub.com/kjkrol/goke/v3/internal/persist\t3.041s || ok  \tgithub.com/kjkrol/goke/v3/internal/query\t0.095s || ok  \tgithub.com/kjkrol/goke/v3/internal/reg\t0.059s || ok  \tgithub.com/kjkrol/goke/v3/iter\t0.004s"
+   },
+   {
+    "run_key": "taskB_final::minio__madmin-go",
+    "arm": "taskB_final",
+    "repo": "minio__madmin-go",
+    "final_status": "build_only",
+    "category": "no_probe",
+    "subcategory": "probe_false_negative_tests_passed",
+    "rationale": "go test ./... ran real tests with ok packages, but frozen no-test heuristic matched '[no test files]' in one package; tests passed, coverage anomaly.",
+    "evidence": "reason=no_tests_detected | evidence=.com/minio/madmin-go/v4/jobs [no test files] ok github.com/minio/madmin-g | ok  \tgithub.com/minio/madmin-go/v4/cgroup\t0.004s || ok  \tgithub.com/minio/madmin-go/v4/estream\t0.892s || ok  \tgithub.com/minio/madmin-go/v4/filesaccess\t0.027s || ?   \tgithub.com/minio/madmin-go/v4/jobs\t[no test files] || ok  \tgithub.com/minio/madmin-go/v4/kernel\t0.004s || ok  \tgithub.com/minio/madmin-go/v4/log\t0.006s || ok  \tgithub.com/minio/madmin-go/v4/logger/audit\t0.004s || ok  \tgithub.com/minio/madmin-go/v4/logger/log\t0.008s || ok  \tgithub.com/minio/madmin-go/v4/mnav\t0.020s || ok  \tgithub.com/minio/madmin-go/v4/xtime\t0.004s"
+   },
+   {
+    "run_key": "taskB_no_kg::GiGurra__boa",
+    "arm": "taskB_no_kg",
+    "repo": "GiGurra__boa",
+    "final_status": "build_only",
+    "category": "no_probe",
+    "subcategory": "probe_false_negative_tests_passed",
+    "rationale": "go test ./... ran real tests with ok packages, but frozen no-test heuristic matched '[no test files]' in one package; tests passed, coverage anomaly.",
+    "evidence": "reason=no_tests_detected | evidence=iGurra/boa/internal/example1 [no test files] ? github.com/GiGurra/boa/int | ok  \tgithub.com/GiGurra/boa/internal/testmain2\t0.009s || ok  \tgithub.com/GiGurra/boa/internal/testmain_aliases_groups\t0.008s || ok  \tgithub.com/GiGurra/boa/internal/testmain_compose\t0.004s || ok  \tgithub.com/GiGurra/boa/internal/testmain_disabled_param\t0.005s || ok  \tgithub.com/GiGurra/boa/internal/testmain_enrich_short\t0.003s || ?   \tgithub.com/GiGurra/boa/internal/testmain_flag_alternatives\t[no test files] || ok  \tgithub.com/GiGurra/boa/internal/testmain_min\t0.003s || ok  \tgithub.com/GiGurra/boa/internal/testmain_slices\t0.003s || ok  \tgithub.com/GiGurra/boa/pkg/boa\t0.087s || ok  \tgithub.com/GiGurra/boa/pkg/boaviper\t0.004s"
+   },
+   {
+    "run_key": "taskB_no_kg::filecoin-project__go-jsonrpc",
+    "arm": "taskB_no_kg",
+    "repo": "filecoin-project__go-jsonrpc",
+    "final_status": "build_only",
+    "category": "no_probe",
+    "subcategory": "probe_false_negative_tests_passed",
+    "rationale": "go test ./... ran real tests with ok packages, but frozen no-test heuristic matched '[no test files]' in one package; tests passed, coverage anomaly.",
+    "evidence": "reason=no_tests_detected | evidence=coin-project/go-jsonrpc/auth [no test files] ok github.com/filecoin-proje | ok  \tgithub.com/filecoin-project/go-jsonrpc\t8.826s || ?   \tgithub.com/filecoin-project/go-jsonrpc/auth\t[no test files] || ok  \tgithub.com/filecoin-project/go-jsonrpc/httpio\t0.006s || ?   \tgithub.com/filecoin-project/go-jsonrpc/metrics\t[no test files]"
+   }
+  ],
+  "frozen_validator_limitation": "Frozen validator v0.1.0 no-tests heuristic limitation (plain regex over collapsed probe output): version string '1.0.0 test' matched '0 test' in uploadex; Go multi-package output with '[no test files]' in one package matched even when other packages ran and passed. No harness/protocol change; frozen statuses remain build_only.",
+  "taskB_sensitivity_ref": "See taskB.json probe_false_negative_anomaly_sensitivity (16/63 vs 6/63, +15.9pp, Newcombe 4.8-27.3pp, McNemar p=0.0129, descriptive only).",
+  "taskB_sensitivity": {
+   "definition": "Post-hoc descriptive only: if the 9 L2 probe false-negative runs (tests passed but frozen no-tests heuristic flagged) were counted as functional_verified; primary outcomes remain frozen build_only.",
+   "false_negative_run_keys": [
+    "taskA::yassineelidrissi__uploadex",
+    "taskB_baseline::awnumar__memguard",
+    "taskB_baseline::minio__madmin-go",
+    "taskB_final::GiGurra__boa",
+    "taskB_final::filecoin-project__go-jsonrpc",
+    "taskB_final::kjkrol__goke",
+    "taskB_final::minio__madmin-go",
+    "taskB_no_kg::GiGurra__boa",
+    "taskB_no_kg::filecoin-project__go-jsonrpc"
+   ],
+   "layer_b_affected_repos": [
+    "GiGurra__boa",
+    "awnumar__memguard",
+    "filecoin-project__go-jsonrpc",
+    "kjkrol__goke",
+    "minio__madmin-go"
+   ],
+   "paired_probe_if_counted_pass": {
+    "n": 63,
+    "a_both_pass": 4,
+    "b_final_pass_baseline_fail": 12,
+    "c_final_fail_baseline_pass": 2,
+    "d_both_fail": 45,
+    "final_k": 16,
+    "baseline_k": 6,
+    "final_prop": {
+     "k": 16,
+     "n": 63,
+     "pct": 25.4,
+     "prop": 0.253968,
+     "ci95_low_pct": 16.28,
+     "ci95_high_pct": 37.34,
+     "ci95_low": 0.162804,
+     "ci95_high": 0.373412
+    },
+    "baseline_prop": {
+     "k": 6,
+     "n": 63,
+     "pct": 9.52,
+     "prop": 0.095238,
+     "ci95_low_pct": 4.44,
+     "ci95_high_pct": 19.26,
+     "ci95_low": 0.044383,
+     "ci95_high": 0.192617
+    },
+    "risk_diff_pct": 15.87,
+    "risk_diff": 0.15873,
+    "newcombe_ci95_pct": [
+     4.77,
+     27.33
+    ],
+    "bootstrap_ci95_pct": [
+     4.76,
+     26.98
+    ],
+    "mcnemar_exact_two_sided_p": 0.012939,
+    "discordant_pairs": 14,
+    "mde_pp": {
+     "q=0.1": 11.16,
+     "q=0.2": 15.79,
+     "q=0.3": 19.33,
+     "q=0.4": 22.32,
+     "q_observed": 16.64
+    }
+   },
+   "note": "Post-hoc descriptive only; frozen primary unchanged (16/63 vs 6/63, +15.9pp, Newcombe 4.8-27.3pp, McNemar p=0.0129)."
+  }
+ },
+ "revision_note": "Post-review revision MF-D4-1/2/3 (frozen outcomes/statuses unchanged; read-only on runs): second-reviewer-identified attribution correction for 2 Task A original-attempt-1 rows (taskA::RazureSOFT__0KAY and taskA::box__mojito: original no_probe/zero_tests_executed -> dockerfile_defect/missing_runtime, ambiguous=false; final-round labels remain no_probe); second-check package expanded to 43 random (>=20% of 211) + all 35 ambiguous + 2 corrected rows, deduplicated union 76 rows, with a 42-row manifest-level second check recorded and an expanded 76-row second-check package published under evaluation/second_check/; Task A post-hoc L2 false-negative sensitivity added (post-hoc descriptive only; frozen primary unchanged); analysis scripts re-frozen: analyze_eval.py SHA256 9bed562dc320112fae110967e25584377b28296b3f18f9d98693eff2c43359f7, attribute_failures.py SHA256 18469314d5a4f609a7f0f6533993a6d8351b2d14492543069e70f17c400d4f29.",
+ "revision": "post-review MF-D4-1/2/3 (frozen outcomes/statuses unchanged)"
+}

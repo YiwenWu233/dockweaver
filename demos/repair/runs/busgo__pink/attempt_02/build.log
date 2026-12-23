@@ -2,14 +2,14 @@
 #0 building with "dp-repair-busgo-pink" instance using docker-container driver
 
 #1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 618B done
+#1 transferring dockerfile: 501B done
 #1 DONE 0.0s
 
 #2 [internal] load metadata for docker.io/library/golang:1.23-alpine
 #2 DONE 0.3s
 
 #3 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
-#3 DONE 0.4s
+#3 DONE 0.9s
 
 #4 [internal] load .dockerignore
 #4 transferring context: 2B done
@@ -25,36 +25,43 @@
 #6 sha256:96ed2737ae312e0bc637b40783f7c2f23416cb72ca957aa01855f1614278e64b 0B / 143.35kB 0.2s
 #6 sha256:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a 0B / 351B 0.2s
 #6 sha256:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112 0B / 80B 0.2s
-#6 sha256:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112 80B / 80B 0.3s done
-#6 sha256:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296 0B / 162B 0.2s
-#6 sha256:dcaa5a89b0ccda4b283e16d0b4d0891cd93d5fe05c6798f7806781a6a2d84354 314B / 314B 0.7s done
+#6 sha256:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a 351B / 351B 0.4s done
+#6 sha256:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296 0B / 162B 0.3s
 #6 sha256:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296 162B / 162B 0.4s done
-#6 sha256:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4 0B / 123B 0.3s
-#6 sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212 0B / 188B 0.2s
+#6 sha256:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4 0B / 123B 0.2s
 #6 sha256:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4 123B / 123B 0.3s done
-#6 sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212 188B / 188B 0.4s done
-#6 sha256:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a 351B / 351B 1.2s done
+#6 sha256:dcaa5a89b0ccda4b283e16d0b4d0891cd93d5fe05c6798f7806781a6a2d84354 314B / 314B 1.2s done
+#6 sha256:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112 80B / 80B 1.3s done
+#6 sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212 0B / 188B 0.2s
 #6 sha256:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a 0B / 67B 0.2s
 #6 sha256:bf7a4185f01524837d19abde915ffde84e64368b250f5b5e9f6f75aea62a11d4 0B / 29.00kB 0.2s
 #6 sha256:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a 67B / 67B 0.3s done
+#6 sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212 188B / 188B 0.6s done
 #6 sha256:39dc083afc39bd8dc43d456fe7ff7d39292e593bb2769972c11bb2e5f9119386 0B / 445.71kB 0.2s
 #6 sha256:990a9c434e5e0f11549a8d4a41a1991e621b04e30cd63269adbc97b1dc38fd7e 0B / 12.48kB 0.2s
 #6 sha256:990a9c434e5e0f11549a8d4a41a1991e621b04e30cd63269adbc97b1dc38fd7e 12.48kB / 12.48kB 0.4s done
 #6 sha256:a5789fc40e828c4e7467626e3f69ec5dea8e5da22fe660db8ae6d16f777b0bbf 0B / 83.90kB 0.2s
-#6 sha256:96ed2737ae312e0bc637b40783f7c2f23416cb72ca957aa01855f1614278e64b 143.35kB / 143.35kB 2.6s done
-#6 sha256:bf7a4185f01524837d19abde915ffde84e64368b250f5b5e9f6f75aea62a11d4 29.00kB / 29.00kB 1.8s done
-#6 sha256:39dc083afc39bd8dc43d456fe7ff7d39292e593bb2769972c11bb2e5f9119386 445.71kB / 445.71kB 2.2s done
-#6 sha256:a5789fc40e828c4e7467626e3f69ec5dea8e5da22fe660db8ae6d16f777b0bbf 83.90kB / 83.90kB 1.7s done
+#6 sha256:96ed2737ae312e0bc637b40783f7c2f23416cb72ca957aa01855f1614278e64b 143.35kB / 143.35kB 2.9s done
+#6 sha256:bf7a4185f01524837d19abde915ffde84e64368b250f5b5e9f6f75aea62a11d4 29.00kB / 29.00kB 1.6s done
+#6 sha256:a5789fc40e828c4e7467626e3f69ec5dea8e5da22fe660db8ae6d16f777b0bbf 83.90kB / 83.90kB 1.8s done
 #6 extracting sha256:a5789fc40e828c4e7467626e3f69ec5dea8e5da22fe660db8ae6d16f777b0bbf 0.0s done
-#6 extracting sha256:990a9c434e5e0f11549a8d4a41a1991e621b04e30cd63269adbc97b1dc38fd7e done
+#6 extracting sha256:990a9c434e5e0f11549a8d4a41a1991e621b04e30cd63269adbc97b1dc38fd7e 0.0s done
+#6 sha256:39dc083afc39bd8dc43d456fe7ff7d39292e593bb2769972c11bb2e5f9119386 445.71kB / 445.71kB 2.8s done
+#6 extracting sha256:39dc083afc39bd8dc43d456fe7ff7d39292e593bb2769972c11bb2e5f9119386
 #6 extracting sha256:39dc083afc39bd8dc43d456fe7ff7d39292e593bb2769972c11bb2e5f9119386 0.1s done
-#6 DONE 3.6s
+#6 extracting sha256:bf7a4185f01524837d19abde915ffde84e64368b250f5b5e9f6f75aea62a11d4 done
+#6 extracting sha256:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a done
+#6 extracting sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212 done
+#6 extracting sha256:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4 done
+#6 extracting sha256:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296 done
+#6 extracting sha256:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112 done
+#6 DONE 4.5s
 
 #7 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
 #7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
-#7 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 0.3s done
-#7 sha256:d3178a7b27090e22bc2464346d1cdc8f59d0fd7a241452e8148342edf3d0b1e9 126B / 126B 0.5s done
-#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 41.94MB / 74.07MB 3.5s
+#7 sha256:d3178a7b27090e22bc2464346d1cdc8f59d0fd7a241452e8148342edf3d0b1e9 126B / 126B 0.3s done
+#7 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 0.5s done
+#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 54.53MB / 74.07MB 4.4s
 #7 sha256:8371a51cbc44c1323f96695eaeaeeb1c44b2d30d138a279b348af5c18b2c5e24 282.45kB / 282.45kB 0.7s done
 #7 sha256:9824c27679d3b27c5e1cb00a73adb6f4f8d556994111c12db3c5d61a0c843df8 3.80MB / 3.80MB 0.5s done
 #7 extracting sha256:9824c27679d3b27c5e1cb00a73adb6f4f8d556994111c12db3c5d61a0c843df8 0.1s done
@@ -62,95 +69,88 @@
 #7 ...
 
 #6 [stage-1 1/4] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
-#6 extracting sha256:bf7a4185f01524837d19abde915ffde84e64368b250f5b5e9f6f75aea62a11d4 done
-#6 extracting sha256:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a done
-#6 extracting sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212 done
-#6 extracting sha256:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4 done
-#6 extracting sha256:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296 done
-#6 extracting sha256:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112 done
 #6 extracting sha256:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a done
-#6 extracting sha256:dcaa5a89b0ccda4b283e16d0b4d0891cd93d5fe05c6798f7806781a6a2d84354 0.0s done
+#6 extracting sha256:dcaa5a89b0ccda4b283e16d0b4d0891cd93d5fe05c6798f7806781a6a2d84354 done
 #6 extracting sha256:96ed2737ae312e0bc637b40783f7c2f23416cb72ca957aa01855f1614278e64b 0.0s done
-#6 DONE 3.7s
+#6 DONE 4.5s
+
+#8 [stage-1 2/4] WORKDIR /tmp
+#8 DONE 0.1s
 
 #7 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
-#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 48.23MB / 74.07MB 3.9s
-#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 53.48MB / 74.07MB 4.2s
-#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 58.72MB / 74.07MB 4.7s
-#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 63.96MB / 74.07MB 5.1s
-#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 69.21MB / 74.07MB 5.6s
+#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 60.82MB / 74.07MB 5.0s
+#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 66.06MB / 74.07MB 5.4s
+#7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 70.25MB / 74.07MB 5.7s
 #7 sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 74.07MB / 74.07MB 6.1s done
 #7 extracting sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3
 #7 extracting sha256:d5791340ef181f05ef1e99760e4be81cb2008d99b2bc1e56b2faa9b6295d0ac3 2.1s done
-#7 DONE 8.2s
+#7 DONE 8.3s
 
 #7 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
-#7 extracting sha256:d3178a7b27090e22bc2464346d1cdc8f59d0fd7a241452e8148342edf3d0b1e9 done
+#7 extracting sha256:d3178a7b27090e22bc2464346d1cdc8f59d0fd7a241452e8148342edf3d0b1e9 0.0s done
 #7 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
-#7 DONE 8.2s
+#7 DONE 8.3s
 
-#8 [builder 2/6] WORKDIR /src
-#8 DONE 0.3s
+#9 [builder 2/6] WORKDIR /src
+#9 DONE 0.2s
 
-#9 [builder 3/6] COPY go.* ./
-#9 DONE 0.0s
+#10 [builder 3/6] COPY go.mod ./
+#10 DONE 0.0s
 
-#10 [builder 4/6] RUN go mod download
-#10 DONE 19.7s
+#11 [builder 4/6] RUN go mod download
+#11 DONE 15.0s
 
-#11 [builder 5/6] COPY . .
-#11 DONE 0.2s
+#12 [builder 5/6] COPY . .
+#12 DONE 0.2s
 
-#12 [builder 6/6] RUN mkdir -p /out/app /out/work &&     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/app/pink main.go &&     cp app-docker.yaml /out/app/app-docker.yaml &&     touch /out/work/.keep
-#12 0.203 pkg/log/log.go:4:2: missing go.sum entry for module providing package github.com/natefinch/lumberjack (imported by github.com/busgo/pink/pkg/log); to add:
-#12 0.203 	go get github.com/busgo/pink/pkg/log
-#12 0.203 pkg/log/log.go:5:2: missing go.sum entry for module providing package go.uber.org/zap (imported by github.com/busgo/pink/pkg/log); to add:
-#12 0.203 	go get github.com/busgo/pink/pkg/log
-#12 0.203 pkg/log/log.go:6:2: missing go.sum entry for module providing package go.uber.org/zap/zapcore (imported by github.com/busgo/pink/pkg/log); to add:
-#12 0.203 	go get github.com/busgo/pink/pkg/log
-#12 0.203 conf/app.go:5:2: missing go.sum entry for module providing package github.com/spf13/viper (imported by github.com/busgo/pink/conf); to add:
-#12 0.203 	go get github.com/busgo/pink/conf
-#12 0.203 db/db.go:6:2: missing go.sum entry for module providing package github.com/go-sql-driver/mysql (imported by github.com/busgo/pink/db); to add:
-#12 0.203 	go get github.com/busgo/pink/db
-#12 0.203 db/db.go:7:2: missing go.sum entry for module providing package github.com/jmoiron/sqlx (imported by github.com/busgo/pink/db); to add:
-#12 0.203 	go get github.com/busgo/pink/db
-#12 0.203 pkg/etcd/etcd.go:6:2: missing go.sum entry for module providing package go.etcd.io/etcd/api/v3/mvccpb (imported by github.com/busgo/pink/pkg/etcd); to add:
-#12 0.203 	go get github.com/busgo/pink/pkg/etcd
-#12 0.203 pkg/etcd/etcd.go:7:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3 (imported by github.com/busgo/pink/pkg/etcd); to add:
-#12 0.203 	go get github.com/busgo/pink/pkg/etcd
-#12 0.203 pkg/etcd/etcd.go:8:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3/concurrency (imported by github.com/busgo/pink/node); to add:
-#12 0.203 	go get github.com/busgo/pink/node
-#12 0.203 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
-#12 0.203 	go get github.com/busgo/pink/schedule
-#12 0.203 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
-#12 0.203 	go get github.com/busgo/pink/http
-#12 0.203 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
-#12 0.203 	go get github.com/busgo/pink/node
-#12 0.203 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
-#12 0.203 	go get github.com/busgo/pink/http
-#12 0.203 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig; to add:
-#12 0.203 	go mod download go.uber.org/dig
-#12 ERROR: process "/bin/sh -c mkdir -p /out/app /out/work &&     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=\"-s -w\" -o /out/app/pink main.go &&     cp app-docker.yaml /out/app/app-docker.yaml &&     touch /out/work/.keep" did not complete successfully: exit code: 1
+#13 [builder 6/6] RUN mkdir -p /out &&     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/pink .
+#13 0.195 pkg/log/log.go:4:2: missing go.sum entry for module providing package github.com/natefinch/lumberjack (imported by github.com/busgo/pink/pkg/log); to add:
+#13 0.195 	go get github.com/busgo/pink/pkg/log
+#13 0.195 pkg/log/log.go:5:2: missing go.sum entry for module providing package go.uber.org/zap (imported by github.com/busgo/pink/pkg/log); to add:
+#13 0.195 	go get github.com/busgo/pink/pkg/log
+#13 0.195 pkg/log/log.go:6:2: missing go.sum entry for module providing package go.uber.org/zap/zapcore (imported by github.com/busgo/pink/pkg/log); to add:
+#13 0.195 	go get github.com/busgo/pink/pkg/log
+#13 0.195 conf/app.go:5:2: missing go.sum entry for module providing package github.com/spf13/viper (imported by github.com/busgo/pink/conf); to add:
+#13 0.195 	go get github.com/busgo/pink/conf
+#13 0.195 db/db.go:6:2: missing go.sum entry for module providing package github.com/go-sql-driver/mysql (imported by github.com/busgo/pink/db); to add:
+#13 0.195 	go get github.com/busgo/pink/db
+#13 0.195 db/db.go:7:2: missing go.sum entry for module providing package github.com/jmoiron/sqlx (imported by github.com/busgo/pink/db); to add:
+#13 0.195 	go get github.com/busgo/pink/db
+#13 0.195 pkg/etcd/etcd.go:6:2: missing go.sum entry for module providing package go.etcd.io/etcd/api/v3/mvccpb (imported by github.com/busgo/pink/pkg/etcd); to add:
+#13 0.195 	go get github.com/busgo/pink/pkg/etcd
+#13 0.195 pkg/etcd/etcd.go:7:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3 (imported by github.com/busgo/pink/pkg/etcd); to add:
+#13 0.195 	go get github.com/busgo/pink/pkg/etcd
+#13 0.195 pkg/etcd/etcd.go:8:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3/concurrency (imported by github.com/busgo/pink/node); to add:
+#13 0.195 	go get github.com/busgo/pink/node
+#13 0.195 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
+#13 0.195 	go get github.com/busgo/pink/schedule
+#13 0.195 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
+#13 0.195 	go get github.com/busgo/pink/http
+#13 0.195 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
+#13 0.195 	go get github.com/busgo/pink/node
+#13 0.195 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
+#13 0.195 	go get github.com/busgo/pink/http
+#13 0.195 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig (imported by github.com/busgo/pink); to add:
+#13 0.195 	go get github.com/busgo/pink
+#13 ERROR: process "/bin/sh -c mkdir -p /out &&     CGO_ENABLED=0 go build -trimpath -ldflags=\"-s -w\" -o /out/pink ." did not complete successfully: exit code: 1
 ------
- > [builder 6/6] RUN mkdir -p /out/app /out/work &&     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/app/pink main.go &&     cp app-docker.yaml /out/app/app-docker.yaml &&     touch /out/work/.keep:
-0.203 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
-0.203 	go get github.com/busgo/pink/schedule
-0.203 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
-0.203 	go get github.com/busgo/pink/http
-0.203 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
-0.203 	go get github.com/busgo/pink/node
-0.203 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
-0.203 	go get github.com/busgo/pink/http
-0.203 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig; to add:
-0.203 	go mod download go.uber.org/dig
+ > [builder 6/6] RUN mkdir -p /out &&     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/pink .:
+0.195 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
+0.195 	go get github.com/busgo/pink/schedule
+0.195 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
+0.195 	go get github.com/busgo/pink/http
+0.195 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
+0.195 	go get github.com/busgo/pink/node
+0.195 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
+0.195 	go get github.com/busgo/pink/http
+0.195 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig (imported by github.com/busgo/pink); to add:
+0.195 	go get github.com/busgo/pink
 ------
 Dockerfile:10
 --------------------
    9 |     
-  10 | >>> RUN mkdir -p /out/app /out/work && \
-  11 | >>>     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/app/pink main.go && \
-  12 | >>>     cp app-docker.yaml /out/app/app-docker.yaml && \
-  13 | >>>     touch /out/work/.keep
-  14 |     
+  10 | >>> RUN mkdir -p /out && \
+  11 | >>>     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/pink .
+  12 |     
 --------------------
-ERROR: failed to build: failed to solve: process "/bin/sh -c mkdir -p /out/app /out/work &&     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags=\"-s -w\" -o /out/app/pink main.go &&     cp app-docker.yaml /out/app/app-docker.yaml &&     touch /out/work/.keep" did not complete successfully: exit code: 1
+ERROR: failed to build: failed to solve: process "/bin/sh -c mkdir -p /out &&     CGO_ENABLED=0 go build -trimpath -ldflags=\"-s -w\" -o /out/pink ." did not complete successfully: exit code: 1

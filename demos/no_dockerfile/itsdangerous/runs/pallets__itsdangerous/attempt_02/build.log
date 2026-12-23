@@ -2,7 +2,7 @@
 #0 building with "dp-itsdangerous-pallets-itsdangerous" instance using docker-container driver
 
 #1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 1.07kB done
+#1 transferring dockerfile: 577B done
 #1 DONE 0.0s
 
 #2 [internal] load metadata for docker.io/library/python:3.12-slim
@@ -12,144 +12,88 @@
 #3 transferring context: 2B done
 #3 DONE 0.0s
 
-#4 [ 1/11] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#4 [builder 1/6] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
 #4 resolve docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 done
 #4 DONE 0.0s
 
-#5 [ 2/11] WORKDIR /app
+#5 [builder 2/6] WORKDIR /build
 #5 CACHED
 
-#6 [internal] load build context
-#6 transferring context: 1.01kB done
-#6 DONE 0.0s
+#6 [stage-1 2/5] WORKDIR /app
+#6 CACHED
 
-#7 [ 3/11] RUN pip install --no-cache-dir "uv==0.7.0"
-#7 1.607 Collecting uv==0.7.0
-#7 1.628   Downloading uv-0.7.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
-#7 1.636 Downloading uv-0.7.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.4 MB)
-#7 2.272    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.4/17.4 MB 27.5 MB/s eta 0:00:00
-#7 2.292 Installing collected packages: uv
-#7 2.511 Successfully installed uv-0.7.0
-#7 2.512 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
-#7 2.574 
-#7 2.574 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
-#7 2.574 [notice] To update, run: pip install --upgrade pip
-#7 DONE 2.7s
+#7 [internal] load build context
+#7 transferring context: 570B done
+#7 DONE 0.0s
 
-#8 [ 4/11] COPY pyproject.toml uv.lock ./
-#8 DONE 0.0s
+#8 [builder 3/6] RUN pip install --no-cache-dir "flit_core<4"
+#8 1.301 Collecting flit_core<4
+#8 1.320   Downloading flit_core-3.12.0-py3-none-any.whl.metadata (888 bytes)
+#8 1.325 Downloading flit_core-3.12.0-py3-none-any.whl (45 kB)
+#8 1.335 Installing collected packages: flit_core
+#8 1.374 Successfully installed flit_core-3.12.0
+#8 1.374 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 1.439 
+#8 1.439 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#8 1.439 [notice] To update, run: pip install --upgrade pip
+#8 DONE 1.5s
 
-#9 [ 5/11] RUN uv sync --locked --group tests --no-install-project
-#9 0.269 Using CPython 3.12.16 interpreter at: /usr/local/bin/python3
-#9 0.269 Creating virtual environment at: .venv
-#9 0.277 Resolved 69 packages in 0.87ms
-#9 0.299 Downloading virtualenv (5.8MiB)
-#9 0.303 Downloading mypy (11.8MiB)
-#9 0.304 Downloading uv (16.6MiB)
-#9 0.304 Downloading ruff (11.0MiB)
-#9 0.319 Downloading pyright (5.4MiB)
-#9 2.283  Downloading pyright
-#9 2.308  Downloading virtualenv
-#9 3.517  Downloading ruff
-#9 3.828  Downloading mypy
-#9 4.006  Downloading uv
-#9 4.006 Prepared 29 packages in 3.72s
-#9 4.233 Installed 29 packages in 226ms
-#9 4.233  + cachetools==6.0.0
-#9 4.233  + cfgv==3.4.0
-#9 4.233  + chardet==5.2.0
-#9 4.233  + colorama==0.4.6
-#9 4.233  + distlib==0.3.9
-#9 4.233  + filelock==3.18.0
-#9 4.233  + freezegun==1.5.2
-#9 4.233  + identify==2.6.12
-#9 4.233  + iniconfig==2.1.0
-#9 4.233  + mypy==1.15.0
-#9 4.233  + mypy-extensions==1.1.0
-#9 4.233  + nodeenv==1.9.1
-#9 4.233  + packaging==25.0
-#9 4.233  + platformdirs==4.3.8
-#9 4.233  + pluggy==1.6.0
-#9 4.233  + pre-commit==4.2.0
-#9 4.233  + pre-commit-uv==4.1.4
-#9 4.233  + pyproject-api==1.9.1
-#9 4.233  + pyright==1.1.401
-#9 4.233  + pytest==8.3.5
-#9 4.234  + python-dateutil==2.9.0.post0
-#9 4.234  + pyyaml==6.0.2
-#9 4.234  + ruff==0.11.11
-#9 4.234  + six==1.17.0
-#9 4.234  + tox==4.26.0
-#9 4.234  + tox-uv==1.26.0
-#9 4.234  + typing-extensions==4.13.2
-#9 4.234  + uv==0.7.8
-#9 4.234  + virtualenv==20.31.2
-#9 DONE 4.5s
+#9 [builder 4/6] COPY pyproject.toml README.md LICENSE.txt ./
+#9 DONE 0.0s
 
-#10 [ 6/11] COPY src ./src
-#10 DONE 0.1s
+#10 [builder 5/6] COPY src/ ./src/
+#10 DONE 0.0s
 
-#11 [ 7/11] COPY tests ./tests
-#11 DONE 0.0s
+#11 [builder 6/6] RUN python -m flit_core.wheel
+#11 0.326 Building wheel from /build
+#11 0.399 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)
+#11 0.403 Wheel built /build/dist/itsdangerous-2.3.0.dev0-py3-none-any.whl
+#11 DONE 0.4s
 
-#12 [ 8/11] COPY README.md ./
+#12 [stage-1 3/5] COPY --from=builder /build/dist/*.whl /tmp/dist/
 #12 DONE 0.0s
 
-#13 [ 9/11] COPY LICENSE.txt ./
-#13 DONE 0.0s
+#13 [stage-1 4/5] RUN pip install --no-cache-dir /tmp/dist/*.whl pytest     && rm -rf /tmp/dist
+#13 1.285 Processing /tmp/dist/itsdangerous-2.3.0.dev0-py3-none-any.whl
+#13 1.342 Collecting pytest
+#13 1.360   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#13 1.370 Collecting iniconfig>=2 (from pytest)
+#13 1.373   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#13 1.386 Collecting packaging>=24 (from pytest)
+#13 1.388   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#13 1.397 Collecting pluggy<2,>=1.6 (from pytest)
+#13 1.400   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#13 1.416 Collecting pygments>=2.15 (from pytest)
+#13 1.418   Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+#13 1.424 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#13 1.434 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#13 1.438 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#13 1.441 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#13 1.444 Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+#13 1.449    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 734.2 MB/s eta 0:00:00
+#13 1.467 Installing collected packages: pygments, pluggy, packaging, itsdangerous, iniconfig, pytest
+#13 2.483 Successfully installed iniconfig-2.3.1 itsdangerous-2.3.0.dev0 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-9.2.0
+#13 2.483 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 2.546 
+#13 2.546 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#13 2.546 [notice] To update, run: pip install --upgrade pip
+#13 DONE 2.7s
 
-#14 [10/11] RUN uv sync --locked --group tests  && uv build --out-dir /app/dist
-#14 0.266 Resolved 69 packages in 0.92ms
-#14 0.268    Building itsdangerous @ file:///app
-#14 1.049       Built itsdangerous @ file:///app
-#14 1.050 Prepared 1 package in 782ms
-#14 1.056 Installed 1 package in 5ms
-#14 1.056  + itsdangerous==2.3.0.dev0 (from file:///app)
-#14 1.065 Building source distribution...
-#14 1.433 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)
-#14 1.799 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)
-#14 1.829 Building wheel from source distribution...
-#14 2.206 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)
-#14 2.572 Version number normalised: '2.3.0.dev' -> '2.3.0.dev0' (see PEP 440)
-#14 2.588 Successfully built dist/itsdangerous-2.3.0.dev0.tar.gz
-#14 2.588 Successfully built dist/itsdangerous-2.3.0.dev0-py3-none-any.whl
-#14 DONE 2.6s
+#14 [stage-1 5/5] RUN useradd --create-home --uid 10001 app
+#14 DONE 0.1s
 
-#15 [11/11] RUN useradd --create-home --uid 10001 app && chown -R app:app /app
-#15 DONE 10.3s
+#15 exporting to docker image format
+#15 exporting layers
+#15 exporting layers 0.5s done
+#15 exporting manifest sha256:cce5e543247973371e45b70f44056cbce18a84682d78d25226f33e9c4fd30783 done
+#15 exporting config sha256:f8c83761f8c3a48b40c2c3041b91ed937ab7bdbe7691474075e24d94b699f6cb done
+#15 sending tarball
+#15 sending tarball 0.5s done
+#15 DONE 1.0s
 
-#16 exporting to docker image format
-#16 exporting layers
-#16 exporting layers 11.7s done
-#16 exporting manifest sha256:cbf3944d04b8dbb9c174985d47086600ccda987899ec2ad17c9a8127e8f50cb8 done
-#16 exporting config sha256:33c03ff7c79ffd15d216660b6036108df9cab377658f9ce612bb4b46e2c8e67e done
-#16 sending tarball
-#16 ...
-
-#17 importing to docker
-#17 loading layer dfbd1b2a1676 93B / 93B
-#17 loading layer 4d514cea2d15 196.61kB / 17.85MB
-#17 loading layer f6cf3914c7ab 32.77kB / 47.54kB
-#17 loading layer 03c887d3d18d 557.06kB / 108.84MB
-#17 loading layer 03c887d3d18d 74.65MB / 108.84MB 2.2s
-#17 loading layer 16d29a7d84be 9.79kB / 9.79kB
-#17 loading layer 118694503bae 3.54kB / 3.54kB
-#17 loading layer 80a8e627baff 1.01kB / 1.01kB
-#17 loading layer ec85b68d17a6 929B / 929B
-#17 loading layer 910dff8e0dfb 32.77kB / 141.32kB
-#17 loading layer 17b37842bd35 557.06kB / 54.58MB
-#17 loading layer 16d29a7d84be 9.79kB / 9.79kB 1.9s done
-#17 loading layer dfbd1b2a1676 93B / 93B 6.0s done
-#17 loading layer 4d514cea2d15 17.85MB / 17.85MB 5.9s done
-#17 loading layer f6cf3914c7ab 47.54kB / 47.54kB 5.7s done
-#17 loading layer 03c887d3d18d 108.84MB / 108.84MB 5.7s done
-#17 loading layer 118694503bae 3.54kB / 3.54kB 1.9s done
-#17 loading layer 80a8e627baff 1.01kB / 1.01kB 1.9s done
-#17 loading layer ec85b68d17a6 929B / 929B 1.9s done
-#17 loading layer 910dff8e0dfb 141.32kB / 141.32kB 1.9s done
-#17 loading layer 17b37842bd35 54.58MB / 54.58MB 1.9s done
-#17 DONE 6.0s
-
-#16 exporting to docker image format
-#16 sending tarball 7.0s done
-#16 DONE 18.8s
+#16 importing to docker
+#16 loading layer 169dd265936a 93B / 93B 0.3s done
+#16 loading layer 2ed2d1067d8f 15.34kB / 15.34kB 0.3s done
+#16 loading layer 62128a2f0cc1 4.30MB / 4.30MB 0.3s done
+#16 loading layer b5011580341c 3.31kB / 3.31kB 0.0s done
+#16 DONE 0.3s

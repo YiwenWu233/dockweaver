@@ -1,4 +1,5 @@
 import json
+import subprocess
 from pathlib import Path
 
 from dockweaver import runner as runner_mod
@@ -184,6 +185,49 @@ def test_use_existing_passes_without_llm(tmp_path: Path, monkeypatch):
     assert info["left_in_place"] is True and info["archived"] is False
     assert (repo / "Dockerfile").read_text(encoding="utf-8") == EXISTING_DOCKERFILE
     assert not (reference / "widget" / "dockerfile_archive.json").exists()
+
+
+def test_use_existing_exit_zero_no_tests_probe_fails_attempt(tmp_path: Path, monkeypatch):
+    repos, reference, runs = _setup_repo(tmp_path, EXISTING_DOCKERFILE)
+    repo = repos / "widget"
+    _patch_build(monkeypatch, [True], [True])
+    from dockweaver import validate as validate_mod
+
+    monkeypatch.setattr(runner_mod, "functional_probe", validate_mod.functional_probe)
+    monkeypatch.setattr(
+        validate_mod,
+        "run_cmd",
+        lambda *a, **k: subprocess.CompletedProcess(
+            list(a[0]) if a else [],
+            0,
+            stdout=(
+                "> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n"
+                "File: /usr/local/npm/spec is missing.\n\n"
+            ),
+            stderr="",
+        ),
+    )
+    result = run_repo(
+        _record(repo, mode="use_existing", probe="npm test"),
+        _cfg("use_existing", max_rounds=1, repair_on_validation=False),
+        None,
+        None,
+        repos_dir=repos,
+        reference_dir=reference,
+        out_root=runs,
+    )
+    assert result["status"] == "build_only"
+    validation = result["attempts"][0]["validation"]
+    assert validation["functional"]["passed"] is False
+    assert validation["functional"]["reason"] == "no_tests_detected"
+    assert "is missing" in validation["functional"]["evidence"]
+    saved = json.loads(
+        (runs / "widget" / "attempt_01" / "validation.json").read_text(encoding="utf-8")
+    )
+    assert saved["functional"]["passed"] is False
+    assert saved["functional"]["reason"] == "no_tests_detected"
+    assert saved["functional_passed"] is False
+    assert saved["verification_passed"] is False
 
 
 def test_use_existing_passes_without_probe_is_runtime_verified(tmp_path: Path, monkeypatch):

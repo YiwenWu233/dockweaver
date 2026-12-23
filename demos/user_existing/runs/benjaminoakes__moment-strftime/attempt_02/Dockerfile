@@ -4,8 +4,8 @@ FROM node:latest
 RUN mkdir -p /usr/local/npm
 ENV NODE_PATH /usr/local/npm/node_modules
 ENV PATH "$PATH:/usr/local/npm/node_modules/.bin"
-COPY . /usr/local/npm/
+COPY package.json /usr/local/npm/package.json
 WORKDIR /usr/local/npm/
-RUN npm install
+RUN npm install --ignore-scripts
 
 CMD false

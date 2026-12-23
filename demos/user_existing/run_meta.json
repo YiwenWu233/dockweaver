@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-22T08:09:58.929644+00:00",
+  "created_at": "2026-12-23T02:12:18.759316+00:00",
   "dweaver_version": "0.1.0",
   "command": "dweaver generate https://github.com/benjaminoakes/moment-strftime --commit 9b94680e252158709687c93abfdcfc81d1ebc1a9 --out demos/user_existing --functional-probe 'npm test' --max-rounds 5",
   "source": "https://github.com/benjaminoakes/moment-strftime",
@@ -19,6 +19,7 @@
   },
   "mode": "use_existing",
   "ignore_existing": false,
+  "optimize": false,
   "existing_dockerfile": {
     "present": true,
     "used": true,
@@ -43,8 +44,17 @@
     "archived": false,
     "left_in_place": true
   },
+  "functional_probe": "npm test",
+  "functional_probe_source": "user",
+  "functional_probe_rule": "user",
+  "functional_probe_evidence": "cli:--functional-probe",
+  "functional_probe_reason": "explicit --functional-probe",
   "probe": {
     "functional_probe": "npm test",
+    "functional_probe_source": "user",
+    "functional_probe_rule": "user",
+    "functional_probe_evidence": "cli:--functional-probe",
+    "functional_probe_reason": "explicit --functional-probe",
     "runtime_mode": "either"
   },
   "runner_config": {
@@ -61,7 +71,8 @@
     "trivy": false,
     "hadolint": true,
     "keep_images": false,
-    "mode": "use_existing"
+    "mode": "use_existing",
+    "optimize": false
   },
   "llm": {
     "base_url": "https://api.deepseek.com",
@@ -69,10 +80,12 @@
     "temperature": 0.2,
     "max_tokens": 16384,
     "reasoning_effort": "low",
-    "seed": null
+    "seed": null,
+    "required": true,
+    "skipped": []
   },
   "environment": {
-    "timestamp": "2026-12-22T08:09:58.929682+00:00",
+    "timestamp": "2026-12-23T02:12:18.759353+00:00",
     "python": "3.12.3",
     "platform": "Linux-6.8.0-71-generic-x86_64-with-glibc2.39",
     "docker": "Docker version 28.2.2, build 28.2.2-0ubuntu1~24.04.1",
@@ -158,8 +171,11 @@
     "repo_worktree": "work/repos/benjaminoakes__moment-strftime",
     "note": "Default user mode: existing Dockerfile(s) left in place and used as the starting candidate; no archive performed."
   },
-  "elapsed_s": 123.4,
+  "elapsed_s": 169.6,
   "status": "functional_verified",
+  "llm_required": true,
+  "llm_skipped": [],
+  "optimization": null,
   "result": {
     "mode": "use_existing",
     "existing_dockerfile": {
@@ -186,17 +202,26 @@
       "archived": false,
       "left_in_place": true
     },
+    "functional_probe": "npm test",
+    "functional_probe_source": "user",
+    "functional_probe_rule": "user",
+    "functional_probe_evidence": "cli:--functional-probe",
+    "functional_probe_reason": "explicit --functional-probe",
     "initial_source": "existing",
     "build_success": true,
     "runtime_success": true,
     "functional_success": true,
     "verification_success": true,
-    "debug_rounds": 3,
+    "debug_rounds": 4,
     "llm": {
       "model": "deepseek-flash",
-      "calls": 2,
-      "prompt_tokens": 633,
-      "completion_tokens": 2048
-    }
+      "calls": 3,
+      "prompt_tokens": 923,
+      "completion_tokens": 5937
+    },
+    "llm_required": true,
+    "llm_skipped": [],
+    "optimization": null,
+    "errors": []
   }
 }

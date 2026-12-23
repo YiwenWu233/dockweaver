@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-22T04:40:38.387584+00:00",
+  "created_at": "2026-12-23T02:20:58.130902+00:00",
   "dweaver_version": "0.1.0",
   "command": "dweaver generate https://github.com/pallets/itsdangerous --commit 672971d66a2ef9f85151e53283113f33d642dabd --out demos/no_dockerfile/itsdangerous --kg data/kg/docs_kg.json --functional-probe 'python -m pytest -q' --max-rounds 3",
   "source": "https://github.com/pallets/itsdangerous",
@@ -17,8 +17,34 @@
       "Python": 1000
     }
   },
+  "mode": "from_scratch",
+  "ignore_existing": false,
+  "optimize": false,
+  "existing_dockerfile": {
+    "present": false,
+    "used": false,
+    "path": null,
+    "paths": [],
+    "sha256": null,
+    "combined_sha256": null,
+    "size": null,
+    "mode": null,
+    "content": null,
+    "files": [],
+    "archived": false,
+    "left_in_place": false
+  },
+  "functional_probe": "python -m pytest -q",
+  "functional_probe_source": "user",
+  "functional_probe_rule": "user",
+  "functional_probe_evidence": "cli:--functional-probe",
+  "functional_probe_reason": "explicit --functional-probe",
   "probe": {
     "functional_probe": "python -m pytest -q",
+    "functional_probe_source": "user",
+    "functional_probe_rule": "user",
+    "functional_probe_evidence": "cli:--functional-probe",
+    "functional_probe_reason": "explicit --functional-probe",
     "runtime_mode": "either"
   },
   "runner_config": {
@@ -34,7 +60,9 @@
     "runtime_mode": "either",
     "trivy": false,
     "hadolint": true,
-    "keep_images": false
+    "keep_images": false,
+    "mode": "from_scratch",
+    "optimize": false
   },
   "llm": {
     "base_url": "https://api.deepseek.com",
@@ -42,10 +70,12 @@
     "temperature": 0.2,
     "max_tokens": 16384,
     "reasoning_effort": "low",
-    "seed": null
+    "seed": null,
+    "required": true,
+    "skipped": []
   },
   "environment": {
-    "timestamp": "2026-12-22T04:40:38.387623+00:00",
+    "timestamp": "2026-12-23T02:20:58.130939+00:00",
     "python": "3.12.3",
     "platform": "Linux-6.8.0-71-generic-x86_64-with-glibc2.39",
     "docker": "Docker version 28.2.2, build 28.2.2-0ubuntu1~24.04.1",
@@ -111,37 +141,67 @@
         "hits": []
       },
       "data/manifests/demo_repos.jsonl": {
-        "repos_checked": 3,
+        "repos_checked": 5,
         "overlapping_repos": [],
         "hits": []
       }
     }
   },
   "leakage": {
+    "mode": "from_scratch",
+    "guard_applied": false,
     "archived_count": 0,
     "archived_files": [],
     "combined_sha256": null,
     "worktree_dockerfiles_before": 0,
     "worktree_dockerfiles_after": 0,
     "verified_clean": true,
-    "archive_dir": "work/reference/pallets__itsdangerous",
-    "repo_worktree": "work/repos/pallets__itsdangerous"
+    "originals_left_in_place": false,
+    "archive_dir": null,
+    "repo_worktree": "work/repos/pallets__itsdangerous",
+    "note": "Default from-scratch mode: no original Dockerfile was present; no archive needed."
   },
-  "elapsed_s": 227.6,
-  "status": "functional_verified",
+  "elapsed_s": 50.2,
+  "status": "build_only",
+  "llm_required": true,
+  "llm_skipped": [],
+  "optimization": null,
   "result": {
+    "mode": "from_scratch",
+    "existing_dockerfile": {
+      "present": false,
+      "used": false,
+      "path": null,
+      "paths": [],
+      "sha256": null,
+      "combined_sha256": null,
+      "size": null,
+      "mode": null,
+      "content": null,
+      "files": [],
+      "archived": false,
+      "left_in_place": false
+    },
+    "functional_probe": "python -m pytest -q",
+    "functional_probe_source": "user",
+    "functional_probe_rule": "user",
+    "functional_probe_evidence": "cli:--functional-probe",
+    "functional_probe_reason": "explicit --functional-probe",
+    "initial_source": "generated",
     "build_success": true,
     "runtime_success": true,
-    "functional_success": true,
-    "verification_success": true,
+    "functional_success": false,
+    "verification_success": false,
     "debug_rounds": 3,
     "llm": {
       "model": "deepseek-flash",
       "calls": 5,
-      "prompt_tokens": 18424,
-      "completion_tokens": 20119
-    }
-  },
-  "mode": "from_scratch",
-  "ignore_existing": false
+      "prompt_tokens": 17172,
+      "completion_tokens": 4622
+    },
+    "llm_required": true,
+    "llm_skipped": [],
+    "optimization": null,
+    "errors": []
+  }
 }

@@ -1,0 +1,72 @@
+{
+  "smoke": {
+    "passed": true,
+    "duration_s": 1.043703317642212,
+    "still_running": false,
+    "exit_code": 0,
+    "mode": "either",
+    "logs_tail": "2012-01-17\n",
+    "error": ""
+  },
+  "runtime_success": true,
+  "static": {
+    "match": false,
+    "checks": {
+      "entrypoint": true,
+      "cmd": false,
+      "working_dir": false,
+      "exposed_ports": true,
+      "env": false
+    },
+    "env_diff": {
+      "NODE_PATH": {
+        "original": "/usr/local/npm/node_modules",
+        "generated": null
+      },
+      "PATH": {
+        "original": "\"$PATH:/usr/local/npm/node_modules/.bin\"",
+        "generated": null
+      }
+    },
+    "original": {
+      "entrypoint": null,
+      "cmd": [
+        "/bin/sh",
+        "-c",
+        "false"
+      ],
+      "working_dir": "/usr/local/npm",
+      "exposed_ports": [],
+      "env": {
+        "NODE_PATH": "/usr/local/npm/node_modules",
+        "PATH": "\"$PATH:/usr/local/npm/node_modules/.bin\""
+      }
+    },
+    "generated": {
+      "entrypoint": null,
+      "cmd": [
+        "node",
+        "-e",
+        "var moment = require('./lib/moment-strftime'); console.log(moment('2012-01-17T19:54:20').strftime('%Y-%m-%d'));"
+      ],
+      "working_dir": "/app",
+      "exposed_ports": [],
+      "env": {}
+    },
+    "available": true
+  },
+  "static_match": false,
+  "functional": {
+    "passed": false,
+    "exit_code": 127,
+    "duration_s": 0.632542610168457,
+    "timed_out": false,
+    "reason": "unexpected_exit_code",
+    "evidence": "exit_code=127, expected=0",
+    "test_counts": null,
+    "log_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n\nsh: jasmine-node: not found\n"
+  },
+  "validated": false,
+  "functional_passed": false,
+  "verification_passed": false
+}

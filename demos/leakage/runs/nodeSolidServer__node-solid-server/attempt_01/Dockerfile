@@ -1,23 +1,22 @@
 FROM node:22.14-alpine
 
-ENV NODE_ENV=production \
-    PORT=8443
-
 WORKDIR /app
+
+ENV NODE_ENV=production
 
 COPY package*.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
 COPY . .
 
-RUN addgroup -S app && adduser -S app -G app \
+RUN addgroup -S solid && adduser -S solid -G solid \
     && mkdir -p /app/data /app/config /app/.db \
-    && chown -R app:app /app
+    && chown -R solid:solid /app
 
-USER app
-
-EXPOSE 8443
+USER solid
 
 VOLUME ["/app/data", "/app/config", "/app/.db"]
+
+EXPOSE 8443
 
 CMD ["node", "./bin/solid", "start"]

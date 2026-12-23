@@ -2,20 +2,21 @@
   "repo_id": "nodeSolidServer__node-solid-server",
   "repo_url": "https://github.com/nodeSolidServer/node-solid-server",
   "language": "Node.js",
-  "method": "dpath",
+  "method": "dweaver",
   "model": "deepseek-flash",
   "run_id": "leakage",
   "commit": "e023755cf8793ced757d1693bf871639aacc06d7",
-  "status": "verified",
+  "status": "build_only",
   "attempts": [
     {
       "round": 1,
-      "dockerfile": "FROM node:22.14-alpine\n\nENV NODE_ENV=production \\\n    PORT=8443\n\nWORKDIR /app\n\nCOPY package*.json ./\nRUN npm ci --omit=dev && npm cache clean --force\n\nCOPY . .\n\nRUN addgroup -S app && adduser -S app -G app \\\n    && mkdir -p /app/data /app/config /app/.db \\\n    && chown -R app:app /app\n\nUSER app\n\nEXPOSE 8443\n\nVOLUME [\"/app/data\", \"/app/config\", \"/app/.db\"]\n\nCMD [\"node\", \"./bin/solid\", \"start\"]",
-      "dockerfile_sha256": "cb838b159204f0597a56f6f006c5635be7bfe91a32d0eb356b95bfe0ff46f6d5",
+      "source": "generated",
+      "dockerfile": "FROM node:22.14-alpine\n\nWORKDIR /app\n\nENV NODE_ENV=production\n\nCOPY package*.json ./\nRUN npm ci --omit=dev && npm cache clean --force\n\nCOPY . .\n\nRUN addgroup -S solid && adduser -S solid -G solid \\\n    && mkdir -p /app/data /app/config /app/.db \\\n    && chown -R solid:solid /app\n\nUSER solid\n\nVOLUME [\"/app/data\", \"/app/config\", \"/app/.db\"]\n\nEXPOSE 8443\n\nCMD [\"node\", \"./bin/solid\", \"start\"]",
+      "dockerfile_sha256": "b0813fbf0a4de72674a6b40a9f35cdbd63685a22167b21ff365d962c268ea060",
       "build": {
         "success": true,
-        "image_tag": "dp-leakage-nodesolidserver-node-solid-server-r1",
-        "duration_s": 148.1465392112732,
+        "image_tag": "dw-leakage-nodesolidserver-node-solid-server-r1",
+        "duration_s": 150.28186321258545,
         "exit_code": 0,
         "command": [
           "docker",
@@ -28,16 +29,16 @@
           "--load",
           "--progress=plain",
           "-t",
-          "dp-leakage-nodesolidserver-node-solid-server-r1",
+          "dw-leakage-nodesolidserver-node-solid-server-r1",
           "-f",
           "demos/leakage/runs/nodeSolidServer__node-solid-server/attempt_01/Dockerfile",
           "demos/leakage/work/repos/nodeSolidServer__node-solid-server"
         ],
         "error": "",
-        "log_tail": "r supported. Contact Support at https://www.npmjs.com/support for more info.\n#9 5.463 npm warn deprecated expo-random@14.0.1: This package is now deprecated in favor of expo-crypto, which provides the same functionality. To migrate, replace all imports from expo-random with imports from expo-crypto.\n#9 6.749 npm warn deprecated bootstrap@3.4.1: This version of Bootstrap is no longer supported. Please upgrade to the latest version.\n#9 7.086 npm warn deprecated @unimodules/react-native-adapter@6.5.0: replaced by the 'expo' package, learn more: https://blog.expo.dev/whats-new-in-expo-modules-infrastructure-7a7cdda81ebc\n#9 7.132 npm warn deprecated @unimodules/core@7.2.0: replaced by the 'expo' package, learn more: https://blog.expo.dev/whats-new-in-expo-modules-infrastructure-7a7cdda81ebc\n#9 9.836 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported\n#9 9.988 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported\n#9 10.04 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported\n#9 10.41 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported\n#9 10.66 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported\n#9 35.60 \n#9 35.60 added 1179 packages, and audited 1180 packages in 35s\n#9 35.60 \n#9 35.60 152 packages are looking for funding\n#9 35.60   run `npm fund` for details\n#9 35.75 \n#9 35.75 74 vulnerabilities (6 low, 24 moderate, 34 high, 10 critical)\n#9 35.75 \n#9 35.75 To address issues that do not require attention, run:\n#9 35.75   npm audit fix\n#9 35.75 \n#9 35.75 To address all issues (including breaking changes), run:\n#9 35.75   npm audit fix --force\n#9 35.75 \n#9 35.75 Run `npm audit` for details.\n#9 35.75 npm notice\n#9 35.75 npm notice New major version of npm available! 10.9.2 -> 12.2.3\n#9 35.75 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\n#9 35.75 npm notice To update run: npm install -g npm@12.2.3\n#9 35.75 npm notice\n#9 35.90 npm warn using --force Recommended protections disabled.\n#9 DONE 36.9s\n\n#10 [5/6] COPY . .\n#10 DONE 0.3s\n\n#11 [6/6] RUN addgroup -S app && adduser -S app -G app     && mkdir -p /app/data /app/config /app/.db     && chown -R app:app /app\n#11 DONE 62.9s\n\n#12 exporting to docker image format\n#12 exporting layers\n#12 exporting layers 16.6s done\n#12 exporting manifest sha256:14e3d8a3a212c3e2b3fd17f0d10287d186bde5fe04b57af687377d78f574b205 done\n#12 exporting config sha256:d9b0aa7edf23cfd5c9845327a90cf9c6d5c65af52f7f3835e1ac115ff145e691 done\n#12 sending tarball\n#12 ...\n\n#13 importing to docker\n#13 loading layer 5b1aa58ce982 524.29kB / 50.34MB\n#13 loading layer d5fa9fb24593 32.77kB / 1.26MB\n#13 loading layer 224bd9b34beb 446B / 446B\n#13 loading layer fff8cb882b64 93B / 93B\n#13 loading layer 00c1bcc92e51 32.77kB / 151.29kB\n#13 loading layer 2dd669c1bb45 557.06kB / 117.74MB\n#13 loading layer 2dd669c1bb45 23.40MB / 117.74MB 2.0s\n#13 loading layer 2dd669c1bb45 61.83MB / 117.74MB 4.1s\n#13 loading layer 2dd669c1bb45 95.81MB / 117.74MB 6.1s\n#13 loading layer 2dd669c1bb45 105.28MB / 117.74MB 8.2s\n#13 loading layer 1908f50f63b7 32.77kB / 1.54MB\n#13 loading layer 9ffac46bd76c 557.06kB / 118.75MB\n#13 loading layer 9ffac46bd76c 24.51MB / 118.75MB 2.1s\n#13 loading layer 9ffac46bd76c 62.95MB / 118.75MB 4.2s\n#13 loading layer 9ffac46bd76c 97.48MB / 118.75MB 6.3s\n#13 loading layer 9ffac46bd76c 115.31MB / 118.75MB 8.4s\n#13 loading layer 224bd9b34beb 446B / 446B 19.0s done\n#13 loading layer 5b1aa58ce982 50.34MB / 50.34MB 20.2s done\n#13 loading layer d5fa9fb24593 1.26MB / 1.26MB 19.1s done\n#13 loading layer fff8cb882b64 93B / 93B 19.0s done\n#13 loading layer 00c1bcc92e51 151.29kB / 151.29kB 19.0s done\n#13 loading layer 2dd669c1bb45 117.74MB / 117.74MB 18.9s done\n#13 loading layer 1908f50f63b7 1.54MB / 1.54MB 9.5s done\n#13 loading layer 9ffac46bd76c 118.75MB / 118.75MB 9.3s done\n#13 DONE 20.2s\n\n#12 exporting to docker image format\n#12 sending tarball 21.6s done\n#12 DONE 38.2s\n"
+        "log_tail": "d. Contact Support at https://www.npmjs.com/support for more info.\n#9 9.739 npm warn deprecated expo-random@14.0.1: This package is now deprecated in favor of expo-crypto, which provides the same functionality. To migrate, replace all imports from expo-random with imports from expo-crypto.\n#9 10.55 npm warn deprecated @unimodules/react-native-adapter@6.5.0: replaced by the 'expo' package, learn more: https://blog.expo.dev/whats-new-in-expo-modules-infrastructure-7a7cdda81ebc\n#9 10.55 npm warn deprecated @unimodules/core@7.2.0: replaced by the 'expo' package, learn more: https://blog.expo.dev/whats-new-in-expo-modules-infrastructure-7a7cdda81ebc\n#9 10.90 npm warn deprecated bootstrap@3.4.1: This version of Bootstrap is no longer supported. Please upgrade to the latest version.\n#9 12.30 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported\n#9 12.39 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported\n#9 12.39 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported\n#9 12.65 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported\n#9 12.84 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported\n#9 35.11 \n#9 35.11 added 1179 packages, and audited 1180 packages in 35s\n#9 35.11 \n#9 35.11 152 packages are looking for funding\n#9 35.11   run `npm fund` for details\n#9 35.26 \n#9 35.26 76 vulnerabilities (6 low, 22 moderate, 38 high, 10 critical)\n#9 35.26 \n#9 35.26 To address issues that do not require attention, run:\n#9 35.26   npm audit fix\n#9 35.26 \n#9 35.26 To address all issues (including breaking changes), run:\n#9 35.26   npm audit fix --force\n#9 35.26 \n#9 35.26 Run `npm audit` for details.\n#9 35.27 npm notice\n#9 35.27 npm notice New major version of npm available! 10.9.2 -> 12.2.3\n#9 35.27 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\n#9 35.27 npm notice To update run: npm install -g npm@12.2.3\n#9 35.27 npm notice\n#9 35.42 npm warn using --force Recommended protections disabled.\n#9 DONE 36.0s\n\n#10 [5/6] COPY . .\n#10 DONE 0.3s\n\n#11 [6/6] RUN addgroup -S solid && adduser -S solid -G solid     && mkdir -p /app/data /app/config /app/.db     && chown -R solid:solid /app\n#11 DONE 65.6s\n\n#12 exporting to docker image format\n#12 exporting layers\n#12 exporting layers 16.6s done\n#12 exporting manifest sha256:50bbdf723eb56ffcd1be7fb8fe3ce520f0bc15c47cd8e048f6595a97c42567d7 done\n#12 exporting config sha256:368e78e24eb6e4f3d6b63013e590ff493b8d23197dc267d865c128b1e1d48f51 done\n#12 sending tarball\n#12 ...\n\n#13 importing to docker\n#13 loading layer 5b1aa58ce982 524.29kB / 50.34MB\n#13 loading layer d5fa9fb24593 32.77kB / 1.26MB\n#13 loading layer 224bd9b34beb 446B / 446B\n#13 loading layer 1b223156fbf4 93B / 93B\n#13 loading layer afa7ac68b3ca 32.77kB / 151.28kB\n#13 loading layer 18fe7423ff60 557.06kB / 117.75MB\n#13 loading layer 18fe7423ff60 20.05MB / 117.75MB 2.0s\n#13 loading layer 18fe7423ff60 58.49MB / 117.75MB 4.1s\n#13 loading layer 18fe7423ff60 94.14MB / 117.75MB 6.1s\n#13 loading layer 18fe7423ff60 101.38MB / 117.75MB 8.1s\n#13 loading layer b3f866abdfd4 32.77kB / 1.54MB\n#13 loading layer 4fc9df8b5dce 557.06kB / 118.76MB\n#13 loading layer 4fc9df8b5dce 24.51MB / 118.76MB 2.1s\n#13 loading layer 4fc9df8b5dce 62.95MB / 118.76MB 4.2s\n#13 loading layer 4fc9df8b5dce 96.93MB / 118.76MB 6.3s\n#13 loading layer 4fc9df8b5dce 114.20MB / 118.76MB 8.4s\n#13 loading layer b3f866abdfd4 1.54MB / 1.54MB 9.6s done\n#13 loading layer 5b1aa58ce982 50.34MB / 50.34MB 20.2s done\n#13 loading layer d5fa9fb24593 1.26MB / 1.26MB 19.1s done\n#13 loading layer 224bd9b34beb 446B / 446B 19.1s done\n#13 loading layer 1b223156fbf4 93B / 93B 19.1s done\n#13 loading layer afa7ac68b3ca 151.28kB / 151.28kB 19.1s done\n#13 loading layer 18fe7423ff60 117.75MB / 117.75MB 19.0s done\n#13 loading layer 4fc9df8b5dce 118.76MB / 118.76MB 9.4s done\n#13 DONE 20.2s\n\n#12 exporting to docker image format\n#12 sending tarball 21.6s done\n#12 DONE 38.2s\n"
       },
       "image": {
-        "image_id": "sha256:d9b0aa7edf23cfd5c9845327a90cf9c6d5c65af52f7f3835e1ac115ff145e691",
+        "image_id": "sha256:368e78e24eb6e4f3d6b63013e590ff493b8d23197dc267d865c128b1e1d48f51",
         "size_mb": 1009.06,
         "layers": 9,
         "entrypoint": [
@@ -56,8 +57,7 @@
           "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
           "NODE_VERSION=22.14.0",
           "YARN_VERSION=1.22.22",
-          "NODE_ENV=production",
-          "PORT=8443"
+          "NODE_ENV=production"
         ]
       },
       "hadolint": {
@@ -71,11 +71,11 @@
       "validation": {
         "smoke": {
           "passed": true,
-          "duration_s": 10.029876232147217,
+          "duration_s": 10.030377864837646,
           "still_running": true,
           "exit_code": 0,
           "mode": "either",
-          "logs_tail": "TIP create a config.json: `$ solid init`\nESM Solid server\nSolid server (6.0.0) running on \u001b[4mhttps://localhost:3456/\u001b[0m\nPress <ctrl>+c to stop\n2026-12-22T02:14:27.694Z solid:settings Server URI: https://localhost:8443\n2026-12-22T02:14:27.694Z solid:settings Auth method: oidc\n2026-12-22T02:14:27.694Z solid:settings Strict origins: true\n2026-12-22T02:14:27.694Z solid:settings Allowed origins: \n2026-12-22T02:14:27.694Z solid:settings Db path: ./.db\n2026-12-22T02:14:27.694Z solid:settings Config path: ./config\n2026-12-22T02:14:27.694Z solid:settings Suffix Acl: undefined\n2026-12-22T02:14:27.694Z solid:settings Suffix Meta: undefined\n2026-12-22T02:14:27.694Z solid:settings Allow WebID authentication: true\n2026-12-22T02:14:27.694Z solid:settings Live-updates: true\n2026-12-22T02:14:27.694Z solid:settings Multi-user: false\n2026-12-22T02:14:27.694Z solid:settings Suppress default data browser app: undefined\n2026-12-22T02:14:27.694Z solid:settings Default data browser app file path: default\nWarning: connect.session() MemoryStore is not\ndesigned for a production environment, as it will leak\nmemory, and will not scale past a single process.\n2026-12-22T02:14:27.707Z solid:settings Base URL (--mount): /\n2026-12-22T02:14:27.709Z solid:authentication No provider keys found, generating fresh ones\n2026-12-22T02:14:29.186Z solid:authentication Provider keychain initialized\n2026-12-22T02:14:29.187Z solid:authentication Not sleeping before client registration...\n2026-12-22T02:14:29.188Z solid:authentication Client not present for issuer https://localhost:8443, initializing new client\n2026-12-22T02:14:29.188Z solid:authentication Registering new client for issuer  https://localhost:8443\n2026-12-22T02:14:29.240Z solid:authentication Error registering a new client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: \n    at ClientRequest.<anonymous> (/app/node_modules/node-fetch/lib/index.js:1501:11)\n    at ClientRequest.emit (node:events:518:28)\n    at emitErrorEvent (node:_http_client:104:11)\n    at TLSSocket.socketErrorListener (node:_http_client:518:5)\n    at TLSSocket.emit (node:events:518:28)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  type: 'system',\n  errno: 'ECONNREFUSED',\n  code: 'ECONNREFUSED'\n}\n2026-12-22T02:14:29.240Z solid:authentication Error initializing local RP client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: \n    at ClientRequest.<anonymous> (/app/node_modules/node-fetch/lib/index.js:1501:11)\n    at ClientRequest.emit (node:events:518:28)\n    at emitErrorEvent (node:_http_client:104:11)\n    at TLSSocket.socketErrorListener (node:_http_client:518:5)\n    at TLSSocket.emit (node:events:518:28)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  type: 'system',\n  errno: 'ECONNREFUSED',\n  code: 'ECONNREFUSED'\n}\n",
+          "logs_tail": "TIP create a config.json: `$ solid init`\nESM Solid server\nSolid server (6.0.0) running on \u001b[4mhttps://localhost:3456/\u001b[0m\nPress <ctrl>+c to stop\n2026-12-23T02:20:39.645Z solid:settings Server URI: https://localhost:8443\n2026-12-23T02:20:39.645Z solid:settings Auth method: oidc\n2026-12-23T02:20:39.645Z solid:settings Strict origins: true\n2026-12-23T02:20:39.645Z solid:settings Allowed origins: \n2026-12-23T02:20:39.645Z solid:settings Db path: ./.db\n2026-12-23T02:20:39.645Z solid:settings Config path: ./config\n2026-12-23T02:20:39.645Z solid:settings Suffix Acl: undefined\n2026-12-23T02:20:39.645Z solid:settings Suffix Meta: undefined\n2026-12-23T02:20:39.646Z solid:settings Allow WebID authentication: true\n2026-12-23T02:20:39.646Z solid:settings Live-updates: true\n2026-12-23T02:20:39.646Z solid:settings Multi-user: false\n2026-12-23T02:20:39.646Z solid:settings Suppress default data browser app: undefined\n2026-12-23T02:20:39.646Z solid:settings Default data browser app file path: default\nWarning: connect.session() MemoryStore is not\ndesigned for a production environment, as it will leak\nmemory, and will not scale past a single process.\n2026-12-23T02:20:39.658Z solid:settings Base URL (--mount): /\n2026-12-23T02:20:39.660Z solid:authentication No provider keys found, generating fresh ones\n2026-12-23T02:20:40.539Z solid:authentication Provider keychain initialized\n2026-12-23T02:20:40.539Z solid:authentication Not sleeping before client registration...\n2026-12-23T02:20:40.543Z solid:authentication Client not present for issuer https://localhost:8443, initializing new client\n2026-12-23T02:20:40.543Z solid:authentication Registering new client for issuer  https://localhost:8443\n2026-12-23T02:20:40.602Z solid:authentication Error registering a new client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: \n    at ClientRequest.<anonymous> (/app/node_modules/node-fetch/lib/index.js:1501:11)\n    at ClientRequest.emit (node:events:518:28)\n    at emitErrorEvent (node:_http_client:104:11)\n    at TLSSocket.socketErrorListener (node:_http_client:518:5)\n    at TLSSocket.emit (node:events:518:28)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  type: 'system',\n  errno: 'ECONNREFUSED',\n  code: 'ECONNREFUSED'\n}\n2026-12-23T02:20:40.603Z solid:authentication Error initializing local RP client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: \n    at ClientRequest.<anonymous> (/app/node_modules/node-fetch/lib/index.js:1501:11)\n    at ClientRequest.emit (node:events:518:28)\n    at emitErrorEvent (node:_http_client:104:11)\n    at TLSSocket.socketErrorListener (node:_http_client:518:5)\n    at TLSSocket.emit (node:events:518:28)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  type: 'system',\n  errno: 'ECONNREFUSED',\n  code: 'ECONNREFUSED'\n}\n",
           "error": ""
         },
         "runtime_success": true,
@@ -92,10 +92,6 @@
             "NODE_ENV": {
               "original": null,
               "generated": "production"
-            },
-            "PORT": {
-              "original": null,
-              "generated": "8443"
             }
           },
           "original": {
@@ -123,24 +119,35 @@
               "8443"
             ],
             "env": {
-              "NODE_ENV": "production",
-              "PORT": "8443"
+              "NODE_ENV": "production"
             }
-          }
+          },
+          "available": true
         },
         "static_match": false,
-        "functional": null,
+        "functional": {
+          "passed": false,
+          "exit_code": 2,
+          "duration_s": 1.0754899978637695,
+          "timed_out": false,
+          "reason": "unexpected_exit_code",
+          "evidence": "exit_code=2, expected=0",
+          "test_counts": null,
+          "log_tail": "\n> solid-server@6.0.0 test\n> npm run lint && npm run validate && npm run c8\n\n\n> solid-server@6.0.0 lint\n> eslint \"**/*.mjs\"\n\n\n\nOops! Something went wrong! :(\n\nESLint: 9.39.2\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find package 'globals' imported from /app/eslint.config.mjs\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:268:9)\n    at packageResolve (node:internal/modules/esm/resolve:768:81)\n    at moduleResolve (node:internal/modules/esm/resolve:854:18)\n    at defaultResolve (node:internal/modules/esm/resolve:984:11)\n    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:135:49)\nnpm notice\nnpm notice New major version of npm available! 10.9.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n"
+        },
         "validated": false,
-        "verification_passed": true
+        "functional_passed": false,
+        "verification_passed": false
       }
     }
   ],
   "generation": {
+    "mode": "ignore_existing",
     "profile": {
       "language": "nodejs",
       "package_manager": "npm",
       "is_monorepo": false,
-      "build_tool": null,
+      "build_tool": "none (plain Node.js ESM; `npm run build` is a no-op)",
       "entrypoint": "node ./bin/solid start",
       "exposed_port": "8443",
       "build_artifact_path": null,
@@ -151,20 +158,20 @@
         "DEBUG"
       ],
       "test_command": "npm test",
-      "functional_probe": "node ./bin/solid --help",
-      "notes": "No compilation/build step is required; package.json defines build as 'echo nothing to build'. Default server port is 8443 from config.json-default and docker-compose.yml. Production startup generally requires a config.json and valid SSL key/certificate; the CLI supports 'solid init' and 'solid start'. Tests use NODE_TLS_REJECT_UNAUTHORIZED=0. package.json engines requires Node >=22.14.0, while .nvmrc still lists v18.19.0, so use Node 22.14+ for this version."
+      "functional_probe": "node ./bin/solid start --help",
+      "notes": "Solid server on top of the filesystem, distributed as the `solid` CLI and as an ESM library. There is no compilation/build step. Default config uses port 8443 and HTTPS; SSL key/cert paths are required for TLS. `npm test` runs ESLint, Turtle validation, and Mocha coverage tests. Use Node >=22.14.0 per package.json engines; `.nvmrc` still lists v18.19.0 and is stale. Docker Compose disables TLS verification via NODE_TLS_REJECT_UNAUTHORIZED=0 for local use."
     },
     "selected_files": [
       "package.json",
       "package-lock.json",
       ".nvmrc",
-      "index.mjs",
       "README.md",
+      "index.mjs",
       "config.json-default",
-      "defaults.mjs",
       "docker-compose.yml",
+      "docker-image/Makefile",
       "docker-image/entrypoint.sh",
-      "bin/solid"
+      "lib/create-server.mjs"
     ],
     "knowledge": {
       "language": "nodejs",
@@ -178,12 +185,14 @@
           "npm"
         ],
         "name": "node:20-alpine",
-        "provenance": "https://hub.docker.com/_/node"
+        "provenance": "https://hub.docker.com/_/node",
+        "evidence": "Node.js is a JavaScript-based platform for server-side and networking applications."
       },
       "exemplar": {
         "name": "Node.js-Express-Best-Practice",
         "content": "FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev && npm cache clean --force\nCOPY . .\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\nUSER app\nEXPOSE 3000\nCMD [\"node\", \"src/index.js\"]\n",
-        "provenance": "https://docs.docker.com/build/building/best-practices/"
+        "provenance": "https://docs.docker.com/build/building/best-practices/",
+        "evidence": "The first step towards achieving a secure image is to choose the right base image."
       },
       "good_instructions": [
         {
@@ -192,6 +201,7 @@
           "keyword": "FROM",
           "category": "base-image",
           "provenance": "https://docs.docker.com/build/building/best-practices/",
+          "evidence": "The first step towards achieving a secure image is to choose the right base image.",
           "rule_id": "rule:DL3006",
           "rule_desc": "Always tag the version of an image explicitly"
         },
@@ -201,6 +211,7 @@
           "keyword": "COPY",
           "category": "copy",
           "provenance": "https://docs.docker.com/build/building/best-practices/",
+          "evidence": "COPY supports basic copying of files into the container, from the build context or from a stage in a multi-stage build.",
           "rule_id": "rule:DL3020",
           "rule_desc": "Use COPY instead of ADD for files and folders"
         },
@@ -209,7 +220,8 @@
           "code": "RUN npm ci --omit=dev",
           "keyword": "RUN",
           "category": "package-management",
-          "provenance": "https://docs.docker.com/build/building/best-practices/"
+          "provenance": "https://docs.npmjs.com/cli/v10/commands/npm-ci/",
+          "evidence": "This command is similar to npm install, except it's meant to be used in automated environments such as test platforms, continuous integration, and deployment"
         }
       ],
       "bad_instructions": [
@@ -219,6 +231,7 @@
           "keyword": "ADD",
           "category": "copy",
           "provenance": "https://docs.docker.com/reference/dockerfile/",
+          "evidence": "The ADD instruction copies new files or directories from <src> and adds them to the filesystem of the image at the path <dest>.",
           "rule_id": "rule:DL3020",
           "rule_desc": "Use COPY instead of ADD for files and folders"
         },
@@ -228,6 +241,7 @@
           "keyword": "CMD",
           "category": "entrypoint",
           "provenance": "https://docs.docker.com/reference/dockerfile/",
+          "evidence": "The CMD instruction sets the command to be executed when running a container from an image.",
           "rule_id": "rule:DL3025",
           "rule_desc": "Use arguments JSON notation for CMD and ENTRYPOINT arguments"
         }
@@ -237,11 +251,11 @@
   "validation": {
     "smoke": {
       "passed": true,
-      "duration_s": 10.029876232147217,
+      "duration_s": 10.030377864837646,
       "still_running": true,
       "exit_code": 0,
       "mode": "either",
-      "logs_tail": "TIP create a config.json: `$ solid init`\nESM Solid server\nSolid server (6.0.0) running on \u001b[4mhttps://localhost:3456/\u001b[0m\nPress <ctrl>+c to stop\n2026-12-22T02:14:27.694Z solid:settings Server URI: https://localhost:8443\n2026-12-22T02:14:27.694Z solid:settings Auth method: oidc\n2026-12-22T02:14:27.694Z solid:settings Strict origins: true\n2026-12-22T02:14:27.694Z solid:settings Allowed origins: \n2026-12-22T02:14:27.694Z solid:settings Db path: ./.db\n2026-12-22T02:14:27.694Z solid:settings Config path: ./config\n2026-12-22T02:14:27.694Z solid:settings Suffix Acl: undefined\n2026-12-22T02:14:27.694Z solid:settings Suffix Meta: undefined\n2026-12-22T02:14:27.694Z solid:settings Allow WebID authentication: true\n2026-12-22T02:14:27.694Z solid:settings Live-updates: true\n2026-12-22T02:14:27.694Z solid:settings Multi-user: false\n2026-12-22T02:14:27.694Z solid:settings Suppress default data browser app: undefined\n2026-12-22T02:14:27.694Z solid:settings Default data browser app file path: default\nWarning: connect.session() MemoryStore is not\ndesigned for a production environment, as it will leak\nmemory, and will not scale past a single process.\n2026-12-22T02:14:27.707Z solid:settings Base URL (--mount): /\n2026-12-22T02:14:27.709Z solid:authentication No provider keys found, generating fresh ones\n2026-12-22T02:14:29.186Z solid:authentication Provider keychain initialized\n2026-12-22T02:14:29.187Z solid:authentication Not sleeping before client registration...\n2026-12-22T02:14:29.188Z solid:authentication Client not present for issuer https://localhost:8443, initializing new client\n2026-12-22T02:14:29.188Z solid:authentication Registering new client for issuer  https://localhost:8443\n2026-12-22T02:14:29.240Z solid:authentication Error registering a new client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: \n    at ClientRequest.<anonymous> (/app/node_modules/node-fetch/lib/index.js:1501:11)\n    at ClientRequest.emit (node:events:518:28)\n    at emitErrorEvent (node:_http_client:104:11)\n    at TLSSocket.socketErrorListener (node:_http_client:518:5)\n    at TLSSocket.emit (node:events:518:28)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  type: 'system',\n  errno: 'ECONNREFUSED',\n  code: 'ECONNREFUSED'\n}\n2026-12-22T02:14:29.240Z solid:authentication Error initializing local RP client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: \n    at ClientRequest.<anonymous> (/app/node_modules/node-fetch/lib/index.js:1501:11)\n    at ClientRequest.emit (node:events:518:28)\n    at emitErrorEvent (node:_http_client:104:11)\n    at TLSSocket.socketErrorListener (node:_http_client:518:5)\n    at TLSSocket.emit (node:events:518:28)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  type: 'system',\n  errno: 'ECONNREFUSED',\n  code: 'ECONNREFUSED'\n}\n",
+      "logs_tail": "TIP create a config.json: `$ solid init`\nESM Solid server\nSolid server (6.0.0) running on \u001b[4mhttps://localhost:3456/\u001b[0m\nPress <ctrl>+c to stop\n2026-12-23T02:20:39.645Z solid:settings Server URI: https://localhost:8443\n2026-12-23T02:20:39.645Z solid:settings Auth method: oidc\n2026-12-23T02:20:39.645Z solid:settings Strict origins: true\n2026-12-23T02:20:39.645Z solid:settings Allowed origins: \n2026-12-23T02:20:39.645Z solid:settings Db path: ./.db\n2026-12-23T02:20:39.645Z solid:settings Config path: ./config\n2026-12-23T02:20:39.645Z solid:settings Suffix Acl: undefined\n2026-12-23T02:20:39.645Z solid:settings Suffix Meta: undefined\n2026-12-23T02:20:39.646Z solid:settings Allow WebID authentication: true\n2026-12-23T02:20:39.646Z solid:settings Live-updates: true\n2026-12-23T02:20:39.646Z solid:settings Multi-user: false\n2026-12-23T02:20:39.646Z solid:settings Suppress default data browser app: undefined\n2026-12-23T02:20:39.646Z solid:settings Default data browser app file path: default\nWarning: connect.session() MemoryStore is not\ndesigned for a production environment, as it will leak\nmemory, and will not scale past a single process.\n2026-12-23T02:20:39.658Z solid:settings Base URL (--mount): /\n2026-12-23T02:20:39.660Z solid:authentication No provider keys found, generating fresh ones\n2026-12-23T02:20:40.539Z solid:authentication Provider keychain initialized\n2026-12-23T02:20:40.539Z solid:authentication Not sleeping before client registration...\n2026-12-23T02:20:40.543Z solid:authentication Client not present for issuer https://localhost:8443, initializing new client\n2026-12-23T02:20:40.543Z solid:authentication Registering new client for issuer  https://localhost:8443\n2026-12-23T02:20:40.602Z solid:authentication Error registering a new client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: \n    at ClientRequest.<anonymous> (/app/node_modules/node-fetch/lib/index.js:1501:11)\n    at ClientRequest.emit (node:events:518:28)\n    at emitErrorEvent (node:_http_client:104:11)\n    at TLSSocket.socketErrorListener (node:_http_client:518:5)\n    at TLSSocket.emit (node:events:518:28)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  type: 'system',\n  errno: 'ECONNREFUSED',\n  code: 'ECONNREFUSED'\n}\n2026-12-23T02:20:40.603Z solid:authentication Error initializing local RP client:  FetchError: request to https://localhost:8443/.well-known/openid-configuration failed, reason: \n    at ClientRequest.<anonymous> (/app/node_modules/node-fetch/lib/index.js:1501:11)\n    at ClientRequest.emit (node:events:518:28)\n    at emitErrorEvent (node:_http_client:104:11)\n    at TLSSocket.socketErrorListener (node:_http_client:518:5)\n    at TLSSocket.emit (node:events:518:28)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  type: 'system',\n  errno: 'ECONNREFUSED',\n  code: 'ECONNREFUSED'\n}\n",
       "error": ""
     },
     "runtime_success": true,
@@ -258,10 +272,6 @@
         "NODE_ENV": {
           "original": null,
           "generated": "production"
-        },
-        "PORT": {
-          "original": null,
-          "generated": "8443"
         }
       },
       "original": {
@@ -289,18 +299,28 @@
           "8443"
         ],
         "env": {
-          "NODE_ENV": "production",
-          "PORT": "8443"
+          "NODE_ENV": "production"
         }
-      }
+      },
+      "available": true
     },
     "static_match": false,
-    "functional": null,
+    "functional": {
+      "passed": false,
+      "exit_code": 2,
+      "duration_s": 1.0754899978637695,
+      "timed_out": false,
+      "reason": "unexpected_exit_code",
+      "evidence": "exit_code=2, expected=0",
+      "test_counts": null,
+      "log_tail": "\n> solid-server@6.0.0 test\n> npm run lint && npm run validate && npm run c8\n\n\n> solid-server@6.0.0 lint\n> eslint \"**/*.mjs\"\n\n\n\nOops! Something went wrong! :(\n\nESLint: 9.39.2\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find package 'globals' imported from /app/eslint.config.mjs\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:268:9)\n    at packageResolve (node:internal/modules/esm/resolve:768:81)\n    at moduleResolve (node:internal/modules/esm/resolve:854:18)\n    at defaultResolve (node:internal/modules/esm/resolve:984:11)\n    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:135:49)\nnpm notice\nnpm notice New major version of npm available! 10.9.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n"
+    },
     "validated": false,
-    "verification_passed": true
+    "functional_passed": false,
+    "verification_passed": false
   },
   "image": {
-    "image_id": "sha256:d9b0aa7edf23cfd5c9845327a90cf9c6d5c65af52f7f3835e1ac115ff145e691",
+    "image_id": "sha256:368e78e24eb6e4f3d6b63013e590ff493b8d23197dc267d865c128b1e1d48f51",
     "size_mb": 1009.06,
     "layers": 9,
     "entrypoint": [
@@ -319,26 +339,103 @@
       "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
       "NODE_VERSION=22.14.0",
       "YARN_VERSION=1.22.22",
-      "NODE_ENV=production",
-      "PORT=8443"
+      "NODE_ENV=production"
     ]
   },
   "llm": {
     "model": "deepseek-flash",
     "calls": 3,
-    "prompt_tokens": 17801,
-    "completion_tokens": 4411
+    "prompt_tokens": 19095,
+    "completion_tokens": 4846
   },
+  "llm_required": true,
+  "llm_skipped": [],
   "errors": [],
+  "functional_probe": "npm test",
+  "functional_probe_source": "auto",
+  "functional_probe_rule": "node-package-json-scripts-test",
+  "functional_probe_evidence": "package.json:scripts.test",
+  "functional_probe_reason": "auto-detected from package.json scripts.test",
+  "mode": "ignore_existing",
+  "existing_dockerfile": {
+    "present": true,
+    "used": false,
+    "path": "Dockerfile",
+    "paths": [
+      "Dockerfile",
+      "docker-image/src/Dockerfile",
+      "test/surface/docker/cookie/Dockerfile",
+      "test/surface/docker/server/Dockerfile",
+      "test/surface/docker/solid-crud/Dockerfile",
+      "test/surface/docker/web-access-control/Dockerfile",
+      "test/surface/docker/webid-provider/Dockerfile"
+    ],
+    "sha256": "2f181468864297995ca408016617b7d5dce78880b41c0aa8760b0edddd960623",
+    "combined_sha256": "293e22e37ecb722127dce72414bdda0cf0680a1e46d64d916566568c37f7d908",
+    "size": 468,
+    "mode": "0664",
+    "content": "FROM node:lts\n\n# build\nRUN mkdir -p /usr/src/app\nWORKDIR /usr/src/app\nCOPY package.json /usr/src/app/\nCOPY package-lock.json /usr/src/app/\nRUN npm install\nCOPY . /usr/src/app\n\n# start\nEXPOSE 8443\nCOPY config.json-default config.json\nRUN openssl req \\\n    -new \\\n    -newkey rsa:4096 \\\n    -days 365 \\\n    -nodes \\\n    -x509 \\\n    -subj \"/C=US/ST=Denial/L=Springfield/O=Dis/CN=www.example.com\" \\\n    -keyout privkey.pem \\\n    -out fullchain.pem\nCMD npm run solid start\n",
+    "files": [
+      {
+        "rel_path": "Dockerfile",
+        "sha256": "2f181468864297995ca408016617b7d5dce78880b41c0aa8760b0edddd960623",
+        "size": 468,
+        "mode": "0664",
+        "content": "FROM node:lts\n\n# build\nRUN mkdir -p /usr/src/app\nWORKDIR /usr/src/app\nCOPY package.json /usr/src/app/\nCOPY package-lock.json /usr/src/app/\nRUN npm install\nCOPY . /usr/src/app\n\n# start\nEXPOSE 8443\nCOPY config.json-default config.json\nRUN openssl req \\\n    -new \\\n    -newkey rsa:4096 \\\n    -days 365 \\\n    -nodes \\\n    -x509 \\\n    -subj \"/C=US/ST=Denial/L=Springfield/O=Dis/CN=www.example.com\" \\\n    -keyout privkey.pem \\\n    -out fullchain.pem\nCMD npm run solid start\n"
+      },
+      {
+        "rel_path": "docker-image/src/Dockerfile",
+        "sha256": "77d75729bdd1a5d8ecc359c3bf9f7de2f7f3edc2beda46c65d4f6d6ddffb825d",
+        "size": 823,
+        "mode": "0664",
+        "content": "FROM node:20-alpine\n\n# hadolint ignore=DL3018\nRUN apk add --no-cache openssl\n\nARG SOLID_SERVER_VERSION=latest\nRUN npm install -g solid-server@${SOLID_SERVER_VERSION}\n\n# image configuration\nENV SOLID_HOME=/opt/solid\nENV PROCESS_USER=node\nENV TEMPORARY_CERT_NAME=solid-temporary\n\nWORKDIR ${SOLID_HOME}\nCOPY ./entrypoint.sh ./entrypoint.sh\nCOPY ./checks.sh ./checks.sh\nCOPY ./create-temporary-cert.sh ./create-temporary-cert.sh\nRUN chown --recursive ${PROCESS_USER}:${PROCESS_USER} ${SOLID_HOME}\n\nUSER ${PROCESS_USER}\n\n# solid configuration\nENV SOLID_ROOT=${SOLID_HOME}/data\nENV SOLID_SSL_KEY=${SOLID_HOME}/${TEMPORARY_CERT_NAME}.key\nENV SOLID_SSL_CERT=${SOLID_HOME}/${TEMPORARY_CERT_NAME}.crt\nENV SOLID_PORT=8443\nENV SOLID_CORS_PROXY=false\nENV DEBUG=solid:*\n\nVOLUME $SOLID_HOME\n\nENTRYPOINT [\"./entrypoint.sh\"]\n\nCMD [\"start\"]\n"
+      },
+      {
+        "rel_path": "test/surface/docker/cookie/Dockerfile",
+        "sha256": "99bc316cea0eb6096fcd3e88d1b6c1e76dc65e0fcf92e56975d20657f0949cf8",
+        "size": 105,
+        "mode": "0664",
+        "content": "FROM node\nADD app /app\nWORKDIR /app\nRUN npm install\nENV NODE_TLS_REJECT_UNAUTHORIZED 0\nCMD node index.js\n"
+      },
+      {
+        "rel_path": "test/surface/docker/server/Dockerfile",
+        "sha256": "1f5d5e5967fdb88391d118c8aaad0b0c518b179dd98d54749d1edc4b2726fe2a",
+        "size": 506,
+        "mode": "0664",
+        "content": "FROM node:latest\nARG BRANCH=main\nARG REPO=nodeSolidServer/node-solid-server\nRUN echo Testing branch ${BRANCH} of NSS\nRUN git clone https://github.com/${REPO}\nWORKDIR node-solid-server\nRUN git checkout ${BRANCH}\nRUN git status\nRUN npm install\nRUN openssl req -new -x509 -days 365 -nodes \\\n  -out ./server.cert \\\n  -keyout ./server.key \\\n  -subj \"/C=RO/ST=Bucharest/L=Bucharest/O=IT/CN=www.example.ro\"\nEXPOSE 443\nADD config.json .\nADD config ./config\nADD data ./data\nADD .db ./.db\nCMD ./bin/solid-test start\n"
+      },
+      {
+        "rel_path": "test/surface/docker/solid-crud/Dockerfile",
+        "sha256": "08e2b6a9e9ba786e0d486177c8088426cee24446206d0e934abebb736378cb66",
+        "size": 98,
+        "mode": "0664",
+        "content": "FROM solidtestsuite/solid-crud-tests\nRUN git fetch origin\nRUN git checkout nss-skips\nRUN git pull\n"
+      },
+      {
+        "rel_path": "test/surface/docker/web-access-control/Dockerfile",
+        "sha256": "536848ff0a49470239f713b70472853a7b6d8502c636da63bb10ad58b2969d6f",
+        "size": 45,
+        "mode": "0664",
+        "content": "FROM solidtestsuite/web-access-control-tests\n"
+      },
+      {
+        "rel_path": "test/surface/docker/webid-provider/Dockerfile",
+        "sha256": "2cb39ae03f63a736b4ccb0b56c7fd693952589037230d7a10bc5ee203bbfac60",
+        "size": 41,
+        "mode": "0664",
+        "content": "FROM solidtestsuite/webid-provider-tests\n"
+      }
+    ],
+    "archived": true,
+    "left_in_place": false
+  },
   "original_dockerfile_present": true,
   "build_success": true,
   "runtime_success": true,
   "static_match": false,
   "validated": false,
-  "functional_success": null,
-  "verification_success": true,
+  "functional_success": false,
+  "verification_success": false,
   "debug_rounds": 1,
-  "elapsed_s": 185.9,
-  "mode": "ignore_existing",
-  "ignore_existing": true
+  "elapsed_s": 190.0
 }

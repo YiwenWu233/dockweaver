@@ -1145,7 +1145,17 @@ def _check_exit_code(result: dict[str, Any], require_functional: bool) -> tuple[
     status = str(result.get("status") or "error")
     validation = result.get("validation") if isinstance(result.get("validation"), dict) else {}
     functional = validation.get("functional") if isinstance(validation, dict) else None
+    l2_reason = (
+        functional.get("reason") if isinstance(functional, dict) else None
+    )
+    l2_detail = f" (L2 reason: {l2_reason})" if l2_reason else ""
     if status == "functional_verified":
+        # Never trust the status label alone: an L2 probe that exited 0 but
+        # detected no tests (or was an empty run) must not pass the gate.
+        if isinstance(functional, dict) and functional.get("passed") is False:
+            if require_functional:
+                return 2, "--require-functional was set and L2 functional verification did not pass" + l2_detail
+            return 1, "validation failed (L2 functional probe did not pass)" + l2_detail
         return 0, "functional validation passed (L0+L1+L2)"
     if status == "runtime_verified":
         if require_functional:
@@ -1153,8 +1163,8 @@ def _check_exit_code(result: dict[str, Any], require_functional: bool) -> tuple[
         return 0, "runtime validation passed (L0+L1; no functional probe required)"
     if status == "build_only":
         if require_functional and (functional is None or not functional.get("passed")):
-            return 2, "--require-functional was set and L2 functional verification did not pass"
-        return 1, "validation failed (build_only)"
+            return 2, "--require-functional was set and L2 functional verification did not pass" + l2_detail
+        return 1, "validation failed (build_only)" + l2_detail
     if status == "failed":
         return 1, "build failed (L0)"
     return 1, f"validation did not pass (status={status})"

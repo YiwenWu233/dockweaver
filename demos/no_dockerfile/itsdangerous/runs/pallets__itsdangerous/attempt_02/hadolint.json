@@ -1,16 +1,25 @@
 {
   "returncode": 1,
-  "total": 1,
+  "total": 2,
   "by_severity": {
+    "warning": 1,
     "info": 1
   },
   "issues": [
+    {
+      "code": "DL3013",
+      "column": 1,
+      "file": "demos/no_dockerfile/itsdangerous/runs/pallets__itsdangerous/attempt_02/Dockerfile",
+      "level": "warning",
+      "line": 24,
+      "message": "Pin versions in pip. Instead of `pip install <package>` use `pip install <package>==<version>` or `pip install --requirement <requirements file>`"
+    },
     {
       "code": "DL3066",
       "column": 1,
       "file": "demos/no_dockerfile/itsdangerous/runs/pallets__itsdangerous/attempt_02/Dockerfile",
       "level": "info",
-      "line": 32,
+      "line": 29,
       "message": "Non-numeric user-id may not be resolvable by host system"
     }
   ],

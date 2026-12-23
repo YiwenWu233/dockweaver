@@ -216,6 +216,21 @@ def _total_build_duration(attempts: list[dict[str, Any]]) -> float:
     return total
 
 
+def _format_test_counts(counts: dict[str, Any]) -> str:
+    bits: list[str] = []
+    source = counts.get("source")
+    if source:
+        bits.append(f"source={source}")
+    for key in ("tests", "passed", "failed", "skipped", "assertions"):
+        value = counts.get(key)
+        if value is not None:
+            bits.append(f"{key}={value}")
+    raw = counts.get("raw")
+    if raw:
+        bits.append(f"raw={raw}")
+    return " · ".join(bits)
+
+
 def _validation_rows(
     attempt: dict[str, Any],
     *,
@@ -259,11 +274,26 @@ def _validation_rows(
         )
     else:
         fn_passed = functional.get("passed")
+        fn_reason = functional.get("reason")
+        fn_evidence = functional.get("evidence")
+        fn_reason_bits = ""
+        if not fn_passed and fn_reason:
+            fn_reason_bits += f'<div class="muted small">reason: {h(fn_reason)}</div>'
+            if fn_evidence:
+                fn_reason_bits += f'<div class="muted small">evidence: {h(fn_evidence)}</div>'
+        fn_counts_bits = ""
+        fn_counts = functional.get("test_counts")
+        if isinstance(fn_counts, dict) and fn_counts:
+            fn_counts_bits = (
+                '<div class="muted small">test_counts: '
+                f'{h(_format_test_counts(fn_counts))}</div>'
+            )
         parts.append(
             f'<div class="tier"><div class="tier-title">L2 · Functional</div>'
             f'<div>{_badge("passed" if fn_passed else "failed", "ok" if fn_passed else "bad")}</div>'
             f'<div class="muted small">exit={h(functional.get("exit_code"))} · {_duration(functional.get("duration_s"))}'
-            f'{" · timed_out" if functional.get("timed_out") else ""}</div></div>'
+            f'{" · timed_out" if functional.get("timed_out") else ""}</div>'
+            f'{fn_reason_bits}{fn_counts_bits}</div>'
         )
     # L3 diagnostic
     if static_available:
@@ -287,7 +317,12 @@ def _validation_rows(
     if smoke.get("logs_tail"):
         details_bits.append("<h4>L1 runtime logs</h4>" + _pre(smoke.get("logs_tail"), max_height=220))
     if functional and functional.get("log_tail"):
-        details_bits.append("<h4>L2 functional probe output</h4>" + _pre(functional.get("log_tail"), max_height=360))
+        l2_heading = "L2 functional probe output"
+        if functional.get("reason"):
+            l2_heading += f" (reason: {functional.get('reason')})"
+        details_bits.append(
+            f"<h4>{h(l2_heading)}</h4>" + _pre(functional.get("log_tail"), max_height=360)
+        )
     if static_available and static:
         checks = static.get("checks") or {}
         check_rows = "".join(

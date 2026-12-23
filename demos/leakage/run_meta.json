@@ -1,6 +1,7 @@
 {
-  "created_at": "2026-12-22T02:11:35.584545+00:00",
-  "command": "dweaver generate https://github.com/nodeSolidServer/node-solid-server --commit e023755cf8793ced757d1693bf871639aacc06d7 --out demos/leakage --kg data/kg/docs_kg.json --max-rounds 2 --no-repair-on-validation --build-timeout 600",
+  "created_at": "2026-12-23T02:17:43.983244+00:00",
+  "dweaver_version": "0.1.0",
+  "command": "dweaver generate https://github.com/nodeSolidServer/node-solid-server --commit e023755cf8793ced757d1693bf871639aacc06d7 --out demos/leakage --kg data/kg/docs_kg.json --max-rounds 2 --no-repair-on-validation --build-timeout 600 --ignore-existing",
   "source": "https://github.com/nodeSolidServer/node-solid-server",
   "source_kind": "url",
   "repo_id": "nodeSolidServer__node-solid-server",
@@ -17,8 +18,92 @@
       "Node.js": 1000
     }
   },
+  "mode": "ignore_existing",
+  "ignore_existing": true,
+  "optimize": false,
+  "existing_dockerfile": {
+    "present": true,
+    "used": false,
+    "path": "Dockerfile",
+    "paths": [
+      "Dockerfile",
+      "docker-image/src/Dockerfile",
+      "test/surface/docker/cookie/Dockerfile",
+      "test/surface/docker/server/Dockerfile",
+      "test/surface/docker/solid-crud/Dockerfile",
+      "test/surface/docker/web-access-control/Dockerfile",
+      "test/surface/docker/webid-provider/Dockerfile"
+    ],
+    "sha256": "2f181468864297995ca408016617b7d5dce78880b41c0aa8760b0edddd960623",
+    "combined_sha256": "293e22e37ecb722127dce72414bdda0cf0680a1e46d64d916566568c37f7d908",
+    "size": 468,
+    "mode": "0664",
+    "content": "FROM node:lts\n\n# build\nRUN mkdir -p /usr/src/app\nWORKDIR /usr/src/app\nCOPY package.json /usr/src/app/\nCOPY package-lock.json /usr/src/app/\nRUN npm install\nCOPY . /usr/src/app\n\n# start\nEXPOSE 8443\nCOPY config.json-default config.json\nRUN openssl req \\\n    -new \\\n    -newkey rsa:4096 \\\n    -days 365 \\\n    -nodes \\\n    -x509 \\\n    -subj \"/C=US/ST=Denial/L=Springfield/O=Dis/CN=www.example.com\" \\\n    -keyout privkey.pem \\\n    -out fullchain.pem\nCMD npm run solid start\n",
+    "files": [
+      {
+        "rel_path": "Dockerfile",
+        "sha256": "2f181468864297995ca408016617b7d5dce78880b41c0aa8760b0edddd960623",
+        "size": 468,
+        "mode": "0664",
+        "content": "FROM node:lts\n\n# build\nRUN mkdir -p /usr/src/app\nWORKDIR /usr/src/app\nCOPY package.json /usr/src/app/\nCOPY package-lock.json /usr/src/app/\nRUN npm install\nCOPY . /usr/src/app\n\n# start\nEXPOSE 8443\nCOPY config.json-default config.json\nRUN openssl req \\\n    -new \\\n    -newkey rsa:4096 \\\n    -days 365 \\\n    -nodes \\\n    -x509 \\\n    -subj \"/C=US/ST=Denial/L=Springfield/O=Dis/CN=www.example.com\" \\\n    -keyout privkey.pem \\\n    -out fullchain.pem\nCMD npm run solid start\n"
+      },
+      {
+        "rel_path": "docker-image/src/Dockerfile",
+        "sha256": "77d75729bdd1a5d8ecc359c3bf9f7de2f7f3edc2beda46c65d4f6d6ddffb825d",
+        "size": 823,
+        "mode": "0664",
+        "content": "FROM node:20-alpine\n\n# hadolint ignore=DL3018\nRUN apk add --no-cache openssl\n\nARG SOLID_SERVER_VERSION=latest\nRUN npm install -g solid-server@${SOLID_SERVER_VERSION}\n\n# image configuration\nENV SOLID_HOME=/opt/solid\nENV PROCESS_USER=node\nENV TEMPORARY_CERT_NAME=solid-temporary\n\nWORKDIR ${SOLID_HOME}\nCOPY ./entrypoint.sh ./entrypoint.sh\nCOPY ./checks.sh ./checks.sh\nCOPY ./create-temporary-cert.sh ./create-temporary-cert.sh\nRUN chown --recursive ${PROCESS_USER}:${PROCESS_USER} ${SOLID_HOME}\n\nUSER ${PROCESS_USER}\n\n# solid configuration\nENV SOLID_ROOT=${SOLID_HOME}/data\nENV SOLID_SSL_KEY=${SOLID_HOME}/${TEMPORARY_CERT_NAME}.key\nENV SOLID_SSL_CERT=${SOLID_HOME}/${TEMPORARY_CERT_NAME}.crt\nENV SOLID_PORT=8443\nENV SOLID_CORS_PROXY=false\nENV DEBUG=solid:*\n\nVOLUME $SOLID_HOME\n\nENTRYPOINT [\"./entrypoint.sh\"]\n\nCMD [\"start\"]\n"
+      },
+      {
+        "rel_path": "test/surface/docker/cookie/Dockerfile",
+        "sha256": "99bc316cea0eb6096fcd3e88d1b6c1e76dc65e0fcf92e56975d20657f0949cf8",
+        "size": 105,
+        "mode": "0664",
+        "content": "FROM node\nADD app /app\nWORKDIR /app\nRUN npm install\nENV NODE_TLS_REJECT_UNAUTHORIZED 0\nCMD node index.js\n"
+      },
+      {
+        "rel_path": "test/surface/docker/server/Dockerfile",
+        "sha256": "1f5d5e5967fdb88391d118c8aaad0b0c518b179dd98d54749d1edc4b2726fe2a",
+        "size": 506,
+        "mode": "0664",
+        "content": "FROM node:latest\nARG BRANCH=main\nARG REPO=nodeSolidServer/node-solid-server\nRUN echo Testing branch ${BRANCH} of NSS\nRUN git clone https://github.com/${REPO}\nWORKDIR node-solid-server\nRUN git checkout ${BRANCH}\nRUN git status\nRUN npm install\nRUN openssl req -new -x509 -days 365 -nodes \\\n  -out ./server.cert \\\n  -keyout ./server.key \\\n  -subj \"/C=RO/ST=Bucharest/L=Bucharest/O=IT/CN=www.example.ro\"\nEXPOSE 443\nADD config.json .\nADD config ./config\nADD data ./data\nADD .db ./.db\nCMD ./bin/solid-test start\n"
+      },
+      {
+        "rel_path": "test/surface/docker/solid-crud/Dockerfile",
+        "sha256": "08e2b6a9e9ba786e0d486177c8088426cee24446206d0e934abebb736378cb66",
+        "size": 98,
+        "mode": "0664",
+        "content": "FROM solidtestsuite/solid-crud-tests\nRUN git fetch origin\nRUN git checkout nss-skips\nRUN git pull\n"
+      },
+      {
+        "rel_path": "test/surface/docker/web-access-control/Dockerfile",
+        "sha256": "536848ff0a49470239f713b70472853a7b6d8502c636da63bb10ad58b2969d6f",
+        "size": 45,
+        "mode": "0664",
+        "content": "FROM solidtestsuite/web-access-control-tests\n"
+      },
+      {
+        "rel_path": "test/surface/docker/webid-provider/Dockerfile",
+        "sha256": "2cb39ae03f63a736b4ccb0b56c7fd693952589037230d7a10bc5ee203bbfac60",
+        "size": 41,
+        "mode": "0664",
+        "content": "FROM solidtestsuite/webid-provider-tests\n"
+      }
+    ],
+    "archived": true,
+    "left_in_place": false
+  },
+  "functional_probe": "npm test",
+  "functional_probe_source": "auto",
+  "functional_probe_rule": "node-package-json-scripts-test",
+  "functional_probe_evidence": "package.json:scripts.test",
+  "functional_probe_reason": "auto-detected from package.json scripts.test",
   "probe": {
-    "functional_probe": null,
+    "functional_probe": "npm test",
+    "functional_probe_source": "auto",
+    "functional_probe_rule": "node-package-json-scripts-test",
+    "functional_probe_evidence": "package.json:scripts.test",
+    "functional_probe_reason": "auto-detected from package.json scripts.test",
     "runtime_mode": "either"
   },
   "runner_config": {
@@ -34,7 +119,9 @@
     "runtime_mode": "either",
     "trivy": false,
     "hadolint": true,
-    "keep_images": false
+    "keep_images": false,
+    "mode": "ignore_existing",
+    "optimize": false
   },
   "llm": {
     "base_url": "https://api.deepseek.com",
@@ -42,10 +129,12 @@
     "temperature": 0.2,
     "max_tokens": 16384,
     "reasoning_effort": "low",
-    "seed": null
+    "seed": null,
+    "required": true,
+    "skipped": []
   },
   "environment": {
-    "timestamp": "2026-12-22T02:11:35.584583+00:00",
+    "timestamp": "2026-12-23T02:17:43.983279+00:00",
     "python": "3.12.3",
     "platform": "Linux-6.8.0-71-generic-x86_64-with-glibc2.39",
     "docker": "Docker version 28.2.2, build 28.2.2-0ubuntu1~24.04.1",
@@ -57,23 +146,23 @@
   },
   "kg": {
     "path": "data/kg/docs_kg.json",
-    "sha256": "5ba854861fcf7fa4c7e37ce514076311775f3b405d2dd301d8272f44da70235b",
+    "sha256": "30448dd71d8a6c8630943d7e59df3f6c265a480f36821f6d1661e788542ac46a",
     "valid": true,
     "errors": [],
-    "nodes": 57,
-    "edges": 62,
+    "nodes": 58,
+    "edges": 63,
     "stats": {
-      "nodes": 57,
-      "edges": 62,
+      "nodes": 58,
+      "edges": 63,
       "node:BaseImage": 5,
       "node:Error": 5,
       "node:Exemplar": 4,
       "node:Instruction": 22,
       "node:Language": 4,
       "node:Rule": 12,
-      "node:Solution": 5,
+      "node:Solution": 6,
       "rel:CONTAINS": 22,
-      "rel:FIXES": 5,
+      "rel:FIXES": 6,
       "rel:GOVERNED_BY": 9,
       "rel:HAS_TROUBLE_WITH": 5,
       "rel:RECOMMENDS": 4,
@@ -87,13 +176,13 @@
       "Instruction": 22,
       "Language": 4,
       "Rule": 12,
-      "Solution": 5
+      "Solution": 6
     },
     "source_type_counts": {
-      "official_docs": 57
+      "official_docs": 58
     },
     "retrieved_at_counts": {
-      "2026-12-21": 57
+      "2026-12-22": 58
     },
     "overlap_with_repo": {
       "overlapping_repos": [],
@@ -107,6 +196,11 @@
       },
       "data/manifests/pilot_24.jsonl": {
         "repos_checked": 24,
+        "overlapping_repos": [],
+        "hits": []
+      },
+      "data/manifests/demo_repos.jsonl": {
+        "repos_checked": 5,
         "overlapping_repos": [],
         "hits": []
       }
@@ -158,22 +252,105 @@
     "archive_dir": "work/reference/nodeSolidServer__node-solid-server",
     "repo_worktree": "work/repos/nodeSolidServer__node-solid-server"
   },
-  "elapsed_s": 187.1,
-  "status": "runtime_verified",
+  "elapsed_s": 191.2,
+  "status": "build_only",
+  "llm_required": true,
+  "llm_skipped": [],
+  "optimization": null,
   "result": {
+    "mode": "ignore_existing",
+    "existing_dockerfile": {
+      "present": true,
+      "used": false,
+      "path": "Dockerfile",
+      "paths": [
+        "Dockerfile",
+        "docker-image/src/Dockerfile",
+        "test/surface/docker/cookie/Dockerfile",
+        "test/surface/docker/server/Dockerfile",
+        "test/surface/docker/solid-crud/Dockerfile",
+        "test/surface/docker/web-access-control/Dockerfile",
+        "test/surface/docker/webid-provider/Dockerfile"
+      ],
+      "sha256": "2f181468864297995ca408016617b7d5dce78880b41c0aa8760b0edddd960623",
+      "combined_sha256": "293e22e37ecb722127dce72414bdda0cf0680a1e46d64d916566568c37f7d908",
+      "size": 468,
+      "mode": "0664",
+      "content": "FROM node:lts\n\n# build\nRUN mkdir -p /usr/src/app\nWORKDIR /usr/src/app\nCOPY package.json /usr/src/app/\nCOPY package-lock.json /usr/src/app/\nRUN npm install\nCOPY . /usr/src/app\n\n# start\nEXPOSE 8443\nCOPY config.json-default config.json\nRUN openssl req \\\n    -new \\\n    -newkey rsa:4096 \\\n    -days 365 \\\n    -nodes \\\n    -x509 \\\n    -subj \"/C=US/ST=Denial/L=Springfield/O=Dis/CN=www.example.com\" \\\n    -keyout privkey.pem \\\n    -out fullchain.pem\nCMD npm run solid start\n",
+      "files": [
+        {
+          "rel_path": "Dockerfile",
+          "sha256": "2f181468864297995ca408016617b7d5dce78880b41c0aa8760b0edddd960623",
+          "size": 468,
+          "mode": "0664",
+          "content": "FROM node:lts\n\n# build\nRUN mkdir -p /usr/src/app\nWORKDIR /usr/src/app\nCOPY package.json /usr/src/app/\nCOPY package-lock.json /usr/src/app/\nRUN npm install\nCOPY . /usr/src/app\n\n# start\nEXPOSE 8443\nCOPY config.json-default config.json\nRUN openssl req \\\n    -new \\\n    -newkey rsa:4096 \\\n    -days 365 \\\n    -nodes \\\n    -x509 \\\n    -subj \"/C=US/ST=Denial/L=Springfield/O=Dis/CN=www.example.com\" \\\n    -keyout privkey.pem \\\n    -out fullchain.pem\nCMD npm run solid start\n"
+        },
+        {
+          "rel_path": "docker-image/src/Dockerfile",
+          "sha256": "77d75729bdd1a5d8ecc359c3bf9f7de2f7f3edc2beda46c65d4f6d6ddffb825d",
+          "size": 823,
+          "mode": "0664",
+          "content": "FROM node:20-alpine\n\n# hadolint ignore=DL3018\nRUN apk add --no-cache openssl\n\nARG SOLID_SERVER_VERSION=latest\nRUN npm install -g solid-server@${SOLID_SERVER_VERSION}\n\n# image configuration\nENV SOLID_HOME=/opt/solid\nENV PROCESS_USER=node\nENV TEMPORARY_CERT_NAME=solid-temporary\n\nWORKDIR ${SOLID_HOME}\nCOPY ./entrypoint.sh ./entrypoint.sh\nCOPY ./checks.sh ./checks.sh\nCOPY ./create-temporary-cert.sh ./create-temporary-cert.sh\nRUN chown --recursive ${PROCESS_USER}:${PROCESS_USER} ${SOLID_HOME}\n\nUSER ${PROCESS_USER}\n\n# solid configuration\nENV SOLID_ROOT=${SOLID_HOME}/data\nENV SOLID_SSL_KEY=${SOLID_HOME}/${TEMPORARY_CERT_NAME}.key\nENV SOLID_SSL_CERT=${SOLID_HOME}/${TEMPORARY_CERT_NAME}.crt\nENV SOLID_PORT=8443\nENV SOLID_CORS_PROXY=false\nENV DEBUG=solid:*\n\nVOLUME $SOLID_HOME\n\nENTRYPOINT [\"./entrypoint.sh\"]\n\nCMD [\"start\"]\n"
+        },
+        {
+          "rel_path": "test/surface/docker/cookie/Dockerfile",
+          "sha256": "99bc316cea0eb6096fcd3e88d1b6c1e76dc65e0fcf92e56975d20657f0949cf8",
+          "size": 105,
+          "mode": "0664",
+          "content": "FROM node\nADD app /app\nWORKDIR /app\nRUN npm install\nENV NODE_TLS_REJECT_UNAUTHORIZED 0\nCMD node index.js\n"
+        },
+        {
+          "rel_path": "test/surface/docker/server/Dockerfile",
+          "sha256": "1f5d5e5967fdb88391d118c8aaad0b0c518b179dd98d54749d1edc4b2726fe2a",
+          "size": 506,
+          "mode": "0664",
+          "content": "FROM node:latest\nARG BRANCH=main\nARG REPO=nodeSolidServer/node-solid-server\nRUN echo Testing branch ${BRANCH} of NSS\nRUN git clone https://github.com/${REPO}\nWORKDIR node-solid-server\nRUN git checkout ${BRANCH}\nRUN git status\nRUN npm install\nRUN openssl req -new -x509 -days 365 -nodes \\\n  -out ./server.cert \\\n  -keyout ./server.key \\\n  -subj \"/C=RO/ST=Bucharest/L=Bucharest/O=IT/CN=www.example.ro\"\nEXPOSE 443\nADD config.json .\nADD config ./config\nADD data ./data\nADD .db ./.db\nCMD ./bin/solid-test start\n"
+        },
+        {
+          "rel_path": "test/surface/docker/solid-crud/Dockerfile",
+          "sha256": "08e2b6a9e9ba786e0d486177c8088426cee24446206d0e934abebb736378cb66",
+          "size": 98,
+          "mode": "0664",
+          "content": "FROM solidtestsuite/solid-crud-tests\nRUN git fetch origin\nRUN git checkout nss-skips\nRUN git pull\n"
+        },
+        {
+          "rel_path": "test/surface/docker/web-access-control/Dockerfile",
+          "sha256": "536848ff0a49470239f713b70472853a7b6d8502c636da63bb10ad58b2969d6f",
+          "size": 45,
+          "mode": "0664",
+          "content": "FROM solidtestsuite/web-access-control-tests\n"
+        },
+        {
+          "rel_path": "test/surface/docker/webid-provider/Dockerfile",
+          "sha256": "2cb39ae03f63a736b4ccb0b56c7fd693952589037230d7a10bc5ee203bbfac60",
+          "size": 41,
+          "mode": "0664",
+          "content": "FROM solidtestsuite/webid-provider-tests\n"
+        }
+      ],
+      "archived": true,
+      "left_in_place": false
+    },
+    "functional_probe": "npm test",
+    "functional_probe_source": "auto",
+    "functional_probe_rule": "node-package-json-scripts-test",
+    "functional_probe_evidence": "package.json:scripts.test",
+    "functional_probe_reason": "auto-detected from package.json scripts.test",
+    "initial_source": "generated",
     "build_success": true,
     "runtime_success": true,
-    "functional_success": null,
-    "verification_success": true,
+    "functional_success": false,
+    "verification_success": false,
     "debug_rounds": 1,
     "llm": {
       "model": "deepseek-flash",
       "calls": 3,
-      "prompt_tokens": 17801,
-      "completion_tokens": 4411
-    }
-  },
-  "dweaver_version": "0.1.0",
-  "mode": "ignore_existing",
-  "ignore_existing": true
+      "prompt_tokens": 19095,
+      "completion_tokens": 4846
+    },
+    "llm_required": true,
+    "llm_skipped": [],
+    "optimization": null,
+    "errors": []
+  }
 }

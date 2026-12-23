@@ -438,3 +438,68 @@ def test_report_branding_and_status_tiers(tmp_path: Path):
     assert '<span class="badge ok">functional_verified</span>' in html
     assert "Dock" + "Path" not in html
     assert "dp" + "ath" not in html
+
+
+def test_report_shows_l2_failure_reason_and_evidence(tmp_path: Path):
+    out = make_run(tmp_path)
+    run = out / "runs" / "acme__widget"
+    result_path = run / "result.json"
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+    functional = result["attempts"][-1]["validation"]["functional"]
+    functional["passed"] = False
+    functional["exit_code"] = 0
+    functional["reason"] = "no_tests_detected"
+    functional["evidence"] = "> jasmine-node spec File: /usr/local/npm/spec is missing."
+    functional["log_tail"] = "> jasmine-node spec\nFile: /usr/local/npm/spec is missing.\n"
+    result["attempts"][-1]["validation"]["functional_passed"] = False
+    result["attempts"][-1]["validation"]["verification_passed"] = False
+    result["validation"]["functional"] = functional
+    result["validation"]["functional_passed"] = False
+    result["functional_success"] = False
+    result["status"] = "build_only"
+    result_path.write_text(json.dumps(result), encoding="utf-8")
+    html = generate_report(out).read_text(encoding="utf-8")
+    assert "reason: no_tests_detected" in html
+    assert "evidence:" in html
+    assert "File: /usr/local/npm/spec is missing." in html
+    assert "L2 functional probe output (reason: no_tests_detected)" in html
+
+
+def test_report_renders_legacy_l2_without_reason_fields(tmp_path: Path):
+    out = make_run(tmp_path)
+    html = generate_report(out).read_text(encoding="utf-8")
+    assert "reason: no_tests_detected" not in html
+    assert "L2 functional probe output" in html
+
+
+def test_report_displays_and_persists_parsed_test_counts(tmp_path: Path):
+    out = make_run(tmp_path)
+    run = out / "runs" / "acme__widget"
+    result_path = run / "result.json"
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+    counts = {
+        "tests": 42,
+        "assertions": 54,
+        "passed": None,
+        "failed": 0,
+        "skipped": 0,
+        "source": "generic",
+        "raw": "42 tests, 54 assertions, 0 failures, 0 skipped",
+    }
+    for validation in (result["validation"], result["attempts"][-1]["validation"]):
+        validation["functional"]["test_counts"] = counts
+    result_path.write_text(json.dumps(result), encoding="utf-8")
+    html = generate_report(out).read_text(encoding="utf-8")
+    assert "test_counts: source=generic" in html
+    assert "tests=42" in html
+    assert "assertions=54" in html
+    assert "42 tests, 54 assertions, 0 failures, 0 skipped" in html
+    # The embedded Validation JSON also carries the structured field.
+    assert "&quot;test_counts&quot;" in html
+
+
+def test_report_omits_test_counts_when_field_missing(tmp_path: Path):
+    out = make_run(tmp_path)
+    html = generate_report(out).read_text(encoding="utf-8")
+    assert "test_counts:" not in html
+    assert "&quot;test_counts&quot;" not in html

@@ -16,7 +16,7 @@
       "build": {
         "success": true,
         "image_tag": "dw-user_existing-benjaminoakes-moment-strftime-r1",
-        "duration_s": 61.11769151687622,
+        "duration_s": 60.45972037315369,
         "exit_code": 0,
         "command": [
           "docker",
@@ -35,11 +35,11 @@
           "demos/user_existing/work/repos/benjaminoakes__moment-strftime"
         ],
         "error": "",
-        "log_tail": "ffaa3e4c73ba1b66 1.3s done\n#6 DONE 37.4s\n\n#6 [1/5] FROM docker.io/library/node:latest@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21\n#6 extracting sha256:0b21ba6908b3783cf6e8237c577abda94e42d93618ad3ec1f23142ad5bc435af done\n#6 DONE 37.4s\n\n#7 [2/5] RUN mkdir -p /usr/local/npm\n#7 DONE 3.9s\n\n#8 [3/5] COPY package.json /usr/local/npm/package.json\n#8 DONE 0.0s\n\n#9 [4/5] WORKDIR /usr/local/npm/\n#9 DONE 0.0s\n\n#10 [5/5] RUN npm install\n#10 0.848 npm warn deprecated minimatch@0.2.14: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#10 0.850 npm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#10 0.861 npm warn deprecated mkdirp@0.3.5: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\n#10 0.866 npm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n#10 0.893 npm warn deprecated coffee-script@1.12.7: CoffeeScript on NPM has moved to \"coffeescript\" (no hyphen)\n#10 0.900 npm warn deprecated jasmine-node@1.14.5: jasmine-node 1.x & 2.x are deprecated, with known vulnerability in jasmine-growl-reporter pre-2.0.0\n#10 1.179 \n#10 1.179 added 18 packages, and audited 19 packages in 1s\n#10 1.184 \n#10 1.184 7 vulnerabilities (4 high, 3 critical)\n#10 1.184 \n#10 1.184 To address all issues, run:\n#10 1.184   npm audit fix --force\n#10 1.184 \n#10 1.184 Run `npm audit` for details.\n#10 1.185 npm notice\n#10 1.185 npm notice New major version of npm available! 11.21.3 -> 12.2.3\n#10 1.185 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\n#10 1.185 npm notice To update run: npm install -g npm@12.2.3\n#10 1.185 npm notice\n#10 DONE 1.3s\n\n#11 exporting to docker image format\n#11 exporting layers\n#11 exporting layers 0.6s done\n#11 exporting manifest sha256:78ae86bdaf6d4cef35b5ee3de10a5743d2ba57756173e6c1575b7e24ffdd5966 done\n#11 exporting config sha256:97242b103401e2949cca81ef0417db8efa14633d5951268547ee9b862942287d done\n#11 sending tarball\n#11 ...\n\n#12 importing to docker\n#12 loading layer bef60947315b 524.29kB / 49.50MB\n#12 loading layer 7524630667d0 262.14kB / 25.62MB\n#12 loading layer 8dffe722b356 557.06kB / 68.01MB\n#12 loading layer e39f07b694e8 72.97MB / 237.55MB 2.1s\n#12 loading layer e39f07b694e8 230.62MB / 237.55MB 4.2s\n#12 loading layer 6bb4a7535638 3.33kB / 3.33kB\n#12 loading layer 65d9aaf7d0b8 557.06kB / 66.15MB\n#12 loading layer 6ca250f9d273 446B / 446B\n#12 loading layer 2f5b02c0910f 136B / 136B\n#12 loading layer 65b10ed05f1f 528B / 528B\n#12 loading layer 5f70bf18a086 32B / 32B\n#12 loading layer 0ad6d8f517ec 65.54kB / 6.49MB\n#12 loading layer 7524630667d0 25.62MB / 25.62MB 9.9s done\n#12 loading layer bef60947315b 49.50MB / 49.50MB 11.1s done\n#12 loading layer 8dffe722b356 68.01MB / 68.01MB 9.3s done\n#12 loading layer e39f07b694e8 237.55MB / 237.55MB 7.5s done\n#12 loading layer 6bb4a7535638 3.33kB / 3.33kB 2.5s done\n#12 loading layer 65d9aaf7d0b8 66.15MB / 66.15MB 2.5s done\n#12 loading layer 6ca250f9d273 446B / 446B 0.6s done\n#12 loading layer 2f5b02c0910f 136B / 136B 0.6s done\n#12 loading layer 65b10ed05f1f 528B / 528B 0.6s done\n#12 loading layer 5f70bf18a086 32B / 32B 0.6s done\n#12 loading layer 0ad6d8f517ec 6.49MB / 6.49MB 0.5s done\n#12 DONE 11.1s\n\n#11 exporting to docker image format\n#11 sending tarball 13.2s done\n#11 DONE 13.8s\n\n \u001b[33m3 warnings found (use docker --debug to expand):\n\u001b[0m - LegacyKeyValueFormat: \"ENV key=value\" should be used instead of legacy \"ENV key value\" format (line 5)\n - LegacyKeyValueFormat: \"ENV key=value\" should be used instead of legacy \"ENV key value\" format (line 6)\n - JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 11)\n"
+        "log_tail": "2161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21\n#6 extracting sha256:0b21ba6908b3783cf6e8237c577abda94e42d93618ad3ec1f23142ad5bc435af done\n#6 DONE 35.1s\n\n#7 [2/5] RUN mkdir -p /usr/local/npm\n#7 DONE 3.9s\n\n#8 [3/5] COPY package.json /usr/local/npm/package.json\n#8 DONE 0.0s\n\n#9 [4/5] WORKDIR /usr/local/npm/\n#9 DONE 0.0s\n\n#10 [5/5] RUN npm install\n#10 1.351 npm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#10 1.352 npm warn deprecated minimatch@0.2.14: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#10 1.368 npm warn deprecated mkdirp@0.3.5: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\n#10 1.373 npm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n#10 1.406 npm warn deprecated coffee-script@1.12.7: CoffeeScript on NPM has moved to \"coffeescript\" (no hyphen)\n#10 1.416 npm warn deprecated jasmine-node@1.14.5: jasmine-node 1.x & 2.x are deprecated, with known vulnerability in jasmine-growl-reporter pre-2.0.0\n#10 1.694 \n#10 1.694 added 18 packages, and audited 19 packages in 2s\n#10 1.694 \n#10 1.694 1 package is looking for funding\n#10 1.694   run `npm fund` for details\n#10 1.700 \n#10 1.700 7 vulnerabilities (4 high, 3 critical)\n#10 1.700 \n#10 1.700 To address all issues, run:\n#10 1.700   npm audit fix --force\n#10 1.700 \n#10 1.700 Run `npm audit` for details.\n#10 1.701 npm notice\n#10 1.701 npm notice New major version of npm available! 11.21.3 -> 12.2.3\n#10 1.701 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\n#10 1.701 npm notice To update run: npm install -g npm@12.2.3\n#10 1.701 npm notice\n#10 DONE 1.8s\n\n#11 exporting to docker image format\n#11 exporting layers\n#11 exporting layers 0.6s done\n#11 exporting manifest sha256:384a4bd8726b896053c01c22e916490e018ebc9efb6aa6ec27d7719df4608c8b done\n#11 exporting config sha256:0fbbdaf0efbecf8bb0c419a9c817ff179a5dd7b508fdb096bb1458a036a3932c done\n#11 sending tarball\n#11 ...\n\n#12 importing to docker\n#12 loading layer bef60947315b 524.29kB / 49.50MB\n#12 loading layer 7524630667d0 262.14kB / 25.62MB\n#12 loading layer 8dffe722b356 557.06kB / 68.01MB\n#12 loading layer e39f07b694e8 71.86MB / 237.55MB 2.0s\n#12 loading layer e39f07b694e8 226.16MB / 237.55MB 4.1s\n#12 loading layer 6bb4a7535638 3.33kB / 3.33kB\n#12 loading layer 65d9aaf7d0b8 557.06kB / 66.15MB\n#12 loading layer 6ca250f9d273 446B / 446B\n#12 loading layer d0c3871976d8 137B / 137B\n#12 loading layer 7620bb913e2b 527B / 527B\n#12 loading layer 5f70bf18a086 32B / 32B\n#12 loading layer d0194cae338c 65.54kB / 6.52MB\n#12 loading layer bef60947315b 49.50MB / 49.50MB 11.5s done\n#12 loading layer 7524630667d0 25.62MB / 25.62MB 10.2s done\n#12 loading layer 8dffe722b356 68.01MB / 68.01MB 9.7s done\n#12 loading layer e39f07b694e8 237.55MB / 237.55MB 7.9s done\n#12 loading layer 6bb4a7535638 3.33kB / 3.33kB 2.5s done\n#12 loading layer 65d9aaf7d0b8 66.15MB / 66.15MB 2.5s done\n#12 loading layer 6ca250f9d273 446B / 446B 0.7s done\n#12 loading layer d0c3871976d8 137B / 137B 0.6s done\n#12 loading layer 7620bb913e2b 527B / 527B 0.6s done\n#12 loading layer 5f70bf18a086 32B / 32B 0.6s done\n#12 loading layer d0194cae338c 6.52MB / 6.52MB 0.6s done\n#12 DONE 11.5s\n\n#11 exporting to docker image format\n#11 sending tarball 13.6s done\n#11 DONE 14.3s\n\n \u001b[33m3 warnings found (use docker --debug to expand):\n\u001b[0m - LegacyKeyValueFormat: \"ENV key=value\" should be used instead of legacy \"ENV key value\" format (line 5)\n - LegacyKeyValueFormat: \"ENV key=value\" should be used instead of legacy \"ENV key value\" format (line 6)\n - JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 11)\n"
       },
       "image": {
-        "image_id": "sha256:97242b103401e2949cca81ef0417db8efa14633d5951268547ee9b862942287d",
-        "size_mb": 1210.5,
+        "image_id": "sha256:0fbbdaf0efbecf8bb0c419a9c817ff179a5dd7b508fdb096bb1458a036a3932c",
+        "size_mb": 1210.58,
         "layers": 11,
         "entrypoint": [
           "docker-entrypoint.sh"
@@ -68,7 +68,7 @@
       "validation": {
         "smoke": {
           "passed": false,
-          "duration_s": 0.13191938400268555,
+          "duration_s": 0.13494300842285156,
           "still_running": false,
           "exit_code": 1,
           "mode": "either",
@@ -118,14 +118,17 @@
         },
         "static_match": true,
         "functional": {
-          "passed": true,
+          "passed": false,
           "exit_code": 0,
-          "duration_s": 0.41954660415649414,
+          "duration_s": 0.42570018768310547,
           "timed_out": false,
+          "reason": "no_tests_detected",
+          "evidence": ".5.0 test > jasmine-node spec File: /usr/local/npm/spec is missing.",
+          "test_counts": null,
           "log_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\nFile: /usr/local/npm/spec is missing.\n\n"
         },
         "validated": false,
-        "functional_passed": true,
+        "functional_passed": false,
         "verification_passed": false
       },
       "repair_knowledge": {
@@ -135,12 +138,12 @@
     {
       "round": 2,
       "source": "repair",
-      "dockerfile": "FROM node:latest\n\n# I'm floored that `npm install --global` doesn't install devDependencies.  That's literally the only thing I really want.\nRUN mkdir -p /usr/local/npm\nENV NODE_PATH /usr/local/npm/node_modules\nENV PATH \"$PATH:/usr/local/npm/node_modules/.bin\"\nCOPY . /usr/local/npm/\nWORKDIR /usr/local/npm/\nRUN npm install\n\nCMD false",
-      "dockerfile_sha256": "e18ff4c30089d69bb2819f94eab742400bc0d07270149721ba1df0007848a3fc",
+      "dockerfile": "FROM node:latest\n\n# I'm floored that `npm install --global` doesn't install devDependencies.  That's literally the only thing I really want.\nRUN mkdir -p /usr/local/npm\nENV NODE_PATH /usr/local/npm/node_modules\nENV PATH \"$PATH:/usr/local/npm/node_modules/.bin\"\nCOPY package.json /usr/local/npm/package.json\nWORKDIR /usr/local/npm/\nRUN npm install --ignore-scripts\n\nCMD false",
+      "dockerfile_sha256": "e2fc0c2a289070d40291512df3012fdd7caecb63aac66fb66e811fd50a037862",
       "build": {
         "success": true,
         "image_tag": "dw-user_existing-benjaminoakes-moment-strftime-r2",
-        "duration_s": 16.4462308883667,
+        "duration_s": 17.41350221633911,
         "exit_code": 0,
         "command": [
           "docker",
@@ -159,11 +162,11 @@
           "demos/user_existing/work/repos/benjaminoakes__moment-strftime"
         ],
         "error": "",
-        "log_tail": "ode:latest@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21\n#4 resolve docker.io/library/node:latest@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 done\n#4 CACHED\n\n#5 [internal] load build context\n#5 transferring context: 62.70kB done\n#5 DONE 0.0s\n\n#6 [2/5] RUN mkdir -p /usr/local/npm\n#6 DONE 0.1s\n\n#7 [3/5] COPY . /usr/local/npm/\n#7 DONE 0.0s\n\n#8 [4/5] WORKDIR /usr/local/npm/\n#8 DONE 0.0s\n\n#9 [5/5] RUN npm install\n#9 1.093 npm warn deprecated minimatch@0.2.14: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#9 1.093 npm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#9 1.103 npm warn deprecated mkdirp@0.3.5: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\n#9 1.108 npm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n#9 1.137 npm warn deprecated coffee-script@1.12.7: CoffeeScript on NPM has moved to \"coffeescript\" (no hyphen)\n#9 1.145 npm warn deprecated jasmine-node@1.14.5: jasmine-node 1.x & 2.x are deprecated, with known vulnerability in jasmine-growl-reporter pre-2.0.0\n#9 1.417 \n#9 1.417 added 18 packages, and audited 19 packages in 1s\n#9 1.422 \n#9 1.422 7 vulnerabilities (4 high, 3 critical)\n#9 1.422 \n#9 1.422 To address all issues, run:\n#9 1.422   npm audit fix --force\n#9 1.422 \n#9 1.422 Run `npm audit` for details.\n#9 1.423 npm notice\n#9 1.423 npm notice New major version of npm available! 11.21.3 -> 12.2.3\n#9 1.423 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\n#9 1.423 npm notice To update run: npm install -g npm@12.2.3\n#9 1.423 npm notice\n#9 DONE 1.5s\n\n#10 exporting to docker image format\n#10 exporting layers\n#10 exporting layers 0.6s done\n#10 exporting manifest sha256:9aea81544d0afa7f9215bc5b238166f5522c2c829ad827448c0a10a96a6bde4a done\n#10 exporting config sha256:75827d50683b99593631878bc8dbba39a8a0b2929f5bb7050bc17da8c1a002d9 done\n#10 sending tarball\n#10 ...\n\n#11 importing to docker\n#11 loading layer bef60947315b 524.29kB / 49.50MB\n#11 loading layer 7524630667d0 262.14kB / 25.62MB\n#11 loading layer 8dffe722b356 557.06kB / 68.01MB\n#11 loading layer e39f07b694e8 83.00MB / 237.55MB 2.1s\n#11 loading layer e39f07b694e8 233.41MB / 237.55MB 4.2s\n#11 loading layer 6bb4a7535638 3.33kB / 3.33kB\n#11 loading layer 65d9aaf7d0b8 557.06kB / 66.15MB\n#11 loading layer 6ca250f9d273 446B / 446B\n#11 loading layer 029a76b8aac6 137B / 137B\n#11 loading layer 6be8391dd400 29.11kB / 29.11kB\n#11 loading layer 5f70bf18a086 32B / 32B\n#11 loading layer f6c30d3590ba 65.54kB / 6.49MB\n#11 loading layer 7524630667d0 25.62MB / 25.62MB 9.8s done\n#11 loading layer bef60947315b 49.50MB / 49.50MB 11.1s done\n#11 loading layer 8dffe722b356 68.01MB / 68.01MB 9.2s done\n#11 loading layer e39f07b694e8 237.55MB / 237.55MB 7.4s done\n#11 loading layer 6bb4a7535638 3.33kB / 3.33kB 2.5s done\n#11 loading layer 65d9aaf7d0b8 66.15MB / 66.15MB 2.4s done\n#11 loading layer 6ca250f9d273 446B / 446B 0.6s done\n#11 loading layer 029a76b8aac6 137B / 137B 0.6s done\n#11 loading layer 6be8391dd400 29.11kB / 29.11kB 0.6s done\n#11 loading layer 5f70bf18a086 32B / 32B 0.6s done\n#11 loading layer f6c30d3590ba 6.49MB / 6.49MB 0.5s done\n#11 DONE 11.1s\n\n#10 exporting to docker image format\n#10 sending tarball 13.2s done\n#10 DONE 13.8s\n\n \u001b[33m3 warnings found (use docker --debug to expand):\n\u001b[0m - LegacyKeyValueFormat: \"ENV key=value\" should be used instead of legacy \"ENV key value\" format (line 5)\n - LegacyKeyValueFormat: \"ENV key=value\" should be used instead of legacy \"ENV key value\" format (line 6)\n - JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 11)\n"
+        "log_tail": "node:latest\n#2 DONE 0.8s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 2B done\n#3 DONE 0.0s\n\n#4 [1/5] FROM docker.io/library/node:latest@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21\n#4 resolve docker.io/library/node:latest@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 done\n#4 CACHED\n\n#5 [internal] load build context\n#5 transferring context: 34B done\n#5 DONE 0.0s\n\n#6 [2/5] RUN mkdir -p /usr/local/npm\n#6 DONE 0.2s\n\n#7 [3/5] COPY package.json /usr/local/npm/package.json\n#7 DONE 0.0s\n\n#8 [4/5] WORKDIR /usr/local/npm/\n#8 DONE 0.0s\n\n#9 [5/5] RUN npm install --ignore-scripts\n#9 1.234 npm warn deprecated minimatch@0.2.14: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#9 1.235 npm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#9 1.246 npm warn deprecated mkdirp@0.3.5: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\n#9 1.252 npm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n#9 1.276 npm warn deprecated coffee-script@1.12.7: CoffeeScript on NPM has moved to \"coffeescript\" (no hyphen)\n#9 1.285 npm warn deprecated jasmine-node@1.14.5: jasmine-node 1.x & 2.x are deprecated, with known vulnerability in jasmine-growl-reporter pre-2.0.0\n#9 1.609 \n#9 1.609 added 18 packages, and audited 19 packages in 1s\n#9 1.609 \n#9 1.609 1 package is looking for funding\n#9 1.609   run `npm fund` for details\n#9 1.616 \n#9 1.616 7 vulnerabilities (4 high, 3 critical)\n#9 1.616 \n#9 1.616 To address all issues, run:\n#9 1.616   npm audit fix --force\n#9 1.616 \n#9 1.616 Run `npm audit` for details.\n#9 DONE 1.7s\n\n#10 exporting to docker image format\n#10 exporting layers\n#10 exporting layers 0.6s done\n#10 exporting manifest sha256:e3a5beeb7dd961d85a3a6908c90ab77caa3a00baebddbd64a4204113c7258e8e done\n#10 exporting config sha256:dcdc6119adf5669e088da419a5bd35a4df600cf2343af3cc6b3dbc91c0763fc3 done\n#10 sending tarball\n#10 ...\n\n#11 importing to docker\n#11 loading layer bef60947315b 524.29kB / 49.50MB\n#11 loading layer 7524630667d0 262.14kB / 25.62MB\n#11 loading layer 8dffe722b356 557.06kB / 68.01MB\n#11 loading layer e39f07b694e8 64.62MB / 237.55MB 2.1s\n#11 loading layer e39f07b694e8 218.37MB / 237.55MB 4.2s\n#11 loading layer 6bb4a7535638 3.33kB / 3.33kB\n#11 loading layer 65d9aaf7d0b8 557.06kB / 66.15MB\n#11 loading layer 6ca250f9d273 446B / 446B\n#11 loading layer b2f5c62ea462 136B / 136B\n#11 loading layer 40658fdb3f58 529B / 529B\n#11 loading layer 5f70bf18a086 32B / 32B\n#11 loading layer acad06807633 65.54kB / 6.52MB\n#11 loading layer bef60947315b 49.50MB / 49.50MB 11.5s done\n#11 loading layer 7524630667d0 25.62MB / 25.62MB 10.2s done\n#11 loading layer 8dffe722b356 68.01MB / 68.01MB 9.6s done\n#11 loading layer e39f07b694e8 237.55MB / 237.55MB 7.8s done\n#11 loading layer 6bb4a7535638 3.33kB / 3.33kB 2.4s done\n#11 loading layer 65d9aaf7d0b8 66.15MB / 66.15MB 2.4s done\n#11 loading layer 6ca250f9d273 446B / 446B 0.6s done\n#11 loading layer b2f5c62ea462 136B / 136B 0.6s done\n#11 loading layer 40658fdb3f58 529B / 529B 0.6s done\n#11 loading layer 5f70bf18a086 32B / 32B 0.6s done\n#11 loading layer acad06807633 6.52MB / 6.52MB 0.5s done\n#11 DONE 11.5s\n\n#10 exporting to docker image format\n#10 sending tarball 13.8s done\n#10 DONE 14.4s\n\n \u001b[33m3 warnings found (use docker --debug to expand):\n\u001b[0m - LegacyKeyValueFormat: \"ENV key=value\" should be used instead of legacy \"ENV key value\" format (line 5)\n - LegacyKeyValueFormat: \"ENV key=value\" should be used instead of legacy \"ENV key value\" format (line 6)\n - JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 11)\n"
       },
       "image": {
-        "image_id": "sha256:75827d50683b99593631878bc8dbba39a8a0b2929f5bb7050bc17da8c1a002d9",
-        "size_mb": 1210.56,
+        "image_id": "sha256:dcdc6119adf5669e088da419a5bd35a4df600cf2343af3cc6b3dbc91c0763fc3",
+        "size_mb": 1210.58,
         "layers": 11,
         "entrypoint": [
           "docker-entrypoint.sh"
@@ -192,7 +195,134 @@
       "validation": {
         "smoke": {
           "passed": false,
-          "duration_s": 0.12072038650512695,
+          "duration_s": 0.15764379501342773,
+          "still_running": false,
+          "exit_code": 1,
+          "mode": "either",
+          "logs_tail": "",
+          "error": ""
+        },
+        "runtime_success": false,
+        "static": {
+          "match": true,
+          "checks": {
+            "entrypoint": true,
+            "cmd": true,
+            "working_dir": true,
+            "exposed_ports": true,
+            "env": true
+          },
+          "env_diff": {},
+          "original": {
+            "entrypoint": null,
+            "cmd": [
+              "/bin/sh",
+              "-c",
+              "false"
+            ],
+            "working_dir": "/usr/local/npm",
+            "exposed_ports": [],
+            "env": {
+              "NODE_PATH": "/usr/local/npm/node_modules",
+              "PATH": "\"$PATH:/usr/local/npm/node_modules/.bin\""
+            }
+          },
+          "generated": {
+            "entrypoint": null,
+            "cmd": [
+              "/bin/sh",
+              "-c",
+              "false"
+            ],
+            "working_dir": "/usr/local/npm",
+            "exposed_ports": [],
+            "env": {
+              "NODE_PATH": "/usr/local/npm/node_modules",
+              "PATH": "\"$PATH:/usr/local/npm/node_modules/.bin\""
+            }
+          },
+          "available": true
+        },
+        "static_match": true,
+        "functional": {
+          "passed": false,
+          "exit_code": 0,
+          "duration_s": 0.45375967025756836,
+          "timed_out": false,
+          "reason": "no_tests_detected",
+          "evidence": ".5.0 test > jasmine-node spec File: /usr/local/npm/spec is missing.",
+          "test_counts": null,
+          "log_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\nFile: /usr/local/npm/spec is missing.\n\n"
+        },
+        "validated": false,
+        "functional_passed": false,
+        "verification_passed": false
+      },
+      "repair_knowledge": {
+        "matched": false
+      }
+    },
+    {
+      "round": 3,
+      "source": "repair",
+      "dockerfile": "FROM node:latest\n\nRUN mkdir -p /usr/local/npm\nENV NODE_PATH /usr/local/npm/node_modules\nENV PATH \"$PATH:/usr/local/npm/node_modules/.bin\"\nWORKDIR /usr/local/npm/\nCOPY . /usr/local/npm/\nRUN npm install --ignore-scripts\n\nCMD false",
+      "dockerfile_sha256": "150281c6e79bc90238d2f7b44c27fa59a3d1df9bf1734b3e2f755c5cdd3ba97c",
+      "build": {
+        "success": true,
+        "image_tag": "dw-user_existing-benjaminoakes-moment-strftime-r3",
+        "duration_s": 18.034433126449585,
+        "exit_code": 0,
+        "command": [
+          "docker",
+          "buildx",
+          "build",
+          "--builder",
+          "dp-user_existing-benjaminoakes-moment-strftime",
+          "--no-cache",
+          "--pull",
+          "--load",
+          "--progress=plain",
+          "-t",
+          "dw-user_existing-benjaminoakes-moment-strftime-r3",
+          "-f",
+          "demos/user_existing/runs/benjaminoakes__moment-strftime/attempt_03/Dockerfile",
+          "demos/user_existing/work/repos/benjaminoakes__moment-strftime"
+        ],
+        "error": "",
+        "log_tail": "rary/node:latest@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 done\n#4 CACHED\n\n#5 [internal] load build context\n#5 transferring context: 62.70kB done\n#5 DONE 0.0s\n\n#6 [2/5] RUN mkdir -p /usr/local/npm\n#6 DONE 1.6s\n\n#7 [3/5] WORKDIR /usr/local/npm/\n#7 DONE 0.0s\n\n#8 [4/5] COPY . /usr/local/npm/\n#8 DONE 0.0s\n\n#9 [5/5] RUN npm install --ignore-scripts\n#9 0.844 npm warn deprecated minimatch@0.2.14: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#9 0.846 npm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#9 0.861 npm warn deprecated mkdirp@0.3.5: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\n#9 0.867 npm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n#9 0.895 npm warn deprecated coffee-script@1.12.7: CoffeeScript on NPM has moved to \"coffeescript\" (no hyphen)\n#9 0.902 npm warn deprecated jasmine-node@1.14.5: jasmine-node 1.x & 2.x are deprecated, with known vulnerability in jasmine-growl-reporter pre-2.0.0\n#9 1.188 \n#9 1.188 added 18 packages, and audited 19 packages in 1s\n#9 1.188 \n#9 1.188 1 package is looking for funding\n#9 1.188   run `npm fund` for details\n#9 1.193 \n#9 1.193 7 vulnerabilities (4 high, 3 critical)\n#9 1.193 \n#9 1.193 To address all issues, run:\n#9 1.193   npm audit fix --force\n#9 1.193 \n#9 1.193 Run `npm audit` for details.\n#9 1.195 npm notice\n#9 1.195 npm notice New major version of npm available! 11.21.3 -> 12.2.3\n#9 1.195 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\n#9 1.195 npm notice To update run: npm install -g npm@12.2.3\n#9 1.195 npm notice\n#9 DONE 1.8s\n\n#10 exporting to docker image format\n#10 exporting layers\n#10 exporting layers 1.1s done\n#10 exporting manifest sha256:ddc509fac0e692092aa28fb405c886c9d84339e0dcd991e5154068f9ac00879e done\n#10 exporting config sha256:1dabe313582cafcbbc7ba309f0c4f2e05ca8c3034b3d2f1078594f7993c64272 done\n#10 sending tarball\n#10 ...\n\n#11 importing to docker\n#11 loading layer bef60947315b 524.29kB / 49.50MB\n#11 loading layer 7524630667d0 262.14kB / 25.62MB\n#11 loading layer 8dffe722b356 557.06kB / 68.01MB\n#11 loading layer e39f07b694e8 82.44MB / 237.55MB 2.0s\n#11 loading layer e39f07b694e8 232.29MB / 237.55MB 4.0s\n#11 loading layer 6bb4a7535638 3.33kB / 3.33kB\n#11 loading layer 65d9aaf7d0b8 557.06kB / 66.15MB\n#11 loading layer 6ca250f9d273 446B / 446B\n#11 loading layer 37d950480438 136B / 136B\n#11 loading layer 5f70bf18a086 32B / 32B\n#11 loading layer f22301e1409b 29.12kB / 29.12kB\n#11 loading layer 31a0f33f4b4b 65.54kB / 6.52MB\n#11 loading layer bef60947315b 49.50MB / 49.50MB 10.7s done\n#11 loading layer 7524630667d0 25.62MB / 25.62MB 9.5s done\n#11 loading layer 8dffe722b356 68.01MB / 68.01MB 9.0s done\n#11 loading layer e39f07b694e8 237.55MB / 237.55MB 7.2s done\n#11 loading layer 6bb4a7535638 3.33kB / 3.33kB 2.4s done\n#11 loading layer 65d9aaf7d0b8 66.15MB / 66.15MB 2.4s done\n#11 loading layer 6ca250f9d273 446B / 446B 0.6s done\n#11 loading layer 37d950480438 136B / 136B 0.6s done\n#11 loading layer 5f70bf18a086 32B / 32B 0.5s done\n#11 loading layer f22301e1409b 29.12kB / 29.12kB 0.5s done\n#11 loading layer 31a0f33f4b4b 6.52MB / 6.52MB 0.5s done\n#11 DONE 10.7s\n\n#10 exporting to docker image format\n#10 sending tarball 12.8s done\n#10 DONE 13.9s\n\n \u001b[33m3 warnings found (use docker --debug to expand):\n\u001b[0m - LegacyKeyValueFormat: \"ENV key=value\" should be used instead of legacy \"ENV key value\" format (line 4)\n - LegacyKeyValueFormat: \"ENV key=value\" should be used instead of legacy \"ENV key value\" format (line 5)\n - JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 10)\n"
+      },
+      "image": {
+        "image_id": "sha256:1dabe313582cafcbbc7ba309f0c4f2e05ca8c3034b3d2f1078594f7993c64272",
+        "size_mb": 1210.64,
+        "layers": 11,
+        "entrypoint": [
+          "docker-entrypoint.sh"
+        ],
+        "cmd": [
+          "/bin/sh",
+          "-c",
+          "false"
+        ],
+        "working_dir": "/usr/local/npm/",
+        "exposed_ports": [],
+        "env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/npm/node_modules/.bin",
+          "NODE_VERSION=26.15.1",
+          "NODE_PATH=/usr/local/npm/node_modules"
+        ]
+      },
+      "hadolint": {
+        "returncode": 1,
+        "total": 2,
+        "by_severity": {
+          "warning": 2
+        },
+        "stderr": ""
+      },
+      "validation": {
+        "smoke": {
+          "passed": false,
+          "duration_s": 0.12354660034179688,
           "still_running": false,
           "exit_code": 1,
           "mode": "either",
@@ -244,9 +374,20 @@
         "functional": {
           "passed": true,
           "exit_code": 0,
-          "duration_s": 0.42691898345947266,
+          "duration_s": 0.45329904556274414,
           "timed_out": false,
-          "log_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n..........................................\n\nFinished in 0.015 seconds\n42 tests, 54 assertions, 0 failures, 0 skipped\n\n\n\n"
+          "reason": null,
+          "evidence": null,
+          "test_counts": {
+            "tests": 42,
+            "assertions": 54,
+            "passed": null,
+            "failed": 0,
+            "skipped": 0,
+            "source": "generic",
+            "raw": "42 tests, 54 assertions, 0 failures, 0 skipped"
+          },
+          "log_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n..........................................\n\nFinished in 0.017 seconds\n42 tests, 54 assertions, 0 failures, 0 skipped\n\n\n\n"
         },
         "validated": false,
         "functional_passed": true,
@@ -257,14 +398,14 @@
       }
     },
     {
-      "round": 3,
+      "round": 4,
       "source": "repair",
-      "dockerfile": "FROM node:latest\n\n# I'm floored that `npm install --global` doesn't install devDependencies.  That's literally the only thing I really want.\nRUN mkdir -p /usr/local/npm\nENV NODE_PATH /usr/local/npm/node_modules\nENV PATH \"$PATH:/usr/local/npm/node_modules/.bin\"\nCOPY . /usr/local/npm/\nWORKDIR /usr/local/npm/\nRUN npm install\n\nCMD [\"npm\", \"test\"]",
-      "dockerfile_sha256": "a782da8ba39afb85046da038c9ae45f0a6facdd260e7847aa850cd3927790df4",
+      "dockerfile": "FROM node:latest\n\nRUN mkdir -p /usr/local/npm\nENV NODE_PATH /usr/local/npm/node_modules\nENV PATH \"$PATH:/usr/local/npm/node_modules/.bin\"\nWORKDIR /usr/local/npm/\nCOPY . /usr/local/npm/\nRUN npm install --ignore-scripts\n\nCMD [\"npm\", \"test\"]",
+      "dockerfile_sha256": "b7517699867aa7aeef604fcb18abab7d86198370e3e07631bdf67e3972c7b724",
       "build": {
         "success": true,
-        "image_tag": "dw-user_existing-benjaminoakes-moment-strftime-r3",
-        "duration_s": 15.595742464065552,
+        "image_tag": "dw-user_existing-benjaminoakes-moment-strftime-r4",
+        "duration_s": 15.743479251861572,
         "exit_code": 0,
         "command": [
           "docker",
@@ -277,17 +418,17 @@
           "--load",
           "--progress=plain",
           "-t",
-          "dw-user_existing-benjaminoakes-moment-strftime-r3",
+          "dw-user_existing-benjaminoakes-moment-strftime-r4",
           "-f",
-          "demos/user_existing/runs/benjaminoakes__moment-strftime/attempt_03/Dockerfile",
+          "demos/user_existing/runs/benjaminoakes__moment-strftime/attempt_04/Dockerfile",
           "demos/user_existing/work/repos/benjaminoakes__moment-strftime"
         ],
         "error": "",
-        "log_tail": "ONE 0.3s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 2B done\n#3 DONE 0.0s\n\n#4 [1/5] FROM docker.io/library/node:latest@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21\n#4 resolve docker.io/library/node:latest@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 done\n#4 CACHED\n\n#5 [internal] load build context\n#5 transferring context: 2.52kB done\n#5 DONE 0.0s\n\n#6 [2/5] RUN mkdir -p /usr/local/npm\n#6 DONE 0.1s\n\n#7 [3/5] COPY . /usr/local/npm/\n#7 DONE 0.0s\n\n#8 [4/5] WORKDIR /usr/local/npm/\n#8 DONE 0.0s\n\n#9 [5/5] RUN npm install\n#9 0.852 npm warn deprecated minimatch@0.2.14: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#9 0.853 npm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#9 0.864 npm warn deprecated mkdirp@0.3.5: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\n#9 0.870 npm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n#9 0.897 npm warn deprecated coffee-script@1.12.7: CoffeeScript on NPM has moved to \"coffeescript\" (no hyphen)\n#9 0.909 npm warn deprecated jasmine-node@1.14.5: jasmine-node 1.x & 2.x are deprecated, with known vulnerability in jasmine-growl-reporter pre-2.0.0\n#9 1.269 \n#9 1.269 added 18 packages, and audited 19 packages in 1s\n#9 1.274 \n#9 1.274 7 vulnerabilities (4 high, 3 critical)\n#9 1.274 \n#9 1.274 To address all issues, run:\n#9 1.274   npm audit fix --force\n#9 1.274 \n#9 1.274 Run `npm audit` for details.\n#9 1.275 npm notice\n#9 1.275 npm notice New major version of npm available! 11.21.3 -> 12.2.3\n#9 1.275 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\n#9 1.275 npm notice To update run: npm install -g npm@12.2.3\n#9 1.275 npm notice\n#9 DONE 1.4s\n\n#10 exporting to docker image format\n#10 exporting layers\n#10 exporting layers 0.6s done\n#10 exporting manifest sha256:4c2d9dbab9e2cf4185eb287bc4294a03c70a1369efa7d852eb1d353b0c2a336e done\n#10 exporting config sha256:bb3b580ba3eb0acc97aef422970c208bb68654fd28d3da8481ef84622882ccd4 done\n#10 sending tarball\n#10 ...\n\n#11 importing to docker\n#11 loading layer bef60947315b 524.29kB / 49.50MB\n#11 loading layer 7524630667d0 262.14kB / 25.62MB\n#11 loading layer 8dffe722b356 557.06kB / 68.01MB\n#11 loading layer e39f07b694e8 74.09MB / 237.55MB 2.0s\n#11 loading layer e39f07b694e8 232.29MB / 237.55MB 4.1s\n#11 loading layer 6bb4a7535638 3.33kB / 3.33kB\n#11 loading layer 65d9aaf7d0b8 557.06kB / 66.15MB\n#11 loading layer 6ca250f9d273 446B / 446B\n#11 loading layer 653eb216e116 137B / 137B\n#11 loading layer b716f58f38fa 29.12kB / 29.12kB\n#11 loading layer 5f70bf18a086 32B / 32B\n#11 loading layer 9236d3465fca 65.54kB / 6.49MB\n#11 loading layer bef60947315b 49.50MB / 49.50MB 10.9s done\n#11 loading layer 7524630667d0 25.62MB / 25.62MB 9.6s done\n#11 loading layer 8dffe722b356 68.01MB / 68.01MB 9.1s done\n#11 loading layer e39f07b694e8 237.55MB / 237.55MB 7.2s done\n#11 loading layer 6bb4a7535638 3.33kB / 3.33kB 2.3s done\n#11 loading layer 65d9aaf7d0b8 66.15MB / 66.15MB 2.3s done\n#11 loading layer 6ca250f9d273 446B / 446B 0.6s done\n#11 loading layer 653eb216e116 137B / 137B 0.6s done\n#11 loading layer b716f58f38fa 29.12kB / 29.12kB 0.6s done\n#11 loading layer 5f70bf18a086 32B / 32B 0.6s done\n#11 loading layer 9236d3465fca 6.49MB / 6.49MB 0.5s done\n#11 DONE 10.9s\n\n#10 exporting to docker image format\n#10 sending tarball 13.0s done\n#10 DONE 13.6s\n\n \u001b[33m2 warnings found (use docker --debug to expand):\n\u001b[0m - LegacyKeyValueFormat: \"ENV key=value\" should be used instead of legacy \"ENV key value\" format (line 5)\n - LegacyKeyValueFormat: \"ENV key=value\" should be used instead of legacy \"ENV key value\" format (line 6)\n"
+        "log_tail": "ker.io/library/node:latest@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21\n#4 resolve docker.io/library/node:latest@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 done\n#4 CACHED\n\n#5 [internal] load build context\n#5 transferring context: 2.52kB done\n#5 DONE 0.0s\n\n#6 [2/5] RUN mkdir -p /usr/local/npm\n#6 DONE 0.1s\n\n#7 [3/5] WORKDIR /usr/local/npm/\n#7 DONE 0.0s\n\n#8 [4/5] COPY . /usr/local/npm/\n#8 DONE 0.0s\n\n#9 [5/5] RUN npm install --ignore-scripts\n#9 0.850 npm warn deprecated minimatch@0.2.14: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#9 0.850 npm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#9 0.861 npm warn deprecated mkdirp@0.3.5: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\n#9 0.865 npm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n#9 0.895 npm warn deprecated coffee-script@1.12.7: CoffeeScript on NPM has moved to \"coffeescript\" (no hyphen)\n#9 0.904 npm warn deprecated jasmine-node@1.14.5: jasmine-node 1.x & 2.x are deprecated, with known vulnerability in jasmine-growl-reporter pre-2.0.0\n#9 1.193 \n#9 1.193 added 18 packages, and audited 19 packages in 1s\n#9 1.194 \n#9 1.194 1 package is looking for funding\n#9 1.194   run `npm fund` for details\n#9 1.199 \n#9 1.199 7 vulnerabilities (4 high, 3 critical)\n#9 1.199 \n#9 1.199 To address all issues, run:\n#9 1.199   npm audit fix --force\n#9 1.199 \n#9 1.199 Run `npm audit` for details.\n#9 1.200 npm notice\n#9 1.200 npm notice New major version of npm available! 11.21.3 -> 12.2.3\n#9 1.200 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\n#9 1.200 npm notice To update run: npm install -g npm@12.2.3\n#9 1.200 npm notice\n#9 DONE 1.3s\n\n#10 exporting to docker image format\n#10 exporting layers\n#10 exporting layers 0.6s done\n#10 exporting manifest sha256:955aaa6ac4f79ff10a19f09ff7ac7de0685fd90a8c51c8e55ba2d259ab29ca89 done\n#10 exporting config sha256:8f0c2e90f44a189e12dbc0ea4332e9f0fa9b99db19901f66558f17ac816e6262 done\n#10 sending tarball\n#10 ...\n\n#11 importing to docker\n#11 loading layer bef60947315b 524.29kB / 49.50MB\n#11 loading layer 7524630667d0 262.14kB / 25.62MB\n#11 loading layer 8dffe722b356 557.06kB / 68.01MB\n#11 loading layer e39f07b694e8 82.44MB / 237.55MB 2.1s\n#11 loading layer e39f07b694e8 230.62MB / 237.55MB 4.1s\n#11 loading layer 6bb4a7535638 3.33kB / 3.33kB\n#11 loading layer 65d9aaf7d0b8 557.06kB / 66.15MB\n#11 loading layer 6ca250f9d273 446B / 446B\n#11 loading layer 2727bb1b5ddc 138B / 138B\n#11 loading layer 5f70bf18a086 32B / 32B\n#11 loading layer 55eb2ca939fd 29.13kB / 29.13kB\n#11 loading layer 29f1ff1e7bd9 65.54kB / 6.52MB\n#11 loading layer e39f07b694e8 237.55MB / 237.55MB 7.3s done\n#11 loading layer bef60947315b 49.50MB / 49.50MB 11.1s done\n#11 loading layer 7524630667d0 25.62MB / 25.62MB 9.7s done\n#11 loading layer 8dffe722b356 68.01MB / 68.01MB 9.2s done\n#11 loading layer 6bb4a7535638 3.33kB / 3.33kB 2.4s done\n#11 loading layer 65d9aaf7d0b8 66.15MB / 66.15MB 2.3s done\n#11 loading layer 6ca250f9d273 446B / 446B 0.6s done\n#11 loading layer 2727bb1b5ddc 138B / 138B 0.6s done\n#11 loading layer 5f70bf18a086 32B / 32B 0.6s done\n#11 loading layer 55eb2ca939fd 29.13kB / 29.13kB 0.6s done\n#11 loading layer 29f1ff1e7bd9 6.52MB / 6.52MB 0.6s done\n#11 DONE 11.1s\n\n#10 exporting to docker image format\n#10 sending tarball 13.2s done\n#10 DONE 13.8s\n\n \u001b[33m2 warnings found (use docker --debug to expand):\n\u001b[0m - LegacyKeyValueFormat: \"ENV key=value\" should be used instead of legacy \"ENV key value\" format (line 4)\n - LegacyKeyValueFormat: \"ENV key=value\" should be used instead of legacy \"ENV key value\" format (line 5)\n"
       },
       "image": {
-        "image_id": "sha256:bb3b580ba3eb0acc97aef422970c208bb68654fd28d3da8481ef84622882ccd4",
-        "size_mb": 1210.56,
+        "image_id": "sha256:8f0c2e90f44a189e12dbc0ea4332e9f0fa9b99db19901f66558f17ac816e6262",
+        "size_mb": 1210.64,
         "layers": 11,
         "entrypoint": [
           "docker-entrypoint.sh"
@@ -315,7 +456,7 @@
       "validation": {
         "smoke": {
           "passed": true,
-          "duration_s": 1.0445680618286133,
+          "duration_s": 1.0441386699676514,
           "still_running": false,
           "exit_code": 0,
           "mode": "either",
@@ -366,8 +507,19 @@
         "functional": {
           "passed": true,
           "exit_code": 0,
-          "duration_s": 0.43492960929870605,
+          "duration_s": 0.4442138671875,
           "timed_out": false,
+          "reason": null,
+          "evidence": null,
+          "test_counts": {
+            "tests": 42,
+            "assertions": 54,
+            "passed": null,
+            "failed": 0,
+            "skipped": 0,
+            "source": "generic",
+            "raw": "42 tests, 54 assertions, 0 failures, 0 skipped"
+          },
           "log_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n..........................................\n\nFinished in 0.017 seconds\n42 tests, 54 assertions, 0 failures, 0 skipped\n\n\n\n"
         },
         "validated": false,
@@ -388,7 +540,7 @@
   "validation": {
     "smoke": {
       "passed": true,
-      "duration_s": 1.0445680618286133,
+      "duration_s": 1.0441386699676514,
       "still_running": false,
       "exit_code": 0,
       "mode": "either",
@@ -439,8 +591,19 @@
     "functional": {
       "passed": true,
       "exit_code": 0,
-      "duration_s": 0.43492960929870605,
+      "duration_s": 0.4442138671875,
       "timed_out": false,
+      "reason": null,
+      "evidence": null,
+      "test_counts": {
+        "tests": 42,
+        "assertions": 54,
+        "passed": null,
+        "failed": 0,
+        "skipped": 0,
+        "source": "generic",
+        "raw": "42 tests, 54 assertions, 0 failures, 0 skipped"
+      },
       "log_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n..........................................\n\nFinished in 0.017 seconds\n42 tests, 54 assertions, 0 failures, 0 skipped\n\n\n\n"
     },
     "validated": false,
@@ -448,8 +611,8 @@
     "verification_passed": true
   },
   "image": {
-    "image_id": "sha256:bb3b580ba3eb0acc97aef422970c208bb68654fd28d3da8481ef84622882ccd4",
-    "size_mb": 1210.56,
+    "image_id": "sha256:8f0c2e90f44a189e12dbc0ea4332e9f0fa9b99db19901f66558f17ac816e6262",
+    "size_mb": 1210.64,
     "layers": 11,
     "entrypoint": [
       "docker-entrypoint.sh"
@@ -468,11 +631,18 @@
   },
   "llm": {
     "model": "deepseek-flash",
-    "calls": 2,
-    "prompt_tokens": 633,
-    "completion_tokens": 2048
+    "calls": 3,
+    "prompt_tokens": 923,
+    "completion_tokens": 5937
   },
+  "llm_required": true,
+  "llm_skipped": [],
   "errors": [],
+  "functional_probe": "npm test",
+  "functional_probe_source": "user",
+  "functional_probe_rule": "user",
+  "functional_probe_evidence": "cli:--functional-probe",
+  "functional_probe_reason": "explicit --functional-probe",
   "mode": "use_existing",
   "existing_dockerfile": {
     "present": true,
@@ -505,7 +675,6 @@
   "validated": false,
   "functional_success": true,
   "verification_success": true,
-  "debug_rounds": 3,
-  "elapsed_s": 122.3,
-  "ignore_existing": false
+  "debug_rounds": 4,
+  "elapsed_s": 168.6
 }

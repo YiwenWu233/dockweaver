@@ -2,20 +2,55 @@
   "repo_id": "benjaminoakes__moment-strftime",
   "repo_url": "https://github.com/benjaminoakes/moment-strftime",
   "language": "Node.js",
-  "method": "dpath",
+  "method": "dweaver",
   "model": "deepseek-flash",
   "run_id": "success",
   "commit": "9b94680e252158709687c93abfdcfc81d1ebc1a9",
-  "status": "verified",
+  "status": "functional_verified",
   "attempts": [
     {
       "round": 1,
-      "dockerfile": "FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN if [ -f package-lock.json ]; then npm ci; else npm install; fi && npm cache clean --force\nCOPY . .\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\nUSER app\nCMD [\"npm\", \"test\"]",
-      "dockerfile_sha256": "0a103df87929c9dace6219618c2c5182da390855d08eae032d8410afcb460b5a",
+      "source": "generated",
+      "dockerfile": "FROM node:20-alpine\nWORKDIR /app\n\nCOPY package*.json ./\nRUN npm ci --omit=dev && npm cache clean --force\n\nCOPY . .\n\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\n\nUSER app\n\nCMD [\"node\", \"-e\", \"var moment = require('./lib/moment-strftime'); console.log(moment('2012-01-17T19:54:20').strftime('%Y-%m-%d'));\"]",
+      "dockerfile_sha256": "7acb00da8d246052a8f0c5c68c75281c385484be50f5e7e407ee393f7d93bba1",
+      "build": {
+        "success": false,
+        "image_tag": "dw-success-benjaminoakes-moment-strftime-r1",
+        "duration_s": 9.970757007598877,
+        "exit_code": 1,
+        "command": [
+          "docker",
+          "buildx",
+          "build",
+          "--builder",
+          "dp-success-benjaminoakes-moment-strftime",
+          "--no-cache",
+          "--pull",
+          "--load",
+          "--progress=plain",
+          "-t",
+          "dw-success-benjaminoakes-moment-strftime-r1",
+          "-f",
+          "demos/success/runs/benjaminoakes__moment-strftime/attempt_01/Dockerfile",
+          "demos/success/work/repos/benjaminoakes__moment-strftime"
+        ],
+        "error": "797cfdde77bea8b3287 20.97MB / 43.23MB 2.0s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 24.12MB / 43.23MB 2.1s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 27.26MB / 43.23MB 2.4s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 31.46MB / 43.23MB 2.7s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 34.60MB / 43.23MB 3.2s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 37.75MB / 43.23MB 3.3s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 41.94MB / 43.23MB 3.6s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 43.23MB / 43.23MB 3.9s done\n#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287\n#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 0.8s done\n#6 DONE 4.7s\n\n#6 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293\n#6 extracting sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 0.0s done\n#6 extracting sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 done\n#6 DONE 4.8s\n\n#7 [2/6] WORKDIR /app\n#7 DONE 0.1s\n\n#8 [3/6] COPY package*.json ./\n#8 DONE 0.0s\n\n#9 [4/6] RUN npm ci --omit=dev && npm cache clean --force\n#9 0.502 npm error code EUSAGE\n#9 0.503 npm error\n#9 0.503 npm error The `npm ci` command can only install with an existing package-lock.json or\n#9 0.503 npm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\n#9 0.503 npm error later to generate a package-lock.json file, then try again.\n#9 0.503 npm error\n#9 0.503 npm error Clean install a project\n#9 0.503 npm error\n#9 0.503 npm error Usage:\n#9 0.503 npm error npm ci\n#9 0.503 npm error\n#9 0.503 npm error Options:\n#9 0.503 npm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\n#9 0.503 npm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\n#9 0.503 npm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\n#9 0.503 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]\n#9 0.503 npm error [--no-bin-links] [--no-fund] [--dry-run]\n#9 0.503 npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\n#9 0.503 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]\n#9 0.503 npm error\n#9 0.503 npm error aliases: clean-install, ic, install-clean, isntall-clean\n#9 0.503 npm error\n#9 0.503 npm error Run \"npm help ci\" for more info\n#9 0.504 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-23T02_15_29_324Z-debug-0.log\n#9 ERROR: process \"/bin/sh -c npm ci --omit=dev && npm cache clean --force\" did not complete successfully: exit code: 1\n------\n > [4/6] RUN npm ci --omit=dev && npm cache clean --force:\n0.503 npm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\n0.503 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]\n0.503 npm error [--no-bin-links] [--no-fund] [--dry-run]\n0.503 npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\n0.503 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]\n0.503 npm error\n0.503 npm error aliases: clean-install, ic, install-clean, isntall-clean\n0.503 npm error\n0.503 npm error Run \"npm help ci\" for more info\n0.504 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-23T02_15_29_324Z-debug-0.log\n------\nDockerfile:5\n--------------------\n   3 |     \n   4 |     COPY package*.json ./\n   5 | >>> RUN npm ci --omit=dev && npm cache clean --force\n   6 |     \n   7 |     COPY . .\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c npm ci --omit=dev && npm cache clean --force\" did not complete successfully: exit code: 1\n",
+        "log_tail": "797cfdde77bea8b3287 20.97MB / 43.23MB 2.0s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 24.12MB / 43.23MB 2.1s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 27.26MB / 43.23MB 2.4s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 31.46MB / 43.23MB 2.7s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 34.60MB / 43.23MB 3.2s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 37.75MB / 43.23MB 3.3s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 41.94MB / 43.23MB 3.6s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 43.23MB / 43.23MB 3.9s done\n#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287\n#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 0.8s done\n#6 DONE 4.7s\n\n#6 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293\n#6 extracting sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 0.0s done\n#6 extracting sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 done\n#6 DONE 4.8s\n\n#7 [2/6] WORKDIR /app\n#7 DONE 0.1s\n\n#8 [3/6] COPY package*.json ./\n#8 DONE 0.0s\n\n#9 [4/6] RUN npm ci --omit=dev && npm cache clean --force\n#9 0.502 npm error code EUSAGE\n#9 0.503 npm error\n#9 0.503 npm error The `npm ci` command can only install with an existing package-lock.json or\n#9 0.503 npm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\n#9 0.503 npm error later to generate a package-lock.json file, then try again.\n#9 0.503 npm error\n#9 0.503 npm error Clean install a project\n#9 0.503 npm error\n#9 0.503 npm error Usage:\n#9 0.503 npm error npm ci\n#9 0.503 npm error\n#9 0.503 npm error Options:\n#9 0.503 npm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\n#9 0.503 npm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\n#9 0.503 npm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\n#9 0.503 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]\n#9 0.503 npm error [--no-bin-links] [--no-fund] [--dry-run]\n#9 0.503 npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\n#9 0.503 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]\n#9 0.503 npm error\n#9 0.503 npm error aliases: clean-install, ic, install-clean, isntall-clean\n#9 0.503 npm error\n#9 0.503 npm error Run \"npm help ci\" for more info\n#9 0.504 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-23T02_15_29_324Z-debug-0.log\n#9 ERROR: process \"/bin/sh -c npm ci --omit=dev && npm cache clean --force\" did not complete successfully: exit code: 1\n------\n > [4/6] RUN npm ci --omit=dev && npm cache clean --force:\n0.503 npm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\n0.503 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]\n0.503 npm error [--no-bin-links] [--no-fund] [--dry-run]\n0.503 npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\n0.503 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]\n0.503 npm error\n0.503 npm error aliases: clean-install, ic, install-clean, isntall-clean\n0.503 npm error\n0.503 npm error Run \"npm help ci\" for more info\n0.504 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-23T02_15_29_324Z-debug-0.log\n------\nDockerfile:5\n--------------------\n   3 |     \n   4 |     COPY package*.json ./\n   5 | >>> RUN npm ci --omit=dev && npm cache clean --force\n   6 |     \n   7 |     COPY . .\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c npm ci --omit=dev && npm cache clean --force\" did not complete successfully: exit code: 1\n"
+      },
+      "build_failed": true,
+      "repair_knowledge": {
+        "matched": false
+      }
+    },
+    {
+      "round": 2,
+      "source": "repair",
+      "dockerfile": "FROM node:20-alpine\nWORKDIR /app\n\nCOPY package*.json ./\nRUN npm install --omit=dev && npm cache clean --force\n\nCOPY . .\n\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\n\nUSER app\n\nCMD [\"node\", \"-e\", \"var moment = require('./lib/moment-strftime'); console.log(moment('2012-01-17T19:54:20').strftime('%Y-%m-%d'));\"]",
+      "dockerfile_sha256": "31ee5ee428c728c3c8dbdd77c4163f76dfaff78bb0abe99a43789005f3681e0e",
       "build": {
         "success": true,
-        "image_tag": "dp-success-benjaminoakes-moment-strftime-r1",
-        "duration_s": 16.20171618461609,
+        "image_tag": "dw-success-benjaminoakes-moment-strftime-r2",
+        "duration_s": 3.879282236099243,
         "exit_code": 0,
         "command": [
           "docker",
@@ -28,24 +63,25 @@
           "--load",
           "--progress=plain",
           "-t",
-          "dp-success-benjaminoakes-moment-strftime-r1",
+          "dw-success-benjaminoakes-moment-strftime-r2",
           "-f",
-          "demos/success/runs/benjaminoakes__moment-strftime/attempt_01/Dockerfile",
+          "demos/success/runs/benjaminoakes__moment-strftime/attempt_02/Dockerfile",
           "demos/success/work/repos/benjaminoakes__moment-strftime"
         ],
         "error": "",
-        "log_tail": "a8b3287 20.97MB / 43.23MB 1.8s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 24.12MB / 43.23MB 2.1s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 27.26MB / 43.23MB 2.4s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 30.41MB / 43.23MB 2.7s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 33.55MB / 43.23MB 2.9s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 36.70MB / 43.23MB 3.2s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 39.85MB / 43.23MB 3.5s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 43.23MB / 43.23MB 3.7s done\n#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287\n#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 0.7s done\n#6 DONE 4.5s\n\n#6 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293\n#6 extracting sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 0.0s done\n#6 extracting sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 done\n#6 DONE 4.6s\n\n#7 [2/6] WORKDIR /app\n#7 DONE 0.1s\n\n#8 [3/6] COPY package*.json ./\n#8 DONE 0.0s\n\n#9 [4/6] RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi && npm cache clean --force\n#9 1.413 npm warn deprecated minimatch@0.2.14: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#9 1.418 npm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#9 1.427 npm warn deprecated mkdirp@0.3.5: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\n#9 1.443 npm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n#9 1.461 npm warn deprecated coffee-script@1.12.7: CoffeeScript on NPM has moved to \"coffeescript\" (no hyphen)\n#9 1.471 npm warn deprecated jasmine-node@1.14.5: jasmine-node 1.x & 2.x are deprecated, with known vulnerability in jasmine-growl-reporter pre-2.0.0\n#9 1.941 \n#9 1.941 added 18 packages, and audited 19 packages in 2s\n#9 1.948 \n#9 1.948 7 vulnerabilities (4 high, 3 critical)\n#9 1.948 \n#9 1.948 To address all issues, run:\n#9 1.948   npm audit fix --force\n#9 1.948 \n#9 1.948 Run `npm audit` for details.\n#9 1.949 npm notice\n#9 1.949 npm notice New major version of npm available! 10.8.2 -> 12.2.3\n#9 1.949 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\n#9 1.949 npm notice To update run: npm install -g npm@12.2.3\n#9 1.949 npm notice\n#9 2.065 npm warn using --force Recommended protections disabled.\n#9 DONE 2.3s\n\n#10 [5/6] COPY . .\n#10 DONE 0.0s\n\n#11 [6/6] RUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\n#11 DONE 2.1s\n\n#12 exporting to docker image format\n#12 exporting layers\n#12 exporting layers 0.4s done\n#12 exporting manifest sha256:9cd22e56959f972cf477d9a5b1a3e53c525f5a4e4163720d042743234b659e59 done\n#12 exporting config sha256:94d71ad0360a78f2540ed827751707873f40638da732ef9441b8a98bfa80c042 done\n#12 sending tarball\n#12 sending tarball 2.0s done\n#12 DONE 2.5s\n\n#13 importing to docker\n#13 loading layer 29df493baa13 3.86MB / 3.86MB 1.8s done\n#13 loading layer 4983b93ee796 43.23MB / 43.23MB 1.7s done\n#13 loading layer e10358715ead 1.26MB / 1.26MB 0.7s done\n#13 loading layer afa543f85b46 445B / 445B 0.7s done\n#13 loading layer c3da92888aa8 93B / 93B 0.6s done\n#13 loading layer edd262b957f7 484B / 484B 0.6s done\n#13 loading layer ef7070bb4437 2.70MB / 2.70MB 0.6s done\n#13 loading layer 618ab8d73f01 28.68kB / 28.68kB 0.3s done\n#13 loading layer 506840603205 2.72MB / 2.72MB 0.3s done\n#13 DONE 1.8s\n"
+        "log_tail": "\n#0 building with \"dp-success-benjaminoakes-moment-strftime\" instance using docker-container driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 374B done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/node:20-alpine\n#2 DONE 0.3s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 2B done\n#3 DONE 0.0s\n\n#4 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293\n#4 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 done\n#4 DONE 0.0s\n\n#5 [2/6] WORKDIR /app\n#5 CACHED\n\n#6 [internal] load build context\n#6 transferring context: 2.49kB done\n#6 DONE 0.0s\n\n#7 [3/6] COPY package*.json ./\n#7 DONE 0.0s\n\n#8 [4/6] RUN npm install --omit=dev && npm cache clean --force\n#8 1.308 \n#8 1.308 added 1 package, and audited 2 packages in 1s\n#8 1.309 \n#8 1.309 found 0 vulnerabilities\n#8 1.310 npm notice\n#8 1.310 npm notice New major version of npm available! 10.8.2 -> 12.2.3\n#8 1.310 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\n#8 1.310 npm notice To update run: npm install -g npm@12.2.3\n#8 1.310 npm notice\n#8 1.427 npm warn using --force Recommended protections disabled.\n#8 DONE 1.6s\n\n#9 [5/6] COPY . .\n#9 DONE 0.0s\n\n#10 [6/6] RUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\n#10 DONE 0.9s\n\n#11 exporting to docker image format\n#11 exporting layers\n#11 exporting layers 0.2s done\n#11 exporting manifest sha256:4329d10a67e5150ff5ec470f7b5bb9477ac4e7b9d7e414659ec77a091ec230b5 done\n#11 exporting config sha256:792bdafe4bbf0307611242f2b96130fa6b93e7bc6184cfb0e506e91a6befc815 done\n#11 sending tarball\n#11 sending tarball 0.5s done\n#11 DONE 0.8s\n\n#12 importing to docker\n#12 loading layer 3c51d1e0df7e 93B / 93B 0.3s done\n#12 loading layer 4281958d8fc4 484B / 484B 0.3s done\n#12 loading layer 3a71a9c7437d 875.80kB / 875.80kB 0.3s done\n#12 loading layer aad0b8ca4046 28.68kB / 28.68kB 0.2s done\n#12 loading layer 3aeaa88964ee 902.89kB / 902.89kB 0.1s done\n#12 DONE 0.3s\n"
       },
       "image": {
-        "image_id": "sha256:94d71ad0360a78f2540ed827751707873f40638da732ef9441b8a98bfa80c042",
-        "size_mb": 147.5,
+        "image_id": "sha256:792bdafe4bbf0307611242f2b96130fa6b93e7bc6184cfb0e506e91a6befc815",
+        "size_mb": 138.12,
         "layers": 9,
         "entrypoint": [
           "docker-entrypoint.sh"
         ],
         "cmd": [
-          "npm",
-          "test"
+          "node",
+          "-e",
+          "var moment = require('./lib/moment-strftime'); console.log(moment('2012-01-17T19:54:20').strftime('%Y-%m-%d'));"
         ],
         "working_dir": "/app",
         "exposed_ports": [],
@@ -66,11 +102,11 @@
       "validation": {
         "smoke": {
           "passed": true,
-          "duration_s": 1.0436618328094482,
+          "duration_s": 1.043703317642212,
           "still_running": false,
           "exit_code": 0,
           "mode": "either",
-          "logs_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n..........................................\n\nFinished in 0.025 seconds\n42 tests, 54 assertions, 0 failures, 0 skipped\n\n\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+          "logs_tail": "2012-01-17\n",
           "error": ""
         },
         "runtime_success": true,
@@ -110,21 +146,167 @@
           "generated": {
             "entrypoint": null,
             "cmd": [
-              "npm",
-              "test"
+              "node",
+              "-e",
+              "var moment = require('./lib/moment-strftime'); console.log(moment('2012-01-17T19:54:20').strftime('%Y-%m-%d'));"
             ],
             "working_dir": "/app",
             "exposed_ports": [],
             "env": {}
-          }
+          },
+          "available": true
+        },
+        "static_match": false,
+        "functional": {
+          "passed": false,
+          "exit_code": 127,
+          "duration_s": 0.632542610168457,
+          "timed_out": false,
+          "reason": "unexpected_exit_code",
+          "evidence": "exit_code=127, expected=0",
+          "test_counts": null,
+          "log_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n\nsh: jasmine-node: not found\n"
+        },
+        "validated": false,
+        "functional_passed": false,
+        "verification_passed": false
+      },
+      "repair_knowledge": {
+        "matched": false
+      }
+    },
+    {
+      "round": 3,
+      "source": "repair",
+      "dockerfile": "FROM node:20-alpine\nWORKDIR /app\n\nCOPY package*.json ./\nRUN npm install && npm cache clean --force\n\nCOPY . .\n\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\n\nUSER app\n\nCMD [\"node\", \"-e\", \"var moment = require('./lib/moment-strftime'); console.log(moment('2012-01-17T19:54:20').strftime('%Y-%m-%d'));\"]",
+      "dockerfile_sha256": "252f9ad084327b696bb6a1c93f1988d5c53f39c1a2a9ddea35a896e556353a4e",
+      "build": {
+        "success": true,
+        "image_tag": "dw-success-benjaminoakes-moment-strftime-r3",
+        "duration_s": 5.71791410446167,
+        "exit_code": 0,
+        "command": [
+          "docker",
+          "buildx",
+          "build",
+          "--builder",
+          "dp-success-benjaminoakes-moment-strftime",
+          "--no-cache",
+          "--pull",
+          "--load",
+          "--progress=plain",
+          "-t",
+          "dw-success-benjaminoakes-moment-strftime-r3",
+          "-f",
+          "demos/success/runs/benjaminoakes__moment-strftime/attempt_03/Dockerfile",
+          "demos/success/work/repos/benjaminoakes__moment-strftime"
+        ],
+        "error": "",
+        "log_tail": "\n#0 building with \"dp-success-benjaminoakes-moment-strftime\" instance using docker-container driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 363B done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/node:20-alpine\n#2 DONE 0.3s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 2B done\n#3 DONE 0.0s\n\n#4 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293\n#4 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 done\n#4 DONE 0.0s\n\n#5 [2/6] WORKDIR /app\n#5 CACHED\n\n#6 [internal] load build context\n#6 transferring context: 2.49kB done\n#6 DONE 0.0s\n\n#7 [3/6] COPY package*.json ./\n#7 DONE 0.0s\n\n#8 [4/6] RUN npm install && npm cache clean --force\n#8 1.068 npm warn deprecated minimatch@0.2.14: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#8 1.072 npm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\n#8 1.076 npm warn deprecated mkdirp@0.3.5: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\n#8 1.084 npm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n#8 1.125 npm warn deprecated jasmine-node@1.14.5: jasmine-node 1.x & 2.x are deprecated, with known vulnerability in jasmine-growl-reporter pre-2.0.0\n#8 1.135 npm warn deprecated coffee-script@1.12.7: CoffeeScript on NPM has moved to \"coffeescript\" (no hyphen)\n#8 1.453 \n#8 1.453 added 18 packages, and audited 19 packages in 1s\n#8 1.453 \n#8 1.453 1 package is looking for funding\n#8 1.453   run `npm fund` for details\n#8 1.461 \n#8 1.461 7 vulnerabilities (4 high, 3 critical)\n#8 1.461 \n#8 1.461 To address all issues, run:\n#8 1.461   npm audit fix --force\n#8 1.461 \n#8 1.461 Run `npm audit` for details.\n#8 1.462 npm notice\n#8 1.462 npm notice New major version of npm available! 10.8.2 -> 12.2.3\n#8 1.462 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\n#8 1.462 npm notice To update run: npm install -g npm@12.2.3\n#8 1.462 npm notice\n#8 1.579 npm warn using --force Recommended protections disabled.\n#8 DONE 1.8s\n\n#9 [5/6] COPY . .\n#9 DONE 0.0s\n\n#10 [6/6] RUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\n#10 DONE 2.0s\n\n#11 exporting to docker image format\n#11 exporting layers\n#11 exporting layers 0.4s done\n#11 exporting manifest sha256:d8424c5806d53c6ff540df1329206c907de1301e7f0ef2d66b841bf92c49d8d6 done\n#11 exporting config sha256:7022c6446d2f66cb5f24d07d0466fe76de468b40d8700475b5c361e7a9ae3f85 done\n#11 sending tarball\n#11 sending tarball 0.9s done\n#11 DONE 1.3s\n\n#12 importing to docker\n#12 loading layer 3c51d1e0df7e 93B / 93B 0.6s done\n#12 loading layer 81d0de7e96eb 484B / 484B 0.6s done\n#12 loading layer 9bd81a379290 2.71MB / 2.71MB 0.6s done\n#12 loading layer aad0b8ca4046 28.68kB / 28.68kB 0.3s done\n#12 loading layer 48adcf6b336c 2.74MB / 2.74MB 0.3s done\n#12 DONE 0.6s\n"
+      },
+      "image": {
+        "image_id": "sha256:7022c6446d2f66cb5f24d07d0466fe76de468b40d8700475b5c361e7a9ae3f85",
+        "size_mb": 147.61,
+        "layers": 9,
+        "entrypoint": [
+          "docker-entrypoint.sh"
+        ],
+        "cmd": [
+          "node",
+          "-e",
+          "var moment = require('./lib/moment-strftime'); console.log(moment('2012-01-17T19:54:20').strftime('%Y-%m-%d'));"
+        ],
+        "working_dir": "/app",
+        "exposed_ports": [],
+        "env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "NODE_VERSION=20.20.2",
+          "YARN_VERSION=1.22.22"
+        ]
+      },
+      "hadolint": {
+        "returncode": 1,
+        "total": 1,
+        "by_severity": {
+          "info": 1
+        },
+        "stderr": ""
+      },
+      "validation": {
+        "smoke": {
+          "passed": true,
+          "duration_s": 1.0446174144744873,
+          "still_running": false,
+          "exit_code": 0,
+          "mode": "either",
+          "logs_tail": "2012-01-17\n",
+          "error": ""
+        },
+        "runtime_success": true,
+        "static": {
+          "match": false,
+          "checks": {
+            "entrypoint": true,
+            "cmd": false,
+            "working_dir": false,
+            "exposed_ports": true,
+            "env": false
+          },
+          "env_diff": {
+            "NODE_PATH": {
+              "original": "/usr/local/npm/node_modules",
+              "generated": null
+            },
+            "PATH": {
+              "original": "\"$PATH:/usr/local/npm/node_modules/.bin\"",
+              "generated": null
+            }
+          },
+          "original": {
+            "entrypoint": null,
+            "cmd": [
+              "/bin/sh",
+              "-c",
+              "false"
+            ],
+            "working_dir": "/usr/local/npm",
+            "exposed_ports": [],
+            "env": {
+              "NODE_PATH": "/usr/local/npm/node_modules",
+              "PATH": "\"$PATH:/usr/local/npm/node_modules/.bin\""
+            }
+          },
+          "generated": {
+            "entrypoint": null,
+            "cmd": [
+              "node",
+              "-e",
+              "var moment = require('./lib/moment-strftime'); console.log(moment('2012-01-17T19:54:20').strftime('%Y-%m-%d'));"
+            ],
+            "working_dir": "/app",
+            "exposed_ports": [],
+            "env": {}
+          },
+          "available": true
         },
         "static_match": false,
         "functional": {
           "passed": true,
           "exit_code": 0,
-          "duration_s": 0.7226276397705078,
+          "duration_s": 0.7240467071533203,
           "timed_out": false,
-          "log_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n..........................................\n\nFinished in 0.025 seconds\n42 tests, 54 assertions, 0 failures, 0 skipped\n\n\n\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n"
+          "reason": null,
+          "evidence": null,
+          "test_counts": {
+            "tests": 42,
+            "assertions": 54,
+            "passed": null,
+            "failed": 0,
+            "skipped": 0,
+            "source": "generic",
+            "raw": "42 tests, 54 assertions, 0 failures, 0 skipped"
+          },
+          "log_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n..........................................\n\nFinished in 0.023 seconds\n42 tests, 54 assertions, 0 failures, 0 skipped\n\n\n\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n"
         },
         "validated": false,
         "functional_passed": true,
@@ -133,6 +315,7 @@
     }
   ],
   "generation": {
+    "mode": "ignore_existing",
     "profile": {
       "language": "nodejs",
       "package_manager": "npm",
@@ -142,21 +325,22 @@
       "exposed_port": null,
       "build_artifact_path": null,
       "system_packages": [],
-      "runtime_version": "*",
+      "runtime_version": null,
       "env_vars": [],
       "test_command": "npm test",
-      "functional_probe": "node -e \"var moment=require('./lib/moment-strftime'); console.log(moment('2012-01-17T19:54:20').strftime('%Y-%m-%d'))\"",
-      "notes": "This is a small Node.js/browser library plugin for Moment.js, not a server application. There is no build step; package main is ./lib/moment-strftime.js. Install dependencies with npm install before testing or probing. Tests run via jasmine-node spec. The README also documents Docker-based testing via docker-compose, but no Dockerfile is present in the provided tree."
+      "functional_probe": "node -e \"var moment = require('./lib/moment-strftime'); console.log(moment('2012-01-17T19:54:20').strftime('%Y-%m-%d'));\"",
+      "notes": "Moment.js plugin library, not a standalone server. No build/transpile step; package main is ./lib/moment-strftime.js. Tests use jasmine-node via npm test. Node engine is unspecified ('*'). bower.json is also present, but npm is the primary package manager."
     },
     "selected_files": [
       "package.json",
-      "bower.json",
       "README.md",
-      "lib/moment-strftime.js",
-      "moment-strftime.js",
-      ".travis.yml",
+      "bower.json",
       "docker-compose.yml",
-      "spec/strftime.spec.js"
+      ".travis.yml",
+      "moment-strftime.js",
+      "lib/moment-strftime.js",
+      "spec/strftime.spec.js",
+      ".gitignore"
     ],
     "knowledge": {
       "language": "nodejs",
@@ -170,12 +354,14 @@
           "npm"
         ],
         "name": "node:20-alpine",
-        "provenance": "https://hub.docker.com/_/node"
+        "provenance": "https://hub.docker.com/_/node",
+        "evidence": "Node.js is a JavaScript-based platform for server-side and networking applications."
       },
       "exemplar": {
         "name": "Node.js-Express-Best-Practice",
         "content": "FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev && npm cache clean --force\nCOPY . .\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\nUSER app\nEXPOSE 3000\nCMD [\"node\", \"src/index.js\"]\n",
-        "provenance": "https://docs.docker.com/build/building/best-practices/"
+        "provenance": "https://docs.docker.com/build/building/best-practices/",
+        "evidence": "The first step towards achieving a secure image is to choose the right base image."
       },
       "good_instructions": [
         {
@@ -184,6 +370,7 @@
           "keyword": "FROM",
           "category": "base-image",
           "provenance": "https://docs.docker.com/build/building/best-practices/",
+          "evidence": "The first step towards achieving a secure image is to choose the right base image.",
           "rule_id": "rule:DL3006",
           "rule_desc": "Always tag the version of an image explicitly"
         },
@@ -193,6 +380,7 @@
           "keyword": "COPY",
           "category": "copy",
           "provenance": "https://docs.docker.com/build/building/best-practices/",
+          "evidence": "COPY supports basic copying of files into the container, from the build context or from a stage in a multi-stage build.",
           "rule_id": "rule:DL3020",
           "rule_desc": "Use COPY instead of ADD for files and folders"
         },
@@ -201,7 +389,8 @@
           "code": "RUN npm ci --omit=dev",
           "keyword": "RUN",
           "category": "package-management",
-          "provenance": "https://docs.docker.com/build/building/best-practices/"
+          "provenance": "https://docs.npmjs.com/cli/v10/commands/npm-ci/",
+          "evidence": "This command is similar to npm install, except it's meant to be used in automated environments such as test platforms, continuous integration, and deployment"
         }
       ],
       "bad_instructions": [
@@ -211,6 +400,7 @@
           "keyword": "ADD",
           "category": "copy",
           "provenance": "https://docs.docker.com/reference/dockerfile/",
+          "evidence": "The ADD instruction copies new files or directories from <src> and adds them to the filesystem of the image at the path <dest>.",
           "rule_id": "rule:DL3020",
           "rule_desc": "Use COPY instead of ADD for files and folders"
         },
@@ -220,6 +410,7 @@
           "keyword": "CMD",
           "category": "entrypoint",
           "provenance": "https://docs.docker.com/reference/dockerfile/",
+          "evidence": "The CMD instruction sets the command to be executed when running a container from an image.",
           "rule_id": "rule:DL3025",
           "rule_desc": "Use arguments JSON notation for CMD and ENTRYPOINT arguments"
         }
@@ -229,11 +420,11 @@
   "validation": {
     "smoke": {
       "passed": true,
-      "duration_s": 1.0436618328094482,
+      "duration_s": 1.0446174144744873,
       "still_running": false,
       "exit_code": 0,
       "mode": "either",
-      "logs_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n..........................................\n\nFinished in 0.025 seconds\n42 tests, 54 assertions, 0 failures, 0 skipped\n\n\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+      "logs_tail": "2012-01-17\n",
       "error": ""
     },
     "runtime_success": true,
@@ -273,36 +464,50 @@
       "generated": {
         "entrypoint": null,
         "cmd": [
-          "npm",
-          "test"
+          "node",
+          "-e",
+          "var moment = require('./lib/moment-strftime'); console.log(moment('2012-01-17T19:54:20').strftime('%Y-%m-%d'));"
         ],
         "working_dir": "/app",
         "exposed_ports": [],
         "env": {}
-      }
+      },
+      "available": true
     },
     "static_match": false,
     "functional": {
       "passed": true,
       "exit_code": 0,
-      "duration_s": 0.7226276397705078,
+      "duration_s": 0.7240467071533203,
       "timed_out": false,
-      "log_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n..........................................\n\nFinished in 0.025 seconds\n42 tests, 54 assertions, 0 failures, 0 skipped\n\n\n\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n"
+      "reason": null,
+      "evidence": null,
+      "test_counts": {
+        "tests": 42,
+        "assertions": 54,
+        "passed": null,
+        "failed": 0,
+        "skipped": 0,
+        "source": "generic",
+        "raw": "42 tests, 54 assertions, 0 failures, 0 skipped"
+      },
+      "log_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n..........................................\n\nFinished in 0.023 seconds\n42 tests, 54 assertions, 0 failures, 0 skipped\n\n\n\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n"
     },
     "validated": false,
     "functional_passed": true,
     "verification_passed": true
   },
   "image": {
-    "image_id": "sha256:94d71ad0360a78f2540ed827751707873f40638da732ef9441b8a98bfa80c042",
-    "size_mb": 147.5,
+    "image_id": "sha256:7022c6446d2f66cb5f24d07d0466fe76de468b40d8700475b5c361e7a9ae3f85",
+    "size_mb": 147.61,
     "layers": 9,
     "entrypoint": [
       "docker-entrypoint.sh"
     ],
     "cmd": [
-      "npm",
-      "test"
+      "node",
+      "-e",
+      "var moment = require('./lib/moment-strftime'); console.log(moment('2012-01-17T19:54:20').strftime('%Y-%m-%d'));"
     ],
     "working_dir": "/app",
     "exposed_ports": [],
@@ -314,11 +519,43 @@
   },
   "llm": {
     "model": "deepseek-flash",
-    "calls": 3,
-    "prompt_tokens": 7697,
-    "completion_tokens": 2339
+    "calls": 5,
+    "prompt_tokens": 9936,
+    "completion_tokens": 2346
   },
+  "llm_required": true,
+  "llm_skipped": [],
   "errors": [],
+  "functional_probe": "npm test",
+  "functional_probe_source": "user",
+  "functional_probe_rule": "user",
+  "functional_probe_evidence": "cli:--functional-probe",
+  "functional_probe_reason": "explicit --functional-probe",
+  "mode": "ignore_existing",
+  "existing_dockerfile": {
+    "present": true,
+    "used": false,
+    "path": "Dockerfile",
+    "paths": [
+      "Dockerfile"
+    ],
+    "sha256": "24f5ff281f6a0efa70e45ca21384353fd28a12af4804a1b5a826a2a6b6fb6726",
+    "combined_sha256": "0270523b755e06e9752885aead821a49042b7e33aaccf1ac019d2f471e136f2a",
+    "size": 358,
+    "mode": "0664",
+    "content": "FROM node:latest\n\n# I'm floored that `npm install --global` doesn't install devDependencies.  That's literally the only thing I really want.\nRUN mkdir -p /usr/local/npm\nENV NODE_PATH /usr/local/npm/node_modules\nENV PATH \"$PATH:/usr/local/npm/node_modules/.bin\"\nCOPY package.json /usr/local/npm/package.json\nWORKDIR /usr/local/npm/\nRUN npm install\n\nCMD false\n",
+    "files": [
+      {
+        "rel_path": "Dockerfile",
+        "sha256": "24f5ff281f6a0efa70e45ca21384353fd28a12af4804a1b5a826a2a6b6fb6726",
+        "size": 358,
+        "mode": "0664",
+        "content": "FROM node:latest\n\n# I'm floored that `npm install --global` doesn't install devDependencies.  That's literally the only thing I really want.\nRUN mkdir -p /usr/local/npm\nENV NODE_PATH /usr/local/npm/node_modules\nENV PATH \"$PATH:/usr/local/npm/node_modules/.bin\"\nCOPY package.json /usr/local/npm/package.json\nWORKDIR /usr/local/npm/\nRUN npm install\n\nCMD false\n"
+      }
+    ],
+    "archived": true,
+    "left_in_place": false
+  },
   "original_dockerfile_present": true,
   "build_success": true,
   "runtime_success": true,
@@ -326,8 +563,6 @@
   "validated": false,
   "functional_success": true,
   "verification_success": true,
-  "debug_rounds": 1,
-  "elapsed_s": 29.4,
-  "mode": "ignore_existing",
-  "ignore_existing": true
+  "debug_rounds": 3,
+  "elapsed_s": 35.2
 }

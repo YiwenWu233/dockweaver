@@ -4,8 +4,8 @@ Pure Python standard library (``http.server.ThreadingHTTPServer``) serving a
 self-contained single-page app (inline CSS/JS, no external CDN) with two jobs:
 
 * **Offline demo browser** — lists the saved demo runs under ``demos/``
-  (including the nested ``demos/no_dockerfile/`` scenarios) and serves their
-  self-contained ``report.html``
+  (including nested scenarios such as ``demos/no_dockerfile/``) and
+  ``demos_no_dockerfile/`` and serves their self-contained ``report.html``
   files.  Works without Docker, network, or an LLM key.
 * **Run a new repository** — validates a small form, then spawns
   ``python -m dockweaver.cli generate ...`` as a background job whose output
@@ -58,7 +58,7 @@ DEMO_ORDER = ["user_existing", "success", "repair", "leakage", "itsdangerous", "
 DEMO_BLURBS = {
     "user_existing": "默认用户模式：已有 Dockerfile 先验证，失败后由 LLM 修复",
     "success": "从零生成（--ignore-existing）+ L2 功能测试 npm test",
-    "repair": "从零生成：构建失败 → KG 修复 → 构建成功",
+    "repair": "从零生成：构建失败 → KG 修复（本次仍未成功，如实报告）",
     "leakage": "泄漏防护：归档 7 个原 Dockerfile + 溯源审计",
     "itsdangerous": "无原 Dockerfile：从零生成 + pytest 功能验证",
     "mime-types": "无原 Dockerfile：从零生成 + mocha 功能验证",
@@ -489,7 +489,7 @@ def discover_demos(repo_root: str | Path | None = None, *, include_internal: boo
             repo_short = repo_id.replace("__", "/", 1) if "__" in repo_id else repo_id
             commit = result.get("commit") or meta.get("commit")
             mode = result.get("mode") or meta.get("mode") or "legacy"
-            if mode not in MODES and mode != "ignore_existing":
+            if mode not in MODES:
                 mode = "legacy"
             has_dockerfile = any(
                 isinstance(a, dict) and bool(a.get("dockerfile")) for a in attempts

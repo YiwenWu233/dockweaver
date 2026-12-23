@@ -1,6 +1,6 @@
 DockWeaver KG provenance & overlap audit
 ======================================
-KG file: data/kg/docs_kg.json
+KG file: release/dockweaver/data/kg/docs_kg.json
 sha256:  30448dd71d8a6c8630943d7e59df3f6c265a480f36821f6d1661e788542ac46a
 Schema validation: PASS (58 nodes, 63 edges)
 

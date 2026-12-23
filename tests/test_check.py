@@ -24,7 +24,13 @@ def _repo(tmp_path: Path, *, dockerfile: str | None = "FROM alpine:3.20\nCMD tru
     return src
 
 
-def _fake_result(status: str, *, probe: str | None) -> dict:
+def _fake_result(
+    status: str,
+    *,
+    probe: str | None,
+    functional_reason: str | None = None,
+    functional_evidence: str | None = None,
+) -> dict:
     build_ok = status in {"functional_verified", "runtime_verified", "build_only"}
     smoke_ok = status in {"functional_verified", "runtime_verified"}
     if probe is None:
@@ -60,6 +66,8 @@ def _fake_result(status: str, *, probe: str | None) -> dict:
                 "duration_s": 0.1,
                 "timed_out": False,
                 "log_tail": "tests ok\n" if func_passed else "tests failed\n",
+                "reason": None if func_passed else functional_reason,
+                "evidence": None if func_passed else functional_evidence,
             }
             if probe is not None
             else None
@@ -114,7 +122,14 @@ def _fake_result(status: str, *, probe: str | None) -> dict:
     return result
 
 
-def _install_fake(monkeypatch, *, status: str, captured: dict) -> None:
+def _install_fake(
+    monkeypatch,
+    *,
+    status: str,
+    captured: dict,
+    functional_reason: str | None = None,
+    functional_evidence: str | None = None,
+) -> None:
     def fake_run_repo(record, cfg, llm_config, kg, **kwargs):
         captured.update(
             {
@@ -126,7 +141,12 @@ def _install_fake(monkeypatch, *, status: str, captured: dict) -> None:
             }
         )
         probe = record.extra.get("functional_probe")
-        result = _fake_result(status, probe=probe)
+        result = _fake_result(
+            status,
+            probe=probe,
+            functional_reason=functional_reason,
+            functional_evidence=functional_evidence,
+        )
         result["repo_id"] = record.id
         result["repo_url"] = record.repo_url
         result["commit"] = record.commit
@@ -288,6 +308,43 @@ def test_check_build_only_failure_exit_1_and_require_functional_exit_2(tmp_path:
     assert "functional verification did not pass" in meta2["check"]["reason"]
 
 
+def test_check_no_test_l2_output_exit_1_and_require_functional_exit_2(
+    tmp_path: Path, monkeypatch
+):
+    src = _repo(tmp_path)
+    monkeypatch.setattr("dockweaver.cli.docker_available", lambda: True)
+    _clear_keys(monkeypatch)
+    captured: dict = {}
+    _install_fake(
+        monkeypatch,
+        status="build_only",
+        captured=captured,
+        functional_reason="no_tests_detected",
+        functional_evidence="File: /usr/local/npm/spec is missing.",
+    )
+    out1 = tmp_path / "check_out1"
+    code = main(["check", str(src), "--out", str(out1)])
+    assert code == 1  # exit-0 no-test probe must NOT pass the gate
+    meta = json.loads((out1 / "run_meta.json").read_text(encoding="utf-8"))
+    assert meta["status"] == "build_only"
+    assert meta["check"]["exit_code"] == 1
+    assert "no_tests_detected" in meta["check"]["reason"]
+    result = json.loads((out1 / "runs" / "widget" / "result.json").read_text(encoding="utf-8"))
+    functional = result["validation"]["functional"]
+    assert functional["passed"] is False
+    assert functional["reason"] == "no_tests_detected"
+    report = (out1 / "report.html").read_text(encoding="utf-8")
+    assert "reason: no_tests_detected" in report
+
+    out2 = tmp_path / "check_out2"
+    code = main(["check", str(src), "--out", str(out2), "--require-functional"])
+    assert code == 2
+    meta2 = json.loads((out2 / "run_meta.json").read_text(encoding="utf-8"))
+    assert meta2["status"] == "build_only"
+    assert meta2["check"]["exit_code"] == 2
+    assert "no_tests_detected" in meta2["check"]["reason"]
+
+
 def test_check_failed_build_exit_1(tmp_path: Path, monkeypatch):
     src = _repo(tmp_path)
     out = tmp_path / "check_out"
@@ -376,6 +433,25 @@ def test_check_nonempty_out_uses_sibling_unless_force(tmp_path: Path, monkeypatc
 
 def test_check_exit_code_helper_edges():
     assert _check_exit_code({"status": "functional_verified"}, True)[0] == 0
+    # A status label must not override an explicit L2 failure (exit-0 no-test).
+    no_test = {
+        "status": "functional_verified",
+        "validation": {
+            "functional": {"passed": False, "reason": "no_tests_detected"}
+        },
+    }
+    assert _check_exit_code(no_test, False)[0] == 1
+    assert "no_tests_detected" in _check_exit_code(no_test, False)[1]
+    assert _check_exit_code(no_test, True)[0] == 2
+    build_only_no_test = {
+        "status": "build_only",
+        "validation": {
+            "functional": {"passed": False, "reason": "no_tests_detected"}
+        },
+    }
+    assert _check_exit_code(build_only_no_test, False)[0] == 1
+    assert "no_tests_detected" in _check_exit_code(build_only_no_test, False)[1]
+    assert _check_exit_code(build_only_no_test, True)[0] == 2
     assert _check_exit_code({"status": "runtime_verified"}, False)[0] == 0
     assert _check_exit_code({"status": "runtime_verified"}, True)[0] == 2
     assert _check_exit_code({"status": "build_only", "validation": {"functional": None}}, False)[0] == 1

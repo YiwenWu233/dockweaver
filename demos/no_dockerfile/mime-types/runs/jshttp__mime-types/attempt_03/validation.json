@@ -1,0 +1,43 @@
+{
+  "smoke": {
+    "passed": true,
+    "duration_s": 1.0449471473693848,
+    "still_running": false,
+    "exit_code": 0,
+    "mode": "either",
+    "logs_tail": "",
+    "error": ""
+  },
+  "runtime_success": true,
+  "static": {
+    "available": false,
+    "reason": "no original Dockerfile/Containerfile in repository",
+    "match": null,
+    "checks": {},
+    "env_diff": {},
+    "original": null,
+    "generated": null
+  },
+  "static_match": null,
+  "functional": {
+    "passed": true,
+    "exit_code": 0,
+    "duration_s": 0.8565139770507812,
+    "timed_out": false,
+    "reason": null,
+    "evidence": null,
+    "test_counts": {
+      "tests": 47,
+      "assertions": null,
+      "passed": 47,
+      "failed": null,
+      "skipped": null,
+      "source": "mocha",
+      "raw": "47 passing (14ms)"
+    },
+    "log_tail": "\n> mime-types@3.0.2 test\n> mocha --reporter spec test/test.js\n\n\n\n  mimeTypes\n    .charset(type)\n      ✔ should return \"UTF-8\" for \"application/json\"\n      ✔ should return \"UTF-8\" for \"application/json; foo=bar\"\n      ✔ should return \"UTF-8\" for \"application/javascript\"\n      ✔ should return \"UTF-8\" for \"application/JavaScript\"\n      ✔ should return \"UTF-8\" for \"text/html\"\n      ✔ should return \"UTF-8\" for \"TEXT/HTML\"\n      ✔ should return \"UTF-8\" for any text/*\n      ✔ should return false for unknown types\n      ✔ should return false for any application/octet-stream\n      ✔ should return false for invalid arguments\n    .contentType(extension)\n      ✔ should return content-type for \"html\"\n      ✔ should return content-type for \".html\"\n      ✔ should return content-type for \"jade\"\n      ✔ should return content-type for \"json\"\n      ✔ should return false for unknown extensions\n      ✔ should return false for invalid arguments\n    .contentType(type)\n      ✔ should attach charset to \"application/json\"\n      ✔ should attach charset to \"application/json; foo=bar\"\n      ✔ should attach charset to \"TEXT/HTML\"\n      ✔ should attach charset to \"text/html\"\n      ✔ should not alter \"text/html; charset=iso-8859-1\"\n      ✔ should return type for unknown types\n    .extension(type)\n      ✔ should return extension for mime type\n      ✔ should return false for unknown type\n      ✔ should return false for non-type string\n      ✔ should return false for non-strings\n      ✔ should return extension for mime type with parameters\n    .lookup(extension)\n      ✔ should return mime type for \".html\"\n      ✔ should return mime type for \".js\"\n      ✔ should return mime type for \".json\"\n      ✔ should return mime type for \".rtf\"\n      ✔ should return mime type for \".txt\"\n      ✔ should return mime type for \".xml\"\n      ✔ should return mime type for \".mp4\"\n      ✔ should work without the leading dot\n      ✔ should be case insensitive\n      ✔ should return false for unknown extension\n      ✔ should return false for non-strings\n    .lookup(path)\n      ✔ should return mime type for file name\n      ✔ should return mime type for relative path\n      ✔ should return mime type for absolute path\n      ✔ should be case insensitive\n      ✔ should return false for unknown extension\n      ✔ should return false for path without extension\n      path with dotfile\n        ✔ should return false when extension-less\n        ✔ should return mime type when there is extension\n        ✔ should return mime type when there is extension, but no path\n\n\n  47 passing (14ms)\n\n\nMime-score logic changes extension->type mappings for the following:\n* asc -> application/pgp-signature is now application/pgp-keys\n* mpp -> application/vnd.ms-project is now application/dash-patch+xml\n* ac -> application/vnd.nokia.n-gage.ac+xml is now application/pkix-attr-cert\n* bdoc -> application/x-bdoc is now application/bdoc\n* wmz -> application/x-msmetafile is now application/x-ms-wmz\n* xsl -> application/xslt+xml is now application/xml\n* wav -> audio/wave is now audio/wav\n* rtf -> text/rtf is now application/rtf\n* xml -> text/xml is now application/xml\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n"
+  },
+  "validated": false,
+  "functional_passed": true,
+  "verification_passed": true
+}

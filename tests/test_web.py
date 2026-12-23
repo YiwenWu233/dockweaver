@@ -466,6 +466,8 @@ def test_validate_run_request_defaults_and_errors(tmp_path: Path):
 
 
 def test_discover_demos_actual_repo_runs():
+    from dockweaver.runner import derive_status
+
     demos = discover_demos(REPO_ROOT)
     assert len(demos) == 6
     by_id = {d["id"]: d for d in demos}
@@ -477,31 +479,59 @@ def test_discover_demos_actual_repo_runs():
         "itsdangerous",
         "mime-types",
     }
+    # Current frozen demo evidence (D2B rerun on post-G5a code).
     expected_status = {
         "user_existing": "functional_verified",
         "success": "functional_verified",
-        "repair": "build_only",
-        "leakage": "runtime_verified",
-        "itsdangerous": "functional_verified",
+        "repair": "failed",
+        "leakage": "build_only",
+        "itsdangerous": "build_only",
         "mime-types": "functional_verified",
     }
+    assert {d["id"]: d["status"] for d in demos} == expected_status
+
+    # Verify every discovered field against the saved run evidence instead of
+    # brittle historical literals (attempts/tokens/raw status/mode).
+    internal = {d["id"]: d for d in discover_demos(REPO_ROOT, include_internal=True)}
+    assert set(internal) == set(expected_status)
+    status_counts: dict[str, int] = {}
     for demo_id, status in expected_status.items():
         demo = by_id[demo_id]
-        assert demo["status"] == status
+        scene_dir = Path(internal[demo_id]["_scene_dir"])
+        result_path = Path(internal[demo_id]["_result_path"])
+        assert result_path.is_file()
+        assert (scene_dir / "run_meta.json").is_file()
+        result = json.loads(result_path.read_text(encoding="utf-8"))
+        meta = json.loads((scene_dir / "run_meta.json").read_text(encoding="utf-8"))
+        attempts = result.get("attempts") or []
+        llm = result.get("llm") if isinstance(result.get("llm"), dict) else {}
+        expected_tokens = int(llm.get("prompt_tokens") or 0) + int(
+            llm.get("completion_tokens") or 0
+        )
+        raw_mode = result.get("mode") or meta.get("mode") or "legacy"
+        expected_mode = raw_mode if raw_mode in ("use_existing", "from_scratch") else "legacy"
+
+        assert demo["status"] == status == derive_status(result)
+        assert demo["raw_status"] == result.get("status")
+        assert demo["attempts"] == len(attempts) and demo["attempts"] >= 1
+        assert demo["tokens"] == expected_tokens
+        assert demo["llm_calls"] == int(llm.get("calls") or 0)
+        assert demo["mode"] == expected_mode
         assert demo["report_url"] == f"/demos/{demo_id}/report.html"
         assert demo["has_dockerfile"] is True
-        assert demo["attempts"] >= 1
         assert demo["repo"]
         assert demo["repo_url"].startswith("https://github.com/")
         assert all(not key.startswith("_") for key in demo)
+        status_counts[status] = status_counts.get(status, 0) + 1
 
-    user = by_id["user_existing"]
-    assert user["mode"] == "use_existing"
-    assert user["attempts"] == 3
-    assert user["tokens"] == 2681
-    assert by_id["repair"]["attempts"] == 3
-    assert by_id["leakage"]["raw_status"] == "verified"
-    assert by_id["leakage"]["status"] == "runtime_verified"
+    assert status_counts == {"functional_verified": 3, "build_only": 2, "failed": 1}
+    assert by_id["user_existing"]["mode"] == "use_existing"
+    assert by_id["user_existing"]["attempts"] == len(
+        json.loads(Path(internal["user_existing"]["_result_path"]).read_text(encoding="utf-8"))[
+            "attempts"
+        ]
+    )
+    assert by_id["leakage"]["raw_status"] == by_id["leakage"]["status"] == "build_only"
 
     assert discover_demos(REPO_ROOT / "no-such-directory") == []
 
@@ -790,10 +820,37 @@ def test_http_server_endpoints_and_path_safety(web_server):
     payload = json.loads(body)
     assert payload["count"] == 6
     assert len(payload["demos"]) == 6
-    statuses = {d["id"]: d["status"] for d in payload["demos"]}
-    assert statuses["user_existing"] == "functional_verified"
-    assert statuses["leakage"] == "runtime_verified"
-    assert statuses["repair"] == "build_only"
+    payload_by_id = {d["id"]: d for d in payload["demos"]}
+    expected_demos = {d["id"]: d for d in discover_demos(REPO_ROOT)}
+    assert set(payload_by_id) == set(expected_demos)
+    expected_status = {
+        "user_existing": "functional_verified",
+        "success": "functional_verified",
+        "mime-types": "functional_verified",
+        "leakage": "build_only",
+        "itsdangerous": "build_only",
+        "repair": "failed",
+    }
+    assert {demo_id: d["status"] for demo_id, d in payload_by_id.items()} == expected_status
+    for demo_id, expected in expected_demos.items():
+        actual = payload_by_id[demo_id]
+        for key in (
+            "status",
+            "raw_status",
+            "attempts",
+            "mode",
+            "tokens",
+            "llm_calls",
+            "repo_id",
+            "commit",
+            "report_url",
+            "has_dockerfile",
+        ):
+            assert actual[key] == expected[key]
+    status_counts: dict[str, int] = {}
+    for demo in payload_by_id.values():
+        status_counts[demo["status"]] = status_counts.get(demo["status"], 0) + 1
+    assert status_counts == {"functional_verified": 3, "build_only": 2, "failed": 1}
 
     # Saved demo reports are served safely.
     status, headers, body = http_request(host, port, "GET", "/demos/user_existing/report.html")

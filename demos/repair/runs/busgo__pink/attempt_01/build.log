@@ -9,32 +9,32 @@
 #1 DONE 2.1s
 
 #2 [internal] load build definition from Dockerfile
-#2 transferring dockerfile: 627B done
+#2 transferring dockerfile: 508B done
 #2 DONE 0.0s
 
 #3 [internal] load metadata for docker.io/library/golang:1.23-alpine
 #3 DONE 2.2s
 
 #4 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
-#4 DONE 2.7s
+#4 DONE 2.9s
 
 #5 [internal] load .dockerignore
 #5 transferring context: 2B done
 #5 DONE 0.0s
 
-#6 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
-#6 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#6 [internal] load build context
+#6 transferring context: 4.38MB 0.0s done
 #6 DONE 0.1s
 
-#7 [internal] load build context
-#7 transferring context: 4.38MB 0.0s done
-#7 DONE 0.1s
+#7 [builder 2/6] WORKDIR /src
+#7 CACHED
 
-#8 [builder 2/6] WORKDIR /src
-#8 CACHED
+#8 [builder 3/6] COPY go.mod go.sum ./
+#8 ERROR: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::zo3mlthd9dwwen76uzk6h6gg7: "/go.sum": not found
 
-#9 [builder 3/6] COPY go.mod go.sum ./
-#9 ERROR: failed to calculate checksum of ref uvk3z3ad352nw430mkiknboiy::0fzrl52zuenoa70a9tue4lof0: "/go.sum": not found
+#9 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#9 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#9 DONE 0.1s
 
 #10 [stage-1 1/4] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
 #10 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.0s done
@@ -50,4 +50,4 @@ Dockerfile:5
    6 |     RUN go mod download
    7 |     
 --------------------
-ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref uvk3z3ad352nw430mkiknboiy::0fzrl52zuenoa70a9tue4lof0: "/go.sum": not found
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::zo3mlthd9dwwen76uzk6h6gg7: "/go.sum": not found

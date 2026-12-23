@@ -2,7 +2,7 @@
 #0 building with "dp-repair-busgo-pink" instance using docker-container driver
 
 #1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 639B done
+#1 transferring dockerfile: 508B done
 #1 DONE 0.0s
 
 #2 [internal] load metadata for docker.io/library/golang:1.23-alpine
@@ -24,56 +24,26 @@
 
 #7 [stage-1 1/4] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
 #7 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.0s done
-#7 CACHED
+#7 DONE 0.0s
 
 #8 [internal] load build context
 #8 transferring context: 11.71kB 0.0s done
 #8 DONE 0.0s
 
-#9 [builder 3/6] COPY go.* ./
-#9 DONE 0.0s
+#9 [stage-1 2/4] WORKDIR /tmp
+#9 CACHED
 
-#10 [builder 4/6] RUN go mod download
-#10 DONE 9.0s
-
-#11 [builder 5/6] COPY . .
-#11 DONE 0.2s
-
-#12 [builder 6/6] RUN go mod tidy &&     mkdir -p /out/app /out/work &&     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/app/pink main.go &&     cp app-docker.yaml /out/app/app-docker.yaml &&     touch /out/work/.keep
-#12 DONE 10.9s
-
-#13 [stage-1 2/4] COPY --chown=nonroot:nonroot --from=builder /out/app /app
-#13 DONE 0.0s
-
-#14 [stage-1 3/4] COPY --chown=nonroot:nonroot --from=builder /out/work /work
-#14 DONE 0.0s
-
-#15 [stage-1 4/4] WORKDIR /work
-#15 DONE 0.0s
-
-#16 exporting to docker image format
-#16 exporting layers
-#16 exporting layers 0.7s done
-#16 exporting manifest sha256:a6f72ce3c7ea26d3c2e16c987a64f393d4eba93e20059673ce39f61a0210d32f done
-#16 exporting config sha256:77d5c78b0499a2f485b482c6a0f49e738a41584150da60878e8b52dea9c26f4f done
-#16 sending tarball
-#16 sending tarball 0.5s done
-#16 DONE 1.2s
-
-#17 importing to docker
-#17 loading layer 7223ea1323e8 83.90kB / 83.90kB 0.5s done
-#17 loading layer 8fa10c0194df 12.48kB / 12.48kB 0.4s done
-#17 loading layer 35b5ba6e08cd 445.71kB / 445.71kB 0.4s done
-#17 loading layer 114dde0fefeb 29.00kB / 29.00kB 0.2s done
-#17 loading layer 4d049f83d9cf 67B / 67B 0.2s done
-#17 loading layer af5aa97ebe6c 188B / 188B 0.2s done
-#17 loading layer 6f1cdceb6a31 123B / 123B 0.2s done
-#17 loading layer bd3cdfae1d3f 162B / 162B 0.2s done
-#17 loading layer 4cde6b0bb6f5 80B / 80B 0.2s done
-#17 loading layer ad51d0769d16 351B / 351B 0.2s done
-#17 loading layer 6e7fbcf090d0 314B / 314B 0.1s done
-#17 loading layer 5904c32f457c 143.35kB / 143.35kB 0.1s done
-#17 loading layer e25d23df783b 6.46MB / 6.46MB 0.1s done
-#17 loading layer cbe679ae3133 128B / 128B 0.0s done
-#17 loading layer 5f70bf18a086 32B / 32B 0.0s done
-#17 DONE 0.5s
+#10 [builder 3/6] COPY go.mod go.sum ./
+#10 ERROR: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::lsjtynkf0qrewpc3gi6namhxo: "/go.sum": not found
+------
+ > [builder 3/6] COPY go.mod go.sum ./:
+------
+Dockerfile:5
+--------------------
+   3 |     WORKDIR /src
+   4 |     
+   5 | >>> COPY go.mod go.sum ./
+   6 |     RUN go mod download
+   7 |     
+--------------------
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref w909rdsusvuen5y2omz0dyr3z::lsjtynkf0qrewpc3gi6namhxo: "/go.sum": not found

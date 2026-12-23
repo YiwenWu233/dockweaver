@@ -1,0 +1,86 @@
+
+#0 building with "dp-mime-types-jshttp-mime-types" instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 376B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:20-alpine
+#2 DONE 0.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/7] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#4 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 done
+#4 DONE 0.0s
+
+#5 [2/7] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 10.04kB done
+#6 DONE 0.0s
+
+#7 [3/7] COPY package*.json ./
+#7 DONE 0.0s
+
+#8 [4/7] RUN npm install && npm cache clean --force
+#8 16.85 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+#8 16.94 npm warn deprecated glob@8.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#8 16.97 npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+#8 17.36 npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead
+#8 17.38 npm warn deprecated @humanwhocodes/config-array@0.11.14: Use @eslint/config-array instead
+#8 17.39 npm warn deprecated eslint-plugin-markdown@3.0.1: Please use @eslint/markdown instead
+#8 17.40 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#8 17.42 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#8 17.42 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#8 17.53 npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+#8 17.92 npm warn deprecated eslint@8.33.0: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#8 18.31 
+#8 18.31 added 404 packages, and audited 405 packages in 18s
+#8 18.31 
+#8 18.31 149 packages are looking for funding
+#8 18.31   run `npm fund` for details
+#8 18.32 
+#8 18.32 5 vulnerabilities (4 moderate, 1 high)
+#8 18.32 
+#8 18.32 To address all issues (including breaking changes), run:
+#8 18.32   npm audit fix --force
+#8 18.32 
+#8 18.32 Run `npm audit` for details.
+#8 18.32 npm notice
+#8 18.32 npm notice New major version of npm available! 10.8.2 -> 12.2.3
+#8 18.32 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#8 18.32 npm notice To update run: npm install -g npm@12.2.3
+#8 18.32 npm notice
+#8 18.45 npm warn using --force Recommended protections disabled.
+#8 DONE 19.0s
+
+#9 [5/7] COPY index.js mimeScore.js ./
+#9 DONE 0.1s
+
+#10 [6/7] COPY test ./test
+#10 DONE 0.0s
+
+#11 [7/7] RUN addgroup -S app && adduser -S app -G app && chown -R app:app /app
+#11 DONE 13.9s
+
+#12 exporting to docker image format
+#12 exporting layers
+#12 exporting layers 1.8s done
+#12 exporting manifest sha256:15cea180da483a8c47c550a859fc6bba83a255d3bbd7a9b16f86264d053c76bf done
+#12 exporting config sha256:442ab13bd5e8d914b87e028c3e186f4e10cac5326d449f5e440df2a3796ef771 done
+#12 sending tarball
+#12 sending tarball 4.3s done
+#12 DONE 6.1s
+
+#13 importing to docker
+#13 loading layer bacc7e4a5dde 93B / 93B 4.0s done
+#13 loading layer b5b1288d0f96 723B / 723B 4.0s done
+#13 loading layer 0817fd3c4955 8.89MB / 8.89MB 4.0s done
+#13 loading layer 3183ba4a3b23 2.32kB / 2.32kB 2.0s done
+#13 loading layer e1d18d75dbea 1.46kB / 1.46kB 2.0s done
+#13 loading layer 6c198e461218 8.85MB / 8.85MB 2.0s done
+#13 DONE 4.0s

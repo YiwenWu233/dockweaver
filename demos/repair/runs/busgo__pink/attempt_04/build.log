@@ -1,0 +1,101 @@
+
+#0 building with "dp-repair-busgo-pink" instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 501B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#2 DONE 0.3s
+
+#3 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [builder 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#6 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#6 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 11.71kB 0.0s done
+#5 DONE 0.0s
+
+#7 [stage-1 1/4] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#7 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.0s done
+#7 DONE 0.0s
+
+#8 [stage-1 2/4] WORKDIR /tmp
+#8 CACHED
+
+#9 [builder 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [builder 3/6] COPY go.mod ./
+#10 DONE 0.0s
+
+#11 [builder 4/6] RUN go mod download
+#11 DONE 22.7s
+
+#12 [builder 5/6] COPY . .
+#12 DONE 0.2s
+
+#13 [builder 6/6] RUN mkdir -p /out &&     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/pink .
+#13 0.203 pkg/log/log.go:4:2: missing go.sum entry for module providing package github.com/natefinch/lumberjack (imported by github.com/busgo/pink/pkg/log); to add:
+#13 0.203 	go get github.com/busgo/pink/pkg/log
+#13 0.203 pkg/log/log.go:5:2: missing go.sum entry for module providing package go.uber.org/zap (imported by github.com/busgo/pink/pkg/log); to add:
+#13 0.203 	go get github.com/busgo/pink/pkg/log
+#13 0.203 pkg/log/log.go:6:2: missing go.sum entry for module providing package go.uber.org/zap/zapcore (imported by github.com/busgo/pink/pkg/log); to add:
+#13 0.203 	go get github.com/busgo/pink/pkg/log
+#13 0.203 conf/app.go:5:2: missing go.sum entry for module providing package github.com/spf13/viper (imported by github.com/busgo/pink/conf); to add:
+#13 0.203 	go get github.com/busgo/pink/conf
+#13 0.203 db/db.go:6:2: missing go.sum entry for module providing package github.com/go-sql-driver/mysql (imported by github.com/busgo/pink/db); to add:
+#13 0.203 	go get github.com/busgo/pink/db
+#13 0.203 db/db.go:7:2: missing go.sum entry for module providing package github.com/jmoiron/sqlx (imported by github.com/busgo/pink/db); to add:
+#13 0.203 	go get github.com/busgo/pink/db
+#13 0.203 pkg/etcd/etcd.go:6:2: missing go.sum entry for module providing package go.etcd.io/etcd/api/v3/mvccpb (imported by github.com/busgo/pink/pkg/etcd); to add:
+#13 0.203 	go get github.com/busgo/pink/pkg/etcd
+#13 0.203 pkg/etcd/etcd.go:7:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3 (imported by github.com/busgo/pink/pkg/etcd); to add:
+#13 0.203 	go get github.com/busgo/pink/pkg/etcd
+#13 0.203 pkg/etcd/etcd.go:8:2: missing go.sum entry for module providing package go.etcd.io/etcd/client/v3/concurrency (imported by github.com/busgo/pink/node); to add:
+#13 0.203 	go get github.com/busgo/pink/node
+#13 0.203 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
+#13 0.203 	go get github.com/busgo/pink/schedule
+#13 0.203 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
+#13 0.203 	go get github.com/busgo/pink/http
+#13 0.203 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
+#13 0.203 	go get github.com/busgo/pink/node
+#13 0.203 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
+#13 0.203 	go get github.com/busgo/pink/http
+#13 0.203 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig (imported by github.com/busgo/pink); to add:
+#13 0.203 	go get github.com/busgo/pink
+#13 ERROR: process "/bin/sh -c mkdir -p /out &&     CGO_ENABLED=0 go build -trimpath -ldflags=\"-s -w\" -o /out/pink ." did not complete successfully: exit code: 1
+------
+ > [builder 6/6] RUN mkdir -p /out &&     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/pink .:
+0.203 pkg/protocol/protocol.go:7:8: missing go.sum entry for module providing package github.com/robfig/cron (imported by github.com/busgo/pink/schedule); to add:
+0.203 	go get github.com/busgo/pink/schedule
+0.203 http/handler/base.go:5:2: missing go.sum entry for module providing package github.com/labstack/echo/v4 (imported by github.com/busgo/pink/http); to add:
+0.203 	go get github.com/busgo/pink/http
+0.203 node/node.go:14:2: missing go.sum entry for module providing package github.com/segmentio/ksuid (imported by github.com/busgo/pink/node); to add:
+0.203 	go get github.com/busgo/pink/node
+0.203 http/http.go:11:2: missing go.sum entry for module providing package github.com/labstack/echo/v4/middleware (imported by github.com/busgo/pink/http); to add:
+0.203 	go get github.com/busgo/pink/http
+0.203 main.go:17:2: missing go.sum entry for module providing package go.uber.org/dig (imported by github.com/busgo/pink); to add:
+0.203 	go get github.com/busgo/pink
+------
+Dockerfile:10
+--------------------
+   9 |     
+  10 | >>> RUN mkdir -p /out && \
+  11 | >>>     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/pink .
+  12 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c mkdir -p /out &&     CGO_ENABLED=0 go build -trimpath -ldflags=\"-s -w\" -o /out/pink ." did not complete successfully: exit code: 1

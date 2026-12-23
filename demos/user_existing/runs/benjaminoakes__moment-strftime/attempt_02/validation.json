@@ -1,7 +1,7 @@
 {
   "smoke": {
     "passed": false,
-    "duration_s": 0.12072038650512695,
+    "duration_s": 0.15764379501342773,
     "still_running": false,
     "exit_code": 1,
     "mode": "either",
@@ -51,13 +51,16 @@
   },
   "static_match": true,
   "functional": {
-    "passed": true,
+    "passed": false,
     "exit_code": 0,
-    "duration_s": 0.42691898345947266,
+    "duration_s": 0.45375967025756836,
     "timed_out": false,
-    "log_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\n..........................................\n\nFinished in 0.015 seconds\n42 tests, 54 assertions, 0 failures, 0 skipped\n\n\n\n"
+    "reason": "no_tests_detected",
+    "evidence": ".5.0 test > jasmine-node spec File: /usr/local/npm/spec is missing.",
+    "test_counts": null,
+    "log_tail": "\n> moment-strftime@0.5.0 test\n> jasmine-node spec\n\nFile: /usr/local/npm/spec is missing.\n\n"
   },
   "validated": false,
-  "functional_passed": true,
+  "functional_passed": false,
   "verification_passed": false
 }

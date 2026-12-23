@@ -1,0 +1,98 @@
+
+#0 building with "dp-user_existing-benjaminoakes-moment-strftime" instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 277B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:latest
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/node:latest@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
+#4 resolve docker.io/library/node:latest@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 done
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 2.52kB done
+#5 DONE 0.0s
+
+#6 [2/5] RUN mkdir -p /usr/local/npm
+#6 DONE 0.1s
+
+#7 [3/5] WORKDIR /usr/local/npm/
+#7 DONE 0.0s
+
+#8 [4/5] COPY . /usr/local/npm/
+#8 DONE 0.0s
+
+#9 [5/5] RUN npm install --ignore-scripts
+#9 0.850 npm warn deprecated minimatch@0.2.14: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue
+#9 0.850 npm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue
+#9 0.861 npm warn deprecated mkdirp@0.3.5: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)
+#9 0.865 npm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#9 0.895 npm warn deprecated coffee-script@1.12.7: CoffeeScript on NPM has moved to "coffeescript" (no hyphen)
+#9 0.904 npm warn deprecated jasmine-node@1.14.5: jasmine-node 1.x & 2.x are deprecated, with known vulnerability in jasmine-growl-reporter pre-2.0.0
+#9 1.193 
+#9 1.193 added 18 packages, and audited 19 packages in 1s
+#9 1.194 
+#9 1.194 1 package is looking for funding
+#9 1.194   run `npm fund` for details
+#9 1.199 
+#9 1.199 7 vulnerabilities (4 high, 3 critical)
+#9 1.199 
+#9 1.199 To address all issues, run:
+#9 1.199   npm audit fix --force
+#9 1.199 
+#9 1.199 Run `npm audit` for details.
+#9 1.200 npm notice
+#9 1.200 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#9 1.200 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#9 1.200 npm notice To update run: npm install -g npm@12.2.3
+#9 1.200 npm notice
+#9 DONE 1.3s
+
+#10 exporting to docker image format
+#10 exporting layers
+#10 exporting layers 0.6s done
+#10 exporting manifest sha256:955aaa6ac4f79ff10a19f09ff7ac7de0685fd90a8c51c8e55ba2d259ab29ca89 done
+#10 exporting config sha256:8f0c2e90f44a189e12dbc0ea4332e9f0fa9b99db19901f66558f17ac816e6262 done
+#10 sending tarball
+#10 ...
+
+#11 importing to docker
+#11 loading layer bef60947315b 524.29kB / 49.50MB
+#11 loading layer 7524630667d0 262.14kB / 25.62MB
+#11 loading layer 8dffe722b356 557.06kB / 68.01MB
+#11 loading layer e39f07b694e8 82.44MB / 237.55MB 2.1s
+#11 loading layer e39f07b694e8 230.62MB / 237.55MB 4.1s
+#11 loading layer 6bb4a7535638 3.33kB / 3.33kB
+#11 loading layer 65d9aaf7d0b8 557.06kB / 66.15MB
+#11 loading layer 6ca250f9d273 446B / 446B
+#11 loading layer 2727bb1b5ddc 138B / 138B
+#11 loading layer 5f70bf18a086 32B / 32B
+#11 loading layer 55eb2ca939fd 29.13kB / 29.13kB
+#11 loading layer 29f1ff1e7bd9 65.54kB / 6.52MB
+#11 loading layer e39f07b694e8 237.55MB / 237.55MB 7.3s done
+#11 loading layer bef60947315b 49.50MB / 49.50MB 11.1s done
+#11 loading layer 7524630667d0 25.62MB / 25.62MB 9.7s done
+#11 loading layer 8dffe722b356 68.01MB / 68.01MB 9.2s done
+#11 loading layer 6bb4a7535638 3.33kB / 3.33kB 2.4s done
+#11 loading layer 65d9aaf7d0b8 66.15MB / 66.15MB 2.3s done
+#11 loading layer 6ca250f9d273 446B / 446B 0.6s done
+#11 loading layer 2727bb1b5ddc 138B / 138B 0.6s done
+#11 loading layer 5f70bf18a086 32B / 32B 0.6s done
+#11 loading layer 55eb2ca939fd 29.13kB / 29.13kB 0.6s done
+#11 loading layer 29f1ff1e7bd9 6.52MB / 6.52MB 0.6s done
+#11 DONE 11.1s
+
+#10 exporting to docker image format
+#10 sending tarball 13.2s done
+#10 DONE 13.8s
+
+ [33m2 warnings found (use docker --debug to expand):
+[0m - LegacyKeyValueFormat: "ENV key=value" should be used instead of legacy "ENV key value" format (line 4)
+ - LegacyKeyValueFormat: "ENV key=value" should be used instead of legacy "ENV key value" format (line 5)

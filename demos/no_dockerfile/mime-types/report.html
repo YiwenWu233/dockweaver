@@ -81,106 +81,123 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
 </style>
 </head>
 <body>
-<header class="hero"><div><div class="eyebrow">DockWeaver · Run Report</div><h1>jshttp__mime-types</h1><div class="subtitle">https://github.com/jshttp/mime-types · commit <code>3a1187ee2138</code> · 2026-12-22T04:44:35.387196+00:00</div></div><div class="status"><span class="badge ok">functional_verified</span></div></header><section class="cards"><div class="card good"><div class="card-label">Build (L0)</div><div class="card-value">pass</div></div><div class="card good"><div class="card-label">Runtime (L1)</div><div class="card-value">pass</div></div><div class="card good"><div class="card-label">Functional (L2)</div><div class="card-value">pass</div></div><div class="card"><div class="card-label">Repair rounds</div><div class="card-value">2</div></div><div class="card"><div class="card-label">LLM calls</div><div class="card-value">4</div></div><div class="card"><div class="card-label">Total tokens</div><div class="card-value">17,890</div></div><div class="card"><div class="card-label">Wall time</div><div class="card-value">68.1s</div></div></section><section class="legend"><h2>Verification status tiers</h2><p class="muted">This run is <strong>functional_verified</strong>: L0 build + L1 runtime + L2 functional probe all passed.</p><ul><li><code>functional_verified</code> — L0 build + L1 runtime + L2 functional probe all passed.</li><li><code>runtime_verified</code> — L0 build + L1 runtime passed; no L2 functional probe was supplied.</li><li><code>build_only</code> — L0 build passed, but L1 runtime or L2 functional verification did not pass.</li><li><code>failed</code> — L0 build failed.</li><li><code>error</code> — Run aborted with an unexpected exception.</li></ul></section><nav class="toc"><a href="#overview">Overview</a><a href="#leakage">Leakage guard (no-op)</a><a href="#kg">KG provenance</a><a href="#timeline">Attempt timeline</a><a href="#cost">Tokens &amp; time</a><a href="#config">Configuration</a></nav><section id="overview"><h2>Overview</h2><table class="kv"><tr><th>Repository</th><td>jshttp__mime-types</td></tr><tr><th>Repository URL</th><td>https://github.com/jshttp/mime-types</td></tr><tr><th>Commit</th><td>3a1187ee21388efe46b916d4991589d595bcb26c</td></tr><tr><th>Mode</th><td>from_scratch (no existing Dockerfile)</td></tr><tr><th>Original Dockerfile present</th><td>False</td></tr><tr><th>Language</th><td>Node.js</td></tr><tr><th>Functional probe</th><td>npm test</td></tr><tr><th>Model</th><td>deepseek-flash</td></tr><tr><th>Run ID</th><td>mime-types</td></tr><tr><th>Method</th><td>dweaver</td></tr><tr><th>Status</th><td>functional_verified</td></tr><tr><th>Status meaning</th><td>L0 build + L1 runtime + L2 functional probe all passed.</td></tr><tr><th>Repair rounds</th><td>2</td></tr><tr><th>Verification success (L0+L1[+L2])</th><td>True</td></tr><tr><th>Legacy static-gated validated</th><td>False</td></tr><tr><th>Exact command</th><td>dweaver generate https://github.com/jshttp/mime-types --commit 3a1187ee21388efe46b916d4991589d595bcb26c --out demos/no_dockerfile/mime-types --kg data/kg/docs_kg.json --functional-probe &#x27;npm test&#x27; --max-rounds 3</td></tr></table></section><section id="leakage"><h2>Leakage guard (from-scratch mode)</h2><div class="callout ok"><strong>Leakage guard verified.</strong> No original Dockerfile or Containerfile was present in the repository; the working tree was verified clean before any LLM call. The generation prompt contains only the repository tree and selected source files. Generated Dockerfiles live outside the repository context.</div><table class="kv"><tr><th>Archived original Dockerfiles</th><td>0</td></tr><tr><th>Dockerfiles in worktree before archiving</th><td>0</td></tr><tr><th>Dockerfiles in worktree after archiving</th><td>0</td></tr><tr><th>Verified clean before generation</th><td>True</td></tr><tr><th>Archive location</th><td>work/reference/jshttp__mime-types</td></tr></table></section><section id="kg"><h2>KG provenance &amp; retrieval</h2><table class="kv"><tr><th>KG file</th><td>data/kg/docs_kg.json</td></tr><tr><th>KG sha256</th><td>30448dd71d8a6c8630943d7e59df3f6c265a480f36821f6d1661e788542ac46a</td></tr><tr><th>Schema validation</th><td>valid</td></tr><tr><th>Nodes / edges</th><td>58 / 63</td></tr><tr><th>Provenance source types</th><td>official_docs: 58</td></tr><tr><th>Retrieved at</th><td>2026-12-22: 58</td></tr></table><div class="callout ok"><strong>KG provenance overlap check passed:</strong> 0 provenance references to <code>https://github.com/jshttp/mime-types</code>.</div><p><strong>Pilot-manifest overlap audit</strong></p><ul><li>data/manifests/pilot_24_checkedout.jsonl: checked 24, overlapping repos = 0</li><li>data/manifests/pilot_24.jsonl: checked 24, overlapping repos = 0</li><li>data/manifests/demo_repos.jsonl: checked 3, overlapping repos = 0</li></ul><h3>Node types</h3><table class="compact"><thead><tr><th>type</th><th>count</th></tr></thead><tbody><tr><td>BaseImage</td><td>5</td></tr><tr><td>Error</td><td>5</td></tr><tr><td>Exemplar</td><td>4</td></tr><tr><td>Instruction</td><td>22</td></tr><tr><td>Language</td><td>4</td></tr><tr><td>Rule</td><td>12</td></tr><tr><td>Solution</td><td>6</td></tr></tbody></table><h3>Retrieved generation path</h3><table class="kv"><tr><th>Language path</th><td>nodejs</td></tr><tr><th>Recommended base image</th><td>node:20-alpine</td></tr><tr><th>Base image provenance</th><td>https://hub.docker.com/_/node</td></tr><tr><th>Exemplar</th><td>Node.js-Express-Best-Practice</td></tr><tr><th>Exemplar provenance</th><td>https://docs.docker.com/build/building/best-practices/</td></tr><tr><th>Good instructions</th><td>3</td></tr><tr><th>Anti-pattern instructions</th><td>2</td></tr></table></section><section id="timeline"><h2>Attempt timeline</h2><div style="text-align:right"><button id="toggle-details" class="button" type="button">Expand all</button></div><article class="attempt" id="attempt-1"><div class="attempt-head"><h3>Attempt 1</h3><div class="badges"><span class="badge ok">Build L0: pass</span><span class="badge ok">Runtime L1: pass</span><span class="badge bad">Functional L2: fail</span><span class="badge neutral">Static L3: n/a (no original Dockerfile)</span></div></div><div class="muted small">Dockerfile sha256 <code>f61efc43a75f0b7402b83a8275e38af7114c244655a78cf988be8e37bb5e0f26</code> · build 15.4s · exit 0</div><details open><summary>Generated Dockerfile (attempt 1)</summary><pre class="code">FROM node:20-alpine
-
-ENV NODE_ENV=production
-
+<header class="hero"><div><div class="eyebrow">DockWeaver · Run Report</div><h1>jshttp__mime-types</h1><div class="subtitle">https://github.com/jshttp/mime-types · commit <code>3a1187ee2138</code> · 2026-12-23T02:21:50.402849+00:00</div></div><div class="status"><span class="badge ok">functional_verified</span></div></header><section class="cards"><div class="card good"><div class="card-label">Build (L0)</div><div class="card-value">pass</div></div><div class="card good"><div class="card-label">Runtime (L1)</div><div class="card-value">pass</div></div><div class="card good"><div class="card-label">Functional (L2)</div><div class="card-value">pass</div></div><div class="card"><div class="card-label">Repair rounds</div><div class="card-value">3</div></div><div class="card"><div class="card-label">LLM calls</div><div class="card-value">5</div></div><div class="card"><div class="card-label">Total tokens</div><div class="card-value">28,566</div></div><div class="card"><div class="card-label">Wall time</div><div class="card-value">134.9s</div></div></section><section class="legend"><h2>Verification status tiers</h2><p class="muted">This run is <strong>functional_verified</strong>: L0 build + L1 runtime + L2 functional probe all passed.</p><ul><li><code>functional_verified</code> — L0 build + L1 runtime + L2 functional probe all passed.</li><li><code>runtime_verified</code> — L0 build + L1 runtime passed; no L2 functional probe was supplied.</li><li><code>build_only</code> — L0 build passed, but L1 runtime or L2 functional verification did not pass.</li><li><code>failed</code> — L0 build failed.</li><li><code>error</code> — Run aborted with an unexpected exception.</li></ul></section><nav class="toc"><a href="#overview">Overview</a><a href="#leakage">Leakage guard (no-op)</a><a href="#kg">KG provenance</a><a href="#timeline">Attempt timeline</a><a href="#cost">Tokens &amp; time</a><a href="#config">Configuration</a></nav><section id="overview"><h2>Overview</h2><table class="kv"><tr><th>Repository</th><td>jshttp__mime-types</td></tr><tr><th>Repository URL</th><td>https://github.com/jshttp/mime-types</td></tr><tr><th>Commit</th><td>3a1187ee21388efe46b916d4991589d595bcb26c</td></tr><tr><th>Mode</th><td>from_scratch (no existing Dockerfile)</td></tr><tr><th>Original Dockerfile present</th><td>False</td></tr><tr><th>Existing Dockerfile used as starting point</th><td>False</td></tr><tr><th>Initial attempt source</th><td>generated</td></tr><tr><th>Language</th><td>Node.js</td></tr><tr><th>Functional probe</th><td>npm test</td></tr><tr><th>Functional probe source</th><td>user</td></tr><tr><th>Functional probe rule</th><td>user</td></tr><tr><th>Functional probe evidence</th><td>cli:--functional-probe</td></tr><tr><th>Functional probe reason</th><td>explicit --functional-probe</td></tr><tr><th>Model</th><td>deepseek-flash</td></tr><tr><th>Run ID</th><td>mime-types</td></tr><tr><th>Method</th><td>dweaver</td></tr><tr><th>Status</th><td>functional_verified</td></tr><tr><th>Status meaning</th><td>L0 build + L1 runtime + L2 functional probe all passed.</td></tr><tr><th>Repair rounds</th><td>3</td></tr><tr><th>Verification success (L0+L1[+L2])</th><td>True</td></tr><tr><th>Legacy static-gated validated</th><td>False</td></tr><tr><th>LLM required</th><td>True</td></tr><tr><th>Exact command</th><td>dweaver generate https://github.com/jshttp/mime-types --commit 3a1187ee21388efe46b916d4991589d595bcb26c --out demos/no_dockerfile/mime-types --kg data/kg/docs_kg.json --functional-probe &#x27;npm test&#x27; --max-rounds 3</td></tr></table></section><section id="leakage"><h2>Leakage guard (from-scratch mode)</h2><div class="callout ok"><strong>Leakage guard verified.</strong> No original Dockerfile or Containerfile was present in the repository; the working tree was verified clean before any LLM call. The generation prompt contains only the repository tree and selected source files. Generated Dockerfiles live outside the repository context.</div><table class="kv"><tr><th>Archived original Dockerfiles</th><td>0</td></tr><tr><th>Dockerfiles in worktree before archiving</th><td>0</td></tr><tr><th>Dockerfiles in worktree after archiving</th><td>0</td></tr><tr><th>Verified clean before generation</th><td>True</td></tr></table></section><section id="kg"><h2>KG provenance &amp; retrieval</h2><table class="kv"><tr><th>KG file</th><td>data/kg/docs_kg.json</td></tr><tr><th>KG sha256</th><td>30448dd71d8a6c8630943d7e59df3f6c265a480f36821f6d1661e788542ac46a</td></tr><tr><th>Schema validation</th><td>valid</td></tr><tr><th>Nodes / edges</th><td>58 / 63</td></tr><tr><th>Provenance source types</th><td>official_docs: 58</td></tr><tr><th>Retrieved at</th><td>2026-12-22: 58</td></tr></table><div class="callout ok"><strong>KG provenance overlap check passed:</strong> 0 provenance references to <code>https://github.com/jshttp/mime-types</code>.</div><p><strong>Pilot-manifest overlap audit</strong></p><ul><li>data/manifests/pilot_24_checkedout.jsonl: checked 24, overlapping repos = 0</li><li>data/manifests/pilot_24.jsonl: checked 24, overlapping repos = 0</li><li>data/manifests/demo_repos.jsonl: checked 5, overlapping repos = 0</li></ul><h3>Node types</h3><table class="compact"><thead><tr><th>type</th><th>count</th></tr></thead><tbody><tr><td>BaseImage</td><td>5</td></tr><tr><td>Error</td><td>5</td></tr><tr><td>Exemplar</td><td>4</td></tr><tr><td>Instruction</td><td>22</td></tr><tr><td>Language</td><td>4</td></tr><tr><td>Rule</td><td>12</td></tr><tr><td>Solution</td><td>6</td></tr></tbody></table><h3>Retrieved generation path</h3><table class="kv"><tr><th>Language path</th><td>nodejs</td></tr><tr><th>Recommended base image</th><td>node:20-alpine</td></tr><tr><th>Base image provenance</th><td>https://hub.docker.com/_/node</td></tr><tr><th>Exemplar</th><td>Node.js-Express-Best-Practice</td></tr><tr><th>Exemplar provenance</th><td>https://docs.docker.com/build/building/best-practices/</td></tr><tr><th>Good instructions</th><td>3</td></tr><tr><th>Anti-pattern instructions</th><td>2</td></tr></table></section><section id="timeline"><h2>Attempt timeline</h2><div style="text-align:right"><button id="toggle-details" class="button" type="button">Expand all</button></div><article class="attempt" id="attempt-1"><div class="attempt-head"><h3>Attempt 1</h3><div class="badges"><span class="badge bad">Build L0: fail</span><span class="badge neutral">Runtime L1: n/a</span><span class="badge neutral">Functional L2: n/a</span><span class="badge neutral">source: generated</span><span class="badge neutral">Static L3: n/a</span></div></div><div class="muted small">Dockerfile sha256 <code>62d5e0eba3cd49bc9d8bd7fdab64a4286abbf76f55d3fc2384d4aa02bf3ebc89</code> · build 9.6s · exit 1</div><details open><summary>Generated Dockerfile (attempt 1, source: generated)</summary><pre class="code">FROM node:20-alpine
 WORKDIR /app
-
-# Copy dependency manifests first for better layer caching
 COPY package*.json ./
-
-# Install only production dependencies (fallback to npm install if no lockfile)
-RUN npm ci --omit=dev --no-audit --no-fund \
-    || npm install --omit=dev --no-audit --no-fund \
-    &amp;&amp; npm cache clean --force
-
-# Copy library source files (package.json already present from earlier layer)
+RUN npm ci --omit=dev &amp;&amp; npm cache clean --force
 COPY index.js mimeScore.js ./
-
-# Create non-root user and grant ownership of the app directory
 RUN addgroup -S app &amp;&amp; adduser -S app -G app &amp;&amp; chown -R app:app /app
-
 USER app
-
-# Verify that the entry module loads correctly in the built image
-RUN node -e &quot;const m = require(&#x27;./&#x27;); if (m.lookup(&#x27;file.json&#x27;) !== &#x27;application/json&#x27;) process.exit(1)&quot;
-
-# This is a library package with no server/CLI; default to the Node REPL
-CMD [&quot;node&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>True</td></tr><tr><th>Exit code</th><td>0</td></tr><tr><th>Duration</th><td>15.4s</td></tr><tr><th>Image tag</th><td>dw-mime-types-jshttp-mime-types-r1</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-mime-types-jshttp-mime-types --no-cache --pull --load --progress=plain -t dw-mime-types-jshttp-mime-types-r1 -f demos/no_dockerfile/mime-types/runs/jshttp__mime-types/attempt_01/Dockerfile demos/no_dockerfile/mime-types/work/repos/jshttp__mime-types</code></p></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">… (truncated)
-4a496efa397b3db96603b1c009c797cfdde77bea8b3287 38.80MB / 43.23MB 3.2s
-#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 41.94MB / 43.23MB 3.5s
-#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 43.23MB / 43.23MB 3.6s done
+CMD [&quot;node&quot;, &quot;-e&quot;, &quot;const mime = require(&#x27;./&#x27;); if (mime.lookup(&#x27;json&#x27;) !== &#x27;application/json&#x27;) process.exit(1)&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>False</td></tr><tr><th>Exit code</th><td>1</td></tr><tr><th>Duration</th><td>9.6s</td></tr><tr><th>Image tag</th><td>dw-mime-types-jshttp-mime-types-r1</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-mime-types-jshttp-mime-types --no-cache --pull --load --progress=plain -t dw-mime-types-jshttp-mime-types-r1 -f demos/no_dockerfile/mime-types/runs/jshttp__mime-types/attempt_01/Dockerfile demos/no_dockerfile/mime-types/work/repos/jshttp__mime-types</code></p><p><strong>Error tail</strong></p><pre class="log" style="max-height:260px">… (truncated)
+un an install with npm@5 or
+#9 0.493 npm error later to generate a package-lock.json file, then try again.
+#9 0.493 npm error
+#9 0.493 npm error Clean install a project
+#9 0.493 npm error
+#9 0.493 npm error Usage:
+#9 0.493 npm error npm ci
+#9 0.493 npm error
+#9 0.493 npm error Options:
+#9 0.493 npm error [--install-strategy &lt;hoisted|nested|shallow|linked&gt;] [--legacy-bundling]
+#9 0.493 npm error [--global-style] [--omit &lt;dev|optional|peer&gt; [--omit &lt;dev|optional|peer&gt; ...]]
+#9 0.493 npm error [--include &lt;prod|dev|optional|peer&gt; [--include &lt;prod|dev|optional|peer&gt; ...]]
+#9 0.493 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]
+#9 0.493 npm error [--no-bin-links] [--no-fund] [--dry-run]
+#9 0.493 npm error [-w|--workspace &lt;workspace-name&gt; [-w|--workspace &lt;workspace-name&gt; ...]]
+#9 0.493 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]
+#9 0.493 npm error
+#9 0.493 npm error aliases: clean-install, ic, install-clean, isntall-clean
+#9 0.493 npm error
+#9 0.493 npm error Run &quot;npm help ci&quot; for more info
+#9 0.496 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-23T02_22_05_563Z-debug-0.log
+#9 ERROR: process &quot;/bin/sh -c npm ci --omit=dev &amp;&amp; npm cache clean --force&quot; did not complete successfully: exit code: 1
+------
+ &gt; [4/6] RUN npm ci --omit=dev &amp;&amp; npm cache clean --force:
+0.493 npm error [--include &lt;prod|dev|optional|peer&gt; [--include &lt;prod|dev|optional|peer&gt; ...]]
+0.493 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]
+0.493 npm error [--no-bin-links] [--no-fund] [--dry-run]
+0.493 npm error [-w|--workspace &lt;workspace-name&gt; [-w|--workspace &lt;workspace-name&gt; ...]]
+0.493 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]
+0.493 npm error
+0.493 npm error aliases: clean-install, ic, install-clean, isntall-clean
+0.493 npm error
+0.493 npm error Run &quot;npm help ci&quot; for more info
+0.496 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-23T02_22_05_563Z-debug-0.log
+------
+Dockerfile:4
+--------------------
+   2 |     WORKDIR /app
+   3 |     COPY package*.json ./
+   4 | &gt;&gt;&gt; RUN npm ci --omit=dev &amp;&amp; npm cache clean --force
+   5 |     COPY index.js mimeScore.js ./
+   6 |     RUN addgroup -S app &amp;&amp; adduser -S app -G app &amp;&amp; chown -R app:app /app
+--------------------
+ERROR: failed to build: failed to solve: process &quot;/bin/sh -c npm ci --omit=dev &amp;&amp; npm cache clean --force&quot; did not complete successfully: exit code: 1</pre></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">… (truncated)
+8b3287 40.89MB / 43.23MB 3.3s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 43.23MB / 43.23MB 3.5s done
 #6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287
-#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 0.8s done
-#6 DONE 4.4s
+#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 0.7s done
+#6 DONE 4.3s
 
-#6 [1/7] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#6 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
 #6 extracting sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 0.0s done
 #6 extracting sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 done
-#6 DONE 4.5s
+#6 DONE 4.3s
 
-#7 [2/7] WORKDIR /app
+#7 [2/6] WORKDIR /app
 #7 DONE 0.1s
 
-#8 [3/7] COPY package*.json ./
+#8 [3/6] COPY package*.json ./
 #8 DONE 0.0s
 
-#9 [4/7] RUN npm ci --omit=dev --no-audit --no-fund     || npm install --omit=dev --no-audit --no-fund     &amp;&amp; npm cache clean --force
-#9 0.496 npm error code EUSAGE
-#9 0.496 npm error
-#9 0.496 npm error The `npm ci` command can only install with an existing package-lock.json or
-#9 0.496 npm error npm-shrinkwrap.json with lockfileVersion &gt;= 1. Run an install with npm@5 or
-#9 0.496 npm error later to generate a package-lock.json file, then try again.
-#9 0.496 npm error
-#9 0.496 npm error Clean install a project
-#9 0.496 npm error
-#9 0.496 npm error Usage:
-#9 0.496 npm error npm ci
-#9 0.496 npm error
-#9 0.496 npm error Options:
-#9 0.496 npm error [--install-strategy &lt;hoisted|nested|shallow|linked&gt;] [--legacy-bundling]
-#9 0.496 npm error [--global-style] [--omit &lt;dev|optional|peer&gt; [--omit &lt;dev|optional|peer&gt; ...]]
-#9 0.496 npm error [--include &lt;prod|dev|optional|peer&gt; [--include &lt;prod|dev|optional|peer&gt; ...]]
-#9 0.496 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]
-#9 0.496 npm error [--no-bin-links] [--no-fund] [--dry-run]
-#9 0.496 npm error [-w|--workspace &lt;workspace-name&gt; [-w|--workspace &lt;workspace-name&gt; ...]]
-#9 0.496 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]
-#9 0.496 npm error
-#9 0.496 npm error aliases: clean-install, ic, install-clean, isntall-clean
-#9 0.496 npm error
-#9 0.496 npm error Run &quot;npm help ci&quot; for more info
-#9 0.498 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-22T04_44_53_914Z-debug-0.log
-#9 5.102 
-#9 5.102 added 1 package in 5s
-#9 5.223 npm warn using --force Recommended protections disabled.
-#9 DONE 5.5s
-
-#10 [5/7] COPY index.js mimeScore.js ./
-#10 DONE 0.0s
-
-#11 [6/7] RUN addgroup -S app &amp;&amp; adduser -S app -G app &amp;&amp; chown -R app:app /app
-#11 DONE 0.1s
-
-#12 [7/7] RUN node -e &quot;const m = require(&#x27;./&#x27;); if (m.lookup(&#x27;file.json&#x27;) !== &#x27;application/json&#x27;) process.exit(1)&quot;
-#12 DONE 0.1s
-
-#13 exporting to docker image format
-#13 exporting layers 0.1s done
-#13 exporting manifest sha256:ffc083e2057a733e3d0f4eb40cdf9e7e88b5661c2fb781b290a782a6ce4ff484 done
-#13 exporting config sha256:64cd108617a83be184e0625cab29bf9c2f6cac5dda714a066cc46a94afd275c7 done
-#13 sending tarball
-#13 sending tarball 0.3s done
-#13 DONE 0.5s
-
-#14 importing to docker
-#14 loading layer 6486155f4bb3 93B / 93B 0.1s done
-#14 loading layer 7d7846e79442 722B / 722B 0.1s done
-#14 loading layer 4d579479c232 109.95kB / 109.95kB 0.1s done
-#14 loading layer 850a65e5808a 2.32kB / 2.32kB 0.1s done
-#14 loading layer ebef766b8ea5 82.31kB / 82.31kB 0.0s done
-#14 loading layer 5f70bf18a086 32B / 32B 0.0s done
-#14 DONE 0.1s</pre><details><summary>Full build log (6,055 chars)</summary><pre class="log" style="max-height:460px">
+#9 [4/6] RUN npm ci --omit=dev &amp;&amp; npm cache clean --force
+#9 0.493 npm error code EUSAGE
+#9 0.493 npm error
+#9 0.493 npm error The `npm ci` command can only install with an existing package-lock.json or
+#9 0.493 npm error npm-shrinkwrap.json with lockfileVersion &gt;= 1. Run an install with npm@5 or
+#9 0.493 npm error later to generate a package-lock.json file, then try again.
+#9 0.493 npm error
+#9 0.493 npm error Clean install a project
+#9 0.493 npm error
+#9 0.493 npm error Usage:
+#9 0.493 npm error npm ci
+#9 0.493 npm error
+#9 0.493 npm error Options:
+#9 0.493 npm error [--install-strategy &lt;hoisted|nested|shallow|linked&gt;] [--legacy-bundling]
+#9 0.493 npm error [--global-style] [--omit &lt;dev|optional|peer&gt; [--omit &lt;dev|optional|peer&gt; ...]]
+#9 0.493 npm error [--include &lt;prod|dev|optional|peer&gt; [--include &lt;prod|dev|optional|peer&gt; ...]]
+#9 0.493 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]
+#9 0.493 npm error [--no-bin-links] [--no-fund] [--dry-run]
+#9 0.493 npm error [-w|--workspace &lt;workspace-name&gt; [-w|--workspace &lt;workspace-name&gt; ...]]
+#9 0.493 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]
+#9 0.493 npm error
+#9 0.493 npm error aliases: clean-install, ic, install-clean, isntall-clean
+#9 0.493 npm error
+#9 0.493 npm error Run &quot;npm help ci&quot; for more info
+#9 0.496 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-23T02_22_05_563Z-debug-0.log
+#9 ERROR: process &quot;/bin/sh -c npm ci --omit=dev &amp;&amp; npm cache clean --force&quot; did not complete successfully: exit code: 1
+------
+ &gt; [4/6] RUN npm ci --omit=dev &amp;&amp; npm cache clean --force:
+0.493 npm error [--include &lt;prod|dev|optional|peer&gt; [--include &lt;prod|dev|optional|peer&gt; ...]]
+0.493 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]
+0.493 npm error [--no-bin-links] [--no-fund] [--dry-run]
+0.493 npm error [-w|--workspace &lt;workspace-name&gt; [-w|--workspace &lt;workspace-name&gt; ...]]
+0.493 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]
+0.493 npm error
+0.493 npm error aliases: clean-install, ic, install-clean, isntall-clean
+0.493 npm error
+0.493 npm error Run &quot;npm help ci&quot; for more info
+0.496 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-23T02_22_05_563Z-debug-0.log
+------
+Dockerfile:4
+--------------------
+   2 |     WORKDIR /app
+   3 |     COPY package*.json ./
+   4 | &gt;&gt;&gt; RUN npm ci --omit=dev &amp;&amp; npm cache clean --force
+   5 |     COPY index.js mimeScore.js ./
+   6 |     RUN addgroup -S app &amp;&amp; adduser -S app -G app &amp;&amp; chown -R app:app /app
+--------------------
+ERROR: failed to build: failed to solve: process &quot;/bin/sh -c npm ci --omit=dev &amp;&amp; npm cache clean --force&quot; did not complete successfully: exit code: 1</pre><details><summary>Full build log (6,192 chars)</summary><pre class="log" style="max-height:460px">
 #0 building with &quot;dp-mime-types-jshttp-mime-types&quot; instance using docker-container driver
 
 #1 [internal] booting buildkit
@@ -188,10 +205,10 @@ CMD [&quot;node&quot;]</pre></details><div class="grid2"><div><h4>Build result (
 #1 pulling image moby/buildkit:buildx-stable-1 1.8s done
 #1 creating container buildx_buildkit_dp-mime-types-jshttp-mime-types0
 #1 creating container buildx_buildkit_dp-mime-types-jshttp-mime-types0 0.4s done
-#1 DONE 2.1s
+#1 DONE 2.2s
 
 #2 [internal] load build definition from Dockerfile
-#2 transferring dockerfile: 902B done
+#2 transferring dockerfile: 365B done
 #2 DONE 0.0s
 
 #3 [internal] load metadata for docker.io/library/node:20-alpine
@@ -205,98 +222,230 @@ CMD [&quot;node&quot;]</pre></details><div class="grid2"><div><h4>Build result (
 #5 transferring context: 7.43kB done
 #5 DONE 0.0s
 
-#6 [1/7] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#6 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
 #6 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 done
 #6 sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 0B / 445B 0.2s
 #6 sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 445B / 445B 0.3s done
 #6 sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 0B / 1.26MB 0.2s
-#6 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 0B / 3.86MB 0.2s
 #6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 0B / 43.23MB 0.2s
+#6 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 0B / 3.86MB 0.2s
 #6 sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 1.26MB / 1.26MB 0.5s done
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 9.86MB / 43.23MB 0.8s
 #6 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 3.86MB / 3.86MB 0.8s done
-#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 11.53MB / 43.23MB 0.8s
 #6 extracting sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 0.1s done
 #6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 14.68MB / 43.23MB 1.1s
 #6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 17.83MB / 43.23MB 1.4s
-#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 20.97MB / 43.23MB 1.5s
-#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 24.12MB / 43.23MB 2.0s
-#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 29.36MB / 43.23MB 2.3s
-#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 32.51MB / 43.23MB 2.6s
-#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 35.65MB / 43.23MB 2.9s
-#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 38.80MB / 43.23MB 3.2s
-#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 41.94MB / 43.23MB 3.5s
-#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 43.23MB / 43.23MB 3.6s done
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 20.97MB / 43.23MB 1.7s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 25.17MB / 43.23MB 2.0s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 28.31MB / 43.23MB 2.3s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 31.46MB / 43.23MB 2.4s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 34.60MB / 43.23MB 2.7s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 37.75MB / 43.23MB 3.0s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 40.89MB / 43.23MB 3.3s
+#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 43.23MB / 43.23MB 3.5s done
 #6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287
-#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 0.8s done
-#6 DONE 4.4s
+#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 0.7s done
+#6 DONE 4.3s
 
-#6 [1/7] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#6 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
 #6 extracting sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 0.0s done
 #6 extracting sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 done
-#6 DONE 4.5s
+#6 DONE 4.3s
 
-#7 [2/7] WORKDIR /app
+#7 [2/6] WORKDIR /app
 #7 DONE 0.1s
 
-#8 [3/7] COPY package*.json ./
+#8 [3/6] COPY package*.json ./
 #8 DONE 0.0s
 
-#9 [4/7] RUN npm ci --omit=dev --no-audit --no-fund     || npm install --omit=dev --no-audit --no-fund     &amp;&amp; npm cache clean --force
-#9 0.496 npm error code EUSAGE
-#9 0.496 npm error
-#9 0.496 npm error The `npm ci` command can only install with an existing package-lock.json or
-#9 0.496 npm error npm-shrinkwrap.json with lockfileVersion &gt;= 1. Run an install with npm@5 or
-#9 0.496 npm error later to generate a package-lock.json file, then try again.
-#9 0.496 npm error
-#9 0.496 npm error Clean install a project
-#9 0.496 npm error
-#9 0.496 npm error Usage:
-#9 0.496 npm error npm ci
-#9 0.496 npm error
-#9 0.496 npm error Options:
-#9 0.496 npm error [--install-strategy &lt;hoisted|nested|shallow|linked&gt;] [--legacy-bundling]
-#9 0.496 npm error [--global-style] [--omit &lt;dev|optional|peer&gt; [--omit &lt;dev|optional|peer&gt; ...]]
-#9 0.496 npm error [--include &lt;prod|dev|optional|peer&gt; [--include &lt;prod|dev|optional|peer&gt; ...]]
-#9 0.496 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]
-#9 0.496 npm error [--no-bin-links] [--no-fund] [--dry-run]
-#9 0.496 npm error [-w|--workspace &lt;workspace-name&gt; [-w|--workspace &lt;workspace-name&gt; ...]]
-#9 0.496 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]
-#9 0.496 npm error
-#9 0.496 npm error aliases: clean-install, ic, install-clean, isntall-clean
-#9 0.496 npm error
-#9 0.496 npm error Run &quot;npm help ci&quot; for more info
-#9 0.498 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-22T04_44_53_914Z-debug-0.log
-#9 5.102 
-#9 5.102 added 1 package in 5s
-#9 5.223 npm warn using --force Recommended protections disabled.
-#9 DONE 5.5s
+#9 [4/6] RUN npm ci --omit=dev &amp;&amp; npm cache clean --force
+#9 0.493 npm error code EUSAGE
+#9 0.493 npm error
+#9 0.493 npm error The `npm ci` command can only install with an existing package-lock.json or
+#9 0.493 npm error npm-shrinkwrap.json with lockfileVersion &gt;= 1. Run an install with npm@5 or
+#9 0.493 npm error later to generate a package-lock.json file, then try again.
+#9 0.493 npm error
+#9 0.493 npm error Clean install a project
+#9 0.493 npm error
+#9 0.493 npm error Usage:
+#9 0.493 npm error npm ci
+#9 0.493 npm error
+#9 0.493 npm error Options:
+#9 0.493 npm error [--install-strategy &lt;hoisted|nested|shallow|linked&gt;] [--legacy-bundling]
+#9 0.493 npm error [--global-style] [--omit &lt;dev|optional|peer&gt; [--omit &lt;dev|optional|peer&gt; ...]]
+#9 0.493 npm error [--include &lt;prod|dev|optional|peer&gt; [--include &lt;prod|dev|optional|peer&gt; ...]]
+#9 0.493 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]
+#9 0.493 npm error [--no-bin-links] [--no-fund] [--dry-run]
+#9 0.493 npm error [-w|--workspace &lt;workspace-name&gt; [-w|--workspace &lt;workspace-name&gt; ...]]
+#9 0.493 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]
+#9 0.493 npm error
+#9 0.493 npm error aliases: clean-install, ic, install-clean, isntall-clean
+#9 0.493 npm error
+#9 0.493 npm error Run &quot;npm help ci&quot; for more info
+#9 0.496 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-23T02_22_05_563Z-debug-0.log
+#9 ERROR: process &quot;/bin/sh -c npm ci --omit=dev &amp;&amp; npm cache clean --force&quot; did not complete successfully: exit code: 1
+------
+ &gt; [4/6] RUN npm ci --omit=dev &amp;&amp; npm cache clean --force:
+0.493 npm error [--include &lt;prod|dev|optional|peer&gt; [--include &lt;prod|dev|optional|peer&gt; ...]]
+0.493 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]
+0.493 npm error [--no-bin-links] [--no-fund] [--dry-run]
+0.493 npm error [-w|--workspace &lt;workspace-name&gt; [-w|--workspace &lt;workspace-name&gt; ...]]
+0.493 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]
+0.493 npm error
+0.493 npm error aliases: clean-install, ic, install-clean, isntall-clean
+0.493 npm error
+0.493 npm error Run &quot;npm help ci&quot; for more info
+0.496 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-23T02_22_05_563Z-debug-0.log
+------
+Dockerfile:4
+--------------------
+   2 |     WORKDIR /app
+   3 |     COPY package*.json ./
+   4 | &gt;&gt;&gt; RUN npm ci --omit=dev &amp;&amp; npm cache clean --force
+   5 |     COPY index.js mimeScore.js ./
+   6 |     RUN addgroup -S app &amp;&amp; adduser -S app -G app &amp;&amp; chown -R app:app /app
+--------------------
+ERROR: failed to build: failed to solve: process &quot;/bin/sh -c npm ci --omit=dev &amp;&amp; npm cache clean --force&quot; did not complete successfully: exit code: 1
+</pre></details></div></div><h4>Validation</h4><p class="muted">Validation did not run for this attempt (build failed before L1/L2/L3).</p></article><article class="attempt" id="attempt-2"><div class="attempt-head"><h3>Attempt 2</h3><div class="badges"><span class="badge ok">Build L0: pass</span><span class="badge ok">Runtime L1: pass</span><span class="badge bad">Functional L2: fail</span><span class="badge neutral">source: repair</span><span class="badge neutral">Static L3: n/a (no original Dockerfile)</span></div></div><div class="muted small">Dockerfile sha256 <code>6c605b9ae8d14e9453a23def02255cb36e0b9fd04363f2c2dcdcb2dae1e569d3</code> · build 11.6s · exit 0</div><div class="repair-block"><h4>Repair step: attempt 1 → 2</h4><div class="callout neutral"><strong>KG repair path:</strong> selected by the pipeline; no curated error signature matched, so the LLM repaired from the raw log.</div><h4>Dockerfile diff</h4><pre class="diff"><span class="diff-meta">--- previous</span>
+<span class="diff-meta">+++ current</span>
+<span class="diff-hunk">@@ -1,7 +1,7 @@</span>
+<span class="diff-ctx"> FROM node:20-alpine</span>
+<span class="diff-ctx"> WORKDIR /app</span>
+<span class="diff-ctx"> COPY package*.json ./</span>
+<span class="diff-del">-RUN npm ci --omit=dev &amp;&amp; npm cache clean --force</span>
+<span class="diff-add">+RUN npm install --omit=dev &amp;&amp; npm cache clean --force</span>
+<span class="diff-ctx"> COPY index.js mimeScore.js ./</span>
+<span class="diff-ctx"> RUN addgroup -S app &amp;&amp; adduser -S app -G app &amp;&amp; chown -R app:app /app</span>
+<span class="diff-ctx"> USER app</span></pre></div><details open><summary>Generated Dockerfile (attempt 2, source: repair)</summary><pre class="code">FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install --omit=dev &amp;&amp; npm cache clean --force
+COPY index.js mimeScore.js ./
+RUN addgroup -S app &amp;&amp; adduser -S app -G app &amp;&amp; chown -R app:app /app
+USER app
+CMD [&quot;node&quot;, &quot;-e&quot;, &quot;const mime = require(&#x27;./&#x27;); if (mime.lookup(&#x27;json&#x27;) !== &#x27;application/json&#x27;) process.exit(1)&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>True</td></tr><tr><th>Exit code</th><td>0</td></tr><tr><th>Duration</th><td>11.6s</td></tr><tr><th>Image tag</th><td>dw-mime-types-jshttp-mime-types-r2</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-mime-types-jshttp-mime-types --no-cache --pull --load --progress=plain -t dw-mime-types-jshttp-mime-types-r2 -f demos/no_dockerfile/mime-types/runs/jshttp__mime-types/attempt_02/Dockerfile demos/no_dockerfile/mime-types/work/repos/jshttp__mime-types</code></p></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">#0 building with &quot;dp-mime-types-jshttp-mime-types&quot; instance using docker-container driver
 
-#10 [5/7] COPY index.js mimeScore.js ./
-#10 DONE 0.0s
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 370B done
+#1 DONE 0.0s
 
-#11 [6/7] RUN addgroup -S app &amp;&amp; adduser -S app -G app &amp;&amp; chown -R app:app /app
-#11 DONE 0.1s
+#2 [internal] load metadata for docker.io/library/node:20-alpine
+#2 DONE 0.3s
 
-#12 [7/7] RUN node -e &quot;const m = require(&#x27;./&#x27;); if (m.lookup(&#x27;file.json&#x27;) !== &#x27;application/json&#x27;) process.exit(1)&quot;
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#4 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 done
+#4 DONE 0.0s
+
+#5 [2/6] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 94B done
+#6 DONE 0.0s
+
+#7 [3/6] COPY package*.json ./
+#7 DONE 0.0s
+
+#8 [4/6] RUN npm install --omit=dev &amp;&amp; npm cache clean --force
+#8 10.11 
+#8 10.11 added 1 package, and audited 2 packages in 10s
+#8 10.11 
+#8 10.11 found 0 vulnerabilities
+#8 10.11 npm notice
+#8 10.11 npm notice New major version of npm available! 10.8.2 -&gt; 12.2.3
+#8 10.11 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#8 10.11 npm notice To update run: npm install -g npm@12.2.3
+#8 10.11 npm notice
+#8 10.24 npm warn using --force Recommended protections disabled.
+#8 DONE 10.5s
+
+#9 [5/6] COPY index.js mimeScore.js ./
+#9 DONE 0.0s
+
+#10 [6/6] RUN addgroup -S app &amp;&amp; adduser -S app -G app &amp;&amp; chown -R app:app /app
+#10 DONE 0.1s
+
+#11 exporting to docker image format
+#11 exporting layers 0.1s done
+#11 exporting manifest sha256:014148a0f4e947f4fdb8647ad36648e08bd933e3f6835258ad62382afb74431d done
+#11 exporting config sha256:1b7dbc739db9a7fbcea046af9d7a467d5b51478416d60e4167694c159e1bd800 done
+#11 sending tarball
+#11 sending tarball 0.3s done
+#11 DONE 0.5s
+
+#12 importing to docker
+#12 loading layer bacc7e4a5dde 93B / 93B 0.1s done
+#12 loading layer d9e0f6cff7be 724B / 724B 0.1s done
+#12 loading layer 9089ca3287b6 109.42kB / 109.42kB 0.1s done
+#12 loading layer 9db9cf3d7247 2.32kB / 2.32kB 0.0s done
+#12 loading layer f53dd6049c73 82.32kB / 82.32kB 0.0s done
+#12 DONE 0.1s</pre><details><summary>Full build log (2,072 chars)</summary><pre class="log" style="max-height:460px">
+#0 building with &quot;dp-mime-types-jshttp-mime-types&quot; instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 370B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:20-alpine
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#4 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 done
+#4 DONE 0.0s
+
+#5 [2/6] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 94B done
+#6 DONE 0.0s
+
+#7 [3/6] COPY package*.json ./
+#7 DONE 0.0s
+
+#8 [4/6] RUN npm install --omit=dev &amp;&amp; npm cache clean --force
+#8 10.11 
+#8 10.11 added 1 package, and audited 2 packages in 10s
+#8 10.11 
+#8 10.11 found 0 vulnerabilities
+#8 10.11 npm notice
+#8 10.11 npm notice New major version of npm available! 10.8.2 -&gt; 12.2.3
+#8 10.11 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#8 10.11 npm notice To update run: npm install -g npm@12.2.3
+#8 10.11 npm notice
+#8 10.24 npm warn using --force Recommended protections disabled.
+#8 DONE 10.5s
+
+#9 [5/6] COPY index.js mimeScore.js ./
+#9 DONE 0.0s
+
+#10 [6/6] RUN addgroup -S app &amp;&amp; adduser -S app -G app &amp;&amp; chown -R app:app /app
+#10 DONE 0.1s
+
+#11 exporting to docker image format
+#11 exporting layers 0.1s done
+#11 exporting manifest sha256:014148a0f4e947f4fdb8647ad36648e08bd933e3f6835258ad62382afb74431d done
+#11 exporting config sha256:1b7dbc739db9a7fbcea046af9d7a467d5b51478416d60e4167694c159e1bd800 done
+#11 sending tarball
+#11 sending tarball 0.3s done
+#11 DONE 0.5s
+
+#12 importing to docker
+#12 loading layer bacc7e4a5dde 93B / 93B 0.1s done
+#12 loading layer d9e0f6cff7be 724B / 724B 0.1s done
+#12 loading layer 9089ca3287b6 109.42kB / 109.42kB 0.1s done
+#12 loading layer 9db9cf3d7247 2.32kB / 2.32kB 0.0s done
+#12 loading layer f53dd6049c73 82.32kB / 82.32kB 0.0s done
 #12 DONE 0.1s
-
-#13 exporting to docker image format
-#13 exporting layers 0.1s done
-#13 exporting manifest sha256:ffc083e2057a733e3d0f4eb40cdf9e7e88b5661c2fb781b290a782a6ce4ff484 done
-#13 exporting config sha256:64cd108617a83be184e0625cab29bf9c2f6cac5dda714a066cc46a94afd275c7 done
-#13 sending tarball
-#13 sending tarball 0.3s done
-#13 DONE 0.5s
-
-#14 importing to docker
-#14 loading layer 6486155f4bb3 93B / 93B 0.1s done
-#14 loading layer 7d7846e79442 722B / 722B 0.1s done
-#14 loading layer 4d579479c232 109.95kB / 109.95kB 0.1s done
-#14 loading layer 850a65e5808a 2.32kB / 2.32kB 0.1s done
-#14 loading layer ebef766b8ea5 82.31kB / 82.31kB 0.0s done
-#14 loading layer 5f70bf18a086 32B / 32B 0.0s done
-#14 DONE 0.1s
-</pre></details></div></div><h4>Validation</h4><div class="tiers"><div class="tier"><div class="tier-title">L0 · Build</div><div><span class="badge ok">success</span></div><div class="muted small">exit=0 · 15.4s</div></div><div class="tier"><div class="tier-title">L1 · Runtime smoke</div><div><span class="badge ok">passed</span></div><div class="muted small">mode=either · still_running=False · exit=0 · 1.0s</div></div><div class="tier"><div class="tier-title">L2 · Functional</div><div><span class="badge bad">failed</span></div><div class="muted small">exit=127 · 0.6s</div></div><div class="tier"><div class="tier-title">L3 · Static (diagnostic)</div><div><span class="badge neutral">n/a</span></div><div class="muted small">no original Dockerfile to compare against</div></div></div><p><strong>Functional probe command:</strong> <code>npm test</code></p><h4>L2 functional probe output</h4><pre class="code" style="max-height:360px">
+</pre></details></div></div><h4>Validation</h4><div class="tiers"><div class="tier"><div class="tier-title">L0 · Build</div><div><span class="badge ok">success</span></div><div class="muted small">exit=0 · 11.6s</div></div><div class="tier"><div class="tier-title">L1 · Runtime smoke</div><div><span class="badge ok">passed</span></div><div class="muted small">mode=either · still_running=False · exit=0 · 1.0s</div></div><div class="tier"><div class="tier-title">L2 · Functional</div><div><span class="badge bad">failed</span></div><div class="muted small">exit=127 · 0.7s</div><div class="muted small">reason: unexpected_exit_code</div><div class="muted small">evidence: exit_code=127, expected=0</div></div><div class="tier"><div class="tier-title">L3 · Static (diagnostic)</div><div><span class="badge neutral">n/a</span></div><div class="muted small">no original Dockerfile to compare against</div></div></div><p><strong>Functional probe command:</strong> <code>npm test</code></p><h4>L2 functional probe output (reason: unexpected_exit_code)</h4><pre class="code" style="max-height:360px">
 &gt; mime-types@3.0.2 test
 &gt; mocha --reporter spec test/test.js
 
@@ -305,7 +454,7 @@ sh: mocha: not found
 </pre><h4>L3 static comparison (diagnostic only)</h4><p class="muted">L3 static equivalence skipped: the repository contains no original Dockerfile or Containerfile to compare against.</p><details><summary>Validation JSON</summary><pre class="json">{
   &quot;smoke&quot;: {
     &quot;passed&quot;: true,
-    &quot;duration_s&quot;: 1.0433175563812256,
+    &quot;duration_s&quot;: 1.0436301231384277,
     &quot;still_running&quot;: false,
     &quot;exit_code&quot;: 0,
     &quot;mode&quot;: &quot;either&quot;,
@@ -326,208 +475,179 @@ sh: mocha: not found
   &quot;functional&quot;: {
     &quot;passed&quot;: false,
     &quot;exit_code&quot;: 127,
-    &quot;duration_s&quot;: 0.6466989517211914,
+    &quot;duration_s&quot;: 0.6574246883392334,
     &quot;timed_out&quot;: false,
+    &quot;reason&quot;: &quot;unexpected_exit_code&quot;,
+    &quot;evidence&quot;: &quot;exit_code=127, expected=0&quot;,
+    &quot;test_counts&quot;: null,
     &quot;log_tail&quot;: &quot;\n&gt; mime-types@3.0.2 test\n&gt; mocha --reporter spec test/test.js\n\n\nsh: mocha: not found\n&quot;
   },
   &quot;validated&quot;: false,
   &quot;functional_passed&quot;: false,
   &quot;verification_passed&quot;: false
-}</pre></details><div class="extras"><h4>Hadolint</h4><table class="kv"><tr><th>Total issues</th><td>1</td></tr><tr><th>By severity</th><td>{&#x27;info&#x27;: 1}</td></tr></table><h4>Image metrics</h4><table class="kv"><tr><th>Size (MB)</th><td>130.45</td></tr><tr><th>Layers</th><td>10</td></tr><tr><th>Entrypoint</th><td>[&#x27;docker-entrypoint.sh&#x27;]</td></tr><tr><th>Cmd</th><td>[&#x27;node&#x27;]</td></tr><tr><th>Working dir</th><td>/app</td></tr><tr><th>Exposed ports</th><td>[]</td></tr></table></div></article><article class="attempt" id="attempt-2"><div class="attempt-head"><h3>Attempt 2</h3><div class="badges"><span class="badge ok">Build L0: pass</span><span class="badge ok">Runtime L1: pass</span><span class="badge ok">Functional L2: pass</span><span class="badge neutral">Static L3: n/a (no original Dockerfile)</span></div></div><div class="muted small">Dockerfile sha256 <code>39ec816767c6168f53d97b6bdb91e2013719fd2bd80fbd311ca5fc433c3dafcd</code> · build 29.3s · exit 0</div><div class="repair-block"><h4>Repair step: attempt 1 → 2</h4><div class="callout neutral"><strong>KG repair path:</strong> selected by the pipeline; no curated error signature matched, so the LLM repaired from the raw log.</div><h4>Dockerfile diff</h4><pre class="diff"><span class="diff-meta">--- previous</span>
+}</pre></details><div class="extras"><h4>Hadolint</h4><table class="kv"><tr><th>Total issues</th><td>1</td></tr><tr><th>By severity</th><td>{&#x27;info&#x27;: 1}</td></tr></table><h4>Image metrics</h4><table class="kv"><tr><th>Size (MB)</th><td>130.44</td></tr><tr><th>Layers</th><td>9</td></tr><tr><th>Entrypoint</th><td>[&#x27;docker-entrypoint.sh&#x27;]</td></tr><tr><th>Cmd</th><td>[&#x27;node&#x27;, &#x27;-e&#x27;, &quot;const mime = require(&#x27;./&#x27;); if (mime.lookup(&#x27;json&#x27;) !== &#x27;application/json&#x27;) process.exit(1)&quot;]</td></tr><tr><th>Working dir</th><td>/app</td></tr><tr><th>Exposed ports</th><td>[]</td></tr></table></div></article><article class="attempt" id="attempt-3"><div class="attempt-head"><h3>Attempt 3</h3><div class="badges"><span class="badge ok">Build L0: pass</span><span class="badge ok">Runtime L1: pass</span><span class="badge ok">Functional L2: pass</span><span class="badge neutral">source: repair</span><span class="badge neutral">Static L3: n/a (no original Dockerfile)</span></div></div><div class="muted small">Dockerfile sha256 <code>32abeec4382b4493d1b5ba247d9f7aca3b7ebd8bb30f1cae3b0f613a90c42f33</code> · build 40.1s · exit 0</div><div class="repair-block"><h4>Repair step: attempt 2 → 3</h4><div class="callout neutral"><strong>KG repair path:</strong> selected by the pipeline; no curated error signature matched, so the LLM repaired from the raw log.</div><h4>Dockerfile diff</h4><pre class="diff"><span class="diff-meta">--- previous</span>
 <span class="diff-meta">+++ current</span>
-<span class="diff-hunk">@@ -7,13 +7,14 @@</span>
-<span class="diff-ctx"> # Copy dependency manifests first for better layer caching</span>
+<span class="diff-hunk">@@ -1,8 +1,9 @@</span>
+<span class="diff-ctx"> FROM node:20-alpine</span>
+<span class="diff-ctx"> WORKDIR /app</span>
 <span class="diff-ctx"> COPY package*.json ./</span>
-<span class="diff-ctx"> </span>
-<span class="diff-del">-# Install only production dependencies (fallback to npm install if no lockfile)</span>
-<span class="diff-del">-RUN npm ci --omit=dev --no-audit --no-fund \</span>
-<span class="diff-del">-    || npm install --omit=dev --no-audit --no-fund \</span>
-<span class="diff-add">+# Install dependencies including devDependencies (tests require mocha)</span>
-<span class="diff-add">+RUN (npm ci --include=dev --no-audit --no-fund \</span>
-<span class="diff-add">+    || npm install --include=dev --no-audit --no-fund) \</span>
-<span class="diff-ctx">     &amp;&amp; npm cache clean --force</span>
-<span class="diff-ctx"> </span>
-<span class="diff-del">-# Copy library source files (package.json already present from earlier layer)</span>
-<span class="diff-add">+# Copy library source files and test suite</span>
+<span class="diff-del">-RUN npm install --omit=dev &amp;&amp; npm cache clean --force</span>
+<span class="diff-add">+RUN npm install &amp;&amp; npm cache clean --force</span>
 <span class="diff-ctx"> COPY index.js mimeScore.js ./</span>
 <span class="diff-add">+COPY test ./test</span>
-<span class="diff-ctx"> </span>
-<span class="diff-ctx"> # Create non-root user and grant ownership of the app directory</span>
-<span class="diff-ctx"> RUN addgroup -S app &amp;&amp; adduser -S app -G app &amp;&amp; chown -R app:app /app</span></pre></div><details open><summary>Generated Dockerfile (attempt 2)</summary><pre class="code">FROM node:20-alpine
-
-ENV NODE_ENV=production
-
+<span class="diff-ctx"> RUN addgroup -S app &amp;&amp; adduser -S app -G app &amp;&amp; chown -R app:app /app</span>
+<span class="diff-ctx"> USER app</span>
+<span class="diff-ctx"> CMD [&quot;node&quot;, &quot;-e&quot;, &quot;const mime = require(&#x27;./&#x27;); if (mime.lookup(&#x27;json&#x27;) !== &#x27;application/json&#x27;) process.exit(1)&quot;]</span></pre></div><details open><summary>Generated Dockerfile (attempt 3, source: repair)</summary><pre class="code">FROM node:20-alpine
 WORKDIR /app
-
-# Copy dependency manifests first for better layer caching
 COPY package*.json ./
-
-# Install dependencies including devDependencies (tests require mocha)
-RUN (npm ci --include=dev --no-audit --no-fund \
-    || npm install --include=dev --no-audit --no-fund) \
-    &amp;&amp; npm cache clean --force
-
-# Copy library source files and test suite
+RUN npm install &amp;&amp; npm cache clean --force
 COPY index.js mimeScore.js ./
 COPY test ./test
-
-# Create non-root user and grant ownership of the app directory
 RUN addgroup -S app &amp;&amp; adduser -S app -G app &amp;&amp; chown -R app:app /app
-
 USER app
+CMD [&quot;node&quot;, &quot;-e&quot;, &quot;const mime = require(&#x27;./&#x27;); if (mime.lookup(&#x27;json&#x27;) !== &#x27;application/json&#x27;) process.exit(1)&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>True</td></tr><tr><th>Exit code</th><td>0</td></tr><tr><th>Duration</th><td>40.1s</td></tr><tr><th>Image tag</th><td>dw-mime-types-jshttp-mime-types-r3</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-mime-types-jshttp-mime-types --no-cache --pull --load --progress=plain -t dw-mime-types-jshttp-mime-types-r3 -f demos/no_dockerfile/mime-types/runs/jshttp__mime-types/attempt_03/Dockerfile demos/no_dockerfile/mime-types/work/repos/jshttp__mime-types</code></p></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">… (truncated)
+ed glob@8.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#8 16.97 npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+#8 17.36 npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead
+#8 17.38 npm warn deprecated @humanwhocodes/config-array@0.11.14: Use @eslint/config-array instead
+#8 17.39 npm warn deprecated eslint-plugin-markdown@3.0.1: Please use @eslint/markdown instead
+#8 17.40 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#8 17.42 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#8 17.42 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#8 17.53 npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+#8 17.92 npm warn deprecated eslint@8.33.0: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#8 18.31 
+#8 18.31 added 404 packages, and audited 405 packages in 18s
+#8 18.31 
+#8 18.31 149 packages are looking for funding
+#8 18.31   run `npm fund` for details
+#8 18.32 
+#8 18.32 5 vulnerabilities (4 moderate, 1 high)
+#8 18.32 
+#8 18.32 To address all issues (including breaking changes), run:
+#8 18.32   npm audit fix --force
+#8 18.32 
+#8 18.32 Run `npm audit` for details.
+#8 18.32 npm notice
+#8 18.32 npm notice New major version of npm available! 10.8.2 -&gt; 12.2.3
+#8 18.32 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#8 18.32 npm notice To update run: npm install -g npm@12.2.3
+#8 18.32 npm notice
+#8 18.45 npm warn using --force Recommended protections disabled.
+#8 DONE 19.0s
 
-# Verify that the entry module loads correctly in the built image
-RUN node -e &quot;const m = require(&#x27;./&#x27;); if (m.lookup(&#x27;file.json&#x27;) !== &#x27;application/json&#x27;) process.exit(1)&quot;
-
-# This is a library package with no server/CLI; default to the Node REPL
-CMD [&quot;node&quot;]</pre></details><div class="grid2"><div><h4>Build result (L0)</h4><table class="kv"><tr><th>Success</th><td>True</td></tr><tr><th>Exit code</th><td>0</td></tr><tr><th>Duration</th><td>29.3s</td></tr><tr><th>Image tag</th><td>dw-mime-types-jshttp-mime-types-r2</td></tr></table><p class="muted small">Command: <code>docker buildx build --builder dp-mime-types-jshttp-mime-types --no-cache --pull --load --progress=plain -t dw-mime-types-jshttp-mime-types-r2 -f demos/no_dockerfile/mime-types/runs/jshttp__mime-types/attempt_02/Dockerfile demos/no_dockerfile/mime-types/work/repos/jshttp__mime-types</code></p></div><div><h4>Build log excerpt</h4><pre class="log" style="max-height:360px">… (truncated)
-for more info
-#8 0.490 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-22T04_45_10_562Z-debug-0.log
-#8 6.457 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
-#8 6.550 npm warn deprecated glob@8.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-#8 6.578 npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
-#8 6.962 npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead
-#8 6.988 npm warn deprecated @humanwhocodes/config-array@0.11.14: Use @eslint/config-array instead
-#8 6.989 npm warn deprecated eslint-plugin-markdown@3.0.1: Please use @eslint/markdown instead
-#8 7.001 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-#8 7.020 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-#8 7.022 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-#8 7.120 npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
-#8 7.459 npm warn deprecated eslint@8.33.0: This version is no longer supported. Please see https://eslint.org/version-support for other options.
-#8 7.820 
-#8 7.820 added 404 packages in 7s
-#8 7.950 npm warn using --force Recommended protections disabled.
-#8 DONE 8.5s
-
-#9 [5/8] COPY index.js mimeScore.js ./
+#9 [5/7] COPY index.js mimeScore.js ./
 #9 DONE 0.1s
 
-#10 [6/8] COPY test ./test
+#10 [6/7] COPY test ./test
 #10 DONE 0.0s
 
-#11 [7/8] RUN addgroup -S app &amp;&amp; adduser -S app -G app &amp;&amp; chown -R app:app /app
-#11 DONE 14.1s
+#11 [7/7] RUN addgroup -S app &amp;&amp; adduser -S app -G app &amp;&amp; chown -R app:app /app
+#11 DONE 13.9s
 
-#12 [8/8] RUN node -e &quot;const m = require(&#x27;./&#x27;); if (m.lookup(&#x27;file.json&#x27;) !== &#x27;application/json&#x27;) process.exit(1)&quot;
-#12 DONE 0.2s
+#12 exporting to docker image format
+#12 exporting layers
+#12 exporting layers 1.8s done
+#12 exporting manifest sha256:15cea180da483a8c47c550a859fc6bba83a255d3bbd7a9b16f86264d053c76bf done
+#12 exporting config sha256:442ab13bd5e8d914b87e028c3e186f4e10cac5326d449f5e440df2a3796ef771 done
+#12 sending tarball
+#12 sending tarball 4.3s done
+#12 DONE 6.1s
 
-#13 exporting to docker image format
-#13 exporting layers
-#13 exporting layers 1.8s done
-#13 exporting manifest sha256:326ea3034a8ae89f62b14e4a682ecfc4c93bfcd9d25abc13d16cbb02c0153f9c done
-#13 exporting config sha256:cddb0b2c285bc1fd29c2d1c90426309834aa8b7d0d1be5e129efeb2a6fb9285b done
-#13 sending tarball
-#13 sending tarball 4.2s done
-#13 DONE 6.0s
-
-#14 importing to docker
-#14 loading layer 6486155f4bb3 93B / 93B 3.9s done
-#14 loading layer e79cff7ea9d6 723B / 723B 3.8s done
-#14 loading layer 68cd1d8e10ba 8.89MB / 8.89MB 3.8s done
-#14 loading layer 01761f309430 2.32kB / 2.32kB 2.0s done
-#14 loading layer c2ab3fc050d2 1.46kB / 1.46kB 2.0s done
-#14 loading layer adfda71e7db2 8.85MB / 8.85MB 1.9s done
-#14 loading layer 5f70bf18a086 32B / 32B 0.0s done
-#14 DONE 3.9s</pre><details><summary>Full build log (5,681 chars)</summary><pre class="log" style="max-height:460px">
+#13 importing to docker
+#13 loading layer bacc7e4a5dde 93B / 93B 4.0s done
+#13 loading layer b5b1288d0f96 723B / 723B 4.0s done
+#13 loading layer 0817fd3c4955 8.89MB / 8.89MB 4.0s done
+#13 loading layer 3183ba4a3b23 2.32kB / 2.32kB 2.0s done
+#13 loading layer e1d18d75dbea 1.46kB / 1.46kB 2.0s done
+#13 loading layer 6c198e461218 8.85MB / 8.85MB 2.0s done
+#13 DONE 4.0s</pre><details><summary>Full build log (4,603 chars)</summary><pre class="log" style="max-height:460px">
 #0 building with &quot;dp-mime-types-jshttp-mime-types&quot; instance using docker-container driver
 
 #1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 883B done
+#1 transferring dockerfile: 376B done
 #1 DONE 0.0s
 
 #2 [internal] load metadata for docker.io/library/node:20-alpine
-#2 DONE 0.3s
+#2 DONE 0.8s
 
 #3 [internal] load .dockerignore
 #3 transferring context: 2B done
 #3 DONE 0.0s
 
-#4 [1/8] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#4 [1/7] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
 #4 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 done
 #4 DONE 0.0s
 
-#5 [2/8] WORKDIR /app
+#5 [2/7] WORKDIR /app
 #5 CACHED
 
 #6 [internal] load build context
 #6 transferring context: 10.04kB done
 #6 DONE 0.0s
 
-#7 [3/8] COPY package*.json ./
+#7 [3/7] COPY package*.json ./
 #7 DONE 0.0s
 
-#8 [4/8] RUN (npm ci --include=dev --no-audit --no-fund     || npm install --include=dev --no-audit --no-fund)     &amp;&amp; npm cache clean --force
-#8 0.489 npm error code EUSAGE
-#8 0.489 npm error
-#8 0.489 npm error The `npm ci` command can only install with an existing package-lock.json or
-#8 0.489 npm error npm-shrinkwrap.json with lockfileVersion &gt;= 1. Run an install with npm@5 or
-#8 0.489 npm error later to generate a package-lock.json file, then try again.
-#8 0.489 npm error
-#8 0.489 npm error Clean install a project
-#8 0.489 npm error
-#8 0.489 npm error Usage:
-#8 0.489 npm error npm ci
-#8 0.489 npm error
-#8 0.489 npm error Options:
-#8 0.489 npm error [--install-strategy &lt;hoisted|nested|shallow|linked&gt;] [--legacy-bundling]
-#8 0.489 npm error [--global-style] [--omit &lt;dev|optional|peer&gt; [--omit &lt;dev|optional|peer&gt; ...]]
-#8 0.489 npm error [--include &lt;prod|dev|optional|peer&gt; [--include &lt;prod|dev|optional|peer&gt; ...]]
-#8 0.489 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]
-#8 0.489 npm error [--no-bin-links] [--no-fund] [--dry-run]
-#8 0.489 npm error [-w|--workspace &lt;workspace-name&gt; [-w|--workspace &lt;workspace-name&gt; ...]]
-#8 0.489 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]
-#8 0.489 npm error
-#8 0.489 npm error aliases: clean-install, ic, install-clean, isntall-clean
-#8 0.489 npm error
-#8 0.489 npm error Run &quot;npm help ci&quot; for more info
-#8 0.490 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-22T04_45_10_562Z-debug-0.log
-#8 6.457 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
-#8 6.550 npm warn deprecated glob@8.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-#8 6.578 npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
-#8 6.962 npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead
-#8 6.988 npm warn deprecated @humanwhocodes/config-array@0.11.14: Use @eslint/config-array instead
-#8 6.989 npm warn deprecated eslint-plugin-markdown@3.0.1: Please use @eslint/markdown instead
-#8 7.001 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-#8 7.020 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-#8 7.022 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-#8 7.120 npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
-#8 7.459 npm warn deprecated eslint@8.33.0: This version is no longer supported. Please see https://eslint.org/version-support for other options.
-#8 7.820 
-#8 7.820 added 404 packages in 7s
-#8 7.950 npm warn using --force Recommended protections disabled.
-#8 DONE 8.5s
+#8 [4/7] RUN npm install &amp;&amp; npm cache clean --force
+#8 16.85 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+#8 16.94 npm warn deprecated glob@8.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#8 16.97 npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+#8 17.36 npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead
+#8 17.38 npm warn deprecated @humanwhocodes/config-array@0.11.14: Use @eslint/config-array instead
+#8 17.39 npm warn deprecated eslint-plugin-markdown@3.0.1: Please use @eslint/markdown instead
+#8 17.40 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#8 17.42 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#8 17.42 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#8 17.53 npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+#8 17.92 npm warn deprecated eslint@8.33.0: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#8 18.31 
+#8 18.31 added 404 packages, and audited 405 packages in 18s
+#8 18.31 
+#8 18.31 149 packages are looking for funding
+#8 18.31   run `npm fund` for details
+#8 18.32 
+#8 18.32 5 vulnerabilities (4 moderate, 1 high)
+#8 18.32 
+#8 18.32 To address all issues (including breaking changes), run:
+#8 18.32   npm audit fix --force
+#8 18.32 
+#8 18.32 Run `npm audit` for details.
+#8 18.32 npm notice
+#8 18.32 npm notice New major version of npm available! 10.8.2 -&gt; 12.2.3
+#8 18.32 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#8 18.32 npm notice To update run: npm install -g npm@12.2.3
+#8 18.32 npm notice
+#8 18.45 npm warn using --force Recommended protections disabled.
+#8 DONE 19.0s
 
-#9 [5/8] COPY index.js mimeScore.js ./
+#9 [5/7] COPY index.js mimeScore.js ./
 #9 DONE 0.1s
 
-#10 [6/8] COPY test ./test
+#10 [6/7] COPY test ./test
 #10 DONE 0.0s
 
-#11 [7/8] RUN addgroup -S app &amp;&amp; adduser -S app -G app &amp;&amp; chown -R app:app /app
-#11 DONE 14.1s
+#11 [7/7] RUN addgroup -S app &amp;&amp; adduser -S app -G app &amp;&amp; chown -R app:app /app
+#11 DONE 13.9s
 
-#12 [8/8] RUN node -e &quot;const m = require(&#x27;./&#x27;); if (m.lookup(&#x27;file.json&#x27;) !== &#x27;application/json&#x27;) process.exit(1)&quot;
-#12 DONE 0.2s
+#12 exporting to docker image format
+#12 exporting layers
+#12 exporting layers 1.8s done
+#12 exporting manifest sha256:15cea180da483a8c47c550a859fc6bba83a255d3bbd7a9b16f86264d053c76bf done
+#12 exporting config sha256:442ab13bd5e8d914b87e028c3e186f4e10cac5326d449f5e440df2a3796ef771 done
+#12 sending tarball
+#12 sending tarball 4.3s done
+#12 DONE 6.1s
 
-#13 exporting to docker image format
-#13 exporting layers
-#13 exporting layers 1.8s done
-#13 exporting manifest sha256:326ea3034a8ae89f62b14e4a682ecfc4c93bfcd9d25abc13d16cbb02c0153f9c done
-#13 exporting config sha256:cddb0b2c285bc1fd29c2d1c90426309834aa8b7d0d1be5e129efeb2a6fb9285b done
-#13 sending tarball
-#13 sending tarball 4.2s done
-#13 DONE 6.0s
-
-#14 importing to docker
-#14 loading layer 6486155f4bb3 93B / 93B 3.9s done
-#14 loading layer e79cff7ea9d6 723B / 723B 3.8s done
-#14 loading layer 68cd1d8e10ba 8.89MB / 8.89MB 3.8s done
-#14 loading layer 01761f309430 2.32kB / 2.32kB 2.0s done
-#14 loading layer c2ab3fc050d2 1.46kB / 1.46kB 2.0s done
-#14 loading layer adfda71e7db2 8.85MB / 8.85MB 1.9s done
-#14 loading layer 5f70bf18a086 32B / 32B 0.0s done
-#14 DONE 3.9s
-</pre></details></div></div><h4>Validation</h4><div class="tiers"><div class="tier"><div class="tier-title">L0 · Build</div><div><span class="badge ok">success</span></div><div class="muted small">exit=0 · 29.3s</div></div><div class="tier"><div class="tier-title">L1 · Runtime smoke</div><div><span class="badge ok">passed</span></div><div class="muted small">mode=either · still_running=False · exit=0 · 1.0s</div></div><div class="tier"><div class="tier-title">L2 · Functional</div><div><span class="badge ok">passed</span></div><div class="muted small">exit=0 · 0.9s</div></div><div class="tier"><div class="tier-title">L3 · Static (diagnostic)</div><div><span class="badge neutral">n/a</span></div><div class="muted small">no original Dockerfile to compare against</div></div></div><p><strong>Functional probe command:</strong> <code>npm test</code></p><h4>L2 functional probe output</h4><pre class="code" style="max-height:360px">
+#13 importing to docker
+#13 loading layer bacc7e4a5dde 93B / 93B 4.0s done
+#13 loading layer b5b1288d0f96 723B / 723B 4.0s done
+#13 loading layer 0817fd3c4955 8.89MB / 8.89MB 4.0s done
+#13 loading layer 3183ba4a3b23 2.32kB / 2.32kB 2.0s done
+#13 loading layer e1d18d75dbea 1.46kB / 1.46kB 2.0s done
+#13 loading layer 6c198e461218 8.85MB / 8.85MB 2.0s done
+#13 DONE 4.0s
+</pre></details></div></div><h4>Validation</h4><div class="tiers"><div class="tier"><div class="tier-title">L0 · Build</div><div><span class="badge ok">success</span></div><div class="muted small">exit=0 · 40.1s</div></div><div class="tier"><div class="tier-title">L1 · Runtime smoke</div><div><span class="badge ok">passed</span></div><div class="muted small">mode=either · still_running=False · exit=0 · 1.0s</div></div><div class="tier"><div class="tier-title">L2 · Functional</div><div><span class="badge ok">passed</span></div><div class="muted small">exit=0 · 0.9s</div><div class="muted small">test_counts: source=mocha · tests=47 · passed=47 · raw=47 passing (14ms)</div></div><div class="tier"><div class="tier-title">L3 · Static (diagnostic)</div><div><span class="badge neutral">n/a</span></div><div class="muted small">no original Dockerfile to compare against</div></div></div><p><strong>Functional probe command:</strong> <code>npm test</code></p><h4>L2 functional probe output</h4><pre class="code" style="max-height:360px">
 &gt; mime-types@3.0.2 test
 &gt; mocha --reporter spec test/test.js
 
@@ -590,7 +710,7 @@ for more info
         ✔ should return mime type when there is extension, but no path
 
 
-  47 passing (13ms)
+  47 passing (14ms)
 
 
 Mime-score logic changes extension-&gt;type mappings for the following:
@@ -611,7 +731,7 @@ npm notice
 </pre><h4>L3 static comparison (diagnostic only)</h4><p class="muted">L3 static equivalence skipped: the repository contains no original Dockerfile or Containerfile to compare against.</p><details><summary>Validation JSON</summary><pre class="json">{
   &quot;smoke&quot;: {
     &quot;passed&quot;: true,
-    &quot;duration_s&quot;: 1.0441200733184814,
+    &quot;duration_s&quot;: 1.0449471473693848,
     &quot;still_running&quot;: false,
     &quot;exit_code&quot;: 0,
     &quot;mode&quot;: &quot;either&quot;,
@@ -632,14 +752,25 @@ npm notice
   &quot;functional&quot;: {
     &quot;passed&quot;: true,
     &quot;exit_code&quot;: 0,
-    &quot;duration_s&quot;: 0.8531959056854248,
+    &quot;duration_s&quot;: 0.8565139770507812,
     &quot;timed_out&quot;: false,
-    &quot;log_tail&quot;: &quot;\n&gt; mime-types@3.0.2 test\n&gt; mocha --reporter spec test/test.js\n\n\n\n  mimeTypes\n    .charset(type)\n      ✔ should return \&quot;UTF-8\&quot; for \&quot;application/json\&quot;\n      ✔ should return \&quot;UTF-8\&quot; for \&quot;application/json; foo=bar\&quot;\n      ✔ should return \&quot;UTF-8\&quot; for \&quot;application/javascript\&quot;\n      ✔ should return \&quot;UTF-8\&quot; for \&quot;application/JavaScript\&quot;\n      ✔ should return \&quot;UTF-8\&quot; for \&quot;text/html\&quot;\n      ✔ should return \&quot;UTF-8\&quot; for \&quot;TEXT/HTML\&quot;\n      ✔ should return \&quot;UTF-8\&quot; for any text/*\n      ✔ should return false for unknown types\n      ✔ should return false for any application/octet-stream\n      ✔ should return false for invalid arguments\n    .contentType(extension)\n      ✔ should return content-type for \&quot;html\&quot;\n      ✔ should return content-type for \&quot;.html\&quot;\n      ✔ should return content-type for \&quot;jade\&quot;\n      ✔ should return content-type for \&quot;json\&quot;\n      ✔ should return false for unknown extensions\n      ✔ should return false for invalid arguments\n    .contentType(type)\n      ✔ should attach charset to \&quot;application/json\&quot;\n      ✔ should attach charset to \&quot;application/json; foo=bar\&quot;\n      ✔ should attach charset to \&quot;TEXT/HTML\&quot;\n      ✔ should attach charset to \&quot;text/html\&quot;\n      ✔ should not alter \&quot;text/html; charset=iso-8859-1\&quot;\n      ✔ should return type for unknown types\n    .extension(type)\n      ✔ should return extension for mime type\n      ✔ should return false for unknown type\n      ✔ should return false for non-type string\n      ✔ should return false for non-strings\n      ✔ should return extension for mime type with parameters\n    .lookup(extension)\n      ✔ should return mime type for \&quot;.html\&quot;\n      ✔ should return mime type for \&quot;.js\&quot;\n      ✔ should return mime type for \&quot;.json\&quot;\n      ✔ should return mime type for \&quot;.rtf\&quot;\n      ✔ should return mime type for \&quot;.txt\&quot;\n      ✔ should return mime type for \&quot;.xml\&quot;\n      ✔ should return mime type for \&quot;.mp4\&quot;\n      ✔ should work without the leading dot\n      ✔ should be case insensitive\n      ✔ should return false for unknown extension\n      ✔ should return false for non-strings\n    .lookup(path)\n      ✔ should return mime type for file name\n      ✔ should return mime type for relative path\n      ✔ should return mime type for absolute path\n      ✔ should be case insensitive\n      ✔ should return false for unknown extension\n      ✔ should return false for path without extension\n      path with dotfile\n        ✔ should return false when extension-less\n        ✔ should return mime type when there is extension\n        ✔ should return mime type when there is extension, but no path\n\n\n  47 passing (13ms)\n\n\nMime-score logic changes extension-&gt;type mappings for the following:\n* asc -&gt; application/pgp-signature is now application/pgp-keys\n* mpp -&gt; application/vnd.ms-project is now application/dash-patch+xml\n* ac -&gt; application/vnd.nokia.n-gage.ac+xml is now application/pkix-attr-cert\n* bdoc -&gt; application/x-bdoc is now application/bdoc\n* wmz -&gt; application/x-msmetafile is now application/x-ms-wmz\n* xsl -&gt; application/xslt+xml is now application/xml\n* wav -&gt; audio/wave is now audio/wav\n* rtf -&gt; text/rtf is now application/rtf\n* xml -&gt; text/xml is now application/xml\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -&gt; 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n&quot;
+    &quot;reason&quot;: null,
+    &quot;evidence&quot;: null,
+    &quot;test_counts&quot;: {
+      &quot;tests&quot;: 47,
+      &quot;assertions&quot;: null,
+      &quot;passed&quot;: 47,
+      &quot;failed&quot;: null,
+      &quot;skipped&quot;: null,
+      &quot;source&quot;: &quot;mocha&quot;,
+      &quot;raw&quot;: &quot;47 passing (14ms)&quot;
+    },
+    &quot;log_tail&quot;: &quot;\n&gt; mime-types@3.0.2 test\n&gt; mocha --reporter spec test/test.js\n\n\n\n  mimeTypes\n    .charset(type)\n      ✔ should return \&quot;UTF-8\&quot; for \&quot;application/json\&quot;\n      ✔ should return \&quot;UTF-8\&quot; for \&quot;application/json; foo=bar\&quot;\n      ✔ should return \&quot;UTF-8\&quot; for \&quot;application/javascript\&quot;\n      ✔ should return \&quot;UTF-8\&quot; for \&quot;application/JavaScript\&quot;\n      ✔ should return \&quot;UTF-8\&quot; for \&quot;text/html\&quot;\n      ✔ should return \&quot;UTF-8\&quot; for \&quot;TEXT/HTML\&quot;\n      ✔ should return \&quot;UTF-8\&quot; for any text/*\n      ✔ should return false for unknown types\n      ✔ should return false for any application/octet-stream\n      ✔ should return false for invalid arguments\n    .contentType(extension)\n      ✔ should return content-type for \&quot;html\&quot;\n      ✔ should return content-type for \&quot;.html\&quot;\n      ✔ should return content-type for \&quot;jade\&quot;\n      ✔ should return content-type for \&quot;json\&quot;\n      ✔ should return false for unknown extensions\n      ✔ should return false for invalid arguments\n    .contentType(type)\n      ✔ should attach charset to \&quot;application/json\&quot;\n      ✔ should attach charset to \&quot;application/json; foo=bar\&quot;\n      ✔ should attach charset to \&quot;TEXT/HTML\&quot;\n      ✔ should attach charset to \&quot;text/html\&quot;\n      ✔ should not alter \&quot;text/html; charset=iso-8859-1\&quot;\n      ✔ should return type for unknown types\n    .extension(type)\n      ✔ should return extension for mime type\n      ✔ should return false for unknown type\n      ✔ should return false for non-type string\n      ✔ should return false for non-strings\n      ✔ should return extension for mime type with parameters\n    .lookup(extension)\n      ✔ should return mime type for \&quot;.html\&quot;\n      ✔ should return mime type for \&quot;.js\&quot;\n      ✔ should return mime type for \&quot;.json\&quot;\n      ✔ should return mime type for \&quot;.rtf\&quot;\n      ✔ should return mime type for \&quot;.txt\&quot;\n      ✔ should return mime type for \&quot;.xml\&quot;\n      ✔ should return mime type for \&quot;.mp4\&quot;\n      ✔ should work without the leading dot\n      ✔ should be case insensitive\n      ✔ should return false for unknown extension\n      ✔ should return false for non-strings\n    .lookup(path)\n      ✔ should return mime type for file name\n      ✔ should return mime type for relative path\n      ✔ should return mime type for absolute path\n      ✔ should be case insensitive\n      ✔ should return false for unknown extension\n      ✔ should return false for path without extension\n      path with dotfile\n        ✔ should return false when extension-less\n        ✔ should return mime type when there is extension\n        ✔ should return mime type when there is extension, but no path\n\n\n  47 passing (14ms)\n\n\nMime-score logic changes extension-&gt;type mappings for the following:\n* asc -&gt; application/pgp-signature is now application/pgp-keys\n* mpp -&gt; application/vnd.ms-project is now application/dash-patch+xml\n* ac -&gt; application/vnd.nokia.n-gage.ac+xml is now application/pkix-attr-cert\n* bdoc -&gt; application/x-bdoc is now application/bdoc\n* wmz -&gt; application/x-msmetafile is now application/x-ms-wmz\n* xsl -&gt; application/xslt+xml is now application/xml\n* wav -&gt; audio/wave is now audio/wav\n* rtf -&gt; text/rtf is now application/rtf\n* xml -&gt; text/xml is now application/xml\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -&gt; 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n&quot;
   },
   &quot;validated&quot;: false,
   &quot;functional_passed&quot;: true,
   &quot;verification_passed&quot;: true
-}</pre></details><div class="extras"><h4>Hadolint</h4><table class="kv"><tr><th>Total issues</th><td>1</td></tr><tr><th>By severity</th><td>{&#x27;info&#x27;: 1}</td></tr></table><h4>Image metrics</h4><table class="kv"><tr><th>Size (MB)</th><td>205.59</td></tr><tr><th>Layers</th><td>11</td></tr><tr><th>Entrypoint</th><td>[&#x27;docker-entrypoint.sh&#x27;]</td></tr><tr><th>Cmd</th><td>[&#x27;node&#x27;]</td></tr><tr><th>Working dir</th><td>/app</td></tr><tr><th>Exposed ports</th><td>[]</td></tr></table></div></article></section><section id="cost"><h2>Tokens &amp; time</h2><table class="kv"><tr><th>LLM model</th><td>deepseek-flash</td></tr><tr><th>LLM calls</th><td>4</td></tr><tr><th>Prompt tokens</th><td>13163</td></tr><tr><th>Completion tokens</th><td>4727</td></tr><tr><th>Total tokens</th><td>17890</td></tr><tr><th>LLM request latency (sum)</th><td>16.8s</td></tr><tr><th>Build time (sum)</th><td>44.7s</td></tr><tr><th>Wall-clock time</th><td>68.1s</td></tr></table><h3>LLM calls</h3><table class="compact"><thead><tr><th>tag</th><th>model</th><th>latency</th><th>prompt tok</th><th>completion tok</th><th>status</th></tr></thead><tbody><tr><td><code>perception:select_files</code></td><td>deepseek-flash</td><td>1.4s</td><td>251</td><td>327</td><td>ok</td></tr><tr><td><code>perception:understand</code></td><td>deepseek-flash</td><td>1.9s</td><td>6760</td><td>431</td><td>ok</td></tr><tr><td><code>generate</code></td><td>deepseek-flash</td><td>5.7s</td><td>5742</td><td>1673</td><td>ok</td></tr><tr><td><code>repair-validation-1</code></td><td>deepseek-flash</td><td>7.9s</td><td>410</td><td>2296</td><td>ok</td></tr></tbody></table></section><section id="config"><h2>Configuration &amp; environment</h2><table class="kv"><tr><th>Exact command</th><td>dweaver generate https://github.com/jshttp/mime-types --commit 3a1187ee21388efe46b916d4991589d595bcb26c --out demos/no_dockerfile/mime-types --kg data/kg/docs_kg.json --functional-probe &#x27;npm test&#x27; --max-rounds 3</td></tr><tr><th>Run directory</th><td>demos/no_dockerfile/mime-types/runs/jshttp__mime-types</td></tr><tr><th>Created at</th><td>2026-12-22T04:44:35.387196+00:00</td></tr><tr><th>LLM base URL</th><td>https://api.deepseek.com</td></tr><tr><th>LLM temperature</th><td>0.2</td></tr><tr><th>LLM max tokens</th><td>16384</td></tr><tr><th>LLM reasoning effort</th><td>low</td></tr><tr><th>Functional probe</th><td>npm test</td></tr><tr><th>Runtime mode</th><td>either</td></tr></table><h3>Environment</h3><table class="kv"><tr><th>Python</th><td>3.12.3</td></tr><tr><th>Platform</th><td>Linux-6.8.0-71-generic-x86_64-with-glibc2.39</td></tr><tr><th>Docker</th><td>Docker version 28.2.2, build 28.2.2-0ubuntu1~24.04.1</td></tr><tr><th>Docker server</th><td>28.2.2</td></tr><tr><th>Buildx</th><td>github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25</td></tr><tr><th>Hadolint</th><td>Haskell Dockerfile Linter 2.17.0</td></tr><tr><th>Trivy</th><td>Version: 0.77.0</td></tr><tr><th>Git</th><td>git version 2.43.0</td></tr></table><details><summary>Raw run configuration</summary><pre class="json">{
+}</pre></details><div class="extras"><h4>Hadolint</h4><table class="kv"><tr><th>Total issues</th><td>1</td></tr><tr><th>By severity</th><td>{&#x27;info&#x27;: 1}</td></tr></table><h4>Image metrics</h4><table class="kv"><tr><th>Size (MB)</th><td>205.6</td></tr><tr><th>Layers</th><td>10</td></tr><tr><th>Entrypoint</th><td>[&#x27;docker-entrypoint.sh&#x27;]</td></tr><tr><th>Cmd</th><td>[&#x27;node&#x27;, &#x27;-e&#x27;, &quot;const mime = require(&#x27;./&#x27;); if (mime.lookup(&#x27;json&#x27;) !== &#x27;application/json&#x27;) process.exit(1)&quot;]</td></tr><tr><th>Working dir</th><td>/app</td></tr><tr><th>Exposed ports</th><td>[]</td></tr></table></div></article></section><section id="cost"><h2>Tokens &amp; time</h2><table class="kv"><tr><th>LLM model</th><td>deepseek-flash</td></tr><tr><th>LLM calls</th><td>5</td></tr><tr><th>Prompt tokens</th><td>13989</td></tr><tr><th>Completion tokens</th><td>14577</td></tr><tr><th>Total tokens</th><td>28566</td></tr><tr><th>LLM request latency (sum)</th><td>67.1s</td></tr><tr><th>Build time (sum)</th><td>61.3s</td></tr><tr><th>Wall-clock time</th><td>134.9s</td></tr></table><h3>LLM calls</h3><table class="compact"><thead><tr><th>tag</th><th>model</th><th>latency</th><th>prompt tok</th><th>completion tok</th><th>status</th></tr></thead><tbody><tr><td><code>perception:select_files</code></td><td>deepseek-flash</td><td>1.6s</td><td>251</td><td>252</td><td>ok</td></tr><tr><td><code>perception:understand</code></td><td>deepseek-flash</td><td>1.9s</td><td>6819</td><td>425</td><td>ok</td></tr><tr><td><code>generate</code></td><td>deepseek-flash</td><td>2.1s</td><td>4761</td><td>454</td><td>ok</td></tr><tr><td><code>repair-1</code></td><td>deepseek-flash</td><td>1.2s</td><td>1869</td><td>263</td><td>ok</td></tr><tr><td><code>repair-validation-2</code></td><td>deepseek-flash</td><td>60.4s</td><td>289</td><td>13183</td><td>ok</td></tr></tbody></table></section><section id="config"><h2>Configuration &amp; environment</h2><table class="kv"><tr><th>Exact command</th><td>dweaver generate https://github.com/jshttp/mime-types --commit 3a1187ee21388efe46b916d4991589d595bcb26c --out demos/no_dockerfile/mime-types --kg data/kg/docs_kg.json --functional-probe &#x27;npm test&#x27; --max-rounds 3</td></tr><tr><th>Run directory</th><td>demos/no_dockerfile/mime-types/runs/jshttp__mime-types</td></tr><tr><th>Created at</th><td>2026-12-23T02:21:50.402849+00:00</td></tr><tr><th>LLM base URL</th><td>https://api.deepseek.com</td></tr><tr><th>LLM temperature</th><td>0.2</td></tr><tr><th>LLM max tokens</th><td>16384</td></tr><tr><th>LLM reasoning effort</th><td>low</td></tr><tr><th>Functional probe</th><td>npm test</td></tr><tr><th>Functional probe source</th><td>user</td></tr><tr><th>Functional probe rule</th><td>user</td></tr><tr><th>Functional probe evidence</th><td>cli:--functional-probe</td></tr><tr><th>Functional probe reason</th><td>explicit --functional-probe</td></tr><tr><th>Runtime mode</th><td>either</td></tr></table><h3>Environment</h3><table class="kv"><tr><th>Python</th><td>3.12.3</td></tr><tr><th>Platform</th><td>Linux-6.8.0-71-generic-x86_64-with-glibc2.39</td></tr><tr><th>Docker</th><td>Docker version 28.2.2, build 28.2.2-0ubuntu1~24.04.1</td></tr><tr><th>Docker server</th><td>28.2.2</td></tr><tr><th>Buildx</th><td>github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25</td></tr><tr><th>Hadolint</th><td>Haskell Dockerfile Linter 2.17.0</td></tr><tr><th>Trivy</th><td>Version: 0.77.0</td></tr><tr><th>Git</th><td>git version 2.43.0</td></tr></table><details><summary>Raw run configuration</summary><pre class="json">{
   &quot;mode&quot;: &quot;from_scratch&quot;,
   &quot;ignore_existing&quot;: false,
   &quot;runner_config&quot;: {
@@ -655,7 +786,9 @@ npm notice
     &quot;runtime_mode&quot;: &quot;either&quot;,
     &quot;trivy&quot;: false,
     &quot;hadolint&quot;: true,
-    &quot;keep_images&quot;: false
+    &quot;keep_images&quot;: false,
+    &quot;mode&quot;: &quot;from_scratch&quot;,
+    &quot;optimize&quot;: false
   },
   &quot;llm&quot;: {
     &quot;base_url&quot;: &quot;https://api.deepseek.com&quot;,
@@ -663,7 +796,9 @@ npm notice
     &quot;temperature&quot;: 0.2,
     &quot;max_tokens&quot;: 16384,
     &quot;reasoning_effort&quot;: &quot;low&quot;,
-    &quot;seed&quot;: null
+    &quot;seed&quot;: null,
+    &quot;required&quot;: true,
+    &quot;skipped&quot;: []
   },
   &quot;optimization&quot;: null,
   &quot;check&quot;: null,
@@ -675,7 +810,7 @@ npm notice
       &quot;Node.js&quot;: 1000
     }
   }
-}</pre></details><h3>Perception</h3><p><strong>Selected files:</strong> package.json, README.md, index.js, mimeScore.js, .github/workflows/ci.yml, test/test.js</p><details><summary>Inferred project profile</summary><pre class="json">{
+}</pre></details><h3>Perception</h3><p><strong>Selected files:</strong> package.json, index.js, mimeScore.js, README.md, .github/workflows/ci.yml, .eslintrc.yml, test/test.js</p><details><summary>Inferred project profile</summary><pre class="json">{
   &quot;language&quot;: &quot;nodejs&quot;,
   &quot;package_manager&quot;: &quot;npm&quot;,
   &quot;is_monorepo&quot;: false,
@@ -687,9 +822,9 @@ npm notice
   &quot;runtime_version&quot;: &quot;&gt;=18&quot;,
   &quot;env_vars&quot;: [],
   &quot;test_command&quot;: &quot;npm test&quot;,
-  &quot;functional_probe&quot;: &quot;node -e \&quot;const m = require(&#x27;./&#x27;); if (m.lookup(&#x27;file.json&#x27;) !== &#x27;application/json&#x27;) process.exit(1)\&quot;&quot;,
-  &quot;notes&quot;: &quot;Pure JavaScript Node.js library (mime-types). No build step or server. Install dependencies with npm install. Entry module is index.js; mimeScore.js is also included in the published package. Lint command is npm run lint; CI coverage command is npm run test-ci.&quot;
-}</pre></details></section><footer>Generated by DockWeaver <code>dweaver report</code> (v0.1.0) at 2026-12-22T09:35:59Z. Self-contained HTML: inline CSS/JS only, no external resources.</footer>
+  &quot;functional_probe&quot;: &quot;node -e \&quot;const mime = require(&#x27;./&#x27;); if (mime.lookup(&#x27;json&#x27;) !== &#x27;application/json&#x27;) process.exit(1)\&quot;&quot;,
+  &quot;notes&quot;: &quot;This is a Node.js library package, not a standalone server. It has no build step; production files are published directly from the repository root. Run npm install, then npm test or npm run lint. Test coverage uses nyc via npm run test-ci.&quot;
+}</pre></details></section><footer>Generated by DockWeaver <code>dweaver report</code> (v0.1.0) at 2026-12-23T15:05:35Z. Self-contained HTML: inline CSS/JS only, no external resources.</footer>
 <script>
 (function(){
   var all=document.querySelectorAll('details');

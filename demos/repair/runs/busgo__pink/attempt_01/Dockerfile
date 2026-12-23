@@ -7,18 +7,17 @@ RUN go mod download
 
 COPY . .
 
-RUN mkdir -p /out/app /out/work && \
-    CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/app/pink main.go && \
-    cp app-docker.yaml /out/app/app-docker.yaml && \
-    touch /out/work/.keep
+RUN mkdir -p /out && \
+    CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/pink .
 
 FROM gcr.io/distroless/static-debian12:nonroot
 
-COPY --chown=nonroot:nonroot --from=builder /out/app /app
-COPY --chown=nonroot:nonroot --from=builder /out/work /work
+WORKDIR /tmp
 
-WORKDIR /work
-USER nonroot:nonroot
+COPY --from=builder --chown=65532:65532 /out/pink /app/pink
+COPY --chown=65532:65532 app-docker.yaml /app/app-docker.yaml
+
+USER 65532:65532
 
 EXPOSE 8001
 

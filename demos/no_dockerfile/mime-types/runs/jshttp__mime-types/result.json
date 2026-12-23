@@ -10,13 +10,14 @@
   "attempts": [
     {
       "round": 1,
-      "dockerfile": "FROM node:20-alpine\n\nENV NODE_ENV=production\n\nWORKDIR /app\n\n# Copy dependency manifests first for better layer caching\nCOPY package*.json ./\n\n# Install only production dependencies (fallback to npm install if no lockfile)\nRUN npm ci --omit=dev --no-audit --no-fund \\\n    || npm install --omit=dev --no-audit --no-fund \\\n    && npm cache clean --force\n\n# Copy library source files (package.json already present from earlier layer)\nCOPY index.js mimeScore.js ./\n\n# Create non-root user and grant ownership of the app directory\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\n\nUSER app\n\n# Verify that the entry module loads correctly in the built image\nRUN node -e \"const m = require('./'); if (m.lookup('file.json') !== 'application/json') process.exit(1)\"\n\n# This is a library package with no server/CLI; default to the Node REPL\nCMD [\"node\"]",
-      "dockerfile_sha256": "f61efc43a75f0b7402b83a8275e38af7114c244655a78cf988be8e37bb5e0f26",
+      "source": "generated",
+      "dockerfile": "FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev && npm cache clean --force\nCOPY index.js mimeScore.js ./\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\nUSER app\nCMD [\"node\", \"-e\", \"const mime = require('./'); if (mime.lookup('json') !== 'application/json') process.exit(1)\"]",
+      "dockerfile_sha256": "62d5e0eba3cd49bc9d8bd7fdab64a4286abbf76f55d3fc2384d4aa02bf3ebc89",
       "build": {
-        "success": true,
+        "success": false,
         "image_tag": "dw-mime-types-jshttp-mime-types-r1",
-        "duration_s": 15.43349289894104,
-        "exit_code": 0,
+        "duration_s": 9.622958183288574,
+        "exit_code": 1,
         "command": [
           "docker",
           "buildx",
@@ -33,26 +34,61 @@
           "demos/no_dockerfile/mime-types/runs/jshttp__mime-types/attempt_01/Dockerfile",
           "demos/no_dockerfile/mime-types/work/repos/jshttp__mime-types"
         ],
+        "error": "fdde77bea8b3287 25.17MB / 43.23MB 2.0s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 28.31MB / 43.23MB 2.3s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 31.46MB / 43.23MB 2.4s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 34.60MB / 43.23MB 2.7s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 37.75MB / 43.23MB 3.0s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 40.89MB / 43.23MB 3.3s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 43.23MB / 43.23MB 3.5s done\n#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287\n#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 0.7s done\n#6 DONE 4.3s\n\n#6 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293\n#6 extracting sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 0.0s done\n#6 extracting sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 done\n#6 DONE 4.3s\n\n#7 [2/6] WORKDIR /app\n#7 DONE 0.1s\n\n#8 [3/6] COPY package*.json ./\n#8 DONE 0.0s\n\n#9 [4/6] RUN npm ci --omit=dev && npm cache clean --force\n#9 0.493 npm error code EUSAGE\n#9 0.493 npm error\n#9 0.493 npm error The `npm ci` command can only install with an existing package-lock.json or\n#9 0.493 npm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\n#9 0.493 npm error later to generate a package-lock.json file, then try again.\n#9 0.493 npm error\n#9 0.493 npm error Clean install a project\n#9 0.493 npm error\n#9 0.493 npm error Usage:\n#9 0.493 npm error npm ci\n#9 0.493 npm error\n#9 0.493 npm error Options:\n#9 0.493 npm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\n#9 0.493 npm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\n#9 0.493 npm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\n#9 0.493 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]\n#9 0.493 npm error [--no-bin-links] [--no-fund] [--dry-run]\n#9 0.493 npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\n#9 0.493 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]\n#9 0.493 npm error\n#9 0.493 npm error aliases: clean-install, ic, install-clean, isntall-clean\n#9 0.493 npm error\n#9 0.493 npm error Run \"npm help ci\" for more info\n#9 0.496 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-23T02_22_05_563Z-debug-0.log\n#9 ERROR: process \"/bin/sh -c npm ci --omit=dev && npm cache clean --force\" did not complete successfully: exit code: 1\n------\n > [4/6] RUN npm ci --omit=dev && npm cache clean --force:\n0.493 npm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\n0.493 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]\n0.493 npm error [--no-bin-links] [--no-fund] [--dry-run]\n0.493 npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\n0.493 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]\n0.493 npm error\n0.493 npm error aliases: clean-install, ic, install-clean, isntall-clean\n0.493 npm error\n0.493 npm error Run \"npm help ci\" for more info\n0.496 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-23T02_22_05_563Z-debug-0.log\n------\nDockerfile:4\n--------------------\n   2 |     WORKDIR /app\n   3 |     COPY package*.json ./\n   4 | >>> RUN npm ci --omit=dev && npm cache clean --force\n   5 |     COPY index.js mimeScore.js ./\n   6 |     RUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c npm ci --omit=dev && npm cache clean --force\" did not complete successfully: exit code: 1\n",
+        "log_tail": "fdde77bea8b3287 25.17MB / 43.23MB 2.0s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 28.31MB / 43.23MB 2.3s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 31.46MB / 43.23MB 2.4s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 34.60MB / 43.23MB 2.7s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 37.75MB / 43.23MB 3.0s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 40.89MB / 43.23MB 3.3s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 43.23MB / 43.23MB 3.5s done\n#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287\n#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 0.7s done\n#6 DONE 4.3s\n\n#6 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293\n#6 extracting sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 0.0s done\n#6 extracting sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 done\n#6 DONE 4.3s\n\n#7 [2/6] WORKDIR /app\n#7 DONE 0.1s\n\n#8 [3/6] COPY package*.json ./\n#8 DONE 0.0s\n\n#9 [4/6] RUN npm ci --omit=dev && npm cache clean --force\n#9 0.493 npm error code EUSAGE\n#9 0.493 npm error\n#9 0.493 npm error The `npm ci` command can only install with an existing package-lock.json or\n#9 0.493 npm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\n#9 0.493 npm error later to generate a package-lock.json file, then try again.\n#9 0.493 npm error\n#9 0.493 npm error Clean install a project\n#9 0.493 npm error\n#9 0.493 npm error Usage:\n#9 0.493 npm error npm ci\n#9 0.493 npm error\n#9 0.493 npm error Options:\n#9 0.493 npm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\n#9 0.493 npm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\n#9 0.493 npm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\n#9 0.493 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]\n#9 0.493 npm error [--no-bin-links] [--no-fund] [--dry-run]\n#9 0.493 npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\n#9 0.493 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]\n#9 0.493 npm error\n#9 0.493 npm error aliases: clean-install, ic, install-clean, isntall-clean\n#9 0.493 npm error\n#9 0.493 npm error Run \"npm help ci\" for more info\n#9 0.496 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-23T02_22_05_563Z-debug-0.log\n#9 ERROR: process \"/bin/sh -c npm ci --omit=dev && npm cache clean --force\" did not complete successfully: exit code: 1\n------\n > [4/6] RUN npm ci --omit=dev && npm cache clean --force:\n0.493 npm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\n0.493 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]\n0.493 npm error [--no-bin-links] [--no-fund] [--dry-run]\n0.493 npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\n0.493 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]\n0.493 npm error\n0.493 npm error aliases: clean-install, ic, install-clean, isntall-clean\n0.493 npm error\n0.493 npm error Run \"npm help ci\" for more info\n0.496 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-23T02_22_05_563Z-debug-0.log\n------\nDockerfile:4\n--------------------\n   2 |     WORKDIR /app\n   3 |     COPY package*.json ./\n   4 | >>> RUN npm ci --omit=dev && npm cache clean --force\n   5 |     COPY index.js mimeScore.js ./\n   6 |     RUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c npm ci --omit=dev && npm cache clean --force\" did not complete successfully: exit code: 1\n"
+      },
+      "build_failed": true,
+      "repair_knowledge": {
+        "matched": false
+      }
+    },
+    {
+      "round": 2,
+      "source": "repair",
+      "dockerfile": "FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm install --omit=dev && npm cache clean --force\nCOPY index.js mimeScore.js ./\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\nUSER app\nCMD [\"node\", \"-e\", \"const mime = require('./'); if (mime.lookup('json') !== 'application/json') process.exit(1)\"]",
+      "dockerfile_sha256": "6c605b9ae8d14e9453a23def02255cb36e0b9fd04363f2c2dcdcb2dae1e569d3",
+      "build": {
+        "success": true,
+        "image_tag": "dw-mime-types-jshttp-mime-types-r2",
+        "duration_s": 11.641003608703613,
+        "exit_code": 0,
+        "command": [
+          "docker",
+          "buildx",
+          "build",
+          "--builder",
+          "dp-mime-types-jshttp-mime-types",
+          "--no-cache",
+          "--pull",
+          "--load",
+          "--progress=plain",
+          "-t",
+          "dw-mime-types-jshttp-mime-types-r2",
+          "-f",
+          "demos/no_dockerfile/mime-types/runs/jshttp__mime-types/attempt_02/Dockerfile",
+          "demos/no_dockerfile/mime-types/work/repos/jshttp__mime-types"
+        ],
         "error": "",
-        "log_tail": "54301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 20.97MB / 43.23MB 1.5s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 24.12MB / 43.23MB 2.0s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 29.36MB / 43.23MB 2.3s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 32.51MB / 43.23MB 2.6s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 35.65MB / 43.23MB 2.9s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 38.80MB / 43.23MB 3.2s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 41.94MB / 43.23MB 3.5s\n#6 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 43.23MB / 43.23MB 3.6s done\n#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287\n#6 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 0.8s done\n#6 DONE 4.4s\n\n#6 [1/7] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293\n#6 extracting sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 0.0s done\n#6 extracting sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 done\n#6 DONE 4.5s\n\n#7 [2/7] WORKDIR /app\n#7 DONE 0.1s\n\n#8 [3/7] COPY package*.json ./\n#8 DONE 0.0s\n\n#9 [4/7] RUN npm ci --omit=dev --no-audit --no-fund     || npm install --omit=dev --no-audit --no-fund     && npm cache clean --force\n#9 0.496 npm error code EUSAGE\n#9 0.496 npm error\n#9 0.496 npm error The `npm ci` command can only install with an existing package-lock.json or\n#9 0.496 npm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\n#9 0.496 npm error later to generate a package-lock.json file, then try again.\n#9 0.496 npm error\n#9 0.496 npm error Clean install a project\n#9 0.496 npm error\n#9 0.496 npm error Usage:\n#9 0.496 npm error npm ci\n#9 0.496 npm error\n#9 0.496 npm error Options:\n#9 0.496 npm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\n#9 0.496 npm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\n#9 0.496 npm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\n#9 0.496 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]\n#9 0.496 npm error [--no-bin-links] [--no-fund] [--dry-run]\n#9 0.496 npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\n#9 0.496 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]\n#9 0.496 npm error\n#9 0.496 npm error aliases: clean-install, ic, install-clean, isntall-clean\n#9 0.496 npm error\n#9 0.496 npm error Run \"npm help ci\" for more info\n#9 0.498 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-22T04_44_53_914Z-debug-0.log\n#9 5.102 \n#9 5.102 added 1 package in 5s\n#9 5.223 npm warn using --force Recommended protections disabled.\n#9 DONE 5.5s\n\n#10 [5/7] COPY index.js mimeScore.js ./\n#10 DONE 0.0s\n\n#11 [6/7] RUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\n#11 DONE 0.1s\n\n#12 [7/7] RUN node -e \"const m = require('./'); if (m.lookup('file.json') !== 'application/json') process.exit(1)\"\n#12 DONE 0.1s\n\n#13 exporting to docker image format\n#13 exporting layers 0.1s done\n#13 exporting manifest sha256:ffc083e2057a733e3d0f4eb40cdf9e7e88b5661c2fb781b290a782a6ce4ff484 done\n#13 exporting config sha256:64cd108617a83be184e0625cab29bf9c2f6cac5dda714a066cc46a94afd275c7 done\n#13 sending tarball\n#13 sending tarball 0.3s done\n#13 DONE 0.5s\n\n#14 importing to docker\n#14 loading layer 6486155f4bb3 93B / 93B 0.1s done\n#14 loading layer 7d7846e79442 722B / 722B 0.1s done\n#14 loading layer 4d579479c232 109.95kB / 109.95kB 0.1s done\n#14 loading layer 850a65e5808a 2.32kB / 2.32kB 0.1s done\n#14 loading layer ebef766b8ea5 82.31kB / 82.31kB 0.0s done\n#14 loading layer 5f70bf18a086 32B / 32B 0.0s done\n#14 DONE 0.1s\n"
+        "log_tail": "\n#0 building with \"dp-mime-types-jshttp-mime-types\" instance using docker-container driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 370B done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/node:20-alpine\n#2 DONE 0.3s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 2B done\n#3 DONE 0.0s\n\n#4 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293\n#4 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 done\n#4 DONE 0.0s\n\n#5 [2/6] WORKDIR /app\n#5 CACHED\n\n#6 [internal] load build context\n#6 transferring context: 94B done\n#6 DONE 0.0s\n\n#7 [3/6] COPY package*.json ./\n#7 DONE 0.0s\n\n#8 [4/6] RUN npm install --omit=dev && npm cache clean --force\n#8 10.11 \n#8 10.11 added 1 package, and audited 2 packages in 10s\n#8 10.11 \n#8 10.11 found 0 vulnerabilities\n#8 10.11 npm notice\n#8 10.11 npm notice New major version of npm available! 10.8.2 -> 12.2.3\n#8 10.11 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\n#8 10.11 npm notice To update run: npm install -g npm@12.2.3\n#8 10.11 npm notice\n#8 10.24 npm warn using --force Recommended protections disabled.\n#8 DONE 10.5s\n\n#9 [5/6] COPY index.js mimeScore.js ./\n#9 DONE 0.0s\n\n#10 [6/6] RUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\n#10 DONE 0.1s\n\n#11 exporting to docker image format\n#11 exporting layers 0.1s done\n#11 exporting manifest sha256:014148a0f4e947f4fdb8647ad36648e08bd933e3f6835258ad62382afb74431d done\n#11 exporting config sha256:1b7dbc739db9a7fbcea046af9d7a467d5b51478416d60e4167694c159e1bd800 done\n#11 sending tarball\n#11 sending tarball 0.3s done\n#11 DONE 0.5s\n\n#12 importing to docker\n#12 loading layer bacc7e4a5dde 93B / 93B 0.1s done\n#12 loading layer d9e0f6cff7be 724B / 724B 0.1s done\n#12 loading layer 9089ca3287b6 109.42kB / 109.42kB 0.1s done\n#12 loading layer 9db9cf3d7247 2.32kB / 2.32kB 0.0s done\n#12 loading layer f53dd6049c73 82.32kB / 82.32kB 0.0s done\n#12 DONE 0.1s\n"
       },
       "image": {
-        "image_id": "sha256:64cd108617a83be184e0625cab29bf9c2f6cac5dda714a066cc46a94afd275c7",
-        "size_mb": 130.45,
-        "layers": 10,
+        "image_id": "sha256:1b7dbc739db9a7fbcea046af9d7a467d5b51478416d60e4167694c159e1bd800",
+        "size_mb": 130.44,
+        "layers": 9,
         "entrypoint": [
           "docker-entrypoint.sh"
         ],
         "cmd": [
-          "node"
+          "node",
+          "-e",
+          "const mime = require('./'); if (mime.lookup('json') !== 'application/json') process.exit(1)"
         ],
         "working_dir": "/app",
         "exposed_ports": [],
         "env": [
           "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
           "NODE_VERSION=20.20.2",
-          "YARN_VERSION=1.22.22",
-          "NODE_ENV=production"
+          "YARN_VERSION=1.22.22"
         ]
       },
       "hadolint": {
@@ -66,7 +102,7 @@
       "validation": {
         "smoke": {
           "passed": true,
-          "duration_s": 1.0433175563812256,
+          "duration_s": 1.0436301231384277,
           "still_running": false,
           "exit_code": 0,
           "mode": "either",
@@ -87,8 +123,11 @@
         "functional": {
           "passed": false,
           "exit_code": 127,
-          "duration_s": 0.6466989517211914,
+          "duration_s": 0.6574246883392334,
           "timed_out": false,
+          "reason": "unexpected_exit_code",
+          "evidence": "exit_code=127, expected=0",
+          "test_counts": null,
           "log_tail": "\n> mime-types@3.0.2 test\n> mocha --reporter spec test/test.js\n\n\nsh: mocha: not found\n"
         },
         "validated": false,
@@ -100,13 +139,14 @@
       }
     },
     {
-      "round": 2,
-      "dockerfile": "FROM node:20-alpine\n\nENV NODE_ENV=production\n\nWORKDIR /app\n\n# Copy dependency manifests first for better layer caching\nCOPY package*.json ./\n\n# Install dependencies including devDependencies (tests require mocha)\nRUN (npm ci --include=dev --no-audit --no-fund \\\n    || npm install --include=dev --no-audit --no-fund) \\\n    && npm cache clean --force\n\n# Copy library source files and test suite\nCOPY index.js mimeScore.js ./\nCOPY test ./test\n\n# Create non-root user and grant ownership of the app directory\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\n\nUSER app\n\n# Verify that the entry module loads correctly in the built image\nRUN node -e \"const m = require('./'); if (m.lookup('file.json') !== 'application/json') process.exit(1)\"\n\n# This is a library package with no server/CLI; default to the Node REPL\nCMD [\"node\"]",
-      "dockerfile_sha256": "39ec816767c6168f53d97b6bdb91e2013719fd2bd80fbd311ca5fc433c3dafcd",
+      "round": 3,
+      "source": "repair",
+      "dockerfile": "FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm install && npm cache clean --force\nCOPY index.js mimeScore.js ./\nCOPY test ./test\nRUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\nUSER app\nCMD [\"node\", \"-e\", \"const mime = require('./'); if (mime.lookup('json') !== 'application/json') process.exit(1)\"]",
+      "dockerfile_sha256": "32abeec4382b4493d1b5ba247d9f7aca3b7ebd8bb30f1cae3b0f613a90c42f33",
       "build": {
         "success": true,
-        "image_tag": "dw-mime-types-jshttp-mime-types-r2",
-        "duration_s": 29.314157485961914,
+        "image_tag": "dw-mime-types-jshttp-mime-types-r3",
+        "duration_s": 40.06414461135864,
         "exit_code": 0,
         "command": [
           "docker",
@@ -119,31 +159,32 @@
           "--load",
           "--progress=plain",
           "-t",
-          "dw-mime-types-jshttp-mime-types-r2",
+          "dw-mime-types-jshttp-mime-types-r3",
           "-f",
-          "demos/no_dockerfile/mime-types/runs/jshttp__mime-types/attempt_02/Dockerfile",
+          "demos/no_dockerfile/mime-types/runs/jshttp__mime-types/attempt_03/Dockerfile",
           "demos/no_dockerfile/mime-types/work/repos/jshttp__mime-types"
         ],
         "error": "",
-        "log_tail": "tional|peer> ...]]\n#8 0.489 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]\n#8 0.489 npm error [--no-bin-links] [--no-fund] [--dry-run]\n#8 0.489 npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\n#8 0.489 npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]\n#8 0.489 npm error\n#8 0.489 npm error aliases: clean-install, ic, install-clean, isntall-clean\n#8 0.489 npm error\n#8 0.489 npm error Run \"npm help ci\" for more info\n#8 0.490 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-22T04_45_10_562Z-debug-0.log\n#8 6.457 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\n#8 6.550 npm warn deprecated glob@8.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n#8 6.578 npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\n#8 6.962 npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead\n#8 6.988 npm warn deprecated @humanwhocodes/config-array@0.11.14: Use @eslint/config-array instead\n#8 6.989 npm warn deprecated eslint-plugin-markdown@3.0.1: Please use @eslint/markdown instead\n#8 7.001 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n#8 7.020 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n#8 7.022 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n#8 7.120 npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).\n#8 7.459 npm warn deprecated eslint@8.33.0: This version is no longer supported. Please see https://eslint.org/version-support for other options.\n#8 7.820 \n#8 7.820 added 404 packages in 7s\n#8 7.950 npm warn using --force Recommended protections disabled.\n#8 DONE 8.5s\n\n#9 [5/8] COPY index.js mimeScore.js ./\n#9 DONE 0.1s\n\n#10 [6/8] COPY test ./test\n#10 DONE 0.0s\n\n#11 [7/8] RUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\n#11 DONE 14.1s\n\n#12 [8/8] RUN node -e \"const m = require('./'); if (m.lookup('file.json') !== 'application/json') process.exit(1)\"\n#12 DONE 0.2s\n\n#13 exporting to docker image format\n#13 exporting layers\n#13 exporting layers 1.8s done\n#13 exporting manifest sha256:326ea3034a8ae89f62b14e4a682ecfc4c93bfcd9d25abc13d16cbb02c0153f9c done\n#13 exporting config sha256:cddb0b2c285bc1fd29c2d1c90426309834aa8b7d0d1be5e129efeb2a6fb9285b done\n#13 sending tarball\n#13 sending tarball 4.2s done\n#13 DONE 6.0s\n\n#14 importing to docker\n#14 loading layer 6486155f4bb3 93B / 93B 3.9s done\n#14 loading layer e79cff7ea9d6 723B / 723B 3.8s done\n#14 loading layer 68cd1d8e10ba 8.89MB / 8.89MB 3.8s done\n#14 loading layer 01761f309430 2.32kB / 2.32kB 2.0s done\n#14 loading layer c2ab3fc050d2 1.46kB / 1.46kB 2.0s done\n#14 loading layer adfda71e7db2 8.85MB / 8.85MB 1.9s done\n#14 loading layer 5f70bf18a086 32B / 32B 0.0s done\n#14 DONE 3.9s\n"
+        "log_tail": "0.0s\n\n#5 [2/7] WORKDIR /app\n#5 CACHED\n\n#6 [internal] load build context\n#6 transferring context: 10.04kB done\n#6 DONE 0.0s\n\n#7 [3/7] COPY package*.json ./\n#7 DONE 0.0s\n\n#8 [4/7] RUN npm install && npm cache clean --force\n#8 16.85 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\n#8 16.94 npm warn deprecated glob@8.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n#8 16.97 npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\n#8 17.36 npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead\n#8 17.38 npm warn deprecated @humanwhocodes/config-array@0.11.14: Use @eslint/config-array instead\n#8 17.39 npm warn deprecated eslint-plugin-markdown@3.0.1: Please use @eslint/markdown instead\n#8 17.40 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n#8 17.42 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n#8 17.42 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n#8 17.53 npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).\n#8 17.92 npm warn deprecated eslint@8.33.0: This version is no longer supported. Please see https://eslint.org/version-support for other options.\n#8 18.31 \n#8 18.31 added 404 packages, and audited 405 packages in 18s\n#8 18.31 \n#8 18.31 149 packages are looking for funding\n#8 18.31   run `npm fund` for details\n#8 18.32 \n#8 18.32 5 vulnerabilities (4 moderate, 1 high)\n#8 18.32 \n#8 18.32 To address all issues (including breaking changes), run:\n#8 18.32   npm audit fix --force\n#8 18.32 \n#8 18.32 Run `npm audit` for details.\n#8 18.32 npm notice\n#8 18.32 npm notice New major version of npm available! 10.8.2 -> 12.2.3\n#8 18.32 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\n#8 18.32 npm notice To update run: npm install -g npm@12.2.3\n#8 18.32 npm notice\n#8 18.45 npm warn using --force Recommended protections disabled.\n#8 DONE 19.0s\n\n#9 [5/7] COPY index.js mimeScore.js ./\n#9 DONE 0.1s\n\n#10 [6/7] COPY test ./test\n#10 DONE 0.0s\n\n#11 [7/7] RUN addgroup -S app && adduser -S app -G app && chown -R app:app /app\n#11 DONE 13.9s\n\n#12 exporting to docker image format\n#12 exporting layers\n#12 exporting layers 1.8s done\n#12 exporting manifest sha256:15cea180da483a8c47c550a859fc6bba83a255d3bbd7a9b16f86264d053c76bf done\n#12 exporting config sha256:442ab13bd5e8d914b87e028c3e186f4e10cac5326d449f5e440df2a3796ef771 done\n#12 sending tarball\n#12 sending tarball 4.3s done\n#12 DONE 6.1s\n\n#13 importing to docker\n#13 loading layer bacc7e4a5dde 93B / 93B 4.0s done\n#13 loading layer b5b1288d0f96 723B / 723B 4.0s done\n#13 loading layer 0817fd3c4955 8.89MB / 8.89MB 4.0s done\n#13 loading layer 3183ba4a3b23 2.32kB / 2.32kB 2.0s done\n#13 loading layer e1d18d75dbea 1.46kB / 1.46kB 2.0s done\n#13 loading layer 6c198e461218 8.85MB / 8.85MB 2.0s done\n#13 DONE 4.0s\n"
       },
       "image": {
-        "image_id": "sha256:cddb0b2c285bc1fd29c2d1c90426309834aa8b7d0d1be5e129efeb2a6fb9285b",
-        "size_mb": 205.59,
-        "layers": 11,
+        "image_id": "sha256:442ab13bd5e8d914b87e028c3e186f4e10cac5326d449f5e440df2a3796ef771",
+        "size_mb": 205.6,
+        "layers": 10,
         "entrypoint": [
           "docker-entrypoint.sh"
         ],
         "cmd": [
-          "node"
+          "node",
+          "-e",
+          "const mime = require('./'); if (mime.lookup('json') !== 'application/json') process.exit(1)"
         ],
         "working_dir": "/app",
         "exposed_ports": [],
         "env": [
           "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
           "NODE_VERSION=20.20.2",
-          "YARN_VERSION=1.22.22",
-          "NODE_ENV=production"
+          "YARN_VERSION=1.22.22"
         ]
       },
       "hadolint": {
@@ -157,7 +198,7 @@
       "validation": {
         "smoke": {
           "passed": true,
-          "duration_s": 1.0441200733184814,
+          "duration_s": 1.0449471473693848,
           "still_running": false,
           "exit_code": 0,
           "mode": "either",
@@ -178,9 +219,20 @@
         "functional": {
           "passed": true,
           "exit_code": 0,
-          "duration_s": 0.8531959056854248,
+          "duration_s": 0.8565139770507812,
           "timed_out": false,
-          "log_tail": "\n> mime-types@3.0.2 test\n> mocha --reporter spec test/test.js\n\n\n\n  mimeTypes\n    .charset(type)\n      ✔ should return \"UTF-8\" for \"application/json\"\n      ✔ should return \"UTF-8\" for \"application/json; foo=bar\"\n      ✔ should return \"UTF-8\" for \"application/javascript\"\n      ✔ should return \"UTF-8\" for \"application/JavaScript\"\n      ✔ should return \"UTF-8\" for \"text/html\"\n      ✔ should return \"UTF-8\" for \"TEXT/HTML\"\n      ✔ should return \"UTF-8\" for any text/*\n      ✔ should return false for unknown types\n      ✔ should return false for any application/octet-stream\n      ✔ should return false for invalid arguments\n    .contentType(extension)\n      ✔ should return content-type for \"html\"\n      ✔ should return content-type for \".html\"\n      ✔ should return content-type for \"jade\"\n      ✔ should return content-type for \"json\"\n      ✔ should return false for unknown extensions\n      ✔ should return false for invalid arguments\n    .contentType(type)\n      ✔ should attach charset to \"application/json\"\n      ✔ should attach charset to \"application/json; foo=bar\"\n      ✔ should attach charset to \"TEXT/HTML\"\n      ✔ should attach charset to \"text/html\"\n      ✔ should not alter \"text/html; charset=iso-8859-1\"\n      ✔ should return type for unknown types\n    .extension(type)\n      ✔ should return extension for mime type\n      ✔ should return false for unknown type\n      ✔ should return false for non-type string\n      ✔ should return false for non-strings\n      ✔ should return extension for mime type with parameters\n    .lookup(extension)\n      ✔ should return mime type for \".html\"\n      ✔ should return mime type for \".js\"\n      ✔ should return mime type for \".json\"\n      ✔ should return mime type for \".rtf\"\n      ✔ should return mime type for \".txt\"\n      ✔ should return mime type for \".xml\"\n      ✔ should return mime type for \".mp4\"\n      ✔ should work without the leading dot\n      ✔ should be case insensitive\n      ✔ should return false for unknown extension\n      ✔ should return false for non-strings\n    .lookup(path)\n      ✔ should return mime type for file name\n      ✔ should return mime type for relative path\n      ✔ should return mime type for absolute path\n      ✔ should be case insensitive\n      ✔ should return false for unknown extension\n      ✔ should return false for path without extension\n      path with dotfile\n        ✔ should return false when extension-less\n        ✔ should return mime type when there is extension\n        ✔ should return mime type when there is extension, but no path\n\n\n  47 passing (13ms)\n\n\nMime-score logic changes extension->type mappings for the following:\n* asc -> application/pgp-signature is now application/pgp-keys\n* mpp -> application/vnd.ms-project is now application/dash-patch+xml\n* ac -> application/vnd.nokia.n-gage.ac+xml is now application/pkix-attr-cert\n* bdoc -> application/x-bdoc is now application/bdoc\n* wmz -> application/x-msmetafile is now application/x-ms-wmz\n* xsl -> application/xslt+xml is now application/xml\n* wav -> audio/wave is now audio/wav\n* rtf -> text/rtf is now application/rtf\n* xml -> text/xml is now application/xml\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n"
+          "reason": null,
+          "evidence": null,
+          "test_counts": {
+            "tests": 47,
+            "assertions": null,
+            "passed": 47,
+            "failed": null,
+            "skipped": null,
+            "source": "mocha",
+            "raw": "47 passing (14ms)"
+          },
+          "log_tail": "\n> mime-types@3.0.2 test\n> mocha --reporter spec test/test.js\n\n\n\n  mimeTypes\n    .charset(type)\n      ✔ should return \"UTF-8\" for \"application/json\"\n      ✔ should return \"UTF-8\" for \"application/json; foo=bar\"\n      ✔ should return \"UTF-8\" for \"application/javascript\"\n      ✔ should return \"UTF-8\" for \"application/JavaScript\"\n      ✔ should return \"UTF-8\" for \"text/html\"\n      ✔ should return \"UTF-8\" for \"TEXT/HTML\"\n      ✔ should return \"UTF-8\" for any text/*\n      ✔ should return false for unknown types\n      ✔ should return false for any application/octet-stream\n      ✔ should return false for invalid arguments\n    .contentType(extension)\n      ✔ should return content-type for \"html\"\n      ✔ should return content-type for \".html\"\n      ✔ should return content-type for \"jade\"\n      ✔ should return content-type for \"json\"\n      ✔ should return false for unknown extensions\n      ✔ should return false for invalid arguments\n    .contentType(type)\n      ✔ should attach charset to \"application/json\"\n      ✔ should attach charset to \"application/json; foo=bar\"\n      ✔ should attach charset to \"TEXT/HTML\"\n      ✔ should attach charset to \"text/html\"\n      ✔ should not alter \"text/html; charset=iso-8859-1\"\n      ✔ should return type for unknown types\n    .extension(type)\n      ✔ should return extension for mime type\n      ✔ should return false for unknown type\n      ✔ should return false for non-type string\n      ✔ should return false for non-strings\n      ✔ should return extension for mime type with parameters\n    .lookup(extension)\n      ✔ should return mime type for \".html\"\n      ✔ should return mime type for \".js\"\n      ✔ should return mime type for \".json\"\n      ✔ should return mime type for \".rtf\"\n      ✔ should return mime type for \".txt\"\n      ✔ should return mime type for \".xml\"\n      ✔ should return mime type for \".mp4\"\n      ✔ should work without the leading dot\n      ✔ should be case insensitive\n      ✔ should return false for unknown extension\n      ✔ should return false for non-strings\n    .lookup(path)\n      ✔ should return mime type for file name\n      ✔ should return mime type for relative path\n      ✔ should return mime type for absolute path\n      ✔ should be case insensitive\n      ✔ should return false for unknown extension\n      ✔ should return false for path without extension\n      path with dotfile\n        ✔ should return false when extension-less\n        ✔ should return mime type when there is extension\n        ✔ should return mime type when there is extension, but no path\n\n\n  47 passing (14ms)\n\n\nMime-score logic changes extension->type mappings for the following:\n* asc -> application/pgp-signature is now application/pgp-keys\n* mpp -> application/vnd.ms-project is now application/dash-patch+xml\n* ac -> application/vnd.nokia.n-gage.ac+xml is now application/pkix-attr-cert\n* bdoc -> application/x-bdoc is now application/bdoc\n* wmz -> application/x-msmetafile is now application/x-ms-wmz\n* xsl -> application/xslt+xml is now application/xml\n* wav -> audio/wave is now audio/wav\n* rtf -> text/rtf is now application/rtf\n* xml -> text/xml is now application/xml\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n"
         },
         "validated": false,
         "functional_passed": true,
@@ -189,6 +241,7 @@
     }
   ],
   "generation": {
+    "mode": "from_scratch",
     "profile": {
       "language": "nodejs",
       "package_manager": "npm",
@@ -201,15 +254,16 @@
       "runtime_version": ">=18",
       "env_vars": [],
       "test_command": "npm test",
-      "functional_probe": "node -e \"const m = require('./'); if (m.lookup('file.json') !== 'application/json') process.exit(1)\"",
-      "notes": "Pure JavaScript Node.js library (mime-types). No build step or server. Install dependencies with npm install. Entry module is index.js; mimeScore.js is also included in the published package. Lint command is npm run lint; CI coverage command is npm run test-ci."
+      "functional_probe": "node -e \"const mime = require('./'); if (mime.lookup('json') !== 'application/json') process.exit(1)\"",
+      "notes": "This is a Node.js library package, not a standalone server. It has no build step; production files are published directly from the repository root. Run npm install, then npm test or npm run lint. Test coverage uses nyc via npm run test-ci."
     },
     "selected_files": [
       "package.json",
-      "README.md",
       "index.js",
       "mimeScore.js",
+      "README.md",
       ".github/workflows/ci.yml",
+      ".eslintrc.yml",
       "test/test.js"
     ],
     "knowledge": {
@@ -290,7 +344,7 @@
   "validation": {
     "smoke": {
       "passed": true,
-      "duration_s": 1.0441200733184814,
+      "duration_s": 1.0449471473693848,
       "still_running": false,
       "exit_code": 0,
       "mode": "either",
@@ -311,40 +365,74 @@
     "functional": {
       "passed": true,
       "exit_code": 0,
-      "duration_s": 0.8531959056854248,
+      "duration_s": 0.8565139770507812,
       "timed_out": false,
-      "log_tail": "\n> mime-types@3.0.2 test\n> mocha --reporter spec test/test.js\n\n\n\n  mimeTypes\n    .charset(type)\n      ✔ should return \"UTF-8\" for \"application/json\"\n      ✔ should return \"UTF-8\" for \"application/json; foo=bar\"\n      ✔ should return \"UTF-8\" for \"application/javascript\"\n      ✔ should return \"UTF-8\" for \"application/JavaScript\"\n      ✔ should return \"UTF-8\" for \"text/html\"\n      ✔ should return \"UTF-8\" for \"TEXT/HTML\"\n      ✔ should return \"UTF-8\" for any text/*\n      ✔ should return false for unknown types\n      ✔ should return false for any application/octet-stream\n      ✔ should return false for invalid arguments\n    .contentType(extension)\n      ✔ should return content-type for \"html\"\n      ✔ should return content-type for \".html\"\n      ✔ should return content-type for \"jade\"\n      ✔ should return content-type for \"json\"\n      ✔ should return false for unknown extensions\n      ✔ should return false for invalid arguments\n    .contentType(type)\n      ✔ should attach charset to \"application/json\"\n      ✔ should attach charset to \"application/json; foo=bar\"\n      ✔ should attach charset to \"TEXT/HTML\"\n      ✔ should attach charset to \"text/html\"\n      ✔ should not alter \"text/html; charset=iso-8859-1\"\n      ✔ should return type for unknown types\n    .extension(type)\n      ✔ should return extension for mime type\n      ✔ should return false for unknown type\n      ✔ should return false for non-type string\n      ✔ should return false for non-strings\n      ✔ should return extension for mime type with parameters\n    .lookup(extension)\n      ✔ should return mime type for \".html\"\n      ✔ should return mime type for \".js\"\n      ✔ should return mime type for \".json\"\n      ✔ should return mime type for \".rtf\"\n      ✔ should return mime type for \".txt\"\n      ✔ should return mime type for \".xml\"\n      ✔ should return mime type for \".mp4\"\n      ✔ should work without the leading dot\n      ✔ should be case insensitive\n      ✔ should return false for unknown extension\n      ✔ should return false for non-strings\n    .lookup(path)\n      ✔ should return mime type for file name\n      ✔ should return mime type for relative path\n      ✔ should return mime type for absolute path\n      ✔ should be case insensitive\n      ✔ should return false for unknown extension\n      ✔ should return false for path without extension\n      path with dotfile\n        ✔ should return false when extension-less\n        ✔ should return mime type when there is extension\n        ✔ should return mime type when there is extension, but no path\n\n\n  47 passing (13ms)\n\n\nMime-score logic changes extension->type mappings for the following:\n* asc -> application/pgp-signature is now application/pgp-keys\n* mpp -> application/vnd.ms-project is now application/dash-patch+xml\n* ac -> application/vnd.nokia.n-gage.ac+xml is now application/pkix-attr-cert\n* bdoc -> application/x-bdoc is now application/bdoc\n* wmz -> application/x-msmetafile is now application/x-ms-wmz\n* xsl -> application/xslt+xml is now application/xml\n* wav -> audio/wave is now audio/wav\n* rtf -> text/rtf is now application/rtf\n* xml -> text/xml is now application/xml\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n"
+      "reason": null,
+      "evidence": null,
+      "test_counts": {
+        "tests": 47,
+        "assertions": null,
+        "passed": 47,
+        "failed": null,
+        "skipped": null,
+        "source": "mocha",
+        "raw": "47 passing (14ms)"
+      },
+      "log_tail": "\n> mime-types@3.0.2 test\n> mocha --reporter spec test/test.js\n\n\n\n  mimeTypes\n    .charset(type)\n      ✔ should return \"UTF-8\" for \"application/json\"\n      ✔ should return \"UTF-8\" for \"application/json; foo=bar\"\n      ✔ should return \"UTF-8\" for \"application/javascript\"\n      ✔ should return \"UTF-8\" for \"application/JavaScript\"\n      ✔ should return \"UTF-8\" for \"text/html\"\n      ✔ should return \"UTF-8\" for \"TEXT/HTML\"\n      ✔ should return \"UTF-8\" for any text/*\n      ✔ should return false for unknown types\n      ✔ should return false for any application/octet-stream\n      ✔ should return false for invalid arguments\n    .contentType(extension)\n      ✔ should return content-type for \"html\"\n      ✔ should return content-type for \".html\"\n      ✔ should return content-type for \"jade\"\n      ✔ should return content-type for \"json\"\n      ✔ should return false for unknown extensions\n      ✔ should return false for invalid arguments\n    .contentType(type)\n      ✔ should attach charset to \"application/json\"\n      ✔ should attach charset to \"application/json; foo=bar\"\n      ✔ should attach charset to \"TEXT/HTML\"\n      ✔ should attach charset to \"text/html\"\n      ✔ should not alter \"text/html; charset=iso-8859-1\"\n      ✔ should return type for unknown types\n    .extension(type)\n      ✔ should return extension for mime type\n      ✔ should return false for unknown type\n      ✔ should return false for non-type string\n      ✔ should return false for non-strings\n      ✔ should return extension for mime type with parameters\n    .lookup(extension)\n      ✔ should return mime type for \".html\"\n      ✔ should return mime type for \".js\"\n      ✔ should return mime type for \".json\"\n      ✔ should return mime type for \".rtf\"\n      ✔ should return mime type for \".txt\"\n      ✔ should return mime type for \".xml\"\n      ✔ should return mime type for \".mp4\"\n      ✔ should work without the leading dot\n      ✔ should be case insensitive\n      ✔ should return false for unknown extension\n      ✔ should return false for non-strings\n    .lookup(path)\n      ✔ should return mime type for file name\n      ✔ should return mime type for relative path\n      ✔ should return mime type for absolute path\n      ✔ should be case insensitive\n      ✔ should return false for unknown extension\n      ✔ should return false for path without extension\n      path with dotfile\n        ✔ should return false when extension-less\n        ✔ should return mime type when there is extension\n        ✔ should return mime type when there is extension, but no path\n\n\n  47 passing (14ms)\n\n\nMime-score logic changes extension->type mappings for the following:\n* asc -> application/pgp-signature is now application/pgp-keys\n* mpp -> application/vnd.ms-project is now application/dash-patch+xml\n* ac -> application/vnd.nokia.n-gage.ac+xml is now application/pkix-attr-cert\n* bdoc -> application/x-bdoc is now application/bdoc\n* wmz -> application/x-msmetafile is now application/x-ms-wmz\n* xsl -> application/xslt+xml is now application/xml\n* wav -> audio/wave is now audio/wav\n* rtf -> text/rtf is now application/rtf\n* xml -> text/xml is now application/xml\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n"
     },
     "validated": false,
     "functional_passed": true,
     "verification_passed": true
   },
   "image": {
-    "image_id": "sha256:cddb0b2c285bc1fd29c2d1c90426309834aa8b7d0d1be5e129efeb2a6fb9285b",
-    "size_mb": 205.59,
-    "layers": 11,
+    "image_id": "sha256:442ab13bd5e8d914b87e028c3e186f4e10cac5326d449f5e440df2a3796ef771",
+    "size_mb": 205.6,
+    "layers": 10,
     "entrypoint": [
       "docker-entrypoint.sh"
     ],
     "cmd": [
-      "node"
+      "node",
+      "-e",
+      "const mime = require('./'); if (mime.lookup('json') !== 'application/json') process.exit(1)"
     ],
     "working_dir": "/app",
     "exposed_ports": [],
     "env": [
       "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
       "NODE_VERSION=20.20.2",
-      "YARN_VERSION=1.22.22",
-      "NODE_ENV=production"
+      "YARN_VERSION=1.22.22"
     ]
   },
   "llm": {
     "model": "deepseek-flash",
-    "calls": 4,
-    "prompt_tokens": 13163,
-    "completion_tokens": 4727
+    "calls": 5,
+    "prompt_tokens": 13989,
+    "completion_tokens": 14577
   },
+  "llm_required": true,
+  "llm_skipped": [],
   "errors": [],
+  "functional_probe": "npm test",
+  "functional_probe_source": "user",
+  "functional_probe_rule": "user",
+  "functional_probe_evidence": "cli:--functional-probe",
+  "functional_probe_reason": "explicit --functional-probe",
+  "mode": "from_scratch",
+  "existing_dockerfile": {
+    "present": false,
+    "used": false,
+    "path": null,
+    "paths": [],
+    "sha256": null,
+    "combined_sha256": null,
+    "size": null,
+    "mode": null,
+    "content": null,
+    "files": [],
+    "archived": false,
+    "left_in_place": false
+  },
   "original_dockerfile_present": false,
   "build_success": true,
   "runtime_success": true,
@@ -352,8 +440,6 @@
   "validated": false,
   "functional_success": true,
   "verification_success": true,
-  "debug_rounds": 2,
-  "elapsed_s": 67.1,
-  "mode": "from_scratch",
-  "ignore_existing": false
+  "debug_rounds": 3,
+  "elapsed_s": 133.9
 }
