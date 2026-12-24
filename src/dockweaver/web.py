@@ -57,7 +57,7 @@ DEMO_ORDER = ["user_existing", "success", "repair", "leakage", "itsdangerous", "
 DEMO_BLURBS = {
     "user_existing": "Default user mode: validate an existing Dockerfile first, then let the LLM repair it if validation fails",
     "success": "From scratch (--ignore-existing) + L2 functional test npm test",
-    "repair": "From scratch: build failed -> KG repair -> build succeeded",
+    "repair": "From scratch (--ignore-existing): five build attempts failed (missing go.sum); reported as failed",
     "leakage": "Leakage guard: archive 7 original Dockerfiles + provenance audit",
     "itsdangerous": "No original Dockerfile: generate from scratch + pytest functional validation",
     "mime-types": "No original Dockerfile: generate from scratch + mocha functional validation",

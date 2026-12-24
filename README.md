@@ -429,16 +429,19 @@ The evaluated frozen 36-file tool surface (`src/dockweaver/`, `tests/`,
 (version `0.1.0`). That exact evaluated code is preserved at tag
 `v0.1.0-eval` (commit `f23d92ec5997dba4843d666dd4ddfa75cd1bf3e4`).
 
-**v0.1.0 artifact refreshed 2026-12-24 with English Web UI localization only.**
-The Web UI user-facing strings in `src/dockweaver/web_ui.html` and
-`src/dockweaver/web.py`, plus their assertions in `tests/test_web.py`, were
-translated to English; no tool logic, evaluation result, prompt, KG, manifest,
+**v0.1.0 artifact refreshed 2026-12-24 with English Web UI localization and a
+corrected repair-demo blurb.** The Web UI user-facing strings in
+`src/dockweaver/web_ui.html` and `src/dockweaver/web.py`, plus their assertions
+in `tests/test_web.py`, were translated to English; the `repair` demo card
+blurb now honestly states `From scratch (--ignore-existing): five build
+attempts failed (missing go.sum); reported as failed` instead of claiming a
+successful build. No tool logic, evaluation result, prompt, KG, manifest,
 report, or paper/screencast content changed. The new 36-file tool hash is
-`c3ff5a4c375eb6f944147fd3f9b0ac9e731e9f099aab7792bd71ca0671e97b40`
+`cd9c9edf640e12d420e30a5cc3a3a69ac52fcbcbff2f76ae181f571b49bf0211`
 (version `0.1.0`; changed files: `src/dockweaver/web_ui.html`,
 `src/dockweaver/web.py`, `tests/test_web.py` only). Tag `v0.1.0` now points to
-the English-UI release commit; the evaluated frozen code remains available at
-tag `v0.1.0-eval` / hash
+the corrected English-UI release commit; the evaluated frozen code remains
+available at tag `v0.1.0-eval` / hash
 `c279f70a99b03bca8c1f8ae432b858e61aaf842cea0c2c24a1f8400907ed4636`.
 Initial Dec-22 pre-evaluation assets were replaced in the earlier refresh; no
 external users existed. No version bump was made.

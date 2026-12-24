@@ -537,6 +537,9 @@ def test_discover_demos_actual_repo_runs():
     assert by_id["mime-types"]["mode"] == "from_scratch"
     for blurb in (d["blurb"] for d in demos):
         assert blurb and not re.search(r"[\u4e00-\u9fff]", blurb)
+    assert "failed" in by_id["repair"]["blurb"]
+    assert "missing go.sum" in by_id["repair"]["blurb"]
+    assert "succeeded" not in by_id["repair"]["blurb"].lower()
     assert by_id["user_existing"]["attempts"] == len(
         json.loads(Path(internal["user_existing"]["_result_path"]).read_text(encoding="utf-8"))[
             "attempts"
