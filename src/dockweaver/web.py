@@ -55,12 +55,12 @@ MODES = ("use_existing", "from_scratch")
 DEMO_ROOTS = ("demos", "demos_no_dockerfile")
 DEMO_ORDER = ["user_existing", "success", "repair", "leakage", "itsdangerous", "mime-types"]
 DEMO_BLURBS = {
-    "user_existing": "默认用户模式：已有 Dockerfile 先验证，失败后由 LLM 修复",
-    "success": "从零生成（--ignore-existing）+ L2 功能测试 npm test",
-    "repair": "从零生成：构建失败 → KG 修复 → 构建成功",
-    "leakage": "泄漏防护：归档 7 个原 Dockerfile + 溯源审计",
-    "itsdangerous": "无原 Dockerfile：从零生成 + pytest 功能验证",
-    "mime-types": "无原 Dockerfile：从零生成 + mocha 功能验证",
+    "user_existing": "Default user mode: validate an existing Dockerfile first, then let the LLM repair it if validation fails",
+    "success": "From scratch (--ignore-existing) + L2 functional test npm test",
+    "repair": "From scratch: build failed -> KG repair -> build succeeded",
+    "leakage": "Leakage guard: archive 7 original Dockerfiles + provenance audit",
+    "itsdangerous": "No original Dockerfile: generate from scratch + pytest functional validation",
+    "mime-types": "No original Dockerfile: generate from scratch + mocha functional validation",
 }
 UI_PATH = Path(__file__).with_name("web_ui.html")
 
@@ -218,17 +218,20 @@ def _friendly_error(raw: str | None, log_text: str = "") -> str | None:
     text = raw or ""
     combined = f"{text}\n{log_text}".lower()
     if "docker daemon is not available" in combined or "cannot connect to the docker daemon" in combined:
-        return "Docker 暂不可用：请确认 Docker 已安装并正在运行（`docker info` 成功），然后重试。"
+        return (
+            "Docker is unavailable: make sure Docker is installed and running "
+            "(`docker info` succeeds), then try again."
+        )
     if "no llm api key" in combined or "llm key required" in combined:
         return (
-            "需要 LLM API Key：验证已有 Dockerfile 无需 Key，但生成/修复/优化需要。"
-            "请先在终端执行 `source scripts/env.sh`（或 export DOCKWEAVER_LLM_API_KEY），"
-            "然后重启 `dweaver web`。"
+            "An LLM API key is required: validating an existing Dockerfile needs no key, "
+            "but generation/repair/optimization do. Run `source scripts/env.sh` in a "
+            "terminal first (or export DOCKWEAVER_LLM_API_KEY), then restart `dweaver web`."
         )
     if "neither a url nor an existing path" in combined:
-        return "仓库地址无效：既不是 Git URL，也不是存在的本地目录。"
+        return "Invalid repository address: neither a Git URL nor an existing local directory."
     if "knowledge graph not found" in combined or "kg not found" in combined:
-        return "找不到知识图谱文件 data/kg/docs_kg.json。"
+        return "Knowledge graph file data/kg/docs_kg.json not found."
     if not text:
         return None
     return text
@@ -242,37 +245,37 @@ def _friendly_error(raw: str | None, log_text: str = "") -> str | None:
 def validate_run_request(payload: Any) -> dict[str, Any]:
     """Validate a ``POST /api/runs`` JSON body and normalize its fields."""
     if not isinstance(payload, dict):
-        raise WebError(400, "请求体必须是 JSON 对象。")
+        raise WebError(400, "Request body must be a JSON object.")
     raw_source = payload.get("source")
     if not isinstance(raw_source, str) or not raw_source.strip():
-        raise WebError(400, "请填写仓库 URL 或本地目录。")
+        raise WebError(400, "Enter a repository URL or local directory.")
     source = raw_source.strip()
     if len(source) > 2048 or any(ord(ch) < 32 or ord(ch) == 127 for ch in source):
-        raise WebError(400, "仓库地址包含非法字符或过长。")
+        raise WebError(400, "Repository address contains illegal characters or is too long.")
     if source.startswith("-"):
-        raise WebError(400, "仓库地址不能以 '-' 开头。")
+        raise WebError(400, "Repository address must not start with '-'.")
 
     if source.startswith(_URL_PREFIXES):
         if any(ch.isspace() for ch in source):
-            raise WebError(400, "仓库 URL 不能包含空白字符。")
+            raise WebError(400, "Repository URL must not contain whitespace.")
         source_kind = "url"
         normalized_source = source
     else:
         try:
             resolved = Path(source).expanduser().resolve()
         except (OSError, RuntimeError) as exc:
-            raise WebError(400, f"本地目录无法解析: {exc}") from exc
+            raise WebError(400, f"Unable to resolve local directory: {exc}") from exc
         if not resolved.exists():
             raise WebError(
                 400,
-                f"本地目录不存在: {source}（也可以填写 GitHub 仓库 URL）。",
+                f"Local directory does not exist: {source} (you can also enter a GitHub repository URL).",
             )
         if not resolved.is_dir():
-            raise WebError(400, f"本地路径不是目录: {source}")
+            raise WebError(400, f"Local path is not a directory: {source}")
         if resolved == Path(resolved.anchor) or str(resolved) == "/":
-            raise WebError(400, "不能把文件系统根目录作为仓库目录。")
+            raise WebError(400, "The filesystem root cannot be used as a repository directory.")
         if ".secrets" in resolved.parts:
-            raise WebError(400, "不能使用 .secrets 目录作为仓库。")
+            raise WebError(400, "The .secrets directory cannot be used as a repository.")
         source_kind = "local_path"
         normalized_source = str(resolved)
 
@@ -280,7 +283,7 @@ def validate_run_request(payload: Any) -> dict[str, Any]:
     if ignore_existing_raw is None:
         ignore_existing_raw = False
     if not isinstance(ignore_existing_raw, bool):
-        raise WebError(400, "ignore_existing 必须是布尔值。")
+        raise WebError(400, "ignore_existing must be a boolean.")
     ignore_existing = ignore_existing_raw
 
     raw_mode = payload.get("mode")
@@ -288,7 +291,7 @@ def validate_run_request(payload: Any) -> dict[str, Any]:
         mode = "from_scratch" if ignore_existing else "use_existing"
     else:
         if not isinstance(raw_mode, str) or raw_mode not in MODES:
-            raise WebError(400, "mode 必须是 use_existing 或 from_scratch。")
+            raise WebError(400, "mode must be use_existing or from_scratch.")
         mode = raw_mode
         if ignore_existing and mode == "use_existing":
             mode = "from_scratch"
@@ -299,25 +302,25 @@ def validate_run_request(payload: Any) -> dict[str, Any]:
     if optimize_raw is None:
         optimize_raw = False
     if not isinstance(optimize_raw, bool):
-        raise WebError(400, "optimize 必须是布尔值。")
+        raise WebError(400, "optimize must be a boolean.")
     optimize = optimize_raw
 
     commit = payload.get("commit")
     if commit is not None:
         if not isinstance(commit, str):
-            raise WebError(400, "commit 必须是字符串。")
+            raise WebError(400, "commit must be a string.")
         commit = commit.strip() or None
     if commit is not None:
         if len(commit) > 128 or ".." in commit or not _COMMIT_RE.fullmatch(commit):
             raise WebError(
                 400,
-                "commit 格式不合法（请填写提交 SHA、分支或标签，例如 9b94680e）。",
+                "Invalid commit format (enter a commit SHA, branch, or tag, e.g. 9b94680e).",
             )
 
     functional_probe = payload.get("functional_probe")
     if functional_probe is not None:
         if not isinstance(functional_probe, str):
-            raise WebError(400, "functional_probe 必须是字符串。")
+            raise WebError(400, "functional_probe must be a string.")
         functional_probe = functional_probe.strip() or None
     if functional_probe is not None:
         if (
@@ -325,33 +328,33 @@ def validate_run_request(payload: Any) -> dict[str, Any]:
             or any(ord(ch) < 32 and ch != "\t" for ch in functional_probe)
             or "\x7f" in functional_probe
         ):
-            raise WebError(400, "功能测试命令包含非法字符或过长。")
+            raise WebError(400, "Functional test command contains illegal characters or is too long.")
 
     max_rounds_raw = payload.get("max_rounds", 5)
     if isinstance(max_rounds_raw, bool):
-        raise WebError(400, "max_rounds 必须是 1–20 的整数。")
+        raise WebError(400, "max_rounds must be an integer from 1 to 20.")
     if isinstance(max_rounds_raw, str):
         stripped = max_rounds_raw.strip()
         if not stripped.isdigit():
-            raise WebError(400, "max_rounds 必须是 1–20 的整数。")
+            raise WebError(400, "max_rounds must be an integer from 1 to 20.")
         max_rounds = int(stripped)
     elif isinstance(max_rounds_raw, int):
         max_rounds = max_rounds_raw
     elif isinstance(max_rounds_raw, float) and max_rounds_raw.is_integer():
         max_rounds = int(max_rounds_raw)
     else:
-        raise WebError(400, "max_rounds 必须是 1–20 的整数。")
+        raise WebError(400, "max_rounds must be an integer from 1 to 20.")
     if not 1 <= max_rounds <= 20:
-        raise WebError(400, "max_rounds 必须在 1 到 20 之间。")
+        raise WebError(400, "max_rounds must be between 1 and 20.")
 
     model = payload.get("model")
     if model is not None:
         if not isinstance(model, str):
-            raise WebError(400, "model 必须是字符串。")
+            raise WebError(400, "model must be a string.")
         model = model.strip() or None
     if model is not None:
         if len(model) > 100 or not _MODEL_RE.fullmatch(model):
-            raise WebError(400, "model 名称格式不合法。")
+            raise WebError(400, "Invalid model name format.")
 
     return {
         "source": normalized_source,
@@ -488,7 +491,7 @@ def discover_demos(repo_root: str | Path | None = None, *, include_internal: boo
             repo_short = repo_id.replace("__", "/", 1) if "__" in repo_id else repo_id
             commit = result.get("commit") or meta.get("commit")
             mode = result.get("mode") or meta.get("mode") or "legacy"
-            if mode not in MODES:
+            if mode not in ("use_existing", "from_scratch", "ignore_existing"):
                 mode = "legacy"
             has_dockerfile = any(
                 isinstance(a, dict) and bool(a.get("dockerfile")) for a in attempts
@@ -549,9 +552,9 @@ def default_preflight(request: dict[str, Any]) -> None:
     if not docker_available():
         raise WebError(
             503,
-            "Docker 暂不可用：请确认 Docker 已安装并正在运行（`docker info` 成功）。"
-            "离线演示仍可正常浏览。",
-            hint="运行真实仓库需要 Docker、网络和 LLM API Key。",
+            "Docker is unavailable: make sure Docker is installed and running "
+            "(`docker info` succeeds). Offline demos remain fully browsable.",
+            hint="Running a real repository requires Docker, network access, and an LLM API key.",
         )
     mode = request.get("mode", "use_existing")
     has_key = bool(
@@ -560,10 +563,11 @@ def default_preflight(request: dict[str, Any]) -> None:
     if mode == "from_scratch" and not has_key:
         raise WebError(
             400,
-            "未配置 LLM API Key：从零生成需要 Key（请执行 `source scripts/env.sh` "
-            "或 export DOCKWEAVER_LLM_API_KEY，然后重启 `dweaver web`）。"
-            "验证已有 Dockerfile 无需 LLM Key；生成/修复/优化需要 Key。",
-            hint="取消勾选「强制从零生成」即可：默认会检测仓库是否已有 Dockerfile，已有 Dockerfile 通过验证时无需 LLM；--optimize 在缺少 Key 时会记录为跳过。",
+            "No LLM API key configured: generation from scratch requires a key "
+            "(run `source scripts/env.sh` or export DOCKWEAVER_LLM_API_KEY, then "
+            "restart `dweaver web`). Validating an existing Dockerfile needs no LLM "
+            "key; generation/repair/optimization need a key.",
+            hint="Uncheck \"Force generation from scratch\" to use the default: it detects whether the repository already has a Dockerfile, and validating an existing Dockerfile needs no LLM; --optimize is recorded as skipped when no key is available.",
         )
 
 
@@ -695,7 +699,7 @@ class JobManager:
                 # No watcher survives a server restart.
                 job.state = "failed"
                 job.finished_at = job.finished_at or _now_iso()
-                job.error = job.error or "服务重启，任务已中断（interrupted）。请重新提交运行。"
+                job.error = job.error or "Service restarted and the job was interrupted. Please submit the run again."
                 changed.append(job)
             job.done_event.set()
             self._jobs[job.id] = job
@@ -753,34 +757,34 @@ class JobManager:
         optimize: bool = False,
     ) -> Job:
         if not isinstance(mode, str) or mode not in MODES:
-            raise WebError(400, "mode 必须是 use_existing 或 from_scratch。")
+            raise WebError(400, "mode must be use_existing or from_scratch.")
         if ignore_existing is not None and not isinstance(ignore_existing, bool):
-            raise WebError(400, "ignore_existing 必须是布尔值。")
+            raise WebError(400, "ignore_existing must be a boolean.")
         if ignore_existing is True or mode == "from_scratch":
             mode = "from_scratch"
             ignore_existing = True
         else:
             ignore_existing = False
         if not isinstance(optimize, bool):
-            raise WebError(400, "optimize 必须是布尔值。")
+            raise WebError(400, "optimize must be a boolean.")
         if not isinstance(source, str) or not source.strip():
-            raise WebError(400, "请填写仓库 URL 或本地目录。")
+            raise WebError(400, "Enter a repository URL or local directory.")
         if not isinstance(max_rounds, int) or isinstance(max_rounds, bool) or not 1 <= max_rounds <= 20:
-            raise WebError(400, "max_rounds 必须是 1–20 的整数。")
+            raise WebError(400, "max_rounds must be an integer from 1 to 20.")
         if source_kind == "local_path":
             try:
                 local = Path(source).resolve()
             except (OSError, RuntimeError) as exc:
-                raise WebError(400, f"本地目录无法解析: {exc}") from exc
+                raise WebError(400, f"Unable to resolve local directory: {exc}") from exc
             if not local.is_dir():
-                raise WebError(400, f"本地目录不存在或不是目录: {source}")
+                raise WebError(400, f"Local directory does not exist or is not a directory: {source}")
 
         with self._lock:
             if self._count_running_locked() >= self.max_concurrent:
                 raise WebError(
                     429,
-                    f"已有 {self.max_concurrent} 个任务正在运行，请等待其中一个完成后再提交。",
-                    hint="任务在后台运行，页面会实时显示日志；完成后可继续提交。",
+                    f"{self.max_concurrent} jobs are already running; wait for one to finish before submitting another.",
+                    hint="Jobs run in the background and the page shows live logs; you can submit again once one finishes.",
                 )
 
         if self.preflight is not None:
@@ -811,13 +815,13 @@ class JobManager:
             if self._count_running_locked() >= self.max_concurrent:
                 raise WebError(
                     429,
-                    f"已有 {self.max_concurrent} 个任务正在运行，请等待其中一个完成后再提交。",
-                    hint="任务在后台运行，页面会实时显示日志；完成后可继续提交。",
+                    f"{self.max_concurrent} jobs are already running; wait for one to finish before submitting another.",
+                    hint="Jobs run in the background and the page shows live logs; you can submit again once one finishes.",
                 )
             try:
                 self.out_root.mkdir(parents=True, exist_ok=True)
             except OSError as exc:
-                raise WebError(500, f"无法创建输出目录 {self.out_root}: {exc}") from exc
+                raise WebError(500, f"Unable to create output directory {self.out_root}: {exc}") from exc
             job_id: str | None = None
             out_dir: Path | None = None
             for _ in range(8):
@@ -834,11 +838,11 @@ class JobManager:
                 except FileExistsError:
                     continue
                 except OSError as exc:
-                    raise WebError(500, f"无法创建任务目录: {exc}") from exc
+                    raise WebError(500, f"Unable to create job directory: {exc}") from exc
                 job_id, out_dir = candidate, candidate_dir
                 break
             if job_id is None or out_dir is None:
-                raise WebError(500, "无法创建唯一任务目录，请稍后重试。")
+                raise WebError(500, "Unable to create a unique job directory; please try again shortly.")
             job = Job(
                 id=job_id,
                 source=source,
@@ -879,10 +883,10 @@ class JobManager:
                 job.command = []
                 job.state = "failed"
                 job.finished_at = _now_iso()
-                job.error = f"命令构建失败: {exc}"
+                job.error = f"Failed to build command: {exc}"
                 self._write_job(job)
                 job.done_event.set()
-            raise WebError(500, f"无法构建运行命令: {exc}") from exc
+            raise WebError(500, f"Unable to build run command: {exc}") from exc
 
         with self._lock:
             job.command = command
@@ -895,10 +899,10 @@ class JobManager:
             with self._lock:
                 job.state = "failed"
                 job.finished_at = _now_iso()
-                job.error = f"无法打开日志文件: {exc}"
+                job.error = f"Unable to open log file: {exc}"
                 self._write_job(job)
                 job.done_event.set()
-            raise WebError(500, f"无法打开日志文件: {exc}") from exc
+            raise WebError(500, f"Unable to open log file: {exc}") from exc
 
         try:
             proc = subprocess.Popen(  # noqa: S603 - argv list, no shell
@@ -919,10 +923,10 @@ class JobManager:
                 job.state = "failed"
                 job.finished_at = _now_iso()
                 job.returncode = None
-                job.error = f"无法启动运行进程: {exc}"
+                job.error = f"Unable to start run process: {exc}"
                 self._write_job(job)
                 job.done_event.set()
-            raise WebError(500, f"无法启动运行进程: {exc}") from exc
+            raise WebError(500, f"Unable to start run process: {exc}") from exc
         finally:
             try:
                 log_fh.close()
@@ -945,7 +949,7 @@ class JobManager:
         except Exception as exc:  # noqa: BLE001 - best effort watcher
             rc = None
             with self._lock:
-                job.error = f"等待进程失败: {exc}"
+                job.error = f"Failed while waiting for the process: {exc}"
         finished = _now_iso()
         with self._lock:
             job.returncode = rc
@@ -957,11 +961,11 @@ class JobManager:
                 if not job.error:
                     line = _extract_failure_line(job.log_path)
                     if rc is None:
-                        job.error = "任务进程异常终止。"
+                        job.error = "Job process terminated unexpectedly."
                     elif line:
-                        job.error = f"任务失败（退出码 {rc}）：{line}"
+                        job.error = f"Job failed (exit code {rc}): {line}"
                     else:
-                        job.error = f"任务失败（退出码 {rc}）。请查看日志。"
+                        job.error = f"Job failed (exit code {rc}). Check the log."
             self._write_job(job)
             job.done_event.set()
 
@@ -976,6 +980,8 @@ def _mode_label(mode: str) -> str:
         return "use_existing"
     if mode == "from_scratch":
         return "from_scratch"
+    if mode == "ignore_existing":
+        return "ignore_existing"
     return "legacy"
 
 
@@ -1215,7 +1221,7 @@ class WebApp:
         )
         detail = self.job_detail(job.id)
         if detail is None:
-            raise WebError(500, "任务已启动但无法读取详情，请刷新页面。")
+            raise WebError(500, "Job started but its details could not be read; refresh the page.")
         return detail
 
     def _result_snapshot(
@@ -1516,13 +1522,13 @@ def render_index_html() -> str:
 def _parse_attempt(query: dict[str, list[str]]) -> int:
     raw_values = query.get("attempt")
     if not raw_values:
-        raise WebError(400, "缺少 attempt 参数（例如 ?attempt=1）。")
+        raise WebError(400, "Missing attempt parameter (e.g. ?attempt=1).")
     raw = str(raw_values[0]).strip()
     if not raw.isdigit():
-        raise WebError(400, "attempt 参数必须是 1–99 的整数。")
+        raise WebError(400, "attempt parameter must be an integer from 1 to 99.")
     value = int(raw)
     if not 1 <= value <= 99:
-        raise WebError(400, "attempt 参数必须是 1–99 的整数。")
+        raise WebError(400, "attempt parameter must be an integer from 1 to 99.")
     return value
 
 
@@ -1577,21 +1583,21 @@ class WebHandler(BaseHTTPRequestHandler):
 
     def _read_body(self) -> bytes:
         if self.headers.get("Transfer-Encoding"):
-            raise WebError(400, "不支持 Transfer-Encoding；请发送带 Content-Length 的 JSON。")
+            raise WebError(400, "Transfer-Encoding is not supported; send JSON with Content-Length.")
         raw_length = self.headers.get("Content-Length")
         if raw_length is None:
-            raise WebError(411, "缺少 Content-Length 请求头。")
+            raise WebError(411, "Missing Content-Length header.")
         try:
             length = int(raw_length)
         except ValueError as exc:
-            raise WebError(400, "Content-Length 不合法。") from exc
+            raise WebError(400, "Invalid Content-Length.") from exc
         if length <= 0:
-            raise WebError(400, "请求体为空。")
+            raise WebError(400, "Request body is empty.")
         if length > MAX_BODY_BYTES:
-            raise WebError(413, "请求体过大。")
+            raise WebError(413, "Request body is too large.")
         body = self.rfile.read(length)
         if len(body) != length:
-            raise WebError(400, "请求体读取不完整。")
+            raise WebError(400, "Request body was not read completely.")
         return body
 
     # -- GET --------------------------------------------------------------
@@ -1609,7 +1615,7 @@ class WebHandler(BaseHTTPRequestHandler):
                 )
         except Exception as exc:  # noqa: BLE001 - never crash the handler thread
             traceback.print_exc()
-            self._send_json({"error": "服务器内部错误", "detail": str(exc)}, status=500)
+            self._send_json({"error": "Internal server error", "detail": str(exc)}, status=500)
 
     def _dispatch_get(self) -> None:
         parsed = urllib.parse.urlsplit(self.path)
@@ -1641,7 +1647,7 @@ class WebHandler(BaseHTTPRequestHandler):
             job_id = urllib.parse.unquote(match.group(1))
             text = self.app.job_log_text(job_id)
             if text is None:
-                raise WebError(404, "任务不存在或日志尚未生成。")
+                raise WebError(404, "Job not found or log not yet generated.")
             self._send_bytes(text.encode("utf-8"), "text/plain; charset=utf-8")
             return
 
@@ -1651,7 +1657,7 @@ class WebHandler(BaseHTTPRequestHandler):
             attempt = _parse_attempt(query)
             text = self.app.job_dockerfile(job_id, attempt)
             if text is None:
-                raise WebError(404, "找不到该任务的 Dockerfile（任务不存在或该次尝试未生成文件）。")
+                raise WebError(404, "Dockerfile not found for this job (the job does not exist or this attempt did not produce a file).")
             self._send_bytes(
                 text.encode("utf-8"),
                 "text/plain; charset=utf-8",
@@ -1666,7 +1672,7 @@ class WebHandler(BaseHTTPRequestHandler):
             job_id = urllib.parse.unquote(match.group(1))
             detail = self.app.job_detail(job_id)
             if detail is None:
-                raise WebError(404, "任务不存在。")
+                raise WebError(404, "Job not found.")
             self._send_json(detail)
             return
 
@@ -1676,7 +1682,7 @@ class WebHandler(BaseHTTPRequestHandler):
             attempt = _parse_attempt(query)
             text = self.app.demo_dockerfile(demo_id, attempt)
             if text is None:
-                raise WebError(404, "找不到该演示场景的 Dockerfile。")
+                raise WebError(404, "Dockerfile not found for this demo scenario.")
             self._send_bytes(
                 text.encode("utf-8"),
                 "text/plain; charset=utf-8",
@@ -1691,7 +1697,7 @@ class WebHandler(BaseHTTPRequestHandler):
             job_id = urllib.parse.unquote(match.group(1))
             report = self.app.job_report_file(job_id)
             if report is None:
-                raise WebError(404, "报告尚未生成，或任务不存在。")
+                raise WebError(404, "Report not yet generated, or job not found.")
             report_bytes = report.read_bytes()
             self._send_bytes(
                 report_bytes,
@@ -1705,7 +1711,7 @@ class WebHandler(BaseHTTPRequestHandler):
             demo_id = urllib.parse.unquote(match.group(1))
             report = self.app.demo_report_file(demo_id)
             if report is None:
-                raise WebError(404, "演示报告不存在。")
+                raise WebError(404, "Demo report not found.")
             report_bytes = report.read_bytes()
             self._send_bytes(
                 report_bytes,
@@ -1715,8 +1721,8 @@ class WebHandler(BaseHTTPRequestHandler):
             return
 
         if path.startswith("/api/"):
-            raise WebError(404, "接口不存在。")
-        raise WebError(404, "页面不存在。")
+            raise WebError(404, "API endpoint not found.")
+        raise WebError(404, "Page not found.")
 
     # -- POST -------------------------------------------------------------
     def do_POST(self) -> None:  # noqa: N802 - stdlib hook
@@ -1724,19 +1730,19 @@ class WebHandler(BaseHTTPRequestHandler):
             parsed = urllib.parse.urlsplit(self.path)
             path = parsed.path or "/"
             if path != "/api/runs":
-                raise WebError(405 if path.startswith("/api/") else 404, "只支持 POST /api/runs。")
+                raise WebError(405 if path.startswith("/api/") else 404, "Only POST /api/runs is supported.")
             body = self._read_body()
             try:
                 payload = json.loads(body.decode("utf-8"))
             except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-                raise WebError(400, "请求体不是有效的 JSON。") from exc
+                raise WebError(400, "Request body is not valid JSON.") from exc
             detail = self.app.start_run(payload)
             self._send_json(detail, status=202)
         except WebError as exc:
             self._send_error_response(exc)
         except Exception as exc:  # noqa: BLE001
             traceback.print_exc()
-            self._send_json({"error": "服务器内部错误", "detail": str(exc)}, status=500)
+            self._send_json({"error": "Internal server error", "detail": str(exc)}, status=500)
 
 
 class WebServer(ThreadingHTTPServer):
@@ -1815,19 +1821,19 @@ def run_server(
     display_host = "127.0.0.1" if bound_host in ("0.0.0.0", "::") else bound_host
     url = f"http://{display_host}:{bound_port}/"
     print("DockWeaver Web UI")
-    print(f"  打开页面: {url}")
+    print(f"  Open page: {url}")
     if host in ("0.0.0.0", "::"):
         print(
-            "  注意: 已监听所有网卡 (--host 0.0.0.0)。Web UI 可以在本机启动构建任务并继承 LLM Key 环境变量，"
+            "  Note: listening on all interfaces (--host 0.0.0.0). The Web UI can start local build jobs and inherits the LLM key environment variable,"
         )
         print(
-            "        请只在可信网络使用；推荐默认 127.0.0.1 + SSH 隧道: "
+            "        so use it only on a trusted network; the default 127.0.0.1 + SSH tunnel is recommended: "
             "ssh -L 8000:127.0.0.1:8000 user@host"
         )
-    print(f"  输出目录: {app.out_root}  (每个任务写入 <job_id>/)")
-    print("  离线演示: 打开页面即可查看 6 个已保存场景，无需 Docker / API Key")
-    print("  运行新仓库: 需要 Docker + 网络 + LLM Key (source scripts/env.sh)")
-    print("  按 Ctrl+C 停止服务")
+    print(f"  Output directory: {app.out_root}  (each job writes to <job_id>/)")
+    print("  Offline demos: open the page to browse 6 saved scenarios, no Docker / API key needed")
+    print("  Run a new repository: requires Docker + network + LLM key (source scripts/env.sh)")
+    print("  Press Ctrl+C to stop the server")
     sys.stdout.flush()
 
     if open_browser and host not in ("0.0.0.0", "::"):
@@ -1842,11 +1848,11 @@ def run_server(
     try:
         server.serve_forever(poll_interval=0.25)
     except KeyboardInterrupt:
-        print("\n正在关闭 Web 服务 …", flush=True)
+        print("\nShutting down the Web service ...", flush=True)
     finally:
         try:
             server.server_close()
         except Exception:  # noqa: BLE001
             pass
-    print("已停止。", flush=True)
+    print("Stopped.", flush=True)
     return 0

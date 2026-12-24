@@ -169,7 +169,7 @@ footer.site a{color:#334155}
     <h2>Try the pre-recorded demo</h2>
     <span class="pill dark">Pre-recorded demo — real runs via local <code>dweaver web</code></span>
   </div>
-  <p class="muted small">Select a scenario card below to inspect its summary, validation evidence, attempt Dockerfiles, and the full self-contained HTML report (embedded below and available as a direct link). These are the six saved runs refreshed on 2026-12-23 with frozen v0.1.0 code (223 tests), model <code>deepseek-flash</code>, and the audited 58/63 KG: 3 <code>functional_verified</code>, 2 <code>build_only</code>, 1 <code>failed</code>. The browser is completely static and needs no backend, Docker, network, or API key.</p>
+  <p class="muted small">Select a scenario card below to inspect its summary, validation evidence, attempt Dockerfiles, and the full self-contained HTML report (embedded below and available as a direct link). These are the six saved runs refreshed on 2026-12-23 with frozen v0.1.0-eval code (223 tests), model <code>deepseek-flash</code>, and the audited 58/63 KG: 3 <code>functional_verified</code>, 2 <code>build_only</code>, 1 <code>failed</code>. The browser is completely static and needs no backend, Docker, network, or API key.</p>
   <div class="demo-browser">
     <div class="scenario-list" id="demo-cards" aria-label="Pre-recorded demo scenarios">
       <div class="loading">Loading pre-recorded demos…</div>
@@ -367,7 +367,7 @@ dweaver check path/to/repo --require-functional --json</code></pre>
   <h3>3. Local Web UI (zero-config)</h3>
   <p>Start the local server and open <code>http://127.0.0.1:8000</code>:</p>
 <pre><code>dweaver web            # or: scripts/run_web.sh --port 8080</code></pre>
-  <p>The main form asks only for a <strong>repository URL</strong> (or local path) and a <strong>Run</strong> button. DockWeaver automatically uses the latest commit, inspects the checked-out tree to decide the mode (validate/repair an existing Dockerfile as <code>use_existing</code>, or generate from scratch as <code>from_scratch</code>), and auto-detects the L2 functional probe when there is clear evidence. The collapsed <strong>Advanced options</strong> panel holds optional overrides: commit/branch/tag, <code>--ignore-existing</code> (archives originals for evaluation), <code>--optimize</code>, functional probe override, max rounds, and model. Progress is shown live (log tail), followed by a status badge, attempt timeline, Dockerfile text, and the embedded report.</p>
+  <p>The main form asks only for a <strong>repository URL</strong> (or local path) and a <strong>Start run</strong> button. DockWeaver automatically uses the latest commit, inspects the checked-out tree to decide the mode (validate/repair an existing Dockerfile as <code>use_existing</code>, or generate from scratch as <code>from_scratch</code>), and auto-detects the L2 functional probe when there is clear evidence. The collapsed <strong>Advanced options</strong> panel holds optional overrides: commit/branch/tag, <code>--ignore-existing</code> (archives originals for evaluation), <code>--optimize</code>, functional probe override, max rounds, and model. Progress is shown live (log tail), followed by a status badge, attempt timeline, Dockerfile text, and the embedded report.</p>
   <p>From a remote server, keep the default localhost bind and forward the port over SSH; the Web UI has no authentication and should not be exposed on untrusted networks:</p>
 <pre><code>ssh -L 8000:127.0.0.1:8000 &lt;user&gt;@&lt;host&gt;
 # then open http://127.0.0.1:8000 in your local browser</code></pre>
@@ -376,7 +376,7 @@ dweaver check path/to/repo --require-functional --json</code></pre>
 
 <section id="demo-evidence">
   <h2>Demo evidence: six refreshed scenarios</h2>
-  <p class="muted small">Five pinned repositories across three languages (Node.js, Go, Python), refreshed on 2026-12-23 with frozen v0.1.0 code (223 tests), model <code>deepseek-flash</code>, and the current audited KG (58 nodes / 63 edges). Every report derives the honest tiered status from validation evidence. Totals: 3 <code>functional_verified</code>, 2 <code>build_only</code>, 1 <code>failed</code>.</p>
+  <p class="muted small">Five pinned repositories across three languages (Node.js, Go, Python), refreshed on 2026-12-23 with frozen v0.1.0-eval code (223 tests), model <code>deepseek-flash</code>, and the current audited KG (58 nodes / 63 edges). Every report derives the honest tiered status from validation evidence. Totals: 3 <code>functional_verified</code>, 2 <code>build_only</code>, 1 <code>failed</code>.</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Scene</th><th>Repository (language)</th><th>Commit</th><th>Mode</th><th>Status</th><th>L0 / L1 / L2</th><th>Attempts / LLM calls</th><th>Tokens (prompt + completion)</th><th>Wall time</th><th>Report</th></tr></thead>
@@ -411,7 +411,7 @@ dweaver check path/to/repo --require-functional --json</code></pre>
   <div class="gallery">
     <figure class="wide">
       <img src="assets/web-ui-home.png" alt="Zero-config DockWeaver Web UI home page with repository URL form, collapsed advanced options, and offline demo browser">
-      <figcaption><strong>Zero-config local Web UI (<code>dweaver web</code>).</strong> The main form asks only for a repository URL and Run; advanced options are collapsed by default; the offline demo browser lists all six saved scenarios without Docker, network, or an API key.</figcaption>
+      <figcaption><strong>Zero-config local Web UI (<code>dweaver web</code>).</strong> The main form asks only for a repository URL and Start run; advanced options are collapsed by default; the offline demo browser lists all six saved scenarios without Docker, network, or an API key.</figcaption>
     </figure>
     <figure>
       <img src="assets/web-ui-demo-browser.png" alt="Offline demo browser cards showing three functional_verified, two build_only, and one failed saved scenario">
@@ -467,7 +467,7 @@ Result: CLEAN</code></pre>
     <li><strong><code>--optimize</code> is unit-tested but not live-demoed.</strong> None of the six saved demo scenarios runs <code>--optimize</code> live.</li>
     <li><strong>Local Web UI only.</strong> <code>dweaver web</code> has no authentication and binds to <code>127.0.0.1</code> by default; use an SSH tunnel for remote machines and do not expose it on untrusted networks.</li>
     <li><strong>Live runs need infrastructure.</strong> Generation, repair, and optimization need an LLM API key, Docker with buildx, and network access. Validating an existing Dockerfile and the offline demo browser do not.</li>
-    <li><strong>v0.1.0 artifact refresh.</strong> v0.1.0 artifact refreshed 2026-12-23 to match the evaluated frozen code <code>c279f70a99b03bca8c1f8ae432b858e61aaf842cea0c2c24a1f8400907ed4636</code>; initial Dec-22 pre-evaluation assets replaced; no external users existed (no version bump).</li>
+    <li><strong>v0.1.0 artifact refresh.</strong> v0.1.0 artifact refreshed 2026-12-24 with English Web UI localization only (new 36-file tool hash <code>c3ff5a4c375eb6f944147fd3f9b0ac9e731e9f099aab7792bd71ca0671e97b40</code>; changed files: <code>web_ui.html</code>, <code>web.py</code>, <code>tests/test_web.py</code>; no evaluation results or behavior changed). The evaluated frozen code is preserved at tag <code>v0.1.0-eval</code> (commit <code>f23d92e</code>, hash <code>c279f70a99b03bca8c1f8ae432b858e61aaf842cea0c2c24a1f8400907ed4636</code>); tag <code>v0.1.0</code> points to the English-UI release. Earlier 2026-12-23 refresh matched the evaluated frozen code; initial Dec-22 pre-evaluation assets were replaced; no external users existed (no version bump).</li>
   </ul>
   <div class="two-col" style="margin-top:16px">
     <div>

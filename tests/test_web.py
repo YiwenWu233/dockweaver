@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import http.client
 import json
+import re
 import sys
 import threading
 import time
@@ -354,7 +355,7 @@ def test_job_id_sanitization_and_validation():
         "foo/bar\\baz",
         "..",
         "a b c",
-        "任务",
+        "non-ascii-repo",
         ".hidden",
         "-dash",
     ]:
@@ -509,7 +510,11 @@ def test_discover_demos_actual_repo_runs():
             llm.get("completion_tokens") or 0
         )
         raw_mode = result.get("mode") or meta.get("mode") or "legacy"
-        expected_mode = raw_mode if raw_mode in ("use_existing", "from_scratch") else "legacy"
+        expected_mode = (
+            raw_mode
+            if raw_mode in ("use_existing", "from_scratch", "ignore_existing")
+            else "legacy"
+        )
 
         assert demo["status"] == status == derive_status(result)
         assert demo["raw_status"] == result.get("status")
@@ -526,6 +531,12 @@ def test_discover_demos_actual_repo_runs():
 
     assert status_counts == {"functional_verified": 3, "build_only": 2, "failed": 1}
     assert by_id["user_existing"]["mode"] == "use_existing"
+    for demo_id in ("success", "repair", "leakage"):
+        assert by_id[demo_id]["mode"] == "ignore_existing"
+    assert by_id["itsdangerous"]["mode"] == "from_scratch"
+    assert by_id["mime-types"]["mode"] == "from_scratch"
+    for blurb in (d["blurb"] for d in demos):
+        assert blurb and not re.search(r"[\u4e00-\u9fff]", blurb)
     assert by_id["user_existing"]["attempts"] == len(
         json.loads(Path(internal["user_existing"]["_result_path"]).read_text(encoding="utf-8"))[
             "attempts"
@@ -670,7 +681,7 @@ def test_job_manager_failed_job_exposes_friendly_error(tmp_path: Path):
     assert failed["state"] == "failed"
     assert failed["report_url"] is None
     assert failed["error"]
-    assert "退出码 3" in failed["error"]
+    assert "exit code 3" in failed["error"]
     assert "boom failure" in failed["error"]
     assert "boom failure" in failed["log_tail"]
     assert failed["errors"] == []
@@ -690,7 +701,7 @@ def test_job_manager_enforces_max_concurrent(tmp_path: Path):
     with pytest.raises(WebError) as exc:
         manager.start_job(source="https://github.com/acme/two", mode="use_existing")
     assert exc.value.status == 429
-    assert "正在运行" in exc.value.message
+    assert "already running" in exc.value.message
     assert manager.active_count() == 1
 
     (first.out_dir / "gate").write_text("go", encoding="utf-8")
@@ -744,13 +755,13 @@ def test_job_manager_loads_persisted_jobs_and_marks_interrupted(tmp_path: Path):
     assert job is not None
     assert job.state == "failed"
     assert job.finished_at
-    assert "中断" in (job.error or "")
+    assert "interrupted" in (job.error or "")
     assert manager.active_count() == 0
     assert manager.get_job("../escape") is None
     assert manager.get_job("not a safe id") is None
     saved = json.loads((job_dir / "job.json").read_text(encoding="utf-8"))
     assert saved["state"] == "failed"
-    assert "中断" in saved["error"]
+    assert "interrupted" in saved["error"]
     assert [j.id for j in manager.list_jobs()] == [job_dir.name]
 
 
@@ -774,7 +785,7 @@ def test_default_preflight_friendly_errors(monkeypatch):
     with pytest.raises(WebError) as exc:
         default_preflight({"mode": "from_scratch"})
     assert exc.value.status == 400
-    assert "API Key" in exc.value.message
+    assert "API key" in exc.value.message
 
     monkeypatch.setenv("DOCKWEAVER_LLM_API_KEY", "test-key")
     default_preflight({"mode": "from_scratch"})
@@ -809,9 +820,9 @@ def test_http_server_endpoints_and_path_safety(web_server):
     index = body.decode("utf-8")
     assert "DockWeaver" in index
     assert "/api/runs" in index
-    assert "离线演示" in index
-    assert "使用已有 Dockerfile" in index
-    assert "从零生成" in index
+    assert "Offline demos" in index
+    assert "Existing Dockerfile" in index
+    assert "From scratch" in index
     assert "<script src" not in index  # self-contained: no external scripts
     assert "<link" not in index
 
@@ -1012,7 +1023,7 @@ def test_web_app_rejects_persisted_running_job_after_restart(tmp_path: Path):
     ghost = restarted.job_detail(job_id)
     assert ghost is not None
     assert ghost["state"] == "failed"
-    assert "中断" in (ghost["error"] or "")
+    assert "interrupted" in (ghost["error"] or "")
     assert restarted.manager.active_count() == 0
     # Let the original fake process finish cleanly so the test leaves no child.
     (job.out_dir / "gate").write_text("go", encoding="utf-8")
@@ -1162,11 +1173,12 @@ def test_web_app_simple_payload_builds_zero_config_command(tmp_path: Path):
 def test_ui_zero_config_main_form_and_collapsed_advanced_panel():
     html = web_module.render_index_html()
     assert (
-        "DockWeaver 会自动读取最新 commit、检测仓库是否已有 Dockerfile"
-        "（有则验证/修复，无则从零生成）、自动识别功能测试命令（如发现）、"
-        "验证 L0/L1/L2 并生成报告。"
+        "DockWeaver automatically reads the latest commit, detects whether the "
+        "repository already has a Dockerfile (validate/repair it if present, "
+        "generate from scratch if not), auto-detects a functional test command "
+        "(when available), validates L0/L1/L2, and generates a report."
     ) in html
-    assert "高级选项（一般不用填）" in html
+    assert "Advanced options (usually not needed)" in html
     details_start = html.index('<details class="advanced" id="advanced-options">')
     details_open_tag = html[details_start : html.index(">", details_start) + 1]
     assert " open" not in details_open_tag
@@ -1194,14 +1206,15 @@ def test_ui_zero_config_main_form_and_collapsed_advanced_panel():
         assert advanced_id in advanced_panel
     assert 'type="radio"' not in html
     assert 'name="mode"' not in html
-    assert "强制从零生成" in html
+    assert "Force generation from scratch" in html
     assert "--ignore-existing" in html
     assert 'placeholder="5"' in html
     # Simple path payload starts with only the source.
     assert "var payload = { source: source };" in html
-    # Old UI wording remains discoverable for the demo/mode labels.
-    assert "使用已有 Dockerfile" in html
-    assert "从零生成" in html
+    # English demo/mode labels are present (including ignore_existing).
+    assert "Existing Dockerfile" in html
+    assert "From scratch" in html
+    assert "From scratch (--ignore-existing)" in html
 
 
 # ---------------------------------------------------------------------------
@@ -1281,23 +1294,54 @@ def test_default_preflight_allows_keyless_existing_plus_optimize(monkeypatch):
     with pytest.raises(WebError) as exc:
         default_preflight({"mode": "from_scratch"})
     assert exc.value.status == 400
-    assert "验证已有 Dockerfile 无需 LLM Key" in exc.value.message
-    assert "生成/修复/优化需要 Key" in exc.value.message
-    assert "已有 Dockerfile 通过验证时无需 LLM" in (exc.value.hint or "")
-    assert "跳过" in (exc.value.hint or "")
+    assert "Validating an existing Dockerfile needs no LLM key" in exc.value.message
+    assert "generation/repair/optimization need a key" in exc.value.message
+    assert "validating an existing Dockerfile needs no LLM" in (exc.value.hint or "")
+    assert "skipped" in (exc.value.hint or "")
 
 
 def test_ui_advanced_optimize_checkbox_and_keyless_wording():
     html = web_module.render_index_html()
-    assert "验证已有 Dockerfile 无需 LLM API Key" in html
-    assert "生成/修复/优化需要 Key" in html
+    assert "Validating an existing Dockerfile needs no LLM API key" in html
+    assert "generation/repair/optimization need a key" in html
     details_start = html.index('<details class="advanced" id="advanced-options">')
     form_start = html.index('<form id="run-form"')
     main_form = html[form_start:details_start]
     assert 'id="optimize"' not in main_form
     advanced_panel = html[details_start:]
     assert 'id="optimize"' in advanced_panel
-    assert "生成优化版本并与原 Dockerfile 对比" in advanced_panel
+    assert "Generate an optimized version and compare with the original Dockerfile" in advanced_panel
     assert "--optimize" in advanced_panel
     assert '$("optimize").checked' in html
     assert "payload.optimize = true" in html
+
+
+# ---------------------------------------------------------------------------
+# Phase 14: English-only UI labels and no Chinese user-facing strings
+# ---------------------------------------------------------------------------
+
+
+def test_ui_and_server_strings_are_english_only():
+    html = web_module.render_index_html()
+    server_src = Path(web_module.__file__).read_text(encoding="utf-8")
+    for text in (html, server_src):
+        assert not re.search(r"[\u4e00-\u9fff]", text)
+    for label in (
+        "Offline demos",
+        "Run a new repository",
+        "Start run",
+        "Existing Dockerfile",
+        "From scratch",
+        "From scratch (--ignore-existing)",
+        "Functional verified",
+        "Runtime verified",
+        "Build only",
+        "Failed",
+        "Error",
+        "Copy Dockerfile",
+        "Download Dockerfile",
+    ):
+        assert label in html
+    for blurb in web_module.DEMO_BLURBS.values():
+        assert blurb
+        assert not re.search(r"[\u4e00-\u9fff]", blurb)

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DockWeaver · 本地 Web 控制台</title>
+<title>DockWeaver · Local Web Console</title>
 <style>
 :root{
   --bg:#f4f6f9; --panel:#ffffff; --ink:#1f2328; --muted:#5b6776; --line:#d8dee7;
@@ -177,63 +177,63 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
     <div class="logo" aria-hidden="true">DW</div>
     <div>
       <h1>DockWeaver</h1>
-      <p>Dockerfile 验证 · 修复 · 从零生成 — 本地 Web 控制台</p>
+      <p>Dockerfile validation · repair · generation from scratch — local Web console</p>
     </div>
   </div>
-  <div class="health" id="health"><span class="health-chip neutral">正在读取服务状态…</span></div>
+  <div class="health" id="health"><span class="health-chip neutral">Reading service status…</span></div>
 </header>
 
 <main>
   <section class="panel" id="run-panel">
     <div class="panel-head">
-      <h2>运行新仓库</h2>
-      <span class="hint">只需填写仓库地址即可运行（需要 Docker + 网络）。验证已有 Dockerfile 无需 LLM API Key；生成/修复/优化需要 Key（先 <code>source scripts/env.sh</code>）。只想看效果？直接浏览下方「离线演示」，无需任何配置。</span>
+      <h2>Run a new repository</h2>
+      <span class="hint">Just enter a repository address to run (requires Docker + network). Validating an existing Dockerfile needs no LLM API key; generation/repair/optimization need a key (run <code>source scripts/env.sh</code> first). Just want a look? Browse the <em>Offline demos</em> below — no configuration needed.</span>
     </div>
     <form id="run-form" novalidate>
       <div class="simple-run">
         <label class="field">
-          <span>仓库 URL 或本地目录 <b>*</b></span>
-          <input id="source" name="source" type="text" autocomplete="off" spellcheck="false" placeholder="https://github.com/owner/repo 或 /path/to/local/repo" required>
-          <span class="hint small">支持 GitHub 仓库地址（默认自动使用最新 commit）或本机已有仓库目录。</span>
+          <span>Repository URL or local directory <b>*</b></span>
+          <input id="source" name="source" type="text" autocomplete="off" spellcheck="false" placeholder="https://github.com/owner/repo or /path/to/local/repo" required>
+          <span class="hint small">Supports GitHub repository URLs (uses the latest commit by default) or an existing local repository directory.</span>
         </label>
-        <button type="submit" class="primary" id="run-submit">开始运行</button>
+        <button type="submit" class="primary" id="run-submit">Start run</button>
       </div>
-      <p class="hint auto-note" id="auto-behavior-note">DockWeaver 会自动读取最新 commit、检测仓库是否已有 Dockerfile（有则验证/修复，无则从零生成）、自动识别功能测试命令（如发现）、验证 L0/L1/L2 并生成报告。验证已有 Dockerfile 无需 LLM Key（修复/从零生成/优化需要 Key）。</p>
+      <p class="hint auto-note" id="auto-behavior-note">DockWeaver automatically reads the latest commit, detects whether the repository already has a Dockerfile (validate/repair it if present, generate from scratch if not), auto-detects a functional test command (when available), validates L0/L1/L2, and generates a report. Validating an existing Dockerfile needs no LLM key (repair/generation from scratch/optimization need a key).</p>
       <details class="advanced" id="advanced-options">
-        <summary>高级选项（一般不用填）</summary>
+        <summary>Advanced options (usually not needed)</summary>
         <div class="advanced-body">
           <div class="grid-2">
             <label class="field">
-              <span>提交（可选：commit SHA / 分支 / 标签）</span>
-              <input id="commit" name="commit" type="text" autocomplete="off" spellcheck="false" placeholder="留空自动使用仓库最新 commit">
+              <span>Commit (optional: commit SHA / branch / tag)</span>
+              <input id="commit" name="commit" type="text" autocomplete="off" spellcheck="false" placeholder="Leave empty to use the repository's latest commit">
             </label>
             <label class="field">
-              <span>功能测试命令覆盖（可选，L2 探针）</span>
-              <input id="functional_probe" name="functional_probe" type="text" autocomplete="off" spellcheck="false" placeholder="留空 = 自动识别（例如 npm test · python -m pytest -q · go test ./...）">
+              <span>Functional test command override (optional, L2 probe)</span>
+              <input id="functional_probe" name="functional_probe" type="text" autocomplete="off" spellcheck="false" placeholder="Leave empty = auto-detect (e.g. npm test · python -m pytest -q · go test ./...)">
             </label>
           </div>
           <div class="grid-2">
             <label class="field">
-              <span>最大轮数覆盖</span>
+              <span>Max rounds override</span>
               <input id="max_rounds" name="max_rounds" type="number" min="1" max="20" placeholder="5">
             </label>
             <label class="field">
-              <span>模型覆盖（可选）</span>
-              <input id="model" name="model" type="text" autocomplete="off" spellcheck="false" placeholder="留空使用默认模型">
+              <span>Model override (optional)</span>
+              <input id="model" name="model" type="text" autocomplete="off" spellcheck="false" placeholder="Leave empty to use the default model">
             </label>
           </div>
           <label class="check-field">
             <input id="ignore_existing" name="ignore_existing" type="checkbox">
             <span>
-              <strong>强制从零生成（--ignore-existing）</strong>
-              <span class="hint small">会隐藏/归档仓库原有 Dockerfile 后从零生成并验证（评测/复现用）；一般不用勾选。</span>
+              <strong>Force generation from scratch (--ignore-existing)</strong>
+              <span class="hint small">Hides/archives the repository's existing Dockerfile, then generates and validates a Dockerfile from scratch (for evaluation/reproduction); normally leave unchecked.</span>
             </span>
           </label>
           <label class="check-field">
             <input id="optimize" name="optimize" type="checkbox">
             <span>
-              <strong>生成优化版本并与原 Dockerfile 对比（--optimize）</strong>
-              <span class="hint small">先验证原 Dockerfile；通过后由 LLM 生成改进候选并重新验证，仅在功能验证不降级且质量指标改善时推荐改进版；需要 LLM API Key（缺少 Key 时记录为跳过）。</span>
+              <strong>Generate an optimized version and compare with the original Dockerfile (--optimize)</strong>
+              <span class="hint small">First validates the original Dockerfile; if it passes, the LLM generates an improved candidate and re-validates it. The improved version is recommended only when functional validation does not regress and quality metrics improve; requires an LLM API key (recorded as skipped when the key is missing).</span>
             </span>
           </label>
         </div>
@@ -244,60 +244,60 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
 
   <section class="panel hidden" id="active-panel">
     <div class="panel-head">
-      <h2>当前任务 <code id="active-id"></code></h2>
+      <h2>Current task <code id="active-id"></code></h2>
       <div class="head-actions">
         <span id="active-state"></span>
         <span id="active-status"></span>
       </div>
     </div>
     <div class="meta-line" id="active-meta"></div>
-    <div class="progress" id="progress-bar"><div class="spinner" id="progress-spinner" aria-hidden="true"></div><span id="progress-text">启动中…</span></div>
+    <div class="progress" id="progress-bar"><div class="spinner" id="progress-spinner" aria-hidden="true"></div><span id="progress-text">Starting…</span></div>
     <div class="error-box hidden" id="active-error" role="alert"></div>
     <details class="command-box hidden" id="active-command-wrap">
-      <summary>等效 CLI 命令</summary>
+      <summary>Equivalent CLI command</summary>
       <pre id="active-command"></pre>
     </details>
     <div id="result-area" class="hidden">
       <div class="cards" id="summary-cards"></div>
       <div class="actions" id="result-actions"></div>
-      <h3>尝试时间线</h3>
+      <h3>Attempt timeline</h3>
       <div id="attempts"></div>
     </div>
     <details class="log-box" id="log-details" open>
-      <summary>实时日志 <span class="muted" id="log-meta"></span></summary>
-      <pre id="log-tail" class="log">尚未开始…</pre>
+      <summary>Live log <span class="muted" id="log-meta"></span></summary>
+      <pre id="log-tail" class="log">Not started yet…</pre>
     </details>
   </section>
 
   <section class="panel" id="demos-panel">
     <div class="panel-head">
-      <h2>离线演示 <span class="count" id="demos-count"></span></h2>
-      <span class="hint">已保存的 6 个演示场景，点击即可查看完整报告 — 不需要 Docker、网络或 API Key。</span>
+      <h2>Offline demos <span class="count" id="demos-count"></span></h2>
+      <span class="hint">6 saved demo scenarios — click to open the full report — no Docker, network, or API key needed.</span>
     </div>
-    <div class="demo-grid" id="demo-grid"><div class="loading">加载演示记录…</div></div>
+    <div class="demo-grid" id="demo-grid"><div class="loading">Loading demo records…</div></div>
   </section>
 
   <section class="panel" id="runs-panel">
     <div class="panel-head">
-      <h2>运行记录</h2>
-      <button type="button" class="ghost" id="runs-refresh">刷新</button>
+      <h2>Run history</h2>
+      <button type="button" class="ghost" id="runs-refresh">Refresh</button>
     </div>
-    <div id="runs-list" class="runs-list"><div class="loading">加载中…</div></div>
+    <div id="runs-list" class="runs-list"><div class="loading">Loading…</div></div>
   </section>
 
-  <footer class="foot">DockWeaver 本地 Web UI · 默认只监听 127.0.0.1，任务输出写入 <code>web_runs/&lt;job_id&gt;/</code></footer>
+  <footer class="foot">DockWeaver local Web UI · listens on 127.0.0.1 by default; job output is written to <code>web_runs/&lt;job_id&gt;/</code></footer>
 </main>
 
-<div class="modal hidden" id="report-modal" role="dialog" aria-modal="true" aria-label="报告预览">
+<div class="modal hidden" id="report-modal" role="dialog" aria-modal="true" aria-label="Report preview">
   <div class="modal-card">
     <div class="modal-head">
-      <strong id="modal-title">报告预览</strong>
+      <strong id="modal-title">Report preview</strong>
       <div class="modal-actions">
-        <a id="modal-newtab" class="ghost small" target="_blank" rel="noopener" href="#">新标签页打开 ↗</a>
-        <button type="button" class="ghost small" id="modal-close">关闭 ✕</button>
+        <a id="modal-newtab" class="ghost small" target="_blank" rel="noopener" href="#">Open in new tab ↗</a>
+        <button type="button" class="ghost small" id="modal-close">Close ✕</button>
       </div>
     </div>
-    <iframe id="modal-frame" title="DockWeaver 报告预览" src="about:blank"></iframe>
+    <iframe id="modal-frame" title="DockWeaver report preview" src="about:blank"></iframe>
   </div>
 </div>
 
@@ -306,30 +306,31 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
   "use strict";
 
   var MODE_LABELS = {
-    use_existing: "使用已有 Dockerfile",
-    from_scratch: "从零生成（忽略原 Dockerfile）",
-    legacy: "旧版记录（从零生成）"
+    use_existing: "Existing Dockerfile",
+    from_scratch: "From scratch",
+    ignore_existing: "From scratch (--ignore-existing)",
+    legacy: "Legacy record (from scratch)"
   };
-  var STATUS_ZH = {
-    functional_verified: "功能已验证",
-    runtime_verified: "运行已验证",
-    build_only: "仅构建通过",
-    failed: "构建失败",
-    error: "运行出错",
-    running: "运行中",
-    unknown: "未知"
+  var STATUS_LABELS = {
+    functional_verified: "Functional verified",
+    runtime_verified: "Runtime verified",
+    build_only: "Build only",
+    failed: "Failed",
+    error: "Error",
+    running: "Running",
+    unknown: "Unknown"
   };
-  var STATE_LABELS = { running: "运行中", done: "已完成", failed: "失败" };
+  var STATE_LABELS = { running: "Running", done: "Done", failed: "Failed" };
   var SOURCE_LABELS = {
-    existing: "已有 Dockerfile",
-    repair: "LLM 修复",
-    generate: "LLM 生成",
-    initial: "初始尝试"
+    existing: "Existing Dockerfile",
+    repair: "LLM repair",
+    generate: "LLM generation",
+    initial: "Initial attempt"
   };
   var PROBE_SOURCE_LABELS = {
-    auto: "自动识别",
-    user: "手动指定",
-    disabled: "已禁用"
+    auto: "Auto-detected",
+    user: "User-specified",
+    disabled: "Disabled"
   };
 
   var currentJobId = null;
@@ -379,7 +380,7 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
     try {
       res = await fetch(url, fetchOpts);
     } catch (err) {
-      var netErr = new Error("无法连接本地 Web 服务（请确认 dweaver web 仍在运行）。");
+      var netErr = new Error("Cannot connect to the local Web service (make sure dweaver web is still running).");
       netErr.network = true;
       throw netErr;
     }
@@ -402,7 +403,7 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
   function fmtNum(n) {
     if (n === null || n === undefined || n === "") { return "—"; }
     var v = Number(n);
-    return isFinite(v) ? v.toLocaleString("zh-CN") : String(n);
+    return isFinite(v) ? v.toLocaleString("en-US") : String(n);
   }
 
   function fmtElapsed(seconds) {
@@ -412,14 +413,14 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
     if (v < 60) { return v.toFixed(1) + " s"; }
     var m = Math.floor(v / 60);
     var s = Math.round(v - m * 60);
-    return m + " 分 " + s + " 秒";
+    return m + " min " + s + " s";
   }
 
   function fmtTime(iso) {
     if (!iso) { return "—"; }
     var d = new Date(iso);
     if (isNaN(d.getTime())) { return String(iso); }
-    return d.toLocaleString("zh-CN", { hour12: false });
+    return d.toLocaleString("en-US", { hour12: false });
   }
 
   function shortCommit(value) {
@@ -451,10 +452,10 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
   function probeSummaryText(s) {
     var p = probeInfo(s);
     if (p.command) {
-      return p.command + (p.source ? "（" + probeSourceLabel(p.source) + "）" : "");
+      return p.command + (p.source ? " (" + probeSourceLabel(p.source) + ")" : "");
     }
     if (p.source) {
-      return "未识别/未启用（" + probeSourceLabel(p.source) + "）";
+      return "Not detected / disabled (" + probeSourceLabel(p.source) + ")";
     }
     return "—";
   }
@@ -467,7 +468,7 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
   function statusBadge(status) {
     var code = status || "unknown";
     return el("span", { class: "badge st-" + code, title: code },
-      (STATUS_ZH[code] || code) + " · " + code);
+      (STATUS_LABELS[code] || code) + " · " + code);
   }
 
   function stateBadge(state) {
@@ -476,9 +477,9 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
   }
 
   function stageBadge(label, value) {
-    if (value === true) { return el("span", { class: "badge stage-ok" }, label + " 通过"); }
-    if (value === false) { return el("span", { class: "badge stage-bad" }, label + " 失败"); }
-    return el("span", { class: "badge stage-na" }, label + " 未运行");
+    if (value === true) { return el("span", { class: "badge stage-ok" }, label + " passed"); }
+    if (value === false) { return el("span", { class: "badge stage-bad" }, label + " failed"); }
+    return el("span", { class: "badge stage-na" }, label + " not run");
   }
 
   function card(label, value) {
@@ -501,7 +502,7 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
   function setSubmitBusy(busy, label) {
     var btn = $("run-submit");
     btn.disabled = busy;
-    btn.textContent = label || (busy ? "提交中…" : "开始运行");
+    btn.textContent = label || (busy ? "Submitting…" : "Start run");
   }
 
   // ---- health ---------------------------------------------------------
@@ -512,16 +513,16 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
       box.replaceChildren(
         el("span", {
           class: "health-chip " + (d.docker_binary ? "ok" : "warn"),
-          title: "提交真实任务时会检查 Docker 守护进程是否可用"
-        }, "Docker: " + (d.docker_binary ? "已安装" : "未找到")),
+          title: "Checks whether the Docker daemon is available when submitting a real job"
+        }, "Docker: " + (d.docker_binary ? "installed" : "not found")),
         el("span", {
           class: "health-chip " + (d.llm_key_configured ? "ok" : "warn"),
-          title: "未配置时仍可浏览离线演示，或用默认模式验证已通过的已有 Dockerfile"
-        }, "LLM Key: " + (d.llm_key_configured ? "已配置" : "未配置")),
-        el("span", { class: "health-chip neutral", title: d.out_root }, "输出: " + d.out_root)
+          title: "Offline demos remain available when unset, and the default mode can validate a passing existing Dockerfile"
+        }, "LLM Key: " + (d.llm_key_configured ? "configured" : "not configured")),
+        el("span", { class: "health-chip neutral", title: d.out_root }, "Output: " + d.out_root)
       );
     } catch (err) {
-      box.replaceChildren(el("span", { class: "health-chip warn" }, "服务状态读取失败"));
+      box.replaceChildren(el("span", { class: "health-chip warn" }, "Failed to read service status"));
     }
   }
 
@@ -531,16 +532,16 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
     try {
       var data = await api("/api/demos");
       var demos = data.demos || [];
-      $("demos-count").textContent = "(" + (data.count !== undefined ? data.count : demos.length) + " 个场景)";
+      $("demos-count").textContent = "(" + (data.count !== undefined ? data.count : demos.length) + " scenarios)";
       if (!demos.length) {
         grid.replaceChildren(el("div", { class: "empty" },
-          "没有找到已保存的演示记录（demos/ 与 demos_no_dockerfile/）。"));
+          "No saved demo records found (demos/ and demos_no_dockerfile/)."));
         return;
       }
       grid.replaceChildren.apply(grid, demos.map(demoCard));
     } catch (err) {
       grid.replaceChildren(el("div", { class: "empty error-text" },
-        "加载演示记录失败：" + err.message));
+        "Failed to load demo records: " + err.message));
     }
   }
 
@@ -550,22 +551,22 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
       class: "primary small",
       disabled: !d.report_url,
       onclick: function () {
-        if (d.report_url) { openReportModal(d.report_url, "演示报告 · " + d.id); }
+        if (d.report_url) { openReportModal(d.report_url, "Demo report · " + d.id); }
       }
-    }, "查看报告");
+    }, "View report");
     var openLink = d.report_url
-      ? el("a", { class: "ghost small", href: d.report_url, target: "_blank", rel: "noopener" }, "新标签页 ↗")
+      ? el("a", { class: "ghost small", href: d.report_url, target: "_blank", rel: "noopener" }, "New tab ↗")
       : null;
     return el("article", { class: "demo-card st-border-" + (d.status || "unknown") },
       el("div", { class: "demo-top" },
         el("div", { class: "demo-name" }, d.id),
         statusBadge(d.status)),
       el("div", { class: "demo-repo", title: d.repo_url || d.repo || "" }, d.repo || d.repo_id || "—"),
-      el("p", { class: "demo-blurb" }, d.blurb || "已保存的 DockWeaver 演示运行。"),
+      el("p", { class: "demo-blurb" }, d.blurb || "Saved DockWeaver demo run."),
       el("div", { class: "chips" },
-        el("span", { class: "chip" }, d.language || "未知语言"),
+        el("span", { class: "chip" }, d.language || "Unknown language"),
         el("span", { class: "chip" }, modeLabel(d.mode)),
-        el("span", { class: "chip" }, (d.attempts || 0) + " 次尝试"),
+        el("span", { class: "chip" }, (d.attempts || 0) + " attempts"),
         el("span", { class: "chip" }, fmtNum(d.tokens) + " tokens")),
       el("div", { class: "demo-foot" }, reportBtn, openLink));
   }
@@ -578,20 +579,20 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
       var runs = data.runs || [];
       if (!runs.length) {
         box.replaceChildren(el("div", { class: "empty" },
-          "还没有通过 Web UI 提交的任务。任务输出保存在 web_runs/<job_id>/。"));
+          "No jobs submitted through the Web UI yet. Job output is saved under web_runs/<job_id>/."));
         return;
       }
       box.replaceChildren.apply(box, runs.map(runRow));
     } catch (err) {
       box.replaceChildren(el("div", { class: "empty error-text" },
-        "加载运行记录失败：" + err.message));
+        "Failed to load run history: " + err.message));
     }
   }
 
   function runRow(r) {
     var status = r.status
       ? statusBadge(r.status)
-      : el("span", { class: "badge st-unknown" }, "等待结果");
+      : el("span", { class: "badge st-unknown" }, "Waiting for result");
     return el("button", {
       type: "button",
       class: "run-row" + (r.id === currentJobId ? " selected" : ""),
@@ -614,12 +615,12 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
     panel.classList.remove("hidden");
     $("active-id").textContent = jobId;
     $("active-state").replaceChildren(stateBadge("running"));
-    $("active-status").replaceChildren(el("span", { class: "badge st-unknown" }, "加载中…"));
+    $("active-status").replaceChildren(el("span", { class: "badge st-unknown" }, "Loading…"));
     $("active-meta").textContent = "";
     $("active-error").classList.add("hidden");
     $("result-area").classList.add("hidden");
     $("active-command-wrap").classList.add("hidden");
-    $("log-tail").textContent = "正在加载任务…";
+    $("log-tail").textContent = "Loading task…";
     $("log-meta").textContent = "";
     $("progress-bar").classList.remove("hidden");
     pollJob();
@@ -643,7 +644,7 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
       if (currentJobId !== jobId) { return; }
       $("progress-bar").classList.add("hidden");
       var box = $("active-error");
-      box.textContent = "加载任务失败：" + err.message;
+      box.textContent = "Failed to load task: " + err.message;
       box.classList.remove("hidden");
       pollTimer = null;
     }
@@ -652,16 +653,16 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
   function progressText(detail) {
     var log = detail.log_tail || "";
     var elapsed = detail.elapsed_s !== null && detail.elapsed_s !== undefined
-      ? "（已用时 " + fmtElapsed(detail.elapsed_s) + "）" : "";
-    if (log.indexOf("status=") >= 0) { return "运行完成，正在整理报告…"; }
+      ? " (" + fmtElapsed(detail.elapsed_s) + " elapsed)" : "";
+    if (log.indexOf("status=") >= 0) { return "Run finished, preparing report…"; }
     if (log.indexOf("mode=") >= 0 || log.indexOf("repo=") >= 0) {
-      return "正在构建与验证（L0 构建 / L1 运行 / L2 功能测试）…" + elapsed;
+      return "Building and validating (L0 build / L1 run / L2 functional test)…" + elapsed;
     }
     if (log.indexOf("loaded KG") >= 0 || log.indexOf("KG disabled") >= 0) {
-      return "已加载知识图谱，准备运行…" + elapsed;
+      return "Knowledge graph loaded, preparing run…" + elapsed;
     }
-    if (log.length > 0) { return "正在准备仓库与知识图谱…" + elapsed; }
-    return "启动中…" + elapsed;
+    if (log.length > 0) { return "Preparing repository and knowledge graph…" + elapsed; }
+    return "Starting…" + elapsed;
   }
 
   function renderJob(detail) {
@@ -672,20 +673,20 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
     var summary = detail.summary || null;
     var status = summary && summary.status ? summary.status : null;
     $("active-status").replaceChildren(
-      status ? statusBadge(status) : el("span", { class: "badge st-unknown" }, "等待结果"));
+      status ? statusBadge(status) : el("span", { class: "badge st-unknown" }, "Waiting for result"));
 
     var metaParts = [
-      "自动检测模式: " + modeLabel(summary && summary.mode ? summary.mode : detail.mode),
-      "功能探针: " + probeSummaryText(summary || {}),
-      "仓库: " + ((summary && (summary.repo_id || summary.repo_url)) || detail.source || "—")
+      "Detected mode: " + modeLabel(summary && summary.mode ? summary.mode : detail.mode),
+      "Functional probe: " + probeSummaryText(summary || {}),
+      "Repository: " + ((summary && (summary.repo_id || summary.repo_url)) || detail.source || "—")
     ];
     if (summary && (probeInfo(summary).evidence || probeInfo(summary).reason)) {
-      metaParts.push("探针依据: " + probeEvidenceText(summary));
+      metaParts.push("Probe evidence: " + probeEvidenceText(summary));
     }
-    if (summary && summary.commit) { metaParts.push("提交: " + shortCommit(summary.commit)); }
-    if (summary && summary.model) { metaParts.push("模型: " + summary.model); }
+    if (summary && summary.commit) { metaParts.push("Commit: " + shortCommit(summary.commit)); }
+    if (summary && summary.model) { metaParts.push("Model: " + summary.model); }
     if (detail.elapsed_s !== null && detail.elapsed_s !== undefined) {
-      metaParts.push("用时: " + fmtElapsed(detail.elapsed_s));
+      metaParts.push("Elapsed: " + fmtElapsed(detail.elapsed_s));
     }
     $("active-meta").textContent = metaParts.join(" · ");
 
@@ -702,10 +703,10 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
     if (!errorText && detail.state === "done" && summary &&
         (summary.status === "error" || summary.status === "failed") &&
         detail.errors && detail.errors.length) {
-      errorText = detail.errors.join("；");
+      errorText = detail.errors.join("; ");
     }
     if (errorText) {
-      errorBox.replaceChildren(el("strong", {}, "运行失败："), document.createTextNode(errorText));
+      errorBox.replaceChildren(el("strong", {}, "Run failed: "), document.createTextNode(errorText));
       errorBox.classList.remove("hidden");
     } else {
       errorBox.classList.add("hidden");
@@ -729,52 +730,52 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
     }
 
     var logPre = $("log-tail");
-    var wasEmpty = !logPre.textContent || logPre.textContent === "正在加载任务…" || logPre.textContent === "尚未开始…";
+    var wasEmpty = !logPre.textContent || logPre.textContent === "Loading task…" || logPre.textContent === "Not started yet…";
     var nearBottom = logPre.scrollHeight - logPre.scrollTop - logPre.clientHeight < 80;
-    logPre.textContent = detail.log_tail || "(暂无日志)";
+    logPre.textContent = detail.log_tail || "(no log yet)";
     if (wasEmpty || nearBottom) { logPre.scrollTop = logPre.scrollHeight; }
 
     var logMeta = $("log-meta");
     var metaNodes = [];
     if (detail.log_bytes !== null && detail.log_bytes !== undefined) {
       metaNodes.push(document.createTextNode(
-        " · " + fmtNum(detail.log_bytes) + " 字节" + (detail.log_truncated ? "（仅显示末尾）" : "")));
+        " · " + fmtNum(detail.log_bytes) + " bytes" + (detail.log_truncated ? " (showing tail only)" : "")));
     }
     if (detail.log_url) {
       metaNodes.push(document.createTextNode(" · "));
       metaNodes.push(el("a", {
         class: "link", href: detail.log_url, target: "_blank", rel: "noopener"
-      }, "完整日志 ↗"));
+      }, "Full log ↗"));
     }
     logMeta.replaceChildren.apply(logMeta, metaNodes);
   }
 
   function renderSummary(detail, s) {
     $("summary-cards").replaceChildren(
-      card("状态", statusBadge(s.status)),
-      card("自动检测模式", modeLabel(s.mode) + " · " + (s.mode || "—")),
-      card("L2 功能探针", probeSummaryText(s)),
-      card("探针依据（source / evidence）", probeEvidenceText(s)),
-      card("仓库", s.repo_id || s.repo_url || "—"),
-      card("尝试次数", s.attempts !== null && s.attempts !== undefined ? String(s.attempts) : "—"),
-      card("LLM 调用 / Tokens", (s.llm_calls || 0) + " 次 / " + fmtNum(s.tokens)),
-      card("用时", fmtElapsed(s.elapsed_s))
+      card("Status", statusBadge(s.status)),
+      card("Detected mode", modeLabel(s.mode) + " · " + (s.mode || "—")),
+      card("L2 functional probe", probeSummaryText(s)),
+      card("Probe evidence (source / evidence)", probeEvidenceText(s)),
+      card("Repository", s.repo_id || s.repo_url || "—"),
+      card("Attempts", s.attempts !== null && s.attempts !== undefined ? String(s.attempts) : "—"),
+      card("LLM calls / Tokens", (s.llm_calls || 0) + " calls / " + fmtNum(s.tokens)),
+      card("Elapsed", fmtElapsed(s.elapsed_s))
     );
     var items = [];
     if (detail.report_url) {
       items.push(el("button", {
         type: "button",
         class: "primary",
-        onclick: function () { openReportModal(detail.report_url, "运行报告 · " + detail.id); }
-      }, "查看报告"));
+        onclick: function () { openReportModal(detail.report_url, "Run report · " + detail.id); }
+      }, "View report"));
       items.push(el("a", {
         class: "ghost", href: detail.report_url, target: "_blank", rel: "noopener"
-      }, "新标签页打开报告 ↗"));
+      }, "Open report in new tab ↗"));
     }
     if (detail.log_url) {
       items.push(el("a", {
         class: "ghost", href: detail.log_url, target: "_blank", rel: "noopener"
-      }, "完整日志 ↗"));
+      }, "Full log ↗"));
     }
     $("result-actions").replaceChildren.apply($("result-actions"), items);
   }
@@ -783,19 +784,19 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
     var box = $("attempts");
     var attempts = detail.attempts || [];
     if (!attempts.length) {
-      box.replaceChildren(el("div", { class: "empty" }, "暂无尝试记录。"));
+      box.replaceChildren(el("div", { class: "empty" }, "No attempt records yet."));
       return;
     }
     var lastIndex = attempts.length - 1;
     var nodes = attempts.map(function (a, index) {
       var badges = el("div", { class: "badges" },
-        stageBadge("L0 构建", a.l0),
-        stageBadge("L1 运行", a.l1),
-        stageBadge("L2 功能", a.l2),
+        stageBadge("L0 build", a.l0),
+        stageBadge("L1 run", a.l1),
+        stageBadge("L2 functional", a.l2),
         statusBadge(a.stage_status));
       var head = el("div", { class: "attempt-head" },
         el("div", { class: "attempt-title" },
-          el("strong", {}, "第 " + a.round + " 次尝试"),
+          el("strong", {}, "Attempt " + a.round),
           el("span", { class: "chip" }, sourceLabel(a.source))),
         badges);
 
@@ -808,26 +809,26 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
             ev.stopPropagation();
             copyText(a.dockerfile, copyBtn);
           }
-        }, "复制 Dockerfile");
+        }, "Copy Dockerfile");
         var downloadLink = a.dockerfile_url
-          ? el("a", { class: "ghost small", href: a.dockerfile_url }, "下载 Dockerfile")
+          ? el("a", { class: "ghost small", href: a.dockerfile_url }, "Download Dockerfile")
           : null;
         dfBox.appendChild(el("details", { class: "df-details", open: index === lastIndex },
-          el("summary", {}, "Dockerfile（attempt " + a.round + "）"),
+          el("summary", {}, "Dockerfile (attempt " + a.round + ")"),
           el("div", { class: "df-tools" }, copyBtn, downloadLink),
           el("pre", { class: "code" }, a.dockerfile)));
       } else {
-        dfBox.appendChild(el("div", { class: "muted small" }, "该次尝试没有记录 Dockerfile。"));
+        dfBox.appendChild(el("div", { class: "muted small" }, "No Dockerfile recorded for this attempt."));
       }
 
       var buildLog = a.build_log_tail
         ? el("details", { class: "build-log" },
-            el("summary", {}, "构建日志（末尾）" + (a.build_error ? " · " + a.build_error : "")),
+            el("summary", {}, "Build log (tail)" + (a.build_error ? " · " + a.build_error : "")),
             el("pre", { class: "log small" }, a.build_log_tail))
         : null;
       var funcLog = a.functional_log_tail
         ? el("details", { class: "build-log" },
-            el("summary", {}, "L2 功能测试日志（末尾）"),
+            el("summary", {}, "L2 functional test log (tail)"),
             el("pre", { class: "log small" }, a.functional_log_tail))
         : null;
 
@@ -858,13 +859,13 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
       } catch (err) { ok = false; }
     }
     var old = button.textContent;
-    button.textContent = ok ? "已复制 ✓" : "复制失败";
+    button.textContent = ok ? "Copied ✓" : "Copy failed";
     setTimeout(function () { button.textContent = old; }, 1500);
   }
 
   // ---- report modal ---------------------------------------------------
   function openReportModal(url, title) {
-    modalTitle.textContent = title || "报告预览";
+    modalTitle.textContent = title || "Report preview";
     modalNewtab.setAttribute("href", url);
     modalFrame.setAttribute("src", url);
     reportModal.classList.remove("hidden");
@@ -908,33 +909,33 @@ footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:8px 12px
     if (model) { payload.model = model; }
 
     if (!source) {
-      showFormError("请填写仓库 URL 或本地目录。");
+      showFormError("Enter a repository URL or local directory.");
       $("source").focus();
       return;
     }
     if (maxRoundsRaw) {
       var maxRounds = Number(maxRoundsRaw);
       if (!Number.isInteger(maxRounds) || maxRounds < 1 || maxRounds > 20) {
-        showFormError("最大轮数必须是 1–20 的整数。");
+        showFormError("max_rounds must be an integer from 1 to 20.");
         $("max_rounds").focus();
         return;
       }
       payload.max_rounds = maxRounds;
     }
 
-    setSubmitBusy(true, "提交中…");
+    setSubmitBusy(true, "Submitting…");
     try {
       var job = await api("/api/runs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
-      setSubmitBusy(false, "开始运行");
+      setSubmitBusy(false, "Start run");
       openJob(job.id);
       loadRuns();
     } catch (err) {
-      setSubmitBusy(false, "开始运行");
-      var msg = err && err.message ? err.message : "提交失败";
+      setSubmitBusy(false, "Start run");
+      var msg = err && err.message ? err.message : "Submission failed";
       if (err && err.data && err.data.hint) { msg += " " + err.data.hint; }
       showFormError(msg);
     }

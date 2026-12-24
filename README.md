@@ -92,7 +92,7 @@ from-scratch behavior can be measured without leakage.
   `dweaver audit` validates KG schema, provenance/evidence completeness, and
   zero overlap with evaluation/demo manifests.
 - **Zero-config local Web UI and offline demo browser.** `dweaver web` serves a
-  repository-URL + Run form (advanced options collapsed), live progress, status
+  repository-URL + Start run form (advanced options collapsed), live progress, status
   and Dockerfile previews, and an offline browser for the six saved demo
   scenarios — no Docker, network, or API key needed for the demos.
 - **`--ignore-existing` evaluation mode.** Archives every original
@@ -203,7 +203,7 @@ this study.
 ## Demo runs (six saved scenarios)
 
 Six pre-recorded runs captured on **2026-12-23** with model `deepseek-flash`,
-frozen v0.1.0 code (223 tests), and the audited KG `data/kg/docs_kg.json`
+frozen v0.1.0-eval code (223 tests), and the audited KG `data/kg/docs_kg.json`
 (58 nodes / 63 edges, sha256
 `30448dd71d8a6c8630943d7e59df3f6c265a480f36821f6d1661e788542ac46a`). Statuses
 are derived from validation evidence and are reported honestly.
@@ -330,7 +330,7 @@ two parts:
    `demos/no_dockerfile/`), shows their tiered status, attempts, and tokens, and
    opens each self-contained `report.html` in a preview or new tab.
 2. **Run a new repository (zero-config)** — enter a GitHub URL or local path
-   and click Run. DockWeaver picks the latest commit, auto-selects `use_existing`
+   and click Start run. DockWeaver picks the latest commit, auto-selects `use_existing`
    vs `from_scratch`, auto-detects an L2 probe when there is clear evidence, and
    streams progress, status, attempt timeline, Dockerfile text, and the report.
    A collapsed **Advanced options** panel holds optional overrides (commit,
@@ -423,13 +423,29 @@ Raw run logs and repository clones are not published in the artifact.
 
 ### Frozen tool and v0.1.0 artifact refresh
 
-The frozen 36-file tool surface (`src/dockweaver/`, `tests/`, `pyproject.toml`,
-`data/kg/docs_kg.json`) hashes to
+The evaluated frozen 36-file tool surface (`src/dockweaver/`, `tests/`,
+`pyproject.toml`, `data/kg/docs_kg.json`) hashes to
 `c279f70a99b03bca8c1f8ae432b858e61aaf842cea0c2c24a1f8400907ed4636`
-(version `0.1.0`). **v0.1.0 artifact refreshed 2026-12-23 to match the evaluated
-frozen code c279f70a99b03bca8c1f8ae432b858e61aaf842cea0c2c24a1f8400907ed4636;
+(version `0.1.0`). That exact evaluated code is preserved at tag
+`v0.1.0-eval` (commit `f23d92ec5997dba4843d666dd4ddfa75cd1bf3e4`).
+
+**v0.1.0 artifact refreshed 2026-12-24 with English Web UI localization only.**
+The Web UI user-facing strings in `src/dockweaver/web_ui.html` and
+`src/dockweaver/web.py`, plus their assertions in `tests/test_web.py`, were
+translated to English; no tool logic, evaluation result, prompt, KG, manifest,
+report, or paper/screencast content changed. The new 36-file tool hash is
+`c3ff5a4c375eb6f944147fd3f9b0ac9e731e9f099aab7792bd71ca0671e97b40`
+(version `0.1.0`; changed files: `src/dockweaver/web_ui.html`,
+`src/dockweaver/web.py`, `tests/test_web.py` only). Tag `v0.1.0` now points to
+the English-UI release commit; the evaluated frozen code remains available at
+tag `v0.1.0-eval` / hash
+`c279f70a99b03bca8c1f8ae432b858e61aaf842cea0c2c24a1f8400907ed4636`.
+Initial Dec-22 pre-evaluation assets were replaced in the earlier refresh; no
+external users existed. No version bump was made.
+
+**v0.1.0 artifact refreshed 2026-12-23 to match the evaluated frozen code
+`c279f70a99b03bca8c1f8ae432b858e61aaf842cea0c2c24a1f8400907ed4636`;
 initial Dec-22 pre-evaluation assets replaced; no external users existed.**
-No version bump was made.
 
 ---
 
@@ -439,7 +455,9 @@ No version bump was made.
 python -m pytest -q
 ```
 
-The suite has **223 tests** and requires no Docker, network, or API key. It
+The suite has **224 tests** and requires no Docker, network, or API key (the
+frozen evaluated code at tag `v0.1.0-eval` had 223; this release adds the
+English-only Web UI checks). It
 covers the validation tiers and no-tests detector, parsed test counts, probe
 auto-detection, user/evaluation modes, KG schema/audit, report rendering, the
 `dweaver report`/`check` flows, optimization decision logic, and the zero-config
