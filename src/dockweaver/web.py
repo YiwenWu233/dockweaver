@@ -399,6 +399,12 @@ def build_generate_command(
     flags; ``--ignore-existing`` is only added when the advanced
     ``ignore_existing``/``mode="from_scratch"`` override is set, and optional
     flags (commit/probe/model) are only added when their values are provided.
+
+    ``--force`` is always included for Web UI background jobs because the job
+    manager pre-creates ``web_runs/<job_id>/`` and writes ``job.json`` /
+    ``job.log`` there before spawning the CLI.  The CLI reset only removes the
+    run artifacts (``work``, ``runs``, ``run_meta.json``, ``command.txt``,
+    ``report.html``, ``audit.txt``), leaving the Web UI job metadata intact.
     """
     if mode not in MODES:
         raise ValueError(f"unsupported mode: {mode!r}")
@@ -442,6 +448,7 @@ def build_generate_command(
         argv += ["--functional-probe", str(functional_probe)]
     if model:
         argv += ["--model", str(model)]
+    argv.append("--force")
     return argv
 
 

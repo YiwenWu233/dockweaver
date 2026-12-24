@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import http.client
 import json
+import os
 import re
+import subprocess
 import sys
 import threading
 import time
@@ -18,7 +20,7 @@ from pathlib import Path
 import pytest
 
 from dockweaver import web as web_module
-from dockweaver.cli import build_parser, main
+from dockweaver.cli import _reset_output, build_parser, main
 from dockweaver.report import generate_report, resolve_run
 from dockweaver.web import (
     DEFAULT_KG,
@@ -288,6 +290,7 @@ def test_build_generate_command_use_existing_defaults():
         "/kg.json",
         "--max-rounds",
         "5",
+        "--force",
     ]
     assert "--ignore-existing" not in argv
     assert "--commit" not in argv
@@ -313,6 +316,7 @@ def test_build_generate_command_from_scratch_and_optional_flags():
     assert argv[argv.index("--kg") + 1] == "kg.json"
     assert argv[argv.index("--max-rounds") + 1] == "3"
     assert "--ignore-existing" in argv
+    assert "--force" in argv
     assert argv[argv.index("--commit") + 1] == "9b94680e2521"
     # The probe is a single argv element, not shell-split.
     assert argv[argv.index("--functional-probe") + 1] == "python -m pytest -q"
@@ -338,6 +342,129 @@ def test_build_generate_command_rejects_bad_values():
         build_generate_command("https://github.com/acme/widget", "/tmp/out", max_rounds=0)
     with pytest.raises(ValueError):
         build_generate_command("https://github.com/acme/widget", "/tmp/out", max_rounds=True)
+
+
+def test_build_generate_command_always_adds_force_for_web_jobs():
+    # The Web UI JobManager pre-creates web_runs/<job_id>/ and writes
+    # job.json/job.log before spawning the CLI, so --force is mandatory.
+    for kwargs in (
+        {},
+        {"mode": "from_scratch", "ignore_existing": True},
+        {"commit": "abc1234", "functional_probe": "pytest -q", "model": "fake"},
+        {"optimize": True},
+    ):
+        argv = build_generate_command(
+            "https://github.com/acme/widget",
+            "/tmp/web_runs/job",
+            kg="/kg.json",
+            python_executable="pythonX",
+            **kwargs,
+        )
+        assert argv.count("--force") == 1
+        assert argv[-1] == "--force"
+
+
+def test_reset_output_preserves_web_job_metadata(tmp_path: Path):
+    out_dir = tmp_path / "web_runs" / "20261224-000000-acme-widget-ab12"
+    out_dir.mkdir(parents=True)
+    job_json = out_dir / "job.json"
+    job_log = out_dir / "job.log"
+    job_json_text = json.dumps({"id": out_dir.name, "state": "running"}) + "\n"
+    job_json.write_text(job_json_text, encoding="utf-8")
+    job_log.write_text("[web] job started\n", encoding="utf-8")
+    for dirname in ("work", "runs"):
+        stale_dir = out_dir / dirname
+        (stale_dir / "nested").mkdir(parents=True)
+        (stale_dir / "nested" / "old.txt").write_text("old\n", encoding="utf-8")
+    for filename in ("run_meta.json", "command.txt", "report.html", "audit.txt"):
+        (out_dir / filename).write_text("old\n", encoding="utf-8")
+
+    _reset_output(out_dir)
+
+    assert job_json.read_text(encoding="utf-8") == job_json_text
+    assert job_log.read_text(encoding="utf-8") == "[web] job started\n"
+    for dirname in ("work", "runs"):
+        assert not (out_dir / dirname).exists()
+    for filename in ("run_meta.json", "command.txt", "report.html", "audit.txt"):
+        assert not (out_dir / filename).exists()
+
+
+def test_cli_generate_default_still_rejects_nonempty_output_without_force(
+    tmp_path: Path, capsys
+):
+    out_dir = tmp_path / "web_runs" / "job"
+    out_dir.mkdir(parents=True)
+    (out_dir / "job.json").write_text('{"id": "job"}\n', encoding="utf-8")
+    (out_dir / "job.log").write_text("[web] started\n", encoding="utf-8")
+
+    code = main(["generate", str(tmp_path / "missing-source"), "--out", str(out_dir)])
+
+    assert code == 2
+    err = capsys.readouterr().err
+    assert "not empty" in err
+    assert (out_dir / "job.json").is_file()
+    assert (out_dir / "job.log").is_file()
+
+
+def test_real_cli_generate_accepts_precreated_web_job_dir_with_force(tmp_path: Path):
+    out_dir = tmp_path / "web_runs" / "20261224-000000-local-missing-ab12"
+    out_dir.mkdir(parents=True)
+    job_json = out_dir / "job.json"
+    job_log = out_dir / "job.log"
+    payload = {
+        "id": out_dir.name,
+        "source": "local-missing",
+        "state": "running",
+        "command": [],
+        "config": {"max_rounds": 1},
+    }
+    job_json_text = json.dumps(payload, indent=2) + "\n"
+    job_json.write_text(job_json_text, encoding="utf-8")
+    job_log.write_text("[web] job started\n", encoding="utf-8")
+    stale_work = out_dir / "work"
+    stale_work.mkdir()
+    (stale_work / "old.txt").write_text("old\n", encoding="utf-8")
+    stale_runs = out_dir / "runs"
+    stale_runs.mkdir()
+    (stale_runs / "old.txt").write_text("old\n", encoding="utf-8")
+    (out_dir / "report.html").write_text("old\n", encoding="utf-8")
+
+    missing_source = tmp_path / "does-not-exist"
+    argv = build_generate_command(
+        str(missing_source),
+        out_dir,
+        kg=str(REPO_ROOT / "data" / "kg" / "docs_kg.json"),
+        max_rounds=1,
+        python_executable=sys.executable,
+        repo_root=REPO_ROOT,
+    )
+    assert "--force" in argv
+    env = os.environ.copy()
+    src_dir = REPO_ROOT / "src"
+    if src_dir.is_dir():
+        env["PYTHONPATH"] = str(src_dir) + (
+            os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else ""
+        )
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    proc = subprocess.run(
+        argv,
+        cwd=str(REPO_ROOT),
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    combined = proc.stdout + proc.stderr
+    # The command must pass the non-empty output-directory check (reset happens
+    # before source resolution) and only then reject the missing source.
+    assert proc.returncode == 2
+    assert "not empty" not in combined
+    assert "neither a URL nor an existing path" in combined
+    assert job_json.read_text(encoding="utf-8") == job_json_text
+    assert job_log.read_text(encoding="utf-8") == "[web] job started\n"
+    for dirname in ("work", "runs"):
+        assert not (out_dir / dirname).exists()
+    assert not (out_dir / "report.html").exists()
 
 
 # ---------------------------------------------------------------------------
@@ -1085,6 +1212,7 @@ def test_build_generate_command_simple_path_has_no_overrides():
     ):
         assert flag not in argv
     assert argv[argv.index("--max-rounds") + 1] == "5"
+    assert "--force" in argv
 
     forced = build_generate_command(
         "https://github.com/acme/widget",
@@ -1094,6 +1222,7 @@ def test_build_generate_command_simple_path_has_no_overrides():
         python_executable="pythonX",
     )
     assert "--ignore-existing" in forced
+    assert "--force" in forced
     assert "--commit" not in forced
     assert "--functional-probe" not in forced
 
@@ -1249,6 +1378,7 @@ def test_build_generate_command_optimize_flag_only_when_enabled():
         python_executable="pythonX",
     )
     assert "--optimize" not in default
+    assert "--force" in default
     optimized = build_generate_command(
         "https://github.com/acme/widget",
         "/tmp/out",
@@ -1257,6 +1387,7 @@ def test_build_generate_command_optimize_flag_only_when_enabled():
         python_executable="pythonX",
     )
     assert "--optimize" in optimized
+    assert "--force" in optimized
     with pytest.raises(ValueError):
         build_generate_command(
             "https://github.com/acme/widget", "/tmp/out", optimize="yes"
